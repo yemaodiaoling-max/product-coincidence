@@ -1,0 +1,557 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>直线铺成的曲面 · 小代数 03</title><style>
+:root{--card:#121f2d;--line:#2b3c4c;--ink:#eff5f7;--mut:#a9baca;--a:#54dfcc;--b:#ffc073;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#0b1420;color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}main{width:min(1380px,96%);margin:auto;padding:18px 10px 32px}
+header,.spread,.buttons,nav,.values,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.spread,header{justify-content:space-between}header{margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.mark{height:42px;width:42px;border-radius:12px;background:#224040;color:var(--a);font:27px/42px Georgia;text-align:center}
+h1,h2,p,h3{margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:clamp(22px,2.3vw,30px);line-height:1.45}h3{font-size:16px}p{color:#cbdae5}
+.small{font-size:13px;color:var(--mut)}.m{font-family:var(--mono)}.a{color:var(--a)}.b{color:var(--b)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#1e3040;border:1px solid #30495c;padding:7px 14px;border-radius:9px}button:hover{background:#294157}button:focus-visible,input:focus-visible{outline:2px solid #91b9fa;outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}.primary{background:var(--a);color:#082f2b;font-weight:700;border-color:transparent}.primary:hover{background:#89f1df}
+nav{padding:5px;background:var(--card);border-radius:13px;gap:3px}nav button{background:transparent;border-color:transparent;color:var(--mut);padding:7px 16px}
+button.on{background:#254446;color:#aff5e7;border:1px solid #376563}
+.title{margin-bottom:15px}.title p{margin-top:6px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(455px,1fr);gap:15px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;min-width:0}
+.view{display:flex;flex-direction:column;background:radial-gradient(ellipse at 45% 35%,#172c3b,#0e1b28 80%)}
+#picture{width:100%;height:clamp(312px,43vh,510px);display:block;touch-action:none;cursor:grab}#picture:active{cursor:grabbing}
+.bar{padding:16px 20px 0}.legend{font-size:13px;gap:15px}.legend i{vertical-align:middle;display:inline-block;width:20px;height:3px;background:currentColor;margin-right:7px}
+#formula{font:bold 20px var(--mono)}.controls{border-top:1px solid var(--line);background:#111f2c;padding:15px 19px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.knobs{display:flex;flex-wrap:wrap;gap:10px}.knobs label{flex:1;min-width:120px}
+input[type=range]{width:100%;accent-color:var(--a);height:20px;margin:5px 0;cursor:pointer}.b input{accent-color:var(--b)}.hidden input{accent-color:#c8c7fd}.hidden{color:#c8c7fd}
+input:disabled{opacity:.35}.buttons{gap:6px}.buttons button{flex:1;white-space:nowrap;font-size:14px;padding:7px}
+#state{color:#d8e6ec;min-height:44px;font-size:14px}.work{padding:18px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+
+.values{gap:6px}.values>span{background:#0c1722;border-radius:7px;padding:5px 9px;font:15px/1.45 var(--mono)}
+.matrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.mat{position:relative;display:grid;text-align:center;color:#d0deea;font:clamp(13px,1.2vw,18px)/1.85 var(--mono);padding:2px 7px;margin-top:7px;gap:2px}
+.mat:before,.mat:after{content:"";position:absolute;top:0;bottom:0;width:5px;border:2px solid #688095;border-right:0;left:0}
+.mat:after{left:auto;right:0;transform:rotate(180deg)}.mat span{border-radius:5px}.mat .a{background:#123d40}.mat .b{background:#41352b}.mat.fine{font-size:clamp(11px,.92vw,15px);line-height:2.25}
+.test{border-block:1px solid var(--line);padding-block:12px}.test .m{font-size:18px}.test p{margin:5px 0}
+.tip{background:#1a2d3b;border-radius:11px;padding:12px 15px}.tip p{font-size:14px;margin-top:4px}.bad{color:#ff9197}.foot{margin-top:12px}details{border-top:1px solid var(--line);margin-top:14px;padding:12px 1px;color:var(--mut);font-size:14px}summary{cursor:pointer;color:#c2e5f2}
+#explain{padding-top:8px;max-width:900px;line-height:1.9}.graph #picture{cursor:default}
+@media(max-width:1030px){main{max-width:820px}.layout{grid-template-columns:1fr}header{margin-bottom:14px}.mat{font-size:16px}.mat.fine{font-size:14px}nav button{padding:5px 10px}}
+@media(max-width:590px){main{width:100%;padding:12px 9px}h1{font-size:18px}nav{width:100%;gap:0}nav button{font-size:13px;flex:1;padding:6px 2px}h2{font-size:21px}.title p{font-size:14px}.work,.controls{padding:12px}.bar{padding:10px 12px 0}.matrow{gap:7px}.mat{font-size:clamp(10px,3.4vw,15px);padding:1px 4px;gap:1px}.mat.fine{font-size:clamp(9px,2.7vw,14px)}.mat.fine span{letter-spacing:-.6px}#picture{height:310px}.legend{font-size:12px;gap:9px}.buttons button{font-size:13px}.knobs{gap:6px}.small{font-size:12px}.values>span{font-size:13px}.test .m{font-size:16px}}
+.switches{display:flex;gap:5px;align-items:center;flex:1;min-width:222px}.switches button{flex:1;font:15px var(--mono);padding:7px;color:#a7b3bf}.switches .on{background:var(--a);color:#0c1725}.switches.b .on{background:var(--b)}.mat span{min-width:0}
+@media(max-width:1180px){nav button{padding:6px 9px}}@media(max-width:650px){nav{display:grid;grid-template-columns:1fr 1fr;width:100%}.switches{min-width:195px}.switches span{font-size:13px}.buttons button{min-width:70px}}
+.newcell{box-shadow:inset 0 0 0 1px #b399fc99;color:#dacaff}nav button{padding-inline:11px}.graph #picture{touch-action:pan-y}
+@media(max-width:750px){nav{display:flex;flex-wrap:wrap;width:100%}nav button{flex:auto;min-width:99px}#buttons button{min-width:77px}}#buttons{row-gap:7px}.hidden input{accent-color:#d3b1ff}
+</style>
+<main><header><div class="brand"><div class="mark">Γ</div><div><h1>直线铺成的曲面</h1><div class="small">小代数　/　实验 03　　 AB = A ∘ B</div></div></div>
+<nav id="tabs"><button>01　直线与曲面</button><button>02　添一行一列</button><button>03　起步速度</button><button>04　两条线相交</button><button>05　分支图</button></nav></header>
+<div class="title"><h2 id="title"></h2><p id="intro"></p></div>
+<section class="layout">
+<div class="card view"><div class="spread bar"><span id="formula"></span><div class="legend" id="legend"></div></div>
+<canvas id="picture" aria-label="两族直线组成的曲面，可拖动旋转"></canvas>
+<div class="controls"><div id="knobs" class="knobs"></div><div class="buttons" id="buttons"></div><div id="state" aria-live="polite"></div></div></div>
+<div class="card work"><div class="spread"><h3 id="readTitle"></h3><span id="readSub" class="small"></span></div><div id="values" class="values"></div>
+<div class="matrow"><div><div class="a" id="aLabel"></div><div class="mat" id="A"></div></div><div><div class="b" id="bLabel"></div><div class="mat" id="B"></div></div></div>
+<div class="test"><div class="spread"><h3 id="checkTitle"></h3><span id="status"></span></div><p class="m" id="test"></p><div class="small" id="extra"></div></div>
+<div class="tip"><h3 id="tipTitle"></h3><p id="tipText"></p></div>
+</div></section>
+<p class="small foot" id="foot"></p>
+<details><summary>坐标、验算与适用范围</summary><div id="explain"></div></details>
+</main><script>
+'use strict'
+const $=id=>document.getElementById(id), write=(id,v)=>$(id).innerHTML=v
+const teal='#54dfcc',gold='#ffc073',red='#ff9197',white='#f1f7fe',mut='#9ab0c4'
+const cv=$('picture'),g=cv.getContext('2d')
+let reveal=0
+function cameraReset(){ang=-.94;elev=.36}
+function viewDefault(){if(cut)cameraReset();cut=false;reveal=0}
+let tab=0,ang=-.94,elev=.36,W,H,drag=null,x=0,y=0,u=0,v=0,w=0,s=1,t=1,n=4,tau=.05,cut=false,step=0,order=1,trail=[],running=0,mid=false
+const names=['把 B 按住，A 能沿一条直线走','两种解可以在一条线上相遇','第四个点，让相反方向能一起动']
+const intros=['拖动青色滑杆，再拖动橙色滑杆。沿这两条线走，每次只动一张表，另一张表的 16 个数全都不动。','随便拖动 x 和 y。看第四列何时能离开零，再试着把两个数同时调离零。','从两张单位矩阵出发。每条边记录一对相反位置的起步速度之积。每个点旁边的数加起来都得是零。']
+const explanations=[
+'A 的第一行是 [−2(1+x), 1+x, 2+u, 1]，B 的第四列是 [y+v, 3y+2v, −1, 2]ᵀ。其余格固定，16 条等式中只有右上角需要检查，差为 xy−u−v。图中高度 z=u+v，图上同一个点还允许任意分配 u 和 v。固定 B 时 u=yx−v，固定 A 时 v=xy−u。紫线固定 u=0，令 x=y=t、v=t²。青线、橙线是固定一些格子后的仿射直线。放开限制，固定任一矩阵所得的全部搭档是过原点的线性空间。<br>滑杆只截取有限区间。在完整截面里可以自由选 x、y、u，再令 v=xy−u。于是它和三维坐标空间一样不可约。这里说的不可约只允许用多项式等式拆分。把 z 固定为 0 会切出交叉直线，不能据此给整个空间数分支。',
+'A 第一行是 [1+x, −1+x, 1, x]。B 的第一列是 (1+w)[−1,−1,−1,1]ᵀ，第四列是 y[1,−1,−2,−1]ᵀ。坐标 x、y、w 可以从矩阵读回。第四列 b 必须满足 Kb=0，K 由 A 的每个对角元减去同行第四个数得到。算得 det K=−2x。整个解空间上都满足「第四列为零」或「det K=0」。两种条件都是多项式等式，故一个不可约分支必落在其中之一。图中两张平面各有独占的点。认定平面的全局归属还用到四阶分类。滑杆范围保证第一列不为零。',
+'固定两张表的对角线为 1，写 A=I+τX(τ)，B=I+τY(τ)。起步时 Y(0)=−X(0)。对角格的等式除以 τ² 再令 τ 趋零，得到每个点的边权和为 0。这里上三角的 X 取 1，下三角的起步值便是边权。四阶固定 X₂₁=s、X₃₁=t，另外四个数通过解方程修正，B 按列解出。边上标的是起步值，右边验算使用未舍入的有限步矩阵。三阶用同样的上三角速度，向下只能以零速度出发。下三角取零给出一条真实的路。低阶约束只针对反向乘积，不禁止三角形上的单向运动。按「再试三角形」是故意保留一个错误的试验，左表的对角线也会改变。']
+names.push('四阶的 31 片，可以一片片点亮')
+intros.push('只取两张对角阵。让一个对角数从 1 变到 0，就关掉了一行或一列。观察哪些分支同时包含这对矩阵。')
+explanations.push('四位数字从左到右记录一般点的第 1、2、3、4 行或列是否非零。每一侧各有 15 个真子集，加上共同的主分支正好 31 个。对角阵任意改动对角元仍为解。缺失的位置可以先补成非零，再缩回零。因此一个标签亮起的充要条件是它的 1 包含当前这一侧全部的 1。对一般矩阵还要检查能否补回相容的方向，不能只数零行或零列。图中一枚标签代表一整个不可约分支。细线连接交集维数为 15 的分支，同侧相差一位就连线，跨侧则各自恰缺一位时连线。总共 80 条，虚线表示跨侧。所有分支都经过原点。')
+const fmt=(a,d=2)=>Math.abs(a)<.5*10**(-d)?'0':String(+a.toFixed(d)).replace('-','−')
+const num=(a,d=3)=>fmt(a,d).replace(/^0\./,'.').replace(/^−0\./,'−.')
+function button(label,fn,style=''){const b=document.createElement('button');b.textContent=label;b.className=style;b.onclick=fn;$('buttons').append(b);return b}
+function knob(k,label,m,M,D,fn,cls='a'){
+ const l=document.createElement('label');l.className=cls;l.innerHTML='<div class="spread">'+label+'<span class="m" id="out'+k+'"></span></div><input type="range" min="'+m+'" max="'+M+'" step="'+D+'" id="in'+k+'" aria-label="'+label+'">';$('knobs').append(l);$('in'+k).oninput=e=>fn(+e.target.value)
+}
+function toKnob(k,a){$('in'+k).value=a;write('out'+k,fmt(a,3))}
+const loc=()=>[x,y,u+v]
+function saddle(x,y,u,v){return [[[-2*(1+x),1+x,2+u,1],[0,1,2,1],[0,0,3,1],[0,0,0,1]],[[1,1,1,y+v],[0,3,2,3*y+2*v],[0,0,1,-1],[0,0,0,2]]]}
+function cross(x,y,w){const r=1+w;return [[[1+x,-1+x,1,x],[1,1,0,1],[1,1,1,2],[1,1,0,3]],[[-r,1,1,y],[-r,1,-1,-y],[-r,-1,-1,-2*y],[r,-1,0,-y]]]}
+function solve(M,b) {
+    const T=M.map((row,i)=>[...row,b[i]]), n=T.length
+    for(let i=0;i<n;i++){
+      let p=i
+      for(let k=i+1;k<n;k++) if(Math.abs(T[k][i])>Math.abs(T[p][i])) p=k
+      const r=T[p]; T[p]=T[i]; T[i]=r
+      const d=r[i]
+      if(Math.abs(d)<1e-12) throw Error("singular")
+      for(let k=i;k<=n;k++) r[k]/=d
+      for(let j=0;j<n;j++) if(i!==j){
+        const f=T[j][i]
+        for(let k=i;k<=n;k++) T[j][k]-=f*r[k]
+      }
+    }
+    return T.map(r=>r[n])
+  }
+  function det(M){
+    if(M.length===1) return M[0][0]
+    return M[0].reduce((s,v,j)=>s+(j%2?-1:1)*v*det(M.slice(1).map(r=>r.filter((_,k)=>k!==j))),0)
+  }
+
+function arc(n,s,t,h){
+ const ids=Array.from({length:n},(_,i)=>i)
+ const X=ids.map(i=>ids.map(j=>+(i<j))),Y=ids.map(i=>ids.map(j=>0))
+ function F(d){
+  if(n===4){X[1][0]=s;X[2][0]=t;X[2][1]=d[0];X[3]=[d[1],d[2],d[3],0]}
+  return ids.map(j=>{
+   const L=ids.filter(k=>k!==j)
+   const z=solve(L.map(i=>L.map(k=>(i===k?1-h*X[i][j]:0)+h*X[i][k])),L.map(i=>-X[i][j]))
+   L.forEach((i,k)=>Y[i][j]=z[k])
+   return L.reduce((r,i)=>r+X[j][i]*Y[i][j],0)
+  })
+ }
+ let d=[-s-t,-s-t,t,s]
+ if(n===4)for(let q=0;q<10;q++){
+  const f=F(d)
+  if(f.every(a=>Math.abs(a)<1e-13))break
+  const D=d.map((_,k)=>F(d.map((v,i)=>v+(k===i?1e-6:0))))
+  const step=solve(f.map((v,i)=>D.map(col=>(col[i]-v)/1e-6)),f)
+  d=d.map((v,i)=>v-step[i])
+ }
+ const f=F(d)
+ if(f.some(z=>!Number.isFinite(z)||Math.abs(z)>1e-9))throw Error('no root')
+ return [X,Y].map(Z=>Z.map((r,i)=>r.map((a,k)=>h*a+Number(i===k))))
+}
+function verify(A,B){
+ let norm=0,l,r
+ A.forEach((row,i)=>row.forEach((z,j)=>{
+  const left=row.reduce((a,b,k)=>a+b*B[k][j],0),right=z*B[i][j]
+  norm=Math.max(norm,Math.abs(left-right))
+  if(i===0&&j===row.length-1){l=left;r=right}
+ }))
+ return [norm,l,r]
+}
+
+
+const lilac='#cfb4ff'
+const page=[0,4,2,1,3]
+let coupled=false,dim=3,answer=false,sideview=false
+names[0]='两张矩阵，直线铺成的曲面'
+intros[0]='先锁住一张表，让另一张沿直线走。再按「一起动」，看 x 和 y 同时增加时，白点会留下一条什么线。'
+names[1]='让第三列慢慢缩到零'
+intros[1]='回到刚才的三角形，保留编号 1、2、3。第四个编号单独放一个 1。调整第三列的倍数，看看哪里能走。'
+names[2]='从一个例子，走到所有起步方向'
+intros[2]='从两张单位矩阵出发。边 13 写的是左表第 (1,3)、(3,1) 格的起步速度之积。每个编号旁边的数加起来都得是零。'
+names[3]='哪些分支同时经过一个点'
+names[4]='添一行一列，刚才多出的乘积抵消了'
+intros[4]='两条滑杆各控制一组格子。先分别试，再一起试。切到四阶时，两张表左上角的九个数都原封不动。'
+explanations[4]='这一页另取一组矩阵。x 和 y 各控制两张表中的若干格。点表示参数 (x, y)，从它能唯一读回两张表。三阶时两种乘法之差的左上角 2 × 2 小块是 [−xy, −xy；xy, xy]，其余位置为零。四阶只增加最后一行一列，差矩阵每格都等于零。这里不再使用 u 和 v。<br>两条轴线和整个正方形仅表示所选范围内的截面。三阶的全部解远多于这两条线。四阶图上的直线运动也不妨碍整个解集弯曲。下一页会用任意可微解曲线的起步速度，检查三阶限制是否来自这里选取的特殊矩阵。'
+function demoPair(m,a,b){
+ const A=[[1+a,0,a,a],[0,1-a,-a,-a],[b,b,1+b,0],[-b,-b,0,1-b]]
+ const B=[[1,0,-a,-a],[0,1,a,a],[-b,-b,1,0],[b,b,0,1]]
+ return [A,B].map(Q=>Q.slice(0,m).map(r=>r.slice(0,m)))
+}
+function selectPair(a,b){x=a;y=b;refresh()}
+function extraControls(){
+ knob('x','第一组　x',-.5,.5,.05,a=>{x=a;refresh()})
+ knob('y','第二组　y',-.5,.5,.05,b=>{y=b;refresh()},'b')
+ button('只动 x',()=>selectPair(.5,0));button('只动 y',()=>selectPair(0,.5))
+ button('一起动',()=>selectPair(.5,.5),'primary')
+ button('三阶',()=>{dim=3;refresh()});button('加到四阶',()=>{dim=4;refresh()})
+}
+function extraInfo(){
+ const four=dim===4,bad=!four&&x*y!==0,z=x*y
+ toKnob('x',x);toKnob('y',y)
+ $('buttons').querySelectorAll('button').forEach((el,i)=>el.classList.toggle('on',i===dim))
+ write('formula',four?'−xy + xy = 0':'xy = 0')
+ write('legend','<span class="a">'+(four?'整个方格都可选':'亮线上的点可选')+'</span><span>白点通过　<span class="bad">红点失败</span></span>')
+ const M=demoPair(dim,x,y),[A,B]=M
+ const err=verify(A,B)[0]
+ write('aLabel','A　第一行');write('bLabel','B　第一列')
+ matrix('A',A,i=>i===0);matrix('B',B,(i,j)=>j===0)
+ if(four)for(const id of ['A','B'])$(id).querySelectorAll('span').forEach((el,i)=>{if(i>11||i%4===3)el.classList.add('newcell')})
+ write('readTitle',four?'多出第四项':'只看左上角那一格')
+ write('readSub',four?'紫框为本次新增':'原来的九格会保留')
+ write('values','<span class="a">x = '+fmt(x,3)+'</span><span class="b">y = '+fmt(y,3)+'</span><span>xy = '+fmt(z,6)+'</span>')
+ write('checkTitle','行乘列，减去同格相乘')
+ write('status',err<1e-10?'<span class="a">✓　'+dim**2+' 格通过</span>':'<span class="bad">×　4 格不相等</span>')
+ const term=q=>q<0?' − '+fmt(-q,6):' + '+fmt(q,6)
+ write('test','<span class="'+(bad?'bad':'')+'">'+fmt(-z,6)+'</span>'+(four?'<span style="color:'+lilac+'">'+term(z)+'</span>':'')+' = '+fmt(four?0:-z,6))
+ write('extra','经第 3 项　x × (−y)'+(four?'　　　　经第 4 项　x × y':''))
+ write('tipTitle',four?'这次任挑两个数都行':bad?'两个动作放到一起，差了一个乘积':'一个数为零，乘积就为零')
+ write('tipText',four?'左上角多出的两项刚好相反。其他格子也全部成立。改变 x 和 y，白点可以离开十字，在整块平面内走。':'第一行乘第一列，前两项已经和同格相乘抵消。第三项还剩 −xy。试试让 x 和 y 都等于 ½，再按「加到四阶」。')
+ write('state',four?'第 1 行第 4 格和第 4 行第 1 格给出 +xy。切回三阶时，x 和 y 保持不变。':'两张表从单位矩阵出发。这里 x、y 改动的格子和上一页不同。两组动作能否同时进行，依旧取决于 xy。')
+ draw()
+}
+function extraDraw(){
+ const f=dim===4,wide=W>535,cx=wide?W*.29:W*.5,cy=wide?H*.5:H*.4,r=Math.min(W*(wide?.214:.37),H*(wide?.36:.293))
+ const pt=(a,b)=>[cx+2*r*a,cy-2*r*b]
+ g.fillStyle=f?'#1b4648':'#10202e';g.fillRect(cx-r,cy-r,2*r,2*r)
+ for(let i=-5;i<=5;i++){
+   line(pt(i/10,-.5),pt(i/10,.5),f?'#346565':'#263945')
+   line(pt(-.5,i/10),pt(.5,i/10),f?'#346565':'#263945')
+ }
+ line(pt(-.5,0),pt(.5,0),teal,f?1.7:3.3);line(pt(0,-.5),pt(0,.5),gold,f?1.7:3.3)
+ label('x',[cx+r+15,cy],teal,16);label('y',[cx,cy-r-15],gold,16)
+ if(x&&y){line(pt(x,0),pt(x,y),mut,1.8,[4,4]);line(pt(x,y),pt(0,y),mut,1.8,[4,4])}
+ let col=f||!x||!y?white:red
+ dot(pt(x,y),13,col+'20');dot(pt(x,y),6.5,col,'#122230')
+ const tx=wide?W*.777:W*.5,ty=wide?H*.49:H*.845
+ const dy=wide?42:22
+ label(f?'四阶   /   整个平面':'三阶   /   两条直线',[tx,ty-dy],f?teal:white,wide?18:14)
+ label('第 3 项   '+fmt(-x*y,6),[tx,ty+2],gold,wide?18:14)
+ label(f?'第 4 项   '+fmt(x*y,6):'第 4 项   缺少',[tx,ty+dy],f?lilac:mut,wide?18:14)
+}
+function together(a){viewDefault()
+ coupled=true;cut=mid=false;trail=[];step=0;x=y=a;u=0;v=a*a;refresh()
+}
+function slant(){sideview=!sideview
+ if(sideview){ang=-Math.PI/4;elev=0}else{ang=-.94;elev=.36}
+ draw()
+}
+
+let fail=false,d=1,h=.2
+function missed(j,r,m=4){
+ let A=[[1,j,-j,0],[j,1,-j,0],[j,j,1-2*j,0],[0,0,0,1]]
+ let B=[[1-2*j,-j,r*j,0],[-j,1-2*j,r*j,0],[-j,-j,r*(1+2*j),0],[0,0,0,1]]
+ return [A,B].map(Z=>Z.slice(0,m).map(a=>a.slice(0,m)))
+}
+function missInfo(){
+ const [A,B]=missed(h,d),ok=verify(A,B)[0]<1e-10
+ toKnob('h',h);toKnob('d',d);$('buttons').children[4].disabled=!!(h||d)
+ matrix('A',A,i=>i===2)
+ matrix('B',B,(i,j)=>j===2)
+ write('aLabel','A　第三行');write('bLabel','B　第三列')
+ write('formula','2dt² = 0')
+ write('legend','<span class="a">d = 0　第三列全关</span><span class="b">t = 0　第三列可开</span>')
+ write('values','<span class="a">t = '+fmt(h)+'</span><span class="b">d = '+fmt(d)+'</span><span>det K₃ = '+fmt(2*h*h,6)+'</span>')
+ write('readTitle','核对第三个对角格');write('readSub','第四行、第四列单独放 1')
+ write('checkTitle','左边减右边')
+ write('status',ok?'<span class="a">✓　16 格通过</span>':'<span class="bad">×　1 格不相等</span>')
+ write('test','2 × '+fmt(d)+' × ('+fmt(h)+')² = '+fmt(2*d*h*h,7))
+ write('extra',ok?(h?'当前只满足「第三列为零」。':d?'当前只满足「允许第三列非零」。':'现在两种条件同时成立。'):'让 d 靠近零，差值也跟着缩小。只要 t 没变成 0，d 就要降到 0 才过关。')
+ write('tipTitle','从这两条线看整个解空间')
+ write('tipText','所有解都满足两条中的至少一条。第三列全零，或第三列的方程允许非零解。它们都能写成多项式等式。若同一片里有两类各自独占的点，就能用这两条等式把它拆开。')
+ write('state',!h&&!d?'此刻 A = I，B 只关了第 3 列。按「看这个点」接到下一页，观察它属于哪两片。':'依次按「试填三角」「关第三列」「回到交点」「打开第三列」。从一条线能走到另一条线，它们的全局归属却不同。')
+ draw()
+}
+function missDraw(){
+ const a=W*.5,b=H*.5,r=Math.min(W*.39,H*.373),pt=(i,j)=>[a+4*r*i,b-.99*r*j]
+ for(let i=-5;i<=5;i++){
+  line(pt(i/20,-1),pt(i/20,1),'#263945');line(pt(-.25,i/5),pt(.25,i/5),'#263945')
+ }
+ line(pt(-.25,0),pt(.25,0),teal,3.6);line(pt(0,-1),pt(0,1),gold,3.6)
+ label('d',[a,b-r-18],gold,16);label('t',[a+r+18,b],teal,16)
+ label('第三列恒为零',[a-r*.59,b+25],teal,W>500?15:12,true)
+ label('第三列可打开',[a+63,b+r*.68],gold,W>500?15:12,true)
+ if(h&&d){line(pt(h,0),pt(h,d),red,1.7,[5,5]);line(pt(0,d),pt(h,d),red,1.7,[5,5])}
+ const col=h&&d?red:white
+ dot(pt(h,d),13,col+'22');dot(pt(h,d),6,col,'#142536')
+}
+function fromMiss(){if(h||d){h=d=0;refresh();return}tab=3;reset();cols=11;refresh()}
+explanations[1]='取 t 在 −¼ 到 ¼ 之间。第三列是 d(t,t,1+2t,0)ᵀ，d = 0 时它才消失。将 A 的每个对角元减去同行第 3 个数得到 K₃。原方程要求 K₃ 乘 B 的第 3 列为零。只要第三列非零，K₃ 的行列式就得是零。在这个截面里算得 det K₃ = 2t²。另一方向 d = 0 时原方程自动通过。整张图上两条线分别位于不同的全局不可约分支，交点同时属于两片。只看十字形的外观无法作出这个判断。'
+function failInfo(){
+ const [A,B]=missed(tau,1,3)
+ matrix('A',A,i=>i===2);matrix('B',B,(i,j)=>j===2)
+ write('readTitle','只错第三个对角格');write('readSub','从两张单位矩阵出发')
+ write('aLabel','A　尝试');write('bLabel','B　尝试')
+ write('values','<span>p₁₂ = 1</span><span>p₁₃ = −1</span><span>p₂₃ = −1</span>')
+ const err=verify(A,B)[0]
+ write('checkTitle','第三格的差');write('test','2τ² = '+fmt(2*tau*tau,6))
+ write('status',err<1e-10?'<span class="a">起点通过</span>':'<span class="bad">×　1 格不相等</span>')
+ write('extra','左表的对角数可以随步长变化，第三格仍然只剩两笔相同的乘积。')
+ write('tipTitle','前两个点都对了，第三个点差了 2')
+ write('tipText','把 12 边填成 1，另外两边就得各填 −1。它们在 3 号点相遇。右表的起步速度与左表相反，所以第三格的实际差为正。')
+ write('state','试试把步长缩小，差值也会跟着缩小。下一页保留这两张表的前三行三列，再把第三列整体缩放。')
+}
+function reset(){focusOne=false;reveal=0;running++;fail=coupled=sideview=answer=false;dim=3;h=.2;d=1;rows=cols=15;edges=false;x=y=u=v=w=step=0;order=1;cut=mid=false;trail=[];s=t=1;tau=.05;n=3;ang=-.94;elev=.36;if(tab===4)x=.5;if(tab===3)cols=11;render()}
+function move(a,b){if(a==='x'){x=b;u=x*y-v}else{y=b;v=x*y-u}}
+function manual(k,b){if(cut)viewDefault();if(k==='y'&&reveal===1)reveal=2;coupled=false;if(sideview)slant();
+ if(mid){mid=false;x=y=u=v=0}
+ step=0;trail=[];cut=false;move(k,b);refresh()
+}
+function walk(reverse=false,auto=false){viewDefault();coupled=false;if(sideview)slant();
+ if(!step||step===4||mid||reverse!==(order<0)){
+  x=y=u=v=step=0;trail=[loc()];order=reverse?-1:1;mid=false
+ }
+ cut=false;const id=++running
+ const loop=()=>{
+  const axis=(step%2===0)===(order===1)?'x':'y',old=axis==='x'?x:y,end=step<2?1:0
+  const st=performance.now(),dur=window.matchMedia('(prefers-reduced-motion: reduce)').matches?10:900
+  const frame=now=>{
+   if(id!==running)return
+   let q=Math.min(Math.max((now-st)/dur,0),1)
+   move(axis,old+(end-old)*q*q*(3-2*q))
+   if(q>=1){trail.push(loc());step++}
+   refresh(true,axis)
+   if(q<1)requestAnimationFrame(frame)
+   else if(auto&&step<4)setTimeout(()=>{if(id===running)loop()},780)
+   else refresh()
+  }; requestAnimationFrame(frame)
+ };loop()
+}
+function render(){
+ $('tabs').querySelectorAll('button').forEach((el,k)=>{el.classList.toggle('on',page[k]===tab);el.setAttribute('aria-pressed',page[k]===tab)})
+ document.querySelector('.view').classList.toggle('graph',tab!==0)
+ write('title',names[tab]);write('intro',intros[tab]);write('explain',explanations[tab]);write('buttons','');write('knobs','')
+ write('formula',['z = xy','xy = 0','Σ pᵢⱼ = 0','15 + 1 + 15'][tab])
+ write('legend',[
+ '<span class="a"><i></i>只动 A</span><span class="b"><i></i>只动 B</span>',
+ '<span class="a"><i></i>y = 0</span><span class="b"><i></i>x = 0</span>',
+ '<span class="a"><i></i>正数</span><span class="b"><i></i>负数</span>','<span class="a">缺行的 15 片</span><span class="b">缺列的 15 片</span>'][tab])
+ cv.setAttribute('aria-label',names[tab])
+ if(tab===0){
+  knob('x','只动 A　x',-.8,1,.02,a=>manual('x',a))
+  knob('y','只动 B　y',-1,1,.02,a=>manual('y',a),'b')
+  knob('j','一起动　t',-.8,1,.02,together,'hidden')
+  button('一起动',()=>together(.5),'primary')
+  button('侧面看',()=>{if(!coupled&&!mid)together(.5);slant();refresh()})
+  button('取中点',()=>{viewDefault();trail=[];step=0;cut=false;coupled=false;mid=true;x=y=v=.5;u=0;refresh()})
+  button('切到零高度',()=>{if(sideview)slant();mid=coupled=false;step=0;trail=[];x=y=u=v=0;reveal=0;cut=!cut;if(cut){ang=0;elev=-Math.PI/2}else cameraReset();refresh()})
+  button('绕一圈',()=>{step=0;walk(false,true)})
+  button('只看一条线',()=>{reset();reveal=1;y=1;refresh()})
+  button('添几条直线',()=>{if(sideview)slant();if(cut)cameraReset();step=0;trail=[];mid=coupled=cut=false;reveal=2;x=y=u=v=0;refresh()})
+  button('铺满曲面',()=>{if(sideview)slant();viewDefault();mid=coupled=false;step=0;trail=[];x=y=u=v=0;refresh()})
+ }else if(tab===4){extraControls()
+ }else if(tab===1){
+  knob('h','移动　t',-.25,.25,.005,a=>{h=a;refresh()})
+  knob('d','第三列倍数　d',-1,1,.02,a=>{d=a;refresh()},'b')
+  button('试填三角',()=>{h=.2;d=1;refresh()})
+  button('关第三列',()=>{d=0;refresh()},'primary')
+  button('回到交点',()=>{h=d=0;refresh()})
+  button('打开第三列',()=>{h=0;d=1;refresh()})
+  button('看这个点',fromMiss)
+ }else if(tab===3){mapControls()}else{
+  knob('s','边 12　s',-1,1,.05,a=>{s=a;refresh()})
+  knob('t','边 13　t',-1,1,.05,a=>{t=a;refresh()},'b')
+  knob('tau','实际步长　τ',0,.08,.005,a=>{tau=a;refresh()})
+  button('三个点',()=>{n=3;fail=false;refresh()});button('四个点',()=>{n=4;fail=false;s=0;t=1;refresh()})
+  button('另一组四边',()=>{n=4;fail=false;s=1;t=-1;refresh()})
+  button('六条边都动',()=>{n=4;fail=false;s=t=1;refresh()});button('再试三角形',()=>{n=3;fail=true;tau=.08;refresh()})
+ }
+ button('复位',reset)
+ write('foot',[
+ '拖动画面可旋转。高度 z 是 u 和 v 的和。沿着青线只动 A，沿着橙线只动 B。两条线都能继续延伸。',
+ '左图是一对真实矩阵的二维截面。两条线相交的点同时属于两个全局分支。',
+ '边上标起步时的乘积。正常演示把上三角速度取为 1，边上的数能和上一页相同，实际矩阵可以不同。右边显示走出一小步后的一对解，数值经过舍入。τ = 0 时两张表都回到单位矩阵。','这张图只记录分支和相交关系。选取的所有对角阵对都在主分支上。对于其他矩阵，归属还要验算。','前后两页的滑杆作用不同。这一页中，x 和 y 各自改变两张表的一部分。四阶解对沿两个独立方向都能自由变化。'][tab])
+ refresh()
+}
+function matrix(id,M,marks){
+ const e=$(id);e.style.gridTemplateColumns='repeat('+M.length+',minmax(0,1fr))';e.className='mat'+(tab===2||tab===1?' fine':'')
+ e.innerHTML=M.flatMap((r,i)=>r.map((a,j)=>'<span title="'+id+'('+(i+1)+','+(j+1)+') = '+fmt(a,7)+'" class="'+(marks(i,j)?id.toLowerCase():'')+'">'+num(a,tab===2||tab===1?3:2)+'</span>')).join('')
+}
+function refresh(busy=false,axis=''){
+ if(tab===3){mapInfo();return}if(tab===4){extraInfo();return}if(tab===1){missInfo();return}
+ let M,desc='',tip='',head='',vals=[],a,b
+ $('buttons').querySelectorAll('button').forEach((el,i,L)=>{el.disabled=busy&&i<L.length-1;el.classList.toggle('on',tab===2&&i===(fail?4:n-3)||tab===0&&(i===3&&cut||i===1&&sideview||i===0&&coupled||i===2&&mid))})
+ $('knobs').querySelectorAll('input').forEach(el=>el.disabled=busy)
+ if(tab===0){
+  M=saddle(x,y,u,v);a=(i,j)=>!i&&j<3;b=(i,j)=>j===3&&i<2
+  toKnob('x',x);toKnob('y',y);toKnob('j',coupled?x:0);if(!coupled)write('outj','—');write('formula',coupled||mid?'x = y = t　 z = t²':'z = xy');write('legend',coupled||mid?'<span style="color:'+lilac+'"><i></i>两张表一起动</span>':'<span class="a"><i></i>只动 A</span><span class="b"><i></i>只动 B</span>')
+  vals=[['x',x,'a'],['u',u,'a'],['y',y,'b'],['v',v,'b'],['z',u+v,'']]
+  head='直线藏在两张表里';tip='固定 B 后，y 和 v 都不变。A 只需遵守 u = yx − v。x 每加 1，u 就加 y。换到另一条橙线时，固定的是 A。'
+  desc='拖动青色或橙色滑杆，白点沿着一根直线走。再试紫色滑杆，让两张表从原点同时动。'
+  if(coupled){desc='紫线上的点满足 x = y = t。按「侧面看」，再对照 t = 0、½、1 三个位置的高度。';head='两边各走一半，高度只走了四分之一';tip='这条路上 u 固定为 0，v = t²。x 和 y 同时从 0 变到 1，右上角的额外乘积让 v 沿一条抛物线增长。'}
+  if(step||busy)desc='已走 '+step+' / 4　'+(busy?(axis==='x'?'只动 A，B 的每一格都保持不变。':'只动 B，A 的每一格都保持不变。'):step===4?'画面回到了原点。对照矩阵，A₁₃ 从 2 变成 '+fmt(2+u)+'，B₁₄ 从 0 变成 '+fmt(y+v)+'。':'下一步固定 '+((step%2===0)===(order===1)?'B':'A')+'，换另一族直线。')
+  if(step===4){head='同一个点，两对不同的矩阵';tip='高度只记 u + v。走完一圈，u 变成 '+fmt(u)+'，v 变成 '+fmt(v)+'。一个数的变化被另一个抵消了。这是三维投影丢掉的一个数。'}
+  if(mid){desc='连接起点 (0,0,0) 和 (1,1,1)，取两张表各自的平均值。红点比曲面高了 ¼。拖动青色或橙色滑杆可从原点重新开始。';head='两端都对，中点却错了';tip='中点处 x = y = ½，要求的高度是 ¼，真实高度却是 ½。两族直线可以铺满曲面，任意两点的连线却未必在上面。'}
+  if(reveal===1){head='右表固定，左表走直线';tip='只拖 x。每加半格，左表第一行的四个数分别变化 −1、½、½、0。';desc='右表固定在 y = 1，v = 0。把 x 依次拉到 0、½、1，看看正中间那份答案。'}
+  if(reveal===2){head='换一边固定，直线交织起来';tip='每根青线各自固定一张右表。拖动 y 时左表完全不动，看白点怎样沿橙线经过它们。';desc='先拖 y，让白点在不同的青线间穿行。再按「铺满曲面」。'}
+  if(cut){head='从一张曲面切出两条线';tip='令高度 z = 0，就只剩 xy = 0。白色十字是切口。整张曲面仍由 x 和 y 自由给出。这个十字只描述留下来的点。';desc='白线标出零高度。再按一次可收起。下一页会在新的矩阵里遇见同一个乘积。'}
+ }else{
+  M=arc(n,s,t,tau);a=b=(i,j)=>i!==j
+  for(let k of ['s','t'])$('in'+k).disabled=n===3
+  toKnob('s',n===3?0:s);toKnob('t',n===3?0:t);toKnob('tau',tau)
+  vals=[['p₁₂',n===3?0:s,'a'],['p₁₃',n===3?0:t,'b'],[n===3?'p₂₃':'p₁₄',n===3?0:-s-t,''],['τ',tau,'']]
+  head=n===3?'三个点的正负号接不上':'第四个点给了两个自由的数'
+  tip=n===3?'假设一条边填 1，另外两条边就都得填 −1。它们相遇的点会得到 −2。只有三条边全为零，三个点才能同时过关。':'对边取同一个数。三组对边分别填 s、t、−s−t，每一点便刚好凑成零。调节前两个数，第三个会跟着变。'
+  desc=n===3?'上三角仍在动，下三角保持为零。试试「四个点」，再变动 s、t。':'点 1 旁的三条边是 '+[s,t,-s-t].map(q=>fmt(q)).join('，')+'。它们加起来是 0。拖动 τ，观察真实矩阵怎样起步。'
+ }
+ const [A,B]=M,[err,l,r]=verify(A,B)
+ matrix('A',A,a);matrix('B',B,b)
+ write('aLabel',tab===2?'A　起点为 I':'A　变化的格子');write('bLabel',tab===2?'B　起点为 I':'B　变化的格子')
+ write('readTitle',tab===0?(step===4?'投影藏着一个数':coupled?'两张表同时动':'跟着颜色看矩阵'):tab===1?'从两张表读回坐标':'走出一小步后的两张表')
+ write('readSub',tab===2?'悬停看更多小数':'青色看 A　橙色看 B')
+ write('values',vals.map(([k,z,c])=>'<span class="'+c+'">'+k+' = '+fmt(z,4)+'</span>').join(''))
+ write('checkTitle',tab===2?'逐格验算':'右上角的两种乘法')
+ write('status',err<1e-10?'<span class="a">✓　'+A.length**2+' 格通过</span>':'<span class="bad">×　右上角不相等</span>')
+ write('test',tab===2?'最大绝对误差　'+(err?err.toExponential(1):'0'):'行乘列 '+fmt(l,4)+'　'+(err<1e-10?'=':'≠')+'　同格相乘 '+fmt(r,4))
+ write('extra',tab===0?'两边的差　xy − u − v = '+fmt(l-r,4):tab===1?'两边的差　−2xy = '+fmt(l-r,4):'计算用未舍入数值，误差小于 10⁻¹⁰ 记为通过。')
+ write('state',desc);write('tipTitle',head);write('tipText',tip);if(tab===2&&fail)failInfo();draw()
+}
+
+const proj=([a,b,z])=>{
+ const cang=Math.cos(ang),sang=Math.sin(ang),f=Math.min(W*.28,H*(tab===1?.30:Math.min(.306,.49/(.95*Math.cos(elev)+(Math.abs(cang)+Math.abs(sang))*Math.abs(Math.sin(elev)))))),c=Math.cos(ang),sn=Math.sin(ang)
+ return [W*.5+f*(W>490?(tab?1.48:1.56):1)*(a*c-b*sn),H*(tab?.495:.50)-f*((tab?.84:.95)*z*Math.cos(elev)-(a*sn+b*c)*Math.sin(elev))]
+}
+function line(p,q,color,wid=1,dash=[]){
+ g.strokeStyle=color;g.lineWidth=wid;g.setLineDash(dash);g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();g.setLineDash([])
+}
+function dot(p,r,fill,bd=''){
+ g.beginPath();g.arc(...p,r,0,2*Math.PI);g.fillStyle=fill;g.fill()
+ if(bd){g.strokeStyle=bd;g.lineWidth=2;g.stroke()}
+}
+function label(str,p,col=white,px=15,bg=false){
+ g.font='bold '+px+'px Consolas,"Microsoft YaHei",monospace';g.textAlign='center';g.textBaseline='middle'
+ const w=g.measureText(str).width/2+6
+ let x=Math.min(W-w-2,Math.max(w+2,p[0])),y=Math.max(12,Math.min(H-12,p[1]))
+ if(bg){g.fillStyle='#0f1c29';g.fillRect(x-w,y-px*.7,2*w,px*1.4)}
+ g.fillStyle=col;g.fillText(str,x,y)
+}
+function poly(a,col){g.beginPath();a.forEach((p,i)=>i?g.lineTo(...proj(p)):g.moveTo(...proj(p)));g.closePath();g.fillStyle=col;g.fill()}
+function draw(){
+ const R=cv.getBoundingClientRect(),dpi=Math.min(2,devicePixelRatio||1);W=R.width;H=R.height
+ if(cv.width!==Math.round(W*dpi)||cv.height!==Math.round(H*dpi)){cv.width=Math.round(W*dpi);cv.height=Math.round(H*dpi)}
+ g.setTransform(dpi,0,0,dpi,0,0);g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round'
+ if(tab===4){extraDraw();return}if(tab===1){missDraw();return}if(tab===2){graph();return}if(tab===3){mapDraw();return}
+ const l=(a,b,...z)=>line(proj(a),proj(b),...z)
+ const range=Array.from({length:21},(_,k)=>k/10-1)
+ if(tab===0){
+  const pt=(a,b)=>[a,b,a*b]
+  if(!reveal&&!sideview&&!cut)for(let i=0;i<20;i++){let a=range[i],b=range[i+1];poly([pt(a,-1),pt(a,1),pt(b,1),pt(b,-1)],'rgba(107,176,194,.10)')}
+  if(!reveal&&!sideview&&!cut)for(let k of range){
+   l(pt(-1,k),pt(1,k),cut?'#305359':'#357d7a',1)
+   l(pt(k,-1),pt(k,1),cut?'#494941':'#84684a',1)
+  }
+  if(reveal===2)for(let k of [-1,-.5,0,.5,1])l(pt(-1,k),pt(1,k),teal,1.5)
+  if(!cut&&!mid&&!coupled){l(pt(-1,y),pt(1,y),teal,3.6);if(reveal!==1)l(pt(x,-1),pt(x,1),gold,3.6)}
+  if(cut){l([-1,0,0],[1,0,0],white,3.2);l([0,-1,0],[0,1,0],white,3.2)}
+  if(coupled||mid){
+   if(sideview){l([-.96,-.96,0],[1.04,1.04,0],mut,1);l([0,0,0],[0,0,1.15],mut,1);label('t',proj([1.15,1.15,0]),mut,15);label('z',proj([0,0,1.28]),mut,15)}
+   for(let i=-80;i<100;i++)l(pt(i/100,i/100),pt((i+1)/100,(i+1)/100),lilac,3.6)
+   for(const val of [0,.5,1]){const point=proj(pt(val,val));dot(point,4,lilac);if(sideview)label(val===1?'(1, 1)':val===.5?'(½, ¼)':'(0, 0)',[point[0],point[1]+24],lilac,14,true)}
+  }
+  if(mid){l(pt(0,0),pt(1,1),white,2.4,[5,5]);l(loc(),pt(.5,.5),red,3.8);dot(proj(pt(.5,.5)),4,teal);dot(proj(pt(1,1)),5,white);dot(proj(pt(0,0)),5,white)}
+  trail.forEach((p,i)=>{let q=trail[i+1]||loc();l(p,q,'#061323',6);l(p,q,i%2===(order===1?0:1)?teal:gold,3.2,[7,4]);dot(proj(p),4,white)})
+ }else{
+  for(let k of [0,1]){
+   const pt=(a,b)=>k?[0,a,b]:[a,0,b]
+   poly([pt(-1,-1),pt(1,-1),pt(1,1),pt(-1,1)],k?'#e7ae5528':'#68f7dd28')
+   for(let r of range){l(pt(r,-1),pt(r,1),k?'#a2795080':'#44b3a480');l(pt(-1,r),pt(1,r),k?'#a2795080':'#44b3a480')}
+   for(let a of [-1,1])l(pt(a,-1),pt(a,1),k?gold:teal,1.8)
+  }
+  l([0,0,-1],[0,0,1],white,3)
+  if(x&&y){l([x,y,w],[x,0,w],red,2,[4,5]);l([x,y,w],[0,y,w],red,2,[4,5])}
+ }
+ if(!sideview)for(const [k,p,col] of [['x',[1.26,0,0],teal],['y',[0,1.26,0],gold],[tab?'w':'z',[0,0,1.48],white]]){
+  if(Math.abs(elev)>1.48&&k==='z')continue;if(!tab||k!=='w')l([0,0,0],p,'#b0c3d78a',1.1,[4,6]);label(k,proj(p),col,16,true)
+ }
+ const p=proj(tab?[x,y,w]:loc()),color=(tab===0?mid:x&&y)?red:white
+ dot(p,12,color+'30');dot(p,6,color,'#0c1925')
+ const str=tab?'w = '+fmt(w):'z = '+fmt(u+v,4)
+ label(str,[62,H-19],color,14,true)
+}
+function graph(){
+ const cx=W/2,cy=H/2,r=Math.min(W*.31,H*.4)
+ const P=n===4?[[0,-1],[-1,0],[1,0],[0,1]]:[[0,-1],[-1,.75],[1,.75]]
+ const pts=P.map(([x,y])=>[cx+x*r,cy+y*r]),Q=n===3?(fail?[1,-1,-1]:[0,0,0]):[s,t,-s-t,-s-t,t,s]
+ let k=0,labels=[]
+ pts.forEach(([a,b],i)=>pts.forEach(([c,d],j)=>{
+  if(i>=j)return
+  const q=Q[k++],color=q>0?teal:q<0?gold:mut
+  line([a,b],[c,d],color,q?2+Math.abs(q):1.5,q?[]:[5,5])
+  let f=n===4&&i+j===3?.29:.5;labels.push([fmt(q),[a+(c-a)*f,b+(d-b)*f],color])
+ }))
+ labels.forEach(([v,p,col])=>label(v,p,col,17,true))
+ pts.forEach((p,i)=>{dot(p,17,fail&&i===2?'#722f40':'#183244',fail&&i===2?red:'#a6c3dc');label(String(i+1),p,white,16)})
+}
+
+let focusOne=false
+let rows=15,cols=15,edges=false
+const weight=a=>a.toString(2).split('1').length-1
+const bits=k=>Array.from({length:4},(_,i)=>(k>>i)&1).join('')
+const diag=mask=>Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>i===j?(mask>>i)&1:0))
+function mapControls(){
+ for(let side of ['a','b']){
+  let panel=document.createElement('div');panel.className='switches '+side
+  panel.innerHTML='<span>'+(side==='a'?'A 的行':'B 的列')+'</span>'
+  for(let i=0;i<4;i++){
+   let b=document.createElement('button');b.textContent=i+1;b.id=side+'switch'+i
+   b.onclick=()=>{if(side==='a')rows^=1<<i;else cols^=1<<i;refresh()};panel.append(b)
+  }
+  $('knobs').append(panel)
+ }
+ button('全开',()=>{rows=cols=15;refresh()})
+ button('只关第 3 列',()=>{rows=15;cols=11;refresh()})
+ button('各关一个',()=>{rows=7;cols=14;refresh()})
+ button('全关',()=>{rows=cols=0;refresh()})
+ button('显示连线',()=>{edges=!edges;refresh()});button('任意阶',()=>{answer=!answer;focusOne=false;refresh()},'primary')
+}
+function mapInfo(){
+ for(let [side,k] of [['a',rows],['b',cols]])for(let i=0;i<4;i++){
+  const b=$(side+'switch'+i),on=!!(k&(1<<i));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+ }
+ const p=4-weight(rows),q=4-weight(cols),a=(1<<p)-1,b=(1<<q)-1
+ $('buttons').children[4].classList.toggle('on',edges);$('buttons').children[5].innerText=answer?'回到四阶':'任意阶'
+ write('readTitle','这个解经过 '+(a+b+1)+' 个分支');write('readSub','每个分支都是 16 维')
+ write('aLabel','A　对角阵');write('bLabel','B　对角阵')
+ write('values','<span class="a">零行 '+p+'</span><span class="b">零列 '+q+'</span><span>主分支 1</span>')
+ matrix('A',diag(rows),(i,j)=>i===j&&(rows>>i&1))
+ matrix('B',diag(cols),(i,j)=>i===j&&(cols>>i&1))
+ write('status',verify(diag(rows),diag(cols))[0]===0?'<span class="a">✓　16 格通过</span>':'验算失败');write('checkTitle','同时包含这对矩阵的分支')
+ write('test','<span class="a">(2^'+p+' − 1)</span> + 1 + <span class="b">(2^'+q+' − 1)</span> = '+(a+b+1))
+ write('extra','左侧 '+a+' 片，右侧 '+b+' 片。两边都算到的主分支只计一次。')
+ write('state','亮起的标签包含当前解。四位数从左到右对应第 1 到第 4 行或列。'+(edges?'细线表示两片的交集有 15 维，没有连线的两片仍然可以相交。':'试试「全关」。零矩阵对落在全部 31 片里。'))
+ write('tipTitle','标签记录一整片里通常开着的位置')
+ write('tipText','右边的 1101 表示 B 通常有第 1、2、4 列，第 3 列恒为零。第四列还能缩到零，因此对角阵 1100 也能落在 1101 那片里。这里的计数只对所选对角阵直接使用。')
+ if(answer){write('tipTitle','开关全开时，三阶七片，四阶一片');write('tipText','这里先限定 A 每一行、B 每一列都非零。下一期讨论怎样排除藏在特殊数据里的另一片。');write('state','复代数不可约分支。公式统计整个解集，右侧只数经过所选点的分支。点一下公式，聚焦中间的 1。')}
+ write('formula',answer?'n ≥ 4':'15 + 1 + 15')
+ write('legend',answer?'全局分支数　/　研究稿':'<span class="a">缺行的 15 片</span><span class="b">缺列的 15 片</span>')
+ draw()
+}
+function mapDraw(){
+ if(answer){
+  const size=Math.min(25,W/19)
+  if(focusOne)g.globalAlpha=.26
+  label('A 缺行             主分支              B 缺列',[W/2,H*.22],mut,Math.min(16,W/27))
+  label('(2ⁿ − 1)   +   1   +   (2ⁿ − 1)',[W/2,H*.36],white,Math.min(size,W/21))
+  label('=  2ⁿ⁺¹ − 1',[W/2,H*.55],teal,Math.min(43,W/10))
+  if(!focusOne)label('4 阶　31　　 5 阶　63　　 6 阶　127',[W/2,H*.78],gold,Math.min(17,W/21))
+  if(focusOne){
+   g.globalAlpha=1
+   label('主分支',[W/2,H*.22],white,Math.min(16,W/27),true)
+   dot([W/2,H*.36],size*1.1,'#193942',teal)
+   label('1',[W/2,H*.36],teal,size*1.4)
+   label('还能不能藏着另一整片解？',[W/2,H*.78],white,Math.min(23,W/17),true)
+  }
+  return
+ }
+ const C=W/2,h=H/5.8,dx=(W-24)/12.8,bw=Math.min(dx*.91,51),bh=Math.min(h*.59,31)
+ const groups=[[0],[1,2,4,8],[3,5,9,6,10,12],[7,11,13,14]]
+ const nodes=[]
+ const root={p:[C,h*.56],mask:15,on:true,side:0,col:white}
+ for(let side of [-1,1]){
+  const mask=side<0?rows:cols
+  for(let a=0;a<4;a++){
+   let list=groups[a]
+   list.forEach((k,i)=>nodes.push({p:[C+side*W*.249+(i-(list.length-1)/2)*dx,H-h*(.57+a*1.08)],mask:k,on:(mask&k)===mask,side,col:side<0?teal:gold}))
+  }
+ }
+ if(edges){
+  for(let z of nodes){
+   if(weight(z.mask)===3)line(root.p,z.p,z.on?z.col+'b0':'#3c5067')
+   for(let q of nodes)if(q.side===z.side?z.mask>q.mask&&weight(z.mask^q.mask)===1:z.side<q.side&&weight(z.mask)===3&&weight(q.mask)===3){
+    const active=z.on&&q.on
+    if(z.side===q.side)line(z.p,q.p,active?'#a5c6d9c9':'#42536985',active?1.7:1)
+    else{
+     const [a,b]=z.p,[c,d]=q.p,depth=h*(.60+.7*(c-a)/W)
+     g.strokeStyle=active?'#f8d3a3':'#60788762';g.lineWidth=active?2:1;g.setLineDash([4,4]);g.beginPath();g.moveTo(a,b);g.bezierCurveTo(a,b-depth,c,d-depth,c,d);g.stroke();g.setLineDash([])
+    }
+   }
+  }
+ }
+ label('A 的行', [C*.45,h*.85],teal,W<510?13:16,true);label('B 的列',[C*1.55,h*.85],gold,W<510?13:16,true)
+ for(let z of [root,...nodes]){
+  const [a,b]=z.p,w=z.side?bw:Math.min(115, .34*W),v=z.side?bh:bh*1.2
+  g.fillStyle=z.on?z.col:'#152738';g.strokeStyle=z.on?z.col:'#384f62';g.lineWidth=1.3
+  g.beginPath();g.roundRect(a-w/2,b-v/2,w,v,5);g.fill();g.stroke()
+  label(z.side?bits(z.mask):'主分支',z.p,z.on?'#102738':'#859aaa',z.side?Math.max(8,Math.min(15,bw/2.8)):14)
+ }
+}
+
+cv.onpointerdown=e=>{if(tab===3&&answer){focusOne=!focusOne;draw();return}if(tab!==0||cut)return;sideview=false;cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,ang,elev]}
+cv.onpointermove=e=>{if(!drag||cut)return;ang=drag[2]+(e.clientX-drag[0])*.009;elev=Math.max(-1.35,Math.min(1.35,drag[3]+(e.clientY-drag[1])*.009));draw()}
+cv.onlostpointercapture=()=>drag=null
+$('tabs').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const useTrial=tab===2&&fail;const prev=tau;tab=page[k];reset();if(tab===1&&useTrial){h=prev;$('inh').step=.005;refresh()}})
+new ResizeObserver(draw).observe(cv)
+render()
+</script></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪一列能打开 · 小代数 04</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1522;color:#f2f6ff;font:16px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;margin:0;--teal:#57e2cd;--amber:#ffbf69;--mut:#a6bcce;--violet:#c2b1ff}
+main{max-width:1350px;width:95%;margin:22px auto}header,nav,.flex,.spread,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread,header{justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-weight:bold}.logo{font:700 28px Georgia;background:#204442;color:var(--teal);border-radius:11px;padding:5px 11px}small,.mut{color:var(--mut);font-weight:400}h1{font-size:clamp(23px,2.4vw,34px);letter-spacing:.02em;margin:23px 0 2px}h2{font-size:19px;margin:0 0 11px}p{margin:5px 0 15px}button,select{font:inherit;color:#dbe9fc;background:#1a2c40;border:1px solid #334960;border-radius:9px;padding:7px 15px;cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--teal)}.on{background:#163e41;border-color:#348e83;color:var(--teal)}button:disabled{color:#71889f;background:#0c1826;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid var(--amber)}article,aside,.strip{background:#111f2f;border:1px solid #2a4056;padding:21px 24px;border-radius:16px}.split{display:grid;grid-template-columns:1.08fr 1fr;gap:15px;align-items:start}.strip{margin:15px 0} .teal{color:var(--teal)}.amber{color:var(--amber)}.purple{color:var(--violet)}hr{border:0;border-top:1px solid #2b4256;margin:20px 0}.math{font:600 19px/1.6 Consolas,"Microsoft YaHei",sans-serif}.cells{display:grid;gap:4px;flex:1;grid-template-columns:repeat(var(--n),1fr);text-align:center}.cells button,.cells span{padding:6px 1px;font-family:Consolas,monospace;font-size:18px;min-width:0}.cells .on{font-weight:bold}.row{display:flex;align-items:center;gap:10px;margin:10px 0}.row>label{width:6em}.box{background:#192d40;padding:14px 18px;border-radius:11px;margin-top:13px} .box p{margin:5px 0}.matpair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.matrix{border-left:2px solid #5d7389;border-right:2px solid #5d7389;padding:0 4px;gap:2px}.matrix span{background:#1a2e41;line-height:1.5;font-size:clamp(13px,1.3vw,19px)}.matrix.big span{font-size:clamp(12px,1.05vw,16px);letter-spacing:-.04em}.yes{color:var(--teal);background:#183c40!important}.no{color:#798ba0}.wait{color:var(--amber);background:#392f25!important}.number{font:700 36px Consolas,monospace;color:var(--amber)}.count{display:flex;align-items:center;gap:15px}.masks{display:flex;flex-wrap:wrap;gap:6px;max-height:137px;overflow:auto}.masks span{background:#22394d;color:var(--teal);padding:3px 9px;border-radius:6px;font-family:Consolas,monospace}.quiet{font-size:14px;color:var(--mut)}#boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:13px}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0c1927;padding:9px;border-radius:8px;max-width:215px;align-self:start}.cell{border-radius:3px;background:#1b3044;color:#7e97ae;display:grid;place-items:center;aspect-ratio:1;font:bold 17px Consolas,monospace}.cell.a{color:#072824;background:var(--teal)}.cell.b{color:#382812;background:var(--amber)}.pick{gap:5px;display:grid;grid-template-columns:repeat(6,1fr)}.pick button{padding:7px 1px;font-family:Consolas,monospace}.pick .on{color:#072824;background:var(--teal)}#boards.all{grid-template-columns:repeat(10,1fr);gap:6px}#boards.all .board{padding:2px;gap:2px}#boards.all .cell{font-size:0;border-radius:1px}#boards.all .board.hot{outline:2px solid var(--amber)}.equation{color:var(--violet);font-size:clamp(18px,1.75vw,25px)}[hidden]{display:none!important}
+@media(max-width:980px){.split{grid-template-columns:1fr}article,aside,.strip{padding:16px}.matrix.big span{font-size:14px}}@media(max-width:560px){.matpair{grid-template-columns:1fr}.row>label{width:4.4em;font-size:13px}nav button,button{font-size:14px;padding:7px 10px}.cells button,.cells span{font-size:14px}header{gap:16px}.strip{padding:12px}.pick{grid-template-columns:repeat(3,1fr)}#boards.all{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="logo">Γ</span><div>矩阵的两种乘法<br><small>小代数　/　实验 04　　 AB = A ∘ B</small></div></div>
+<nav><button class="on" id="m1">01　哪些列能打开</button><button id="m2">02　九十张零一表</button></nav></header>
+<section id="lab">
+<h1>现在是零，还是只能是零</h1>
+<p class="mut">第一排指定哪些列允许打开，第二排决定实际打开哪几列。试着关掉一列，再让它保持关闭，取消它的许可。</p>
+<div class="split"><article>
+<div class="spread"><h2>给右表的列设条件</h2><label>阶数　<select id="n" aria-label="矩阵阶数"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label></div>
+<div class="row"><label class="teal">允许　S</label><div class="cells" id="s"></div></div>
+<div class="row"><label>已开　T</label><div class="cells" id="t"></div></div>
+<div class="row"><label>填入　r</label><div class="cells" id="r"></div></div>
+<p class="quiet" id="sum"></p>
+<div class="flex"><button id="prev">上期的交点</button><button id="lock" class="on">锁住第三列</button><button id="interval">只开第一列</button><button id="close">全部关掉</button></div>
+<div class="box"><b id="what"></b><p id="why"></p></div>
+<hr>
+<div class="count"><b class="number" id="count"></b><div><b>片经过这对矩阵</b><div class="quiet" id="expr"></div></div></div>
+<div class="masks" id="masks"></div>
+</article><aside><div class="matpair"><div><h2 class="teal">A　左表</h2><div class="cells matrix" id="a"></div></div><div><h2 class="amber">B　右表</h2><div class="cells matrix" id="b"></div></div></div>
+<p class="quiet" style="margin-top:16px">右表中，青色已打开，橙色还能打开，灰色只能为零。</p>
+<div class="box"><div class="spread"><b id="check" class="teal"></b><small id="basis"></small></div><p id="recipe"></p></div>
+<div class="quiet" style="margin-top:15px">切换「允许」时重新构造左表。只动「已开」时左表不变。为了保持指定的构造，空余的数会自动调节。</div>
+</aside></div>
+<div class="strip quiet">使用复代数不可约分支。至少一列被禁用时，显示第 104 篇给出的点。全部允许时，改用上期的对角阵模型，四阶起计数引用全局分类。三阶全开时另有六片，界面会单独列出。</div>
+</section>
+<section id="tables" hidden><h1>十六个格子，每行每列各选两个</h1>
+<p class="mut">每一格交给行或列。交给行填 1，交给列填 0。选好前两行，看后两行还能怎么填。</p>
+<div class="split"><article>
+<h2>第一行　<span class="teal" id="first"></span></h2><div class="pick" id="p0"></div><hr>
+<h2>第二行　<span class="teal" id="second"></span></h2><div class="pick" id="p1"></div>
+<div class="box"><b class="amber" id="relation"></b><p id="reason"></p></div>
+<hr><h2>第一行有 6 种选法</h2>
+<div class="math equation">6 × (1 + 6 + 4 × 2) = 90</div>
+<p>固定第一行，第二行可以相同、互补，或者只重合一格。最后一种有 4 个选法。</p>
+<button class="on" id="all">看全部 90 张</button>
+</article><aside><div class="spread"><h2 id="howmany"></h2><small id="legend"></small></div>
+<div id="boards"></div></aside></div>
+<div class="strip"><b>这 90 张表数出了什么</b><p>给四阶矩阵的每个行方向、每个列方向分别加一道一般的齐次线性条件。对原方程，复数范围内一般有 90 组方向解。这里画的是交数公式的 90 种选法。它们没有给实际的 90 个解编上永久的号码。</p><div class="quiet">本页枚举零一表。方向解计数与置换群的论证见第 94 篇。没有在本页计算复数解的延拓路径。</div></div>
+</section>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t, seq=n=>Array.from({length:n},(_,i)=>i), bit=(m,i)=>!!(m&(1<<i)), mask=(m,n)=>seq(n).map(i=>+bit(m,i)).join(''), pop=m=>m.toString(2).replaceAll('0','').length
+function show(k){$('lab').hidden=k!==1;$('tables').hidden=k!==2;for(let i of [1,2])$('m'+i).classList.toggle('on',k===i)}
+$('m1').onclick=()=>show(1);$('m2').onclick=()=>show(2)
+let n=4,S=11,T=11
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function str(a,d){let g=gcd(a,d);return (a<0?'−':'')+Math.abs(a/g)+(d/g===1?'':'/'+(d/g))}
+function reset(k,s,t){n=k;S=s;T=t&S;$('n').value=k;render()}
+$('n').onchange=()=>{let k=+$('n').value,q=(1<<k)-1-4;reset(k,q,q)}
+$('prev').onclick=()=>reset(4,15,11)
+$('lock').onclick=()=>reset(4,11,11)
+$('interval').onclick=()=>reset(4,11,1)
+$('close').onclick=()=>{T=0;render()}
+function render(){
+ let f=(1<<n)-1,full=S===f,s=pop(S),l=pop(T),q=s-l,ix=seq(n),d=full||s===1?1:n-s,last=ix.filter(i=>!bit(S,i)).at(-1)
+ let R=ix.map(i=>full?0:bit(S,i)?d:s===1?(i===last?-3*(n-2):3):1-s)
+ document.documentElement.style.setProperty('--n',n)
+ for(let id of ['s','t']){
+  let E=$(id);E.replaceChildren()
+  for(let i of ix){
+   let b=document.createElement('button'),on=bit(id==='s'?S:T,i)
+   b.textContent=i+1;b.disabled=id==='t'&&!bit(S,i);b.className=on?'on':''
+   b.setAttribute('aria-label',(id==='s'?'允许':'开关')+'第'+(i+1)+'列');b.setAttribute('aria-pressed',on)
+   b.onclick=()=>{if(id==='s'){S^=1<<i;T&=S}else T^=1<<i;render()};E.append(b)
+  }
+ }
+ $('r').innerHTML=R.map((x,i)=>'<span class="'+(bit(S,i)?'teal':'mut')+'">'+(full?'·':str(x,d))+'</span>').join('')
+ put('sum',full?'全列允许时，直接取 A 为单位阵。':'这些数的和是 1。只有填入 1 的位置允许开列。')
+ let A=ix.map(i=>ix.map(j=>full?+(i===j):R[j]+2*d*+(i===j))),B=ix.map(i=>ix.map(j=>!bit(T,j)?0:i===j?1:full?0:-1))
+ for(let id of ['a','b']){
+  $(id).classList.toggle('big',n>5)
+  $(id).innerHTML=(id==='a'?A:B).map(row=>row.map((x,j)=>'<span class="'+(id==='a'?'':bit(T,j)?'yes':bit(S,j)?'wait':'no')+'">'+str(x,id==='a'?d:1)+'</span>').join('')).join('')
+ }
+ let ok=ix.every(i=>ix.every(j=>ix.reduce((z,k)=>z+A[i][k]*B[k][j],0)===A[i][j]*B[i][j]))
+ put('check',ok?'✓　'+n*n+' 格全部相等':'有格子不相等')
+ put('basis',full?'A = I':'A = 2I + 𝟙 rᵀ')
+ put('recipe',full?'当前展示的每一列，只要在自己的对角位置填非零数就能打开。':'左表每行照抄 r，再给对角格加 2。右表打开的每一列，对角格填 1，其他位置填 −1。')
+ put('what',full?'回到单位阵，所有列都可以补上':q?'有 '+q+' 列现在全零，却随时能打开':'所有能打开的列都已经打开')
+ put('why',full?'这一组用对角阵。试试锁住第三列，观察左表和分支数一起改变。':'列标签必须包含已开的 '+mask(T,n)+'，又不能超出允许的 '+mask(S,n)+'。'+(q?'把橙色的列分别算进标签，或留在标签外。':'只有一个标签满足要求。'))
+ let labels=seq(f+1).filter(p=>(p&T)===T&&(p&S)===p).map(p=>p===f?'主分支':mask(p,n))
+ if(full&&n===3){labels.push(...['123','132','213','231','312','321'].map(a=>'三角 '+a))}
+ put('count',labels.length);put('expr',full&&n===3?'列标签和主分支之外，另有六种三角排序':'有 '+q+' 个可以自由决定的位，共 2 的 '+q+' 次方')
+ $('masks').innerHTML=labels.map(a=>'<span>'+a+'</span>').join('')
+}
+const options=['1100','1010','1001','0110','0101','0011'], results=[]
+for(let a of options)for(let b of options)for(let c of options)for(let d of options)if(seq(4).every(j=>+a[j]+ +b[j]+ +c[j]+ +d[j]===2))results.push([a,b,c,d])
+let selected=[0,1],all=false
+function draw(){
+ let [a,b]=selected.map(i=>options[i]),over=seq(4).filter(i=>a[i]==='1'&&b[i]==='1').length
+ put('first',a);put('second',b)
+ for(let j of [0,1]){
+  let box=$('p'+j);box.replaceChildren()
+  options.forEach((row,i)=>{let b=document.createElement('button');b.textContent=row;b.className=selected[j]===i?'on':'';b.onclick=()=>{selected[j]=i;draw()};box.append(b)})
+ }
+ put('relation',['互补　·　6 种补法','重合一格　·　2 种补法','相同　·　1 种补法'][over])
+ put('reason',['每列都还缺一个 1。第三行任挑两格，第四行填余下的两格。','一列已经满了，一列必须连填两个 1。其余两列各缺一个 1，第三行挑其中一列。','已经填满的两列不能再填。空的两列都要连填两个 1。'][over])
+ let match=m=>m[0]===a&&m[1]===b,items=all?results:results.filter(match)
+ $('boards').classList.toggle('all',all)
+ $('boards').innerHTML=items.map(m=>'<div class="board '+(match(m)?'hot':'')+'" title="'+m.join(' / ')+'">'+m.map((r,i)=>[...r].map(v=>'<span class="cell '+(+v?(i<2?'a':'b'):'')+'">'+v+'</span>').join('')).join('')+'</div>').join('')
+ put('howmany',all?'全部 90 张表':'后两行的 '+items.length+' 种填法');put('legend',all?'橙框对应左边的选择':'青色已选　橙色补入');put('all',all?'只看所选前两行':'看全部 90 张')
+}
+$('all').onclick=()=>{all=!all;draw()}
+render();draw()
+</script></body></html>

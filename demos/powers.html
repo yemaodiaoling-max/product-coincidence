@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巧合能撑几步？ · 一条路里的小代数</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b24;color:#f4f0df;font-family:"Microsoft YaHei",system-ui,sans-serif;--a:#6bdfbd;--b:#ffb75f;--c:#e69ecd;--dim:#a8bac5;--line:#334650}main{max-width:1440px;min-height:100svh;margin:auto;display:flex;flex-direction:column;padding:3vh 5vw}
+header,footer,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}header{color:var(--dim);letter-spacing:.12em;font-size:clamp(12px,1.1vw,18px);padding-bottom:1em;border-bottom:1px solid var(--line)}header b{color:var(--a)}
+section{margin:auto 0;padding:3vh 0}h1{font-size:clamp(27px,3.6vw,55px);line-height:1.3;margin:.2em 0 .28em;letter-spacing:.025em}p{font-size:clamp(15px,1.5vw,22px);color:var(--dim);line-height:1.7;margin:.3em 0 1em}button{background:#1e303c;color:inherit;font:inherit;border:1px solid #436071;border-radius:9px;padding:.65em 1em;cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}button:disabled{opacity:.35;cursor:default}#next{color:#102927;background:var(--a);font-weight:700;border-color:transparent}#prev{background:transparent}footer{padding-top:1.2em;border-top:1px solid var(--line)}.steps{display:flex;gap:.4em}.steps button{width:clamp(16px,3vw,48px);padding:10px 0;border:0;background:transparent}.steps button:after{content:"";display:block;height:4px;background:#465a66;border-radius:2px}.steps button.on:after{background:var(--a)}.grid{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:4vw}.graph{width:100%;display:block}.a{color:var(--a)}.b{color:var(--b)}.c{color:var(--c)}.dim,small{color:var(--dim)}.math,.eq,.formula,.matrix,.label{font-family:Cambria,Georgia,"Times New Roman","Microsoft YaHei",serif;font-variant-numeric:lining-nums}.eq{font-size:clamp(25px,3vw,46px);line-height:1.55}.formula{font-size:clamp(27px,3.8vw,58px);line-height:1.6}.label{font-size:clamp(21px,1.85vw,32px)}.matrix{font-size:clamp(21px,2.25vw,36px);display:grid;grid-template-columns:repeat(4,1fr);width:9.6em;text-align:center;padding:.2em 0;line-height:1.42;position:relative;margin:0 auto}.matrix:before,.matrix:after{content:"";position:absolute;width:.3em;top:0;bottom:0;border:2px solid #dce6ea}.matrix:before{left:0;border-right:none}.matrix:after{right:0;border-left:none}.matrix .zero{color:#758e9f}.caption{text-align:center;color:var(--dim);margin:1em auto;font-size:clamp(14px,1.3vw,20px)}.rule{border-top:1px solid var(--line);padding-top:.65em;margin-top:.7em}.center{text-align:center}.tag{color:var(--dim);font-size:clamp(14px,1.15vw,19px);margin-top:.8em}.controls{display:flex;flex-wrap:wrap;gap:.55em;align-items:center;margin-top:1em}.controls button[aria-pressed=true]{border-color:var(--a);color:var(--a)}.big{padding:2.6vh 0}.cuts{max-width:1000px;margin:auto}.line{justify-content:center;padding:.45em 0;gap:3vw}.tiles{display:flex;gap:.23em;font-size:clamp(20px,2.5vw,37px);align-items:center}.tiles i{background:#183d3c;color:var(--a);width:1.54em;line-height:1.65;text-align:center;border-radius:6px;font-family:Georgia}.tiles i.y{background:#403729;color:var(--b)}.tiles span{height:1.8em;border-left:2px dashed #b7bec5;margin:0 .2em}.term{min-width:6.7em}.ink{background:#172934;padding:.8em 1em;border-radius:12px}.center .controls{justify-content:center}sup{font-size:.62em}.tight{font-size:clamp(20px,2.4vw,38px)}.deco{letter-spacing:.12em}
+@media(max-width:760px){main{padding:18px 5vw}.grid{grid-template-columns:1fr;gap:10px}.graph{max-height:32vh}.steps{gap:.25em}.steps button{width:15px}footer{gap:.4em}button{padding:.55em .75em}header{letter-spacing:0}.line{gap:.5em}.tiles{font-size:4.3vw}.term{font-size:5vw}.label{font-size:5vw}.matrix{font-size:19px}.formula{font-size:6.3vw}.eq{font-size:6vw}.tight{font-size:4.6vw}.hint{display:none}.grid .caption{margin:.4em 0}.ink{padding:.6em}.controls{margin:.55em 0}.cutname{display:none}}
+@media(min-width:761px){.graph{max-height:42vh}.grid .caption{margin:.45em 0}section{padding:1.8vh 0}main{padding-block:2.2vh}.rule{padding-top:.38em;margin-top:.4em}footer{padding-top:.8em}header{padding-bottom:.7em}.matrix{font-size:min(2.25vw,4vh,36px)}}
+@media(min-width:761px) and (min-aspect-ratio:17/10){.graph{max-height:38vh}h1{font-size:min(3.6vw,6vh)}p{font-size:min(1.5vw,2.7vh);margin-bottom:.6em}}
+</style>
+<main><header><span><b>小代数</b>　/　巧合能撑几步？</span><span id="index"></span><span class="hint">← → 翻页　·　F 全屏</span></header>
+<section><h1 id="title"></h1><p id="intro"></p><div id="view"></div></section>
+<footer><button id="prev">← 上一步</button><div class="steps" id="steps"></div><button id="next">下一步 →</button></footer></main>
+<script>
+const el=id=>document.getElementById(id), span=(s,c)=>'<span class="'+c+'">'+s+'</span>';
+const a=s=>span(s,'a'),b=s=>span(s,'b'),c=s=>span(s,'c');
+let page=0,negative=false,degree=3,reveal=false,mode=0;
+const titles=['勾股定理，能骗过矩阵乘法吗？','多走一步，巧合还在吗？','三次检验的直接证明 · 实矩阵还可减至两次','把六切成三种样子','负数也逃不出平方和','为什么只能有一条路？','两步管住了以后每一步','擦掉一条箭头，得到一个代数'];
+const intro=['每个非零格子是一条箭头。沿路相乘，同长度的不同走法相加。','只看 S 到 T。走满指定步数，多出来的步子只能在中间站绕圈。','任意大小的实方阵，允许负数。普通幂与逐格幂只要连续通过这三关，就会永远相等。','固定起点和终点。经第 k 站的前后两段权重记作 xₖ、yₖ。每一行都算同一个六次方格子。','第一行加第三行，再减去两倍的中间行。三行本来就相等，所以结果是零。','每条走得通的两步路线，前后两段已经等权，记为 tₖ。直达边的权记作 a。','如果第 m 次可以逐格算，多走一步会发生什么？','擦掉 Q 到 T 的箭头，把直达权改成上路的权。两种颜色分别由两个独立的数控制。'];
+function graph(x,y,z,open=true){
+ const colors=['#6bdfbd','#ffb75f','#e69ecd'],parts=['<svg class="graph" viewBox="0 0 510 360" role="img" aria-label="从 S 经 P 或 Q 到 T 的带权有向图，P 和 Q 各有自环"><defs>'];
+ colors.forEach((col,i)=>parts.push('<marker id="m'+i+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="'+col+'"/></marker>'));
+ parts.push('</defs>');
+ function edge(d,t,u,v,i){parts.push('<path d="'+d+'" stroke="'+colors[i]+'" stroke-width="3" marker-end="url(#m'+i+')" fill="none"/><text x="'+u+'" y="'+v+'" fill="'+colors[i]+'" font-family="Georgia,serif" font-size="27" text-anchor="middle">'+t+'</text>')}
+ edge('M67 165L226 90',x,140,111,0);edge('M282 90L441 165',x,370,111,0);
+ edge('M237 57C192 1 318 1 273 57',x,315,39,0);
+ edge('M67 195L226 270',y,140,266,1);if(open)edge('M282 270L441 195',y,370,266,1);
+ edge('M237 303C192 359 318 359 273 303',y,315,340,1);
+ edge('M73 180H435',z,255,169,open?2:0);
+ for(const [t,u,v] of [['S',42,180],['P',255,76],['Q',255,284],['T',468,180]])parts.push('<circle cx="'+u+'" cy="'+v+'" r="26" fill="#233a48" stroke="#a0b8c4" stroke-width="1.5"/><text x="'+u+'" y="'+(v+9)+'" text-anchor="middle" font-size="26" fill="#f4f0df" font-family="Georgia">'+t+'</text>');
+ return parts.join('')+'</svg>'
+}
+function matrix(x,y,z,open=true){const A=a(x),B=b(y);return '<div class="matrix">'+[0,A,B,open?c(z):A,0,A,0,A,0,0,B,open?B:0,0,0,0,0].map(t=>t||span('0','zero')).join('')+'</div>'}
+const btn=(s,action,active=false)=>'<button aria-pressed="'+active+'" onclick="'+action+'">'+s+'</button>';
+function render(){
+ el('index').textContent='0'+(page+1)+' / 08';el('title').textContent=titles[page];el('intro').textContent=intro[page];
+ el('prev').disabled=!page;el('next').textContent=page==7?'从头看 ↺':'下一步 →';
+ el('steps').innerHTML=titles.map((t,i)=>'<button aria-label="'+t+'" title="'+t+'" class="'+(page==i?'on':'')+'" onclick="go('+i+')"></button>').join('');
+ const y=negative?-4:4,j=degree;
+ let html='';
+ if(page===0)html='<div class="grid"><div>'+graph(3,4,5)+'<div class="caption">S → P → T　或　S → Q → T</div></div><div>'+matrix(3,4,5)+'<div class="caption">行列顺序均为 S、P、Q、T</div></div></div><div class="center eq rule">'+a('3²')+' + '+b('4²')+' = 25 = '+c('5²')+'</div>';
+ if(page===1)html='<div class="grid">'+graph(3,y,5)+'<div><div class="tag">普通矩阵幂 · 两条路线相加</div><div class="eq">'+a('3<sup>'+j+'</sup>')+' + '+b((y<0?'(−4)':'4')+'<sup>'+j+'</sup>')+' = '+(3**j+y**j)+'</div><div class="tag">逐格幂 · 直达边取幂</div><div class="eq">'+c('5<sup>'+j+'</sup>')+' = '+5**j+'</div><div class="controls rule">'+[2,3,4,5].map(k=>btn(k+' 步','degree='+k+';render()',j===k)).join('')+btn(negative?'改回 4':'换成 −4','negative=!negative;render()',negative)+'</div></div></div>';
+ if(page===2)html='<div class="center big"><div class="formula">'+[2,3,4].map(k=>a('A<sup>'+k+'</sup>')+' = '+b('A<sup>∘'+k+'</sup>')).join('　 ')+'</div><div class="formula">⇓</div><div class="formula">'+a('A<sup>m</sup>')+' = '+b('A<sup>∘m</sup>')+'</div><p>每个正整数 m 都成立</p><div class="rule label">证明的关键藏在 '+c('六次方')+' 里</div></div>';
+ if(page===3){
+ html='<div class="cuts">'+[2,3,4].map(k=>'<div class="line"><div class="label cutname">'+k+' + '+(6-k)+'</div><div class="tiles">'+'<i>A</i>'.repeat(k)+'<span></span>'+'<i class="y">A</i>'.repeat(6-k)+'</div><div class="eq term">∑<sub>k</sub> '+a('xₖ<sup>'+k+'</sup>')+' '+b('yₖ<sup>'+(6-k)+'</sup>')+'</div></div>').join('')+'</div><div class="caption rule">只用了已知的二、三、四次方。没有假设六次方也能逐格算。</div>'
+ }
+ if(page===4)html='<div class="center"><div class="eq tight">0 = ∑<sub>k</sub> ( xₖ² yₖ⁴ − 2xₖ³ yₖ³ + xₖ⁴ yₖ² )</div><div class="formula big">0 = ∑<sub>k</sub> [ '+a('xₖ')+' '+b('yₖ')+' ( '+a('xₖ')+' − '+b('yₖ')+' ) ]²</div><div class="ink">'+(reveal?'<div class="eq">xₖ yₖ ≠ 0　⇒　'+a('xₖ')+' = '+b('yₖ')+'</div><div class="tag">每条走得通的路线，前后两段权重相同。</div>':btn('一堆实数的平方和为零，说明什么？','reveal=true;render()'))+'</div></div>';
+ if(page===5)html='<div class="center"><div class="eq big">'+a('a² = ∑ tₖ²')+'　　 '+b('a⁴ = ∑ tₖ⁴')+'</div><div class="tag">左式平方，减去右式</div><div class="formula big">0 = 2 ∑<sub>k&lt;ℓ</sub> '+c('tₖ² tℓ²')+'</div><div class="label rule">两条路就会产生正的交叉项。若 a ≠ 0，恰有一条路。</div><div class="caption">最后用立方确定正负号　t³ = a³　⇒　t = a</div></div>';
+ if(page===6)html='<div class="center"><div class="formula big">(A<sup>m+1</sup>)<sub>ij</sub> = ∑<sub>k</sub> a<sub>ik</sub><sup>m</sup> a<sub>kj</sub></div><div class="grid"><div class="ink"><div class="tag">没有直达边 · 没有两步路线</div><div class="eq">0 = 0<sup>m+1</sup></div></div><div class="ink"><div class="tag">有直达边 · 唯一一条等权路线</div><div class="eq">'+a('a<sup>m</sup>')+' × '+a('a')+' = a<sup>m+1</sup></div></div></div><div class="caption">从 m = 1 开始，下一步永远成立。</div></div>';
+ if(page===7){
+ const [u,v]=[['x','y'],[3,4],[2,'−1'],[6,'−4']][mode];
+ html='<div class="grid">'+graph(u,v,u,false)+'<div>'+matrix(u,v,u,false)+'<div class="center controls">'+['参数','左因子','右因子','乘积'].map((s,i)=>btn(s,'mode='+i+';render()',i===mode)).join('')+'</div></div></div><div class="center eq rule tight">'+(mode===0?'M('+a('x')+', '+b('y')+') M('+a('u')+', '+b('v')+') = M('+a('xu')+', '+b('yv')+')':'M(3, 4) M(2, −1) = M('+a('6')+', '+b('−4')+')')+'</div>'}
+ el('view').innerHTML=html;
+}
+function go(i){page=(i+8)%8;reveal=false;mode=0;negative=false;degree=3;render()}
+function next(){if(page===4&&!reveal){reveal=true;render()}else go(page+1)}
+el('next').onclick=next;el('prev').onclick=()=>go(page-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&page)go(page-1);if(e.key.toLowerCase()==='f'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}});
+render()
+</script></html>

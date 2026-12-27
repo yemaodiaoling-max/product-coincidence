@@ -1,0 +1,62 @@
+# 复现与证书
+
+[首页](../README.md) · [研究目录](README.md) · [数据字典](../data/README.md)
+
+## 安装与运行
+
+从仓库根目录执行。建议使用独立的 Python 3.11+ 环境。安装时需要包源，核验本身只读本地文件。不要启用 `-O` 或 `PYTHONOPTIMIZE`，脚本用断言检验结果。
+
+```sh
+python -m pip install -r requirements.txt
+python tools/check_docs.py
+python -m checks
+python -m checks --list
+python -m checks --all
+```
+
+快速组依次运行 `coefficients`、`cycles`、`hidden_singularity`、`solutions`、`inversion`。完整组会重新生成九解证书并与提交的 JSON 比较，还核对抗扰动表的每个区间。用 `python -m checks -v cycles hidden_singularity` 查看两项输出。也可直接运行 `python -m checks.hidden_singularity`。
+
+## 证据按问题分组
+
+| 主题 | 模块名（传给 `python -m checks`） | 验证内容 |
+|---|---|---|
+| 系数与全局 | `coefficients` | 三阶符号恒等式、有限范围余维算术、生成的换基样本、反例拒绝 |
+| 方向空间 | `cycles`、`hidden_singularity` | 光滑环陈类积分与有限域计数，四阶 204 个简单环的有理数证书 |
+| 局部 | `geometry_examples`、`ruled_surface`、`tangents`、`local_counts` | 直线族、显式标签、切向公式及有限分类计数 |
+| 小阶 | `order_three`、`solutions` | 二、三阶的小有限域计数和补全样例。三阶只枚举 3 元、5 元域 |
+| 代数 | `subalgebras`、`rank_dimension`、`partners`、`products` | 分拆与原子计数，有限域的平方、乘法和秩维检验 |
+| 刚性 | `rank_spectrum`、`reconstruction`、`defect`、`chains` | 秩构造、关系重构、缺陷阈值、复数链和群卷积样例 |
+| 补全 | `derangements`、`four_real`、`five_real` | 四阶消元的两种路线，五阶使用已给近似中心进行精确验收 |
+| 概率 | `positive`、`positive_count`、`uniform`、`inversion` | 数值回归、正解计数与五面反演的恒等式 |
+| 干扰对齐 | `alignment`、`stability` | 复解、实解、相互分离与扰动半径，检查标准数据 |
+
+单独运行 `python coincidence/branches.py` 可再检查分支标签。`python -m coincidence.rank_pairs 5 2 5 --digits 35` 生成指定秩的近似实例，这个命令不在通过率统计中。
+
+## 算法与约定
+
+| 入口 | 输入、输出与限制 |
+|---|---|
+| [kernels / diagonals / recover / mixed](../coincidence/core.py) | 固定左因子求核、双侧对角线补全、按已知列恢复以及混合补全。输入使用精确数，下标从零开始 |
+| [branch_info](../coincidence/branches.py) | 全一权重，$n\ge4$，精确矩阵对。返回的是复代数分支，标签从一开始 |
+| [recognize / gauge_equal](../coincidence/recognition.py) | 各格为精确矩阵，奇异匹配已排到对角。拒绝表示未通过这个家族的识别，不能推断该系数表的解集一定可约 |
+| [complete](../coincidence/completion.py) | 两行两列缺失的方向问题，用零基下标选择位置；特殊输入可能退化 |
+| [generate](../coincidence/rank_pairs.py) | 高精度浮点构造。秩的存在性证明见 [D031](algebra/rank-pairs.md) |
+
+系数识别给出的四个返回值可直接验回原始矩阵。
+
+```python
+from sympy import eye
+from coincidence import recognize
+
+n = 4
+E = eye(n)
+H = [[E - E[:,j]*E[:,i].T for j in range(n)] for i in range(n)]
+L, F, G, C = recognize(H)
+for i in range(n):
+    for j in range(n):
+        assert F[i]*H[i][j]*G[j] == C[i,j]*(E - L[i,j]*E[:,j]*E[:,i].T)
+```
+
+## 复核范围
+
+首轮本地核验环境为 Python 3.14.7、SymPy 1.14.0、NumPy 2.5.4、mpmath 1.3.0。保留模块名和标准输入可以逐项复验。CI 另设 Linux / Python 3.13。独立性的证明、无遗漏的论证和几何一般点的判断仍依赖文稿。有限范围断言全部通过也不等于一般定理已经形式化。
