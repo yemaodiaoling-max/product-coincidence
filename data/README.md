@@ -1,6 +1,22 @@
+# Verification data
+
+[Reproducing the computations](../docs/reproducing.md) · [中文说明](#验证数据)
+
+| File | Role | Check or regeneration |
+|---|---|---|
+| [five_centers.json](five_centers.json) | Centers for interval certificates for two order-five systems | `python -m checks.five_real` verifies the supplied centers without repeating the search. |
+| [checked108.json](checked108.json) | Real directions and certificates for four users at five parameter values | `python -m checks.alignment` produces JSON. The stability check reads it. |
+| [stability110.csv](stability110.csv) | Singular-value estimates and lower bounds for perturbation radii | `python -m checks.stability` compares the certificate entries. Displayed singular values are approximate. |
+| [counts.csv](counts.csv) | Idempotent units, algebras and maximal algebras by order and rank | `python -m checks.subalgebras` |
+| [brute.csv](brute.csv) | Direct enumeration for small binary matrices | The same module uses integer arithmetic for characteristic zero. |
+
+Checks leave these files unchanged by default. The explicit option `python -m checks.subalgebras --save` regenerates the final two tables. The data are [CC0 1.0](../LICENSES/CC0-1.0.txt) and the prose is [CC BY 4.0](../LICENSES/CC-BY-4.0.txt). See the [subalgebra chapter](../docs/algebra/subalgebras.md) for external comparisons.
+
+---
+
 # 验证数据
 
-[流程和依赖](../docs/reproducing.md)
+[流程和依赖](../docs-zh/reproducing.md)
 
 | 文件 | 用途 | 来源与再生 |
 |---|---|---|
@@ -12,4 +28,4 @@
 
 常规核验不覆写文件。显式运行 `python -m checks.subalgebras --save` 会重建最后两份 CSV。文件名中的旧编号用于定位证书。
 
-本目录的 CSV 和 JSON 是项目计算数据，按 [CC0 1.0](../LICENSES/CC0-1.0.txt) 提供。表值的外部对照见[子代数计数](../docs/algebra/subalgebras.md)。说明文字适用 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)。
+本目录的 CSV 和 JSON 是项目计算数据，按 [CC0 1.0](../LICENSES/CC0-1.0.txt) 提供。表值的外部对照见[子代数计数](../docs-zh/algebra/subalgebras.md)。说明文字适用 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)。

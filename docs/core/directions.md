@@ -1,107 +1,107 @@
-# 一个不可约性判据如何控制所有删格
+# An irreducibility criterion for deleting equations
 
-[研究目录](../README.md) · D111 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D111 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/core/directions.md)
 
-第 [82 篇](../global/triangular.md) 用来对照的是每一格有独立系数矩阵的双线性系统
+For comparison, [Paper 82](../global/triangular.md) considers the bilinear system with an independent coefficient matrix in each cell
 $$
 a_i H_{ij} b_j=0,\qquad H_{ij}\in M_n(\mathbb C),\quad 1\le i,j\le n .
 $$
-原方程取 $H_{ij}=I-e_je_i^T$。一般系数从三阶起有 $2^{n+1}-1$ 个仿射不可约分支，原系数从四阶起才有。以下给出一个共同机制。它也加强了 [删格定理](directions.md)，**无需对任何单个配对矩阵预设秩条件**。
+The original equations have $H_{ij}=I-e_je_i^T$. For general coefficients, there are $2^{n+1}-1$ affine irreducible components starting in order three, whereas for the original coefficients this count holds only starting in order four. The transfer theorem below gives a common mechanism and **requires no a priori rank condition on any individual pairing matrix**.
 
-## 1　定理
+## 1 The Theorem
 
-令 $n\ge3,\ N=n-1$。每个顶点的方向空间是 $\mathbb P^N$，行作协向量，列作向量。任一子图 $G\subseteq K_{n,n}$ 确定方向零点概形 $Y_G$ 与仿射零点概形 $\Gamma_G$，允许删顶点和孤立点。记 $W=Y_{K_{n,n}}$。
+Let $n\ge3,\ N=n-1$. The direction space at each vertex is $\mathbb P^N$, with rows regarded as covectors and columns as vectors. Every subgraph $G\subseteq K_{n,n}$ determines a directional zero scheme $Y_G$ and an affine zero scheme $\Gamma_G$. Vertex deletions and isolated vertices are allowed. Write $W=Y_{K_{n,n}}$.
 
-**唯一输入**为全图方向零点集不可约且维数 $m=n(n-2)$。只要求集合论条件。
+**The sole hypothesis** is that the directional zero set of the full graph is irreducible of dimension $m=n(n-2)$. This is a purely set-theoretic requirement.
 
-**结论**对每个子图同时成立。
+**The conclusions** hold simultaneously for every subgraph.
 
-1. $Y_G$ 是约化、不可约、预期维的完全交，维数 $N|V(G)|-|E(G)|$。
-2. $\Gamma_G$ 是约化完全交，维数 $n|V(G)|-|E(G)|$。若两侧度为 $n$ 的顶点数各为 $r,s$，则恰有 $2^r+2^s-1$ 个分支，标号为同侧满度顶点的子集，空集只计一次。
-3. 在一般方向解处，每个顶点任意至多 $N$ 条邻边都是对本顶点的独立线性条件。因而 106 的恢复算法和 107 的严格预算单值群定理也适用。每个真子图的方向空间都可有理参数化并有有理逆。
-4. 所有方向子图的多重次数和全部仿射子图的多分次 Hilbert 级数，都与独立一般系数时相同。
+1. $Y_G$ is a reduced, irreducible complete intersection of the expected dimension $N|V(G)|-|E(G)|$.
+2. $\Gamma_G$ is a reduced complete intersection of dimension $n|V(G)|-|E(G)|$. If the two sides have respectively $r,s$ vertices of degree $n$, then there are exactly $2^r+2^s-1$ irreducible components, indexed by subsets of the full-degree vertices on either one side, with the empty set counted only once.
+3. At a general directional solution, any collection of at most $N$ edges incident to a vertex imposes independent linear conditions on that vertex. Consequently, the reconstruction algorithm of 106 and the strict-budget monodromy group theorem of 107 also apply. The direction space of every proper subgraph admits a rational parametrization with a rational inverse.
+4. The multidegrees of all directional subgraph schemes and the multigraded Hilbert series of all affine subgraph schemes agree with those for independent general coefficients.
 
-第一条包含全图，因此这也是等价条件。本文只证明性质的传递。对原方程及保留对角、其余权重非零的情形，输入由 [加权分类](classification.md) 给出。独立一般系数见 [三角解与一般配对](../global/triangular.md)。
+The first assertion includes the full graph, so the hypothesis is also necessary. This paper proves only the propagation of these properties. For $n\ge4$, the [weighted classification](classification.md) supplies this hypothesis for the original equations and for all weights with unit diagonal and nonzero off-diagonal entries. For independent general coefficients, see [Triangular Solutions and General Pairings](../global/triangular.md).
 
-### 二部图中的分支标号
+### Indexing the Irreducible Components of a Bipartite Graph
 
-**定理 A**　对 $K_{n,n}$ 的任意子图（可删顶点），$Y_G$ 是不可约、约化完全交，维数
+**Theorem A** For every subgraph of $K_{n,n}$, allowing vertex deletions, $Y_G$ is an irreducible, reduced complete intersection of dimension
 $$
 d_G=N|V(G)|-|E(G)|.
 $$
-仿射方程也给出约化完全交，维数 $n|V(G)|-|E(G)|$。设左右度数等于 $n$ 的顶点分别有 $r,s$ 个。全部仿射分支恰为
+The affine equations likewise define a reduced complete intersection of dimension $n|V(G)|-|E(G)|$. Suppose that the numbers of vertices of degree $n$ on the left and right are respectively $r,s$. The affine irreducible components are precisely
 
-- 所有向量均非零的解的闭包；
-- 在左侧选任意非空一批度为 $n$ 的顶点，恰好让它们为零，取闭包；
-- 在右侧作同样选择。
+- the closure of the locus of solutions in which every vector is nonzero,
+- the closure of the locus obtained by choosing any nonempty subset of the vertices of degree $n$ on the left and setting precisely those vectors equal to zero,
+- the analogous closures for choices on the right.
 
-所以
+Thus
 $$
 \boxed{\#\operatorname{Irr}\Gamma_G=2^r+2^s-1.}
 $$
-特别地，理想为素当且仅当每行每列都至少缺一格。
+In particular, the ideal is prime if and only if every row and every column is missing at least one cell.
 
-四阶保留全部向量时，依次删去对角线上的格子，片数为 $31,15,7,3,1$，仿射维数为 $16,17,18,19,20$。若删掉同一行的四格，片数为 $2^3+2^0-1=8$。同样少验四格，分支数可以相差八倍。
+In order four, retaining all vectors and successively deleting the diagonal cells gives component counts of $31,15,7,3,1$ and affine dimensions of $16,17,18,19,20$. Deleting the four cells in a single row instead gives $2^3+2^0-1=8$ components. With four fewer cells to check in either case, the component counts can differ by a factor of eight.
 
-以下将一般解上任意至多 $N$ 条邻边独立这一性质记作 (L)。
+We henceforth denote by (L) the property that any collection of at most $N$ incident edges imposes independent conditions at a general solution.
 
-## 2　两个小交数排除暗藏的重数
+## 2 Two Small Intersection Numbers Rule Out Hidden Multiplicities
 
-全图有预期维数，所以其 $n^2$ 条方程在光滑环境内给出完全交。记各顶点超平面类为 $z_v$。在 $z_v^n=0$ 的环中
+The full graph has the expected dimension, so its $n^2$ equations define a complete intersection in a smooth ambient space. Denote the hyperplane class at each vertex by $z_v$. In the ring with relations $z_v^n=0$, we have
 $$
 [W]=\prod_{uv\in E}(z_u+z_v).
 $$
-各非零系数是给定入度的定向数。若某一顶点入度为 $n$，相应项在商环中为零。
+Each nonzero coefficient counts orientations with prescribed indegrees. If a vertex has indegree $n$, the corresponding term vanishes in the quotient ring.
 
-**此式一定有系数 2 和 3。** 取两行和 $b=2$ 或 $3$ 列为核心，核心外部各边按线性序从早向晚，跨边从外指向内。核心内每列向两行之一发出且仅发出一条边，规定第一行在核心内入度一，第二行入度 $b-1$。每顶点都有出边，全部入度至多 $n-1$。同入度定向相差的边在原定向中形成平衡子图，故分解成有向圈。外部无圈，跨边也不能入圈，故给定入度的定向恰有 $b$ 种。
+**This expansion always contains coefficients 2 and 3.** Take as the core two rows and $b=2$ or $3$ columns. Orient the edges outside the core from earlier to later in a linear order, and orient the edges crossing its boundary from outside to inside. Within the core, each column sends exactly one edge to one of the two rows. Prescribe indegree one for the first row within the core and indegree $b-1$ for the second. Every vertex has an outgoing edge, so all indegrees are at most $n-1$. The edges on which two orientations with the same indegrees differ form a balanced subgraph in the original orientation and hence decompose into directed cycles. There are no cycles outside the core, and no crossing edge can belong to a cycle. Thus there are exactly $b$ orientations with the prescribed indegrees.
 
-底层支撑不可约，若其泛重数为 $e$，上述所有整数都被 $e$ 整除。于是 $e\mid\gcd(2,3)=1$。完全交无嵌入素理想，故 $W$ 已约化。特征零保证有雅可比满秩点。
+The underlying support is irreducible. If its generic multiplicity is $e$, then all the integers above are divisible by $e$. Hence $e\mid\gcd(2,3)=1$. A complete intersection has no embedded primes, so $W$ is already reduced. Characteristic zero guarantees the existence of a point at which the Jacobian has full rank.
 
-还要用一个事实。每个顶点在全图上的方向投影都是满射。上面的定向中可以使任一指定顶点在外部排第一，入度为零，因而可在它上面加 $N$ 条一般超平面而总交数仍正。这里 $2+2$ 核心已足够，因为 $n\ge3$。投影是闭映射，所以满射。
+We also need one further fact. The projection from the full graph to the direction space of any vertex is surjective. In the preceding orientation, any prescribed vertex can be placed first outside the core, giving it indegree zero. We can therefore impose $N$ general hyperplanes on its factor and still obtain a positive total intersection number. A $2+2$ core suffices here because $n\ge3$. The projection is a closed map and is therefore surjective. Take the number of hyperplanes on each factor to be $N$ minus the corresponding indegree. The resulting intersection number is the positive coefficient just computed.
 
-## 3　删顶点时的唯一障碍
+## 3 The Only Obstruction to Vertex Deletion
 
-先证明不能有一个非零列向量 $b$ 同时被同列的 $n-1$ 个 $H_{ij}$ 送到零。否则固定这一列方向为 $[b]$，节约了 $N$ 个参数，同时至少少了 $N$ 条方程。由前述满射，纤维非空。它在固定方向的环境中维数至少 $m$，故必须等于 $W$，与方向投影满射矛盾。行侧同理。
+We first show that no nonzero column vector $b$ can be annihilated simultaneously by $n-1$ of the matrices $H_{ij}$ in the same column. Otherwise, fixing this column direction at $[b]$ eliminates $N$ parameters but also removes at least $N$ equations. By the surjectivity established above, the fiber is nonempty. In the ambient space with this direction fixed, it has dimension at least $m$ and must therefore equal $W$, contradicting the surjectivity of the direction projection. The row case is analogous.
 
-使用如下截面引理。若恢复若干方程后得到不可约、预期维且有满秩点的截面，并且旧空间每片都遇到截面，那么旧空间也不可约、预期维且约化。理由是每片的交至少达到截面维数，所以每片包含整个截面，满秩点在旧空间上也光滑，只容一片。
+We use the following section lemma. Suppose that reinstating several equations gives an irreducible section of the expected dimension with a full-rank point, and that every irreducible component of the original space meets the section. Then the original space is also irreducible, of the expected dimension, and reduced. Indeed, the intersection of each component with the section has dimension at least that of the section, so every component contains the entire section. The full-rank point is smooth on the original space as well and therefore lies on only one component.
 
-从已证的矩形删去一行，余下 $K_{p,q}$。取删后的一片 $T$，乘上自由行方向。若 $q<n$，任一点均可加回该行。若 $q=n$ 且没有任何点可以加回，行约束系数行列式处处非零。全部列方向的像位于 Segre 超平面的仿射补集，完备性迫使所有列方向固定。于是
+Delete one row from a rectangle for which the result has already been proved, leaving $K_{p,q}$. Take an irreducible component $T$ after deletion and form its product with the free row direction space. If $q<n$, the row can be restored at every point. If $q=n$ and the row cannot be restored at any point, the determinant of the coefficient matrix of the row constraints is everywhere nonzero. The image in the product of all column direction spaces lies in the affine complement of a Segre hyperplane. Completeness forces all column directions to be fixed. Hence
 $$
 pN\ \ge\ \dim T\ \ge\ pN+n(N-p).
 $$
-因 $p\le N$，只能 $p=N$，且所有行方向皆自由。这迫使每个固定列向量同时被同列的 $N$ 个矩阵消灭，已排除。故截面引理适用。删列对偶。归纳得所有完整矩形。
+Since $p\le N$, the only possibility is $p=N$, with all row directions free. This forces each fixed column vector to be annihilated simultaneously by the $N$ matrices in its column, a possibility already excluded. The section lemma therefore applies. Column deletion is dual. Induction gives the result for all complete rectangles.
 
-## 4　删边时不需要可逆边
+## 4 Edge Deletion Requires No Invertible Edges
 
-先按顶点数，再按缺边数归纳。设删边 $uv$ 后 $Y_G$ 有一片 $T$ 完全不遇原方程。该片投到 $u,v$ 的方向对位于 Segre 超平面的仿射补集，故**两端都恒定**。忘掉 $u$ 后不损失维数，置 $d=N|V(G)|-|E(G)|$，则
+Induct first on the number of vertices and then on the number of missing edges. Suppose that after deleting the edge $uv$, the scheme $Y_G$ has an irreducible component $T$ entirely disjoint from the zero locus of the original equation. Its projection to the pair of directions at $u,v$ lies in the affine complement of a Segre hyperplane, so **both endpoint directions are constant**. Forgetting $u$ causes no loss of dimension. Setting $d=N|V(G)|-|E(G)|$, we obtain
 $$
 d\le\dim T\le\dim Y_{G-u}=d+\deg_G u-N\le d.
 $$
-全取等号，投影为整个不可约的 $Y_{G-u}$。但这个空间含全图解限制所得的点，故 $v$ 必能取遍全部方向，与 $v$ 恒定矛盾。这一步甚至不用检查 $u$ 的其他邻边。截面引理完成归纳。
+Equality holds throughout, and the image of the projection is the entire irreducible space $Y_{G-u}$. But this space contains the restrictions of solutions of the full graph, so $v$ must range over all directions, contradicting the constancy of $v$. This step does not even require examining the other edges incident to $u$. The section lemma completes the induction.
 
-仿射零向量恰为集合 $Z$ 的层，维数亏损
+The affine stratum on which the set of vertices carrying zero vectors is exactly $Z$ has dimension deficit
 $$
 \sum_{v\in Z}(n-\deg_G v)+|E(G[Z])|
 $$
-为零恰当 $Z$ 是同侧满度点的一个子集（含空集）。故分支数、标号及完全交如上。为证约化，在满维零向量层取 $B_0=Y_{G-Z}$。对每个 $u\in Z$，相邻方向给出的 $n$ 阶行列式在 $B_0$ 上的零集恰是补回 $u$ 后的方向空间投到 $B_0$ 的像。补回一个满度点增加 $n-1$ 个参数和 $n$ 条方程，已证预期维，故源的维数为 $\dim B_0-1$。其像是真闭集。由 $B_0$ 不可约，全部这些行列式可同时非零，且活跃部分可同时光滑。各零顶点互不相邻，雅可比在零向量变量上有互不干扰的满秩块。因此仿射完全交泛约化，从而约化。此处无须假定列方向自由。
+This deficit vanishes precisely when $Z$ is a subset of the full-degree vertices on one side, including the empty subset. The component count, indexing, and complete intersection assertion follow as stated above. To prove reducedness, consider a full-dimensional zero-vector stratum and set $B_0=Y_{G-Z}$. For each $u\in Z$, the zero locus on $B_0$ of the determinant of order $n$ defined by the neighboring directions is precisely the image of the direction space obtained by restoring $u$ under projection to $B_0$. Restoring one full-degree vertex adds $n-1$ parameters and $n$ equations. Since the expected dimension has already been established, the source has dimension $\dim B_0-1$. Its image is a proper closed subset. By the irreducibility of $B_0$, all these determinants can be nonzero simultaneously, with the active part smooth at the same time. No two zero vertices are adjacent, so the Jacobian has mutually independent full-rank blocks in the zero-vector variables. The affine complete intersection is therefore generically reduced and hence reduced. There is no need here to assume that the column directions are free.
 
-## 5　为什么任意少一条邻边都能线性恢复
+## 5 Why Omitting Any One Incident Edge Still Allows Linear Reconstruction
 
-固定一行和它的 $n-1$ 个列邻居 $S$，先在全图上工作。证明 $W\to(\mathbb P^N)^S$ 一般到像有限。让 $S$ 外的列向第一行发一条边，其余 $n-1$ 行均向该列发边。第一行再向 $S$ 内一列发一条边，其余与 $S$ 的边全部指向行。于是所有行及 $S$ 外的列入度均为 $N$，$S$ 内各列入度总和为一。全部 $m$ 刀可放在 $S$ 上，交数为正，所以投到 $S$ 的像有维数 $m$。
+Fix a row and a set of $n-1$ of its column neighbors, denoted by $S$. Work first with the full graph. We show that $W\to(\mathbb P^N)^S$ is generically finite onto its image. Direct an edge from the column outside $S$ to the first row, and direct edges from the other $n-1$ rows to that column. Next, direct an edge from the first row to one column in $S$ and orient all remaining edges incident to $S$ toward the rows. All rows and the column outside $S$ then have indegree $N$, while the indegrees of the columns in $S$ sum to one. All $m$ hyperplane cuts can be imposed on the factors indexed by $S$ with positive intersection number, so the image of the projection to $S$ has dimension $m$.
 
-若某行的 $N$ 条相应约束在一般点秩不足，则固定这 $N$ 个列方向后，这一行至少有一维射影自由。还要配回遗漏的一列，故不能仅凭此立即断言有无穷多补全。严格的办法是转到上节已证的矩形 $K_{n,n-1}$。它投到 $S$ 满射，源、靶同维 $m+1$。指定行秩不足处的列数据若维数至少 $m$，其上每个纤维至少一维，便在此不可约矩形内给出一个维数至少 $m+1$ 的真闭集，矛盾。该坏集为真，因为在全图去掉指定行后，任取全部列方向未必能配回其余行，但补回指定行的像由上节论证只是真闭集，故指定行的完整行列式在列方向环境中不恒零。故秩不足的列数据至多 $m-1$ 维，容不下 $W$ 的像。行列互换同理。性质由非空开集传给任一子图。
+If the $N$ corresponding constraints on some row are rank deficient at a general point, then fixing these $N$ column directions leaves at least one projective degree of freedom for that row. The omitted column must still be restored, however, so this alone does not immediately imply that there are infinitely many completions. A rigorous argument passes to the rectangle $K_{n,n-1}$ treated in the preceding section. Its projection to $S$ is surjective, and the source and target have the same dimension $m+1$. If the locus of column data for which the specified row is rank deficient has dimension at least $m$, every fiber over it has dimension at least one. This would give a proper closed subset of dimension at least $m+1$ in this irreducible rectangle, a contradiction. The bad locus is proper for the following reason. After deleting the specified row from the full graph, an arbitrary choice of all column directions need not admit a completion by the remaining rows. Nevertheless, the argument of the preceding section shows that the image obtained by restoring the specified row is only a proper closed subset. Hence the full determinant for the specified row does not vanish identically on the ambient space of column directions. Thus the rank-deficient column data have dimension at most $m-1$ and cannot contain the image of $W$. The same argument applies with rows and columns interchanged. The property passes to every subgraph by the nonemptiness of the relevant open locus.
 
-真子图总能反复剥去度至多 $N$ 的顶点，再倒序逐点加回。在一般解处选非零最大阶子式，逐点线性消元给出有理参数化。
+In any proper subgraph, one can successively remove vertices of degree at most $N$ and then restore them one at a time in reverse order. Choosing nonzero maximal minors at a general solution and performing linear elimination one vertex at a time gives a rational parametrization.
 
-## 6　相同的部分与不同的部分
+## 6 What Remains the Same and What Changes
 
-对所有图，方向空间类为 $\prod_{uv\in E}(z_u+z_v)$。仿射坐标环按各向量组分次，Hilbert 级数为
+For every graph, the class of the direction space is $\prod_{uv\in E}(z_u+z_v)$. Grading the affine coordinate ring by the individual groups of vector variables gives the Hilbert series
 $$
 \mathrm{Hilb}_{G}(\mathbf t)=
 \frac{\prod_{uv\in E}(1-t_ut_v)}{\prod_{v\in V}(1-t_v)^n}.
 $$
-这两项只用完全交。分支清单、局部恢复时的泛唯一性与候选互换，则要用不可约性等额外输入。
+These two formulas require only the complete intersection property. The list of irreducible components, generic uniqueness in local reconstruction, and the interchange of candidates require additional hypotheses such as irreducibility.
 
-因此，给定相同一张图，方向簇的一般线性截面计数相同，不能反推方向簇都光滑或拓扑相同。[112 的四环实验](cycles.md) 直接计算两者的差异。
+Thus, for a fixed graph, the counts for general linear sections of the directional varieties agree. One cannot infer that the directional varieties are all smooth or have the same topology. [The Four-Cycle Experiment in 112](cycles.md) computes the difference directly.
 
-**相关背景。** 把每条箭头从列点指向行点，箭头映射为 $H_{ij}$，列点取子空间 $\langle b_j\rangle$，行点取超平面 $\ker a_i$。箭头子表示条件恰好是本方程。因此 $Y_G$ 是维数向量分别为 $1,n-1$ 的箭图格拉斯曼簇（quiver Grassmannian）。[Cerulli Irelli、Feigin、Reineke](https://arxiv.org/abs/1106.2399) 讨论了此类空间中的退化与完全交问题，原文是不同的箭图和表示。[Conca、Welker](https://arxiv.org/abs/1801.07916) 的图正交理想也可作为对照。本文只记录推导，不主张优先权。
+**Related background.** Direct each arrow from a column vertex to a row vertex, with arrow map $H_{ij}$. Assign the subspace $\langle b_j\rangle$ to each column vertex and the hyperplane $\ker a_i$ to each row vertex. The subrepresentation condition for each arrow is precisely the corresponding equation of our system. Thus $Y_G$ is a quiver Grassmannian with dimension vector taking the values $1,n-1$ at the column and row vertices, respectively. [Cerulli Irelli, Feigin, and Reineke](https://arxiv.org/abs/1106.2399) discuss degenerations and complete intersection questions for spaces of this type, although their paper concerns a different quiver and representation. The graph orthogonality ideals of [Conca and Welker](https://arxiv.org/abs/1801.07916) also provide a point of comparison. This paper records only the derivation and makes no claim of priority.

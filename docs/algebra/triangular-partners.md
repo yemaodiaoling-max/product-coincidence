@@ -1,26 +1,26 @@
-# 上三角搭档与左右共同解
+# Upper triangular partners and common left and right solutions
 
-[研究目录](../README.md) · D030 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D030 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/triangular-partners.md)
 
-参照 Copenhaver、Hiller、Sciortino 的 [A Schur-fire Way to Make Matrix Products Coincide](https://scholarship.claremont.edu/jhm/vol16/iss1/4/)，*Journal of Humanistic Mathematics* 16(1)，2026 年，第 29–40 页。下文主要对照第 34–38 页。原文定理 1 限定求上三角搭档，第 36 页引入左右搭档，第 37–38 页讨论两者的交。下面给出与 [26](partners.md)、[27](squares.md) 的精确联系。
+See Copenhaver, Hiller, and Sciortino, [A Schur-fire Way to Make Matrix Products Coincide](https://scholarship.claremont.edu/jhm/vol16/iss1/4/), *Journal of Humanistic Mathematics* 16(1) (2026), pp. 29–40. The discussion below refers chiefly to pp. 34–38. Here we distinguish upper triangular partners, unrestricted partners and common left and right partners. We state our hypotheses explicitly for each calculation. We give the precise connection with [26](partners.md) and [27](squares.md).
 
-记 $R(A)=\{X:AX=A\circ X\}$，$L(A)=\{X:XA=A\circ X\}$。显然
+Write $R(A)=\{X:AX=A\circ X\}$ and $L(A)=\{X:XA=A\circ X\}$. Clearly,
 
 $$
 R(A)\cap L(A)=\{X\in R(A):XA=AX\}.
 $$
 
-这个恒等式和左右搭档的概念已有直接先例。下面推导的额外条件和一般形式不主张首创。
+Both this identity and the notion of left and right partners have direct precedents. We make no claim of priority for the additional conditions or the general form derived below.
 
-## 1　上三角情形的完整判据
+## 1 A complete criterion in the upper triangular case
 
-在任意域上，设 $A$ 上三角。令 $r$ 为 $R(A)$ 的最大秩，$d=\dim R(A)$，定义
+Let $A$ be upper triangular over an arbitrary field. Let $r$ be the maximum rank of a matrix in $R(A)$ and put $d=\dim R(A)$. Define
 
 $$
 T_j=A[\{j,\ldots,n\},\{j+1,\ldots,n\}].
 $$
 
-末项 $T_n$ 有零列，按列满秩处理。则
+The last matrix $T_n$ has no columns and is regarded as having full column rank. Then
 
 $$
 \boxed{
@@ -31,15 +31,15 @@ a_{ii}\ne a_{ij} & (i<j),\\
 \end{cases}}
 $$
 
-仅有第一组条件时，仍有 $r=n$，而且
+Under the first set of conditions alone, we still have $r=n$, and moreover
 
 $$
 \boxed{\quad d-n=\sum_{j=1}^n\big(n-j-\operatorname{rank}T_j\big).\quad}
 $$
 
-**证明。** $M_j=A-\operatorname{diag}(Ae_j)$ 是上三角阵，第 $j$ 个对角元为零，所以每个 $K_j=\ker M_j$ 都包含一个支撑在前 $j$ 项的非零向量。若 $r=d=n$，每个核只能有一维，所有搭档均上三角。若存在 $i<j$ 使 $a_{ii}=a_{ij}$，则 $M_j$ 的前 $j-1$ 阶主块奇异，已有非零核向量支撑在前 $j-1$ 项。因此所有搭档第 $j$ 个对角元都为零，与可逆搭档存在矛盾。
+**Proof.** $M_j=A-\operatorname{diag}(Ae_j)$ is upper triangular with a zero in diagonal position $j$, so each $K_j=\ker M_j$ contains a nonzero vector supported on the first $j$ coordinates. If $r=d=n$, each kernel must be one-dimensional, and all partners are upper triangular. If there exist indices $i<j$ such that $a_{ii}=a_{ij}$, the leading principal block of $M_j$ of order $j-1$ is singular, so there is already a nonzero kernel vector supported on the first $j-1$ coordinates. Hence every partner has a zero in diagonal position $j$, contradicting the existence of an invertible partner.
 
-现在假设第一组条件成立。按前 $j-1$ 项、第 $j$ 项、后 $n-j$ 项分块，
+Now suppose the first set of conditions holds. Partition the coordinates into the first $j-1$ coordinates, the coordinate in position $j$, and the last $n-j$ coordinates. Then
 
 $$
 M_j=
@@ -51,22 +51,22 @@ D_j& u_j & W_j\\
 \det D_j=\prod_{i<j}(a_{ii}-a_{ij})\ne0.
 $$
 
-下块有 $n-j+1$ 行。向量的尾部可在 $\ker T_j$ 中任取，第 $j$ 项自由，前 $j-1$ 项由回代唯一确定。因此 $\dim K_j=1+\dim\ker T_j$。各列令尾部为零、第 $j$ 项为一，就得到对角全一的上三角搭档。相加给出公式，两个方向均得证。
+The lower block has $n-j+1$ rows. The tail of a vector in the kernel may be chosen arbitrarily in $\ker T_j$, the entry in position $j$ is free, and the first $j-1$ entries are uniquely determined by back substitution. Thus $\dim K_j=1+\dim\ker T_j$. In each column, set the tail to zero and the entry in position $j$ to one. This yields an upper triangular partner with all diagonal entries equal to one. Summing the dimensions gives the formula and proves both directions.
 
-**与原文的差别。** 只求上三角解时，尾部本来就固定为零，回代正是原文定理 1。允许任意搭档时，多出的每个自由度都由 $T_j$ 的核精确计数。若 $A$ 可逆，$T_j$ 含可逆的右下主块，第二组条件自动满足。这个常见子情形是原文配合回代的直接推论。
+**Role of the triangular restriction.** When only upper triangular solutions are sought, the tail is fixed at zero from the outset and one can directly apply back substitution. When arbitrary partners are allowed, every additional degree of freedom is accounted for exactly by the kernel of $T_j$. If $A$ is invertible, $T_j$ contains an invertible trailing principal block, so the second set of conditions holds automatically.
 
-例如 $A=\operatorname{diag}(1,0)$ 满足第一组条件。上三角搭档只有对角阵，所有搭档却包括全部下三角阵，故 $r=2,d=3$。换成 $\left(\begin{smallmatrix}1&2\\0&0\end{smallmatrix}\right)$，在实数上仍奇异，但 $T_1=(2,0)^T$ 列满秩，$r=d=2$。可见 $A$ 可逆这个充分条件可以精确放宽。
+For example, $A=\operatorname{diag}(1,0)$ satisfies the first set of conditions. Its only upper triangular partners are diagonal matrices, yet its full partner space contains every lower triangular matrix, so $r=2,d=3$. If we replace it by $\left(\begin{smallmatrix}1&2\\0&0\end{smallmatrix}\right)$, the matrix is still singular over the reals, but $T_1=(2,0)^T$ has full column rank and $r=d=2$. This shows precisely how the sufficient condition that $A$ be invertible can be weakened.
 
-## 2　用 $r=d$ 计算左右共同解的维数
+## 2 Using $r=d$ to compute the dimension of the intersection of the left and right partner spaces
 
-这里 $A$ 可任意，不要求上三角，亦不假设左搭档的维数。假设 $r=d>0$，令 $J=\{j:K_j\ne0\}$。每个活跃核选一个非零列 $b_j$，按原下标补成可逆矩阵 $B$。当 $J\ne[n]$ 时，补出来的 $B$ 本身无需是搭档。写
+Here $A$ is arbitrary. It need not be upper triangular, and we make no assumption about the dimension of the left partner space. Suppose $r=d>0$ and let $J=\{j:K_j\ne0\}$. Choose a nonzero column $b_j$ from each active kernel and complete these columns to an invertible matrix $B$, keeping them in their original positions. When $J\ne[n]$, the completed matrix $B$ need not itself be a partner. Write
 
 $$
 D=\operatorname{diag}(t_1,\ldots,t_n),\quad
 t_i=0\ (i\notin J),\qquad C=B^{-1}AB.
 $$
 
-全部右搭档恰为 $X=BD$。于是
+The right partners are precisely the matrices $X=BD$. Thus
 
 $$
 \begin{aligned}
@@ -77,65 +77,65 @@ X\in R(A)\cap L(A)
 \end{aligned}
 $$
 
-由此可直接求出维数，允许解有零列。
+This gives a direct way to compute the dimension, allowing solutions with zero columns.
 
-1. 先标记所有 $i\notin J$ 为必须取零。若 $a_{ij}\ne0,c_{ij}=0$，标记 $i$。若 $a_{ij}=0,c_{ij}\ne0$，标记 $j$。两者全零则无约束。
-2. 两者均非零时，建立关系 $t_j=(a_{ij}/c_{ij})t_i$。在无向意义下连通，倒走一条边用倒数。保留自环和同一对顶点间来自两条方程的边。
-3. 一个连通分量只要含有零标记，就只能全零。其余分量从一个顶点赋值 $1$，沿生成树传递。若有任一条边不相容，该分量仍只能全零。若所有边相容，整块恰有一个自由参数。孤立点也照此处理。
+1. First mark every $i\notin J$ as forced to zero. If $a_{ij}\ne0,c_{ij}=0$, mark $i$. If $a_{ij}=0,c_{ij}\ne0$, mark $j$. If both coefficients vanish, there is no constraint.
+2. When both coefficients are nonzero, impose the relation $t_j=(a_{ij}/c_{ij})t_i$. Determine connectivity in the underlying undirected graph and use the reciprocal ratio when traversing an edge backwards. Retain loops and both edges between the same pair of vertices when they arise from two equations.
+3. If a connected component contains any vertex marked for zero, all its variables must vanish. In each remaining component, assign the value $1$ to one vertex and propagate it along a spanning tree. If any edge is inconsistent, all variables in the component must again vanish. If all edges are consistent, the component contributes exactly one free parameter. Treat isolated vertices in the same way.
 
-**结论。** $\dim(R(A)\cap L(A))$ 正好等于未被迫归零且比值相容的连通分量数。理由是树边已把分量中所有未知数写成同一标量的非零倍数，余下每条方程只可能恒成立或迫使这个标量为零。任意补基都给出同一维数，因为解空间就是原来的交。
+**Conclusion.** $\dim(R(A)\cap L(A))$ is exactly the number of connected components that are not forced to zero and have consistent ratios. Indeed, the tree edges already express every unknown in a component as a nonzero multiple of a single scalar. Each remaining equation either holds identically or forces that scalar to vanish. Every choice of completion to a basis gives the same dimension because the solution space is the original intersection.
 
-**一个简短推论。** 若 $a_{ij}\ne0$ 时画有向边 $i\to j$，所得图强连通，且 $r=d>0$，则
+**A short corollary.** Whenever $a_{ij}\ne0$, draw a directed edge $i\to j$. If the resulting graph is strongly connected and $r=d>0$, then
 
 $$
 R(A)\cap L(A)=0
-\quad\text{或}\quad
-R(A)\cap L(A)=F X_0,\quad X_0\text{ 可逆}.
+\quad\text{or}\quad
+R(A)\cap L(A)=F X_0,\quad X_0\text{ invertible}.
 $$
 
-确实，$t_i\ne0$ 沿每条出边都会迫使 $t_j\ne0$。任意非零共同搭档因而所有 $t_j$ 均非零，特别有 $J=[n]$。固定一个 $t_i$ 后，沿有向路唯一确定其他值。故只要 $r=d<n$ 且图强连通，就绝无非零共同搭档。
+Indeed, $t_i\ne0$ forces $t_j\ne0$ along every outgoing edge. Thus for any nonzero common partner, all $t_j$ are nonzero, and in particular $J=[n]$. Once one $t_i$ is fixed, the other values are uniquely determined along directed paths. Hence if $r=d<n$ and the graph is strongly connected, there is no nonzero common partner.
 
-当 $J=[n]$ 且要求所有 $t_j\ne0$ 时，问题化为 $C=DAD^{-1}$。此时图上比值相容是经典的对角相似判据，见 [Saunders 与 Schneider 1978，定理 2.1](https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs058.pdf#page=5)。上面的零标记步骤处理允许部分 $t_i=0$ 的情形。把重合问题化到这组方程有用，但比值传递本身很初等。
+When $J=[n]$ and we require $t_j\ne0$ for all indices, the problem reduces to $C=DAD^{-1}$. In this case, consistency of the ratios on the graph is the classical criterion for diagonal similarity. See [Saunders and Schneider 1978, Theorem 2.1](https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs058.pdf#page=5). The zero-marking step above covers the case where $t_i=0$ is allowed for some indices. Reducing the coincidence problem to this system of equations is useful, but propagating the ratios is itself elementary.
 
-## 3　同题论文里需要注意的两处细节
+## 3 Two boundary cases for common partners
 
-### 3.1　第 37 页定理 2 有一个例外
+### 3.1 Dimension of the common solution space in order two
 
-原文取 $A=\left(\begin{smallmatrix}a&b\\0&c\end{smallmatrix}\right)$，假设 $a,b,c$ 两两不同，断言非零共同搭档只差标量。按印出的条件，允许 $b=0$。取 $(a,b,c)=(1,0,2)$，则 $E_{11},E_{22}$ 都是共同搭档，维数为二。
+Take $A=\left(\begin{smallmatrix}a&b\\0&c\end{smallmatrix}\right)$ and assume that $a,b,c$ are pairwise distinct. This alone does not imply that all nonzero common partners are scalar multiples of one another. The assumptions allow $b=0$. Taking $(a,b,c)=(1,0,2)$, we find that $E_{11},E_{22}$ are both common partners and the space has dimension two.
 
-补上 $b\ne0$ 即可。令 $X=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$，共同解条件给出
+It suffices to add the hypothesis $b\ne0$. Writing $X=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$, we find that the conditions for a common solution imply
 
 $$
-bw=0,\qquad bz=(b-a)v,\qquad bu=(b-c)v.
+aw=cw=bw=0,\qquad bz=(b-a)v,\qquad bu=(b-c)v.
 $$
 
-故当 $b\ne0$ 时，解空间恰为
+Hence when $b\ne0$, the solution space is precisely
 
 $$
 F\begin{pmatrix}b-c&b\\0&b-a\end{pmatrix}.
 $$
 
-这一计算甚至不要求 $a,b,c$ 互异。$b=0$ 且三数互异时 $a,c\ne0$，恰得到全部对角阵。这个例外不影响本项目第 26、27 篇的证明。
+This calculation does not even require $a,b,c$ to be pairwise distinct. When $b=0$ and the three scalars are pairwise distinct, we have $a,c\ne0$, and the solutions are precisely all diagonal matrices. This exception does not affect the proofs in Articles 26 and 27 of this project.
 
-### 3.2　第 37–38 页推论 3 的高阶延拓需要补一步
+### 3.2 An extension from order three to all higher orders
 
-原文结论是每个 $n>2$ 都可使左右搭档空间分别非零、交却为零。三阶起点可取原文矩阵
+We verify directly that for every $n>2$ one can arrange for the left and right partner spaces to be nonzero but to have zero intersection. For the base case of order three, we can take the following matrix
 
 $$
 T=\begin{pmatrix}1&3&5\\0&2&4\\0&0&6\end{pmatrix}.
 $$
 
-由第 1 节，所有右搭档均上三角。对两个相邻二阶块分别用上式，任何共同搭档只能形如
+By Section 1, all right partners are upper triangular. Applying the preceding formula separately to the two adjacent principal blocks of order two, we see that every common partner must have the form
 
 $$
 X=\begin{pmatrix}s&3s&z\\0&2s&-4s\\0&0&-2s\end{pmatrix}.
 $$
 
-右搭档方程的 $(1,3)$ 项要求 $z=-11s/2$，左搭档方程要求 $z=-17s$。在实数上只得 $s=z=0$，这也处理了不能先除以 $s$ 的情形。
+The entry in position $(1,3)$ of the right partner equation requires $z=-11s/2$, whereas the left partner equation requires $z=-17s$. Over the reals the only possibility is $s=z=0$. This also covers the case in which we cannot divide by $s$ at the outset.
 
-仅规定高阶上三角矩阵的左上块为 $T$，只能推出共同搭档的左上块为零。例如 $\operatorname{diag}(T,1)$ 仍有共同搭档 $E_{44}$。原文的存在性结论可以如下补证。
+Merely prescribing $T$ as the upper left block of a larger upper triangular matrix shows only that the upper left block of a common partner is zero. For example, $\operatorname{diag}(T,1)$ still has the common partner $E_{44}$. The following construction excludes these additional common partners.
 
-保留 $T$，其后对角元均填 $1$，第 $(i,i+1)$ 位均填 $2$（$3\le i<n$），其余新增项为零。所得实矩阵 $A_n$ 可逆，满足第 1 节第一组条件。所有右搭档均上三角。对任意共同搭档 $X$，左上块为零。若 $x_{ii}=0$，$i\ge3$，则
+Retain $T$ and put $1$ in every subsequent diagonal position. In each position $(i,i+1)$ put $2$ ($3\le i<n$), and set all other new entries to zero. The resulting real matrix $A_n$ is invertible and satisfies the first set of conditions in Section 1. All right partners are upper triangular. For any common partner $X$, the upper left block is zero. If $x_{ii}=0$ and $i\ge3$, then
 
 $$
 (XA_n)_{i,i+1}=(A_n\circ X)_{i,i+1}
@@ -144,10 +144,10 @@ $$
 \quad\Longrightarrow\quad x_{i,i+1}=0.
 $$
 
-再用 $(A_nX)_{i,i+1}=2x_{i,i+1}$ 得 $2x_{i+1,i+1}=0$。归纳可知整条对角线为零，回代唯一性给出 $X=0$。另一方面 $E_{11}\in R(A_n)$，$E_{nn}\in L(A_n)$，故左右两空间各自非零。
+Now $(A_nX)_{i,i+1}=2x_{i,i+1}$ gives $2x_{i+1,i+1}=0$. By induction, the entire diagonal vanishes, and uniqueness of back substitution gives $X=0$. On the other hand, $E_{11}\in R(A_n)$ and $E_{nn}\in L(A_n)$, so the left and right partner spaces are each nonzero.
 
-## 4　核验范围
+## 4 Scope of verification
 
-[rank_dimension.py](../../checks/rank_dimension.py) 对二元域的全部 1024 个四阶上三角阵、三元域的全部 729 个三阶上三角阵，直接枚举列核，分别有 5 个、160 个满足 $r=d=n$。这些例子中又逐一比较了 $CD=DA$ 与原始左右方程。脚本另在有理数上独立求共同解线性方程组的秩，核对上述二阶例外、直和反例和从三阶到八阶的延拓。任意阶的证明见第 3 节。
+[rank_dimension.py](../../checks/rank_dimension.py) directly enumerates the column kernels for all 1024 upper triangular matrices of order four over the field with two elements and all 729 upper triangular matrices of order three over the field with three elements. Of these, 5 and 160, respectively, satisfy $r=d=n$. In each of these cases, the script also compares $CD=DA$ with the original left and right equations. Independently, it computes over the rationals the rank of the linear system for common solutions, checking the exception in order two, the direct sum counterexample, and the extension from order three through order eight. See Section 3 for the proof in arbitrary order.
 
-另对二元域所有三阶矩阵检查了第 2 节的分量计数。满足 $r=d>0$ 的 175 个输入中，159 个有未启用的列。二元域中非零边的比值只能是一，故这个检验主要覆盖零标记和分量合并。[第 24 篇](products.md) 第 3 节的三阶实矩阵则给出了强连通且交空间恰为一维的例子，脚本用有理数重算了该维数。
+The component count in Section 2 was also checked for all matrices of order three over the field with two elements. Of the 175 inputs satisfying $r=d>0$, 159 have inactive columns. Over the field with two elements, the only possible ratio on a nonzero edge is one, so this check mainly covers zero marking and the merging of components. The real matrix of order three in Section 3 of [Article 24](products.md) gives an example with a strongly connected graph and an intersection of dimension exactly one. The script recomputed this dimension over the rationals.

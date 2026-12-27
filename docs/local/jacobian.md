@@ -1,10 +1,10 @@
-# 共同代数的中心与奇异点判据
+# The center of the common algebra and a criterion for singularity
 
-[研究目录](../README.md) · D051 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D051 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/jacobian.md)
 
-本篇把 [43 的线性化](linearization.md)、[46 的局部环](diagonal.md)、[48 的共同代数](motion-algebra.md) 和 [50 的算子](operators.md) 放到同一个问题中。已知一对精确解，能否只用两边的线性方程判断附近的解集是否光滑？
+This paper brings [the linearization in Paper 43](linearization.md), [the local rings in Paper 46](diagonal.md), [the common algebra in Paper 48](motion-algebra.md), and [the operators in Paper 50](operators.md) to bear on a single question. Given an exact solution pair, can we determine whether the solution set is smooth near that pair using only the linear equations on the two sides?
 
-记 $V=M_n(\mathbb F)$，$\mathbb F=\mathbb C$ 或 $\mathbb R$。设
+Write $V=M_n(\mathbb F)$, where $\mathbb F=\mathbb C$ or $\mathbb R$. Set
 
 $$
 \Delta(A,B)=AB-A\circ B=0,\qquad
@@ -12,43 +12,43 @@ D_{A,B}(X,Y)=\Delta(X,B)+\Delta(A,Y),\qquad
 \nu(A,B)=n^2-\operatorname{rank}D_{A,B}.
 $$
 
-$\nu$ 是全部标量方程的一阶线性依赖数。谈解析奇异点时在复数域，实点也可以用同一算法计算复化后的数值。
+$\nu$ is the number of independent first-order linear relations among all the scalar equations. We work over the complex numbers when discussing analytic singularities. At real points, the same algorithm can also be used to compute the value after complexification.
 
-## 1　主结论
+## 1 Main result
 
-在 $(I,I)$ 充分小的邻域中，两张矩阵均可逆。设 $\mathcal A$ 是它们的共同代数。把 $A$ 的非零位置看成有向边，再忘掉方向，得到的连通分量记为 $H$，单点也算。由第 48 篇，换作 $B$ 得到相同的分量。
+Both matrices are invertible in a sufficiently small neighborhood of $(I,I)$. Let $\mathcal A$ be their common algebra. Regard the nonzero positions of $A$ as directed edges and then forget their orientations. Denote the resulting connected components by $H$, counting isolated vertices as well. By Paper 48, using $B$ instead gives the same components.
 
-**定理 1。** 在此邻域，
+**Theorem 1.** In this neighborhood,
 
 $$
 \boxed{\nu(A,B)\le\dim Z(\mathcal A)=\#\{H\}.} \tag{1}
 $$
 
-每个分量只贡献零或一。用第 3 节的比例检验可决定究竟是哪一个。任意一阶依赖的系数矩阵都按这些分量分块，每个块要么为零，要么可逆。
+Each component contributes either zero or one. The ratio test in Section 3 determines which. The coefficient matrix of every first-order relation is block diagonal with respect to these components, and each block is either zero or invertible.
 
-当 $n\ge3$，在这个邻域还有
+When $n\ge3$, we also have throughout this neighborhood
 
 $$
-\boxed{(A,B)\text{ 光滑}\iff\nu(A,B)=0,\qquad
+\boxed{(A,B)\text{ smooth}\iff\nu(A,B)=0,\qquad
 \dim T^{\rm Zar}_{(A,B)}\Gamma_0=n^2+\nu(A,B).} \tag{2}
 $$
 
-理由是第 46 篇已证明单位点附近的实际方程给出约化、纯 $n^2$ 维的完全交，故可用雅可比判据。具体地，消去的非对角方程对相应变量可逆，剩余方程在单位点处定义约化完全交，缩小邻域后仍如此。单独知道 $\nu>0$ 对任意冗余方程组都不足以断言奇异。
+This follows from Paper 46, which proves that near the identity pair the defining equations themselves cut out a reduced complete intersection of pure dimension $n^2$, so the Jacobian criterion applies. More precisely, the Jacobian of the off-diagonal equations used in the elimination is invertible with respect to the corresponding variables, and the remaining equations define a reduced complete intersection at the identity pair. This remains true after shrinking the neighborhood. For an arbitrary redundant system of equations, knowing only that $\nu>0$ does not suffice to establish singularity.
 
-二阶的归一化方程只有一个独立条件 $x_{12}x_{21}=0$。附近纯维数为 5，光滑点有 $\nu=1$，两片相交处有 $\nu=2$。一阶原方程恒零，$\nu=1$，解集处处光滑。(1) 仍成立。
+In size 2, the normalized equations impose only one independent condition, $x_{12}x_{21}=0$. The solution set nearby has pure dimension 5, with $\nu=1$ at smooth points and $\nu=2$ where the two local branches meet. In size 1, the original equation vanishes identically and $\nu=1$. The solution set is everywhere smooth. The bound (1) still holds.
 
-特别地，若 $n\ge3$ 且共同代数的中心只有标量阵，附近的奇异点至多多出一个一阶自由度。若共同代数有一个与其余指标完全分离的单点块，就必为奇异点。中心维数相等，甚至共同代数完全相同的两个点也可能一个光滑、一个奇异。
+In particular, if $n\ge3$ and the center of the common algebra consists only of scalar matrices, a nearby singular point has at most one additional first-order degree of freedom. If the common algebra has a singleton block completely isolated from the remaining indices, the point is necessarily singular. Even two points whose centers have the same dimension, or whose common algebras are identical, may differ in that one is smooth and the other singular.
 
-## 2　从两侧的核计算一阶依赖
+## 2 Computing first-order relations from the kernels on both sides
 
-一个标量方程的系数记为矩阵 $C=(c_{ij})$，用双线性配对 $\sum c_{ij}D_{ij}$，复数时不取共轭。逐项收集 $X,Y$，得到
+Represent the coefficients of a scalar linear combination of the equations by a matrix $C=(c_{ij})$ and use the bilinear pairing $\sum c_{ij}D_{ij}$, without conjugation in the complex case. Collecting the coefficients of the entries of $X,Y$ gives
 
 $$
 \mathcal N_{A,B}=\{C:CB^T=C\circ B,\ A^T C=A\circ C\},\qquad
 \dim\mathcal N_{A,B}=\nu(A,B). \tag{3}
 $$
 
-按第 50 篇的迹配对，这正是 $T_C B=0$ 且 $\operatorname{tr}(A T_C Y)=0$ 对所有 $Y$ 成立。也可直接逐列、逐行写成
+Under the trace pairing of Paper 50, these conditions say precisely that $T_C B=0$ and that $\operatorname{tr}(A T_C Y)=0$ for every $Y$. We can also write them directly, column by column and row by row, as
 
 $$
 M_j=A-\operatorname{diag}(Ae_j),\qquad
@@ -56,146 +56,146 @@ N_i=B-\operatorname{diag}(B_{i,*}),\qquad
 M_j^T C_{*,j}=0,\quad N_i C_{i,*}^T=0.
 $$
 
-这里 $\operatorname{diag}$ 将行或列向量排成对角阵。在解上 $M_jB_{*,j}=0,\ N_i^TA_{i,*}^T=0$。靠近单位点时这些向量非零，同时删去本指标的主子式非零，所以 $M_j,N_i$ 的秩均为 $n-1$。唯一取
+Here $\operatorname{diag}$ places the entries of a row or column vector on the diagonal of a matrix. At a solution, $M_jB_{*,j}=0,\ N_i^TA_{i,*}^T=0$. Near the identity pair, these vectors are nonzero, as are the principal minors obtained in each case by deleting the row and column corresponding to the distinguished index. Thus $M_j,N_i$ both have rank $n-1$. Choose the unique vectors satisfying
 
 $$
 M_j^T\ell_j=0,\quad (\ell_j)_j=1,\qquad
 N_i h_i=0,\quad (h_i)_i=1 .
 $$
 
-令 $\ell_{ij}=(\ell_j)_i,\ h_{ij}=(h_i)_j$。依赖矩阵只剩下对角线 $s_i=c_{ii}$ 待定，所有相容条件是
+Put $\ell_{ij}=(\ell_j)_i,\ h_{ij}=(h_i)_j$. Only the diagonal entries $s_i=c_{ii}$ of the relation matrix remain to be determined. The full set of compatibility conditions is
 
 $$
 \boxed{c_{ij}=\ell_{ij}s_j=h_{ij}s_i\qquad (i\ne j).} \tag{4}
 $$
 
-这是第 41 篇消元的对偶做法。那里要解出搭档的非对角项，这里要解出方程间的依赖系数。即使远离单位点，只要各核仍是一维且能用相应对角位置归一，(4) 仍是正确的算法。
+This is the dual of the elimination procedure in Paper 41. There one solves for the off-diagonal entries of the partner. Here one solves for the coefficients of relations among the equations. Even far from the identity pair, (4) remains a valid algorithm as long as all the kernels are one-dimensional and their generators can be normalized at the corresponding diagonal positions.
 
-## 3　为何只要在每个分量内做一次比例检验
+## 3 Why one ratio test per component suffices
 
-先作对角缩放，写成 $A=I+X,\ B=I+Y(X)$，其中 $X,Y$ 零对角。一般的可逆行、列缩放满足 $\Delta(D_1 A,B D_2)=D_1\Delta(A,B)D_2$。它不改支撑和余秩，依赖矩阵只需反向行列缩放，故各块是否可逆也不变。
+First apply diagonal scalings to write $A=I+X,\ B=I+Y(X)$, where $X,Y$ have zero diagonal. Arbitrary invertible row and column scalings satisfy $\Delta(D_1 A,B D_2)=D_1\Delta(A,B)D_2$. They preserve the support and the corank. The relation matrix need only be scaled inversely along its rows and columns, so the invertibility of each block is unchanged as well.
 
-记 $\rho=\max|x_{ij}|$。解核方程的其余 $n-1$ 行即可得到 $\ell_j,h_i$，这些表达式在所有小的 $X$ 上都可解析计算，在真解上就是上述核向量。由 $Y=-X+O(\rho^2)$，
+Set $\rho=\max|x_{ij}|$. Solving the remaining $n-1$ rows of each kernel system gives $\ell_j,h_i$. The resulting expressions are analytic for all sufficiently small $X$ and give the kernel vectors above at actual solutions. Since $Y=-X+O(\rho^2)$, we have
 
 $$
 \ell_{ij}=-x_{ji}+O(\rho^2),\qquad h_{ij}=x_{ji}+O(\rho^2)\quad(i\ne j).
 $$
 
-**关键估计。** 任意把指标分为非空的两组，记 $\delta$ 为跨越分组的 $|x_{ij}|$ 的最大值，两个方向都计入。若 $i,j$ 分属两组，则
+**Key estimate.** For any partition of the indices into two nonempty sets, let $\delta$ be the maximum of $|x_{ij}|$ over positions crossing the partition in either direction. If $i,j$ belong to different sets, then
 
 $$
 \ell_{ij}=-x_{ji}+O(\rho\delta),\qquad h_{ij}=x_{ji}+O(\rho\delta). \tag{5}
 $$
 
-因为所有跨组项同时置零时 $X$ 分块对角，消元所得 $Y(X)$ 和两组核向量都保持分块。两个余项的幂级数没有常数和线性项，且每一项都含至少一个跨组变量。这给出 (5)。分组有限，可同时缩小邻域使隐含常数乘 $\rho$ 小于 $1/2$。普通的 $O(\rho^2)$ 估计在连边极弱时无法代替这一步。
+Indeed, setting all entries crossing the partition to zero makes $X$ block diagonal. The matrix $Y(X)$ obtained by elimination and both families of kernel vectors respect the same block decomposition. The power series for the two remainders have no constant or linear terms, and every monomial contains at least one variable crossing the partition. This proves (5). Since there are only finitely many partitions, we can shrink the neighborhood so that every implied constant times $\rho$ is less than $1/2$. The ordinary $O(\rho^2)$ estimate cannot replace this step when the edges connecting the two sets are very weak.
 
-建立一张无向图，只要有序位置 $(i,j)$ 的 $\ell_{ij},h_{ij}$ 同时非零就连边，反向位置也可单独贡献一条边。它与原图有相同的连通分量。事实上，$\delta=0$ 时两图都没有跨组边，$\delta>0$ 时选达到最大值的 $x_{ji}$，由 (5) 必有一条跨组边。
+Construct an undirected graph by adding an edge for each ordered position $(i,j)$ for which $\ell_{ij},h_{ij}$ are both nonzero. The reverse position may contribute a separate edge. This graph has the same connected components as the original graph. Indeed, when $\delta=0$, neither graph has an edge crossing the partition. When $\delta>0$, choose an entry $x_{ji}$ whose absolute value attains the maximum. By (5), there must be an edge crossing the partition.
 
-在每个分量上取这张新图的一棵生成树。给根赋值 1，沿树用 $s_j=h_{ij}s_i/\ell_{ij}$ 或其逆传递。剩下的工作是检查 (4) 的**全部**位置，包括反向约束和恰有一个系数为零的情形。
+On each component, choose a spanning tree of the new graph. Assign the value 1 to the root and propagate values along the tree using $s_j=h_{ij}s_i/\ell_{ij}$ or its inverse. It remains to check (4) at **every** position, including the reverse constraints and the cases in which exactly one coefficient vanishes.
 
-- 若全通过，这一分量贡献一维。各 $s_i$ 均非零。
-- 若有一处矛盾，只能把根改为零，整个分量贡献零维。
+- If all checks succeed, this component contributes one dimension. All the $s_i$ are nonzero.
+- If any inconsistency arises, the only possible value for the root is zero, and the entire component contributes zero dimensions.
 
-当两侧系数同时非零时，检验等价于沿每个回路按方向相乘得到 1。这种比例相容性是增益图的经典平衡条件，见 [Rybnikov 与 Zaslavsky](https://arxiv.org/pdf/math/0210052#page=2)。这里另需处理单侧为零的约束。与本题有关的步骤是 (4) 的来源以及保证连通分量不丢失的 (5)。
+When the coefficients on both sides are nonzero, the test is equivalent to requiring that the product of the ratios around every cycle, taken according to the direction of traversal, be 1. This compatibility of ratios is the classical balance condition for gain graphs. See [Rybnikov and Zaslavsky](https://arxiv.org/pdf/math/0210052#page=2). Here we must also handle constraints with a zero coefficient on just one side. The steps specific to the present problem are the derivation of (4) and the estimate (5), which ensures that no connected component is lost.
 
-**把计数还原成代数。** $\mathcal A$ 包含全体对角矩阵，故中心矩阵必为对角阵。与每个允许的 $E_{ij}$ 交换，恰要求两端对角元相同。因此每个分量对应一个中心原始幂等元 $P_H=\sum_{i\in H}E_{ii}$。这就证明 (1)。系数矩阵 $C=(\ell_1,\ldots,\ell_n)\operatorname{diag}s$，前一因子分块且接近单位阵，故每个非零块都可逆。
+**Interpreting the count algebraically.** Since $\mathcal A$ contains all diagonal matrices, every central matrix must be diagonal. Commutation with each allowed $E_{ij}$ is equivalent to equality of the diagonal entries at its two endpoints. Thus each component corresponds to a primitive central idempotent $P_H=\sum_{i\in H}E_{ii}$. This proves (1). The coefficient matrix is $C=(\ell_1,\ldots,\ell_n)\operatorname{diag}s$. The first factor is block diagonal and close to the identity, so every nonzero block of the coefficient matrix is invertible.
 
-再把所有通过检验的分量上的依赖各取一个相加，记为 $C_*$，并令 $P_*=\sum_{H\ {\rm 通过}}P_H$。得到中心模的同构
+Now choose one nonzero relation on each component that passes the test, denote their sum by $C_*$, and put $P_*=\sum_{H\ {\rm passing}}P_H$. This gives an isomorphism of modules over the center
 
 $$
 \boxed{Z(\mathcal A)P_*\ \xrightarrow{\ \sim\ }\ \mathcal N_{A,B},
 \qquad D\longmapsto DC_*.} \tag{6}
 $$
 
-其中通过检验的分量集合由该点确定，$C_*$ 的选择不唯一。只有中心才在此式中参与逐块缩放，不能把全体 $\mathcal A$ 都乘进依赖空间。
+The point determines the set of components that pass the test, but the choice of $C_*$ is not unique. Only the center is used for blockwise scaling in this formula. Multiplication by arbitrary elements of $\mathcal A$ need not preserve the relation space.
 
-## 4　一组可以直接算出奇异集的解
+## 4 A family of solutions for which the singular locus can be computed explicitly
 
-把指标分成两组 $U,W$，只允许从 $U$ 指向 $W$ 的边。取任意 $x_{ij}\ne1$，置
+Partition the indices into two sets $U,W$ and allow only edges directed from $U$ to $W$. Choose arbitrary $x_{ij}\ne1$ and set
 
 $$
 A=I+X,\quad B=I+Y,\quad y_{ij}=-\frac{x_{ij}}{1-x_{ij}}\quad(i\in U,j\in W),
 $$
 
-其余非对角项置零。因 $XY=0$，逐项检验便得一对解。允许某些 $x_{ij}=0$，实际的边只计非零项。
+Set all other off-diagonal entries equal to zero. Since $XY=0$, an entrywise check shows that this pair is a solution. We allow $x_{ij}=0$ for some entries and count only nonzero entries as edges.
 
-每条边在 (4) 中对应 $\ell_{ji}=-x_{ij},\ h_{ji}=-y_{ij}$，故
+For each edge, the corresponding coefficients in (4) are $\ell_{ji}=-x_{ij},\ h_{ji}=-y_{ij}$, so
 
 $$
 s_j=-(1-x_{ij})s_i\quad(i\to j).
 $$
 
-其他非对角条件自动成立。这里直接解三角方程即可，故此余秩计算不要求边值很小。若支撑图连通，$\nu=1$ 当且仅当在所有边上有 $1-x_{ij}=v_j/u_i$，其中顶点变量全非零。用一棵树选定根再传递，就知有 $e$ 条边时这个条件在固定支撑的参数空间中给出余维 $e-n+1$ 的光滑子集。归一化根后，树边的 $n-1$ 个非零比例均可任取，再排除其余比例等于 1 的退化情形。靠近单位点可取所有比例相同且接近 1，故该子集非空。
+The other off-diagonal conditions hold automatically. Since the triangular systems can be solved directly here, this corank calculation does not require small edge weights. If the support graph is connected, then $\nu=1$ if and only if $1-x_{ij}=v_j/u_i$ on every edge for some choice of nonzero vertex variables. Choosing a root and propagating values along a spanning tree shows that for a graph with $e$ edges this condition defines a smooth subset of codimension $e-n+1$ in the parameter space with fixed support. Once the root value is normalized, the $n-1$ nonzero ratios on the tree edges can be chosen freely subject to being different from 1, after which one excludes the degenerate cases in which any of the remaining ratios equals 1. Near the identity pair, we may take all the ratios equal to one another and close to, but different from, 1, so this subset is nonempty.
 
-例如 $U=\{1,2\}$，$W=\{3,4\}$，四条边均非零且足够小。令
+For example, take $U=\{1,2\}$ and $W=\{3,4\}$, with all four edge weights nonzero and sufficiently small. Put
 
 $$
 K=\begin{pmatrix}1-x_{13}&1-x_{14}\\1-x_{23}&1-x_{24}\end{pmatrix}.
 $$
 
-则有精确判据
+Then we have the exact criterion
 
 $$
-\boxed{(A,B)\text{ 是整个 }\Gamma_0\text{ 的奇异点}\iff \det K=0.} \tag{7}
+\boxed{(A,B)\text{ is a singular point of the full variety }\Gamma_0\text{ }\iff \det K=0.} \tag{7}
 $$
 
-取四条边全等于 $a$，其中 $0<|a|\ll1$，得到奇异点。只把 $x_{24}$ 改成 $2a$，行列式变为 $-a(1-a)$，得到光滑点。两点的共同代数完全相同，都是对角线加右上四个位置。这个四参数解族自身处处光滑。式 (7) 说的是放开所有位置后，哪些点在整个解集里奇异。
+Taking all four edge weights equal to $a$, with $0<|a|\ll1$, gives a singular point. Changing only $x_{24}$ to $2a$ makes the determinant $-a(1-a)$ and gives a smooth point. The two points have exactly the same common algebra, consisting of matrices supported on the diagonal and the four upper-right positions. The four-parameter family of solutions is itself everywhere smooth. Equation (7) identifies the points that are singular in the full solution set when all positions are allowed to vary.
 
-**回到第 46 篇的四阶计算。** 写 $x_{ij}=t z_{ij}+o(t)$，把 (7) 除以 $t$ 取极限，得到
+**Returning to the calculation for size 4 in Paper 46.** Write $x_{ij}=t z_{ij}+o(t)$. Dividing the determinant equation in (7) by $t$ and taking the limit gives
 $$
 z_{13}-z_{14}-z_{23}+z_{24}=0.
 $$
-它恰好是 [46 附录 D](diagonal.md) 在该定向、$\lambda=0$ 时的三次临界条件。这里还能证明**充分性**。给定满足此式的四个非零速度，前三项取 $t z_{ij}$，第四项由 (7) 唯一解析解出。于是得到一条始终位于奇异集的解析解弧。
+This is precisely the cubic criticality condition in [Appendix D of Paper 46](diagonal.md) for this orientation and $\lambda=0$. Here we can also prove **sufficiency**. Given four nonzero velocities satisfying this equation, take $t z_{ij}$ for the first three entries and solve (7) uniquely for the fourth as an analytic function. This yields an analytic arc of solutions lying entirely in the singular locus.
 
-允许边值变为零后，四参数族中的完整奇异点条件为
+If the edge weights are allowed to vanish, the full condition for a point of the four-parameter family to be singular in the ambient solution set is
 $$
 x_{13}x_{14}x_{23}x_{24}\det K=0 .
 $$
-的确，少任何一条边后只剩森林，每个分量都能沿树解出非零比例。这样得到了五个光滑的三维芽。四个坐标超平面显然光滑，$\det K=0$ 在原点有非零梯度，且与任何一个坐标超平面都不相同。由第 46 篇四阶归一化奇异集维数恰为三，每个芽本身都是整个奇异集的一个最高维分支。
+Indeed, deleting any one or more edges leaves a forest, and on each component one can solve for nonzero ratios along the tree. This gives five smooth three-dimensional germs. The four coordinate hyperplanes are clearly smooth. The equation $\det K=0$ has nonzero gradient at the origin and defines a hypersurface distinct from each coordinate hyperplane. By Paper 46, the normalized singular locus in size 4 has dimension exactly three. Thus each germ is itself a top-dimensional irreducible component of the entire singular locus.
 
-**推论。** 四阶单位点的解集只有一个解析分支，其奇异集却至少有 **70 个最高维解析分支**。
+**Corollary.** In size 4, the solution set has only one analytic branch at the identity pair, yet its singular locus has at least **70 top-dimensional analytic branches**.
 
-- 选一个完全孤立的指标，其余三阶块有八片，共 $4\times8=32$ 片。每片一般点恰有该孤立点，三阶块的无向支撑连通。
-- 将四个指标分成有方向的两组，每组两个。有 $\binom42=6$ 种选择，每种给出上述五片，共 $30$ 片。一般点的支撑是完整二部图或删一边的路径，方向从第一组指向第二组。由非零边可恢复整个分组，不会重复。
-- 一个指标指向其余三个，或全由另外三个指向它，得到 $4\times2=8$ 个星形的三维族。树上比例自动相容，于是每族均为奇异点。一般点的无向支撑是星形，区别于前两项。
+- Choose one completely isolated index. The remaining block of size 3 has eight branches, giving $4\times8=32$ branches in all. At a general point of each branch, the chosen index is the only isolated vertex and the undirected support of the block of size 3 is connected.
+- Partition the four indices into two ordered groups of two. There are $\binom42=6$ choices, each giving the five branches described above, for a total of $30$ branches. At a general point, the support is the complete bipartite graph or the path obtained by deleting one edge, with the edges directed from the first group to the second. The nonzero edges determine the entire ordered partition, so there is no double counting.
+- Direct edges from one index to the other three or from all three to that index. This gives $4\times2=8$ three-dimensional families with star-shaped support. The ratios on a tree are automatically compatible, so every point in each family is singular. At a general point, the undirected support is a star, unlike either of the preceding cases.
 
-三组在去掉两条对角线后都是三维，加回对角线后都是十一维。这里给出下界，没有断言其余边的定向都无法产生新分支。
+In all three groups, the branches have dimension three after removing the two diagonals and dimension eleven after restoring them. This gives a lower bound. We do not claim that other edge orientations cannot yield additional branches.
 
-## 5　两个不需要小量假设的版本
+## 5 Two versions without smallness assumptions
 
-**只用一侧的核。** 假设是任意双可逆解，每个 $\ker M_j^T$ 都是一维，且从每个核各取一个非零向量 $\ell_j$ 能组成可逆矩阵 $L$。则 (1) 以及每个非零依赖块可逆的结论仍成立。这无需预设另一侧核的维数，也无需对角归一。翻转并转置后可以交换两侧。
+**Using the kernels on only one side.** Consider an arbitrary solution with both matrices invertible. Suppose that each $\ker M_j^T$ is one-dimensional and that choosing one nonzero vector $\ell_j$ from each kernel gives an invertible matrix $L$ with these vectors as columns. Then (1) still holds, as does the conclusion that every nonzero relation block is invertible. This requires neither an assumption on the dimensions of the kernels on the other side nor diagonal normalization. Interchanging the matrices and transposing both exchanges the roles of the two sides.
 
-事实上，任意一阶依赖可写成 $C=L\operatorname{diag}d$，令 $T=\{j:d_j\ne0\}$。$C_{*,T}$ 列独立，其余列为零。查看 $CB^T=B\circ C$ 的 $T^c$ 列，得
+Indeed, any first-order relation can be written as $C=L\operatorname{diag}d$. Set $T=\{j:d_j\ne0\}$. The columns of $C_{*,T}$ are linearly independent, and all other columns of the relation matrix are zero. Inspecting the columns of $CB^T=B\circ C$ indexed by $T^c$ gives
 $$
 C_{*,T}(B_{T^c,T})^T=0,\qquad B_{T^c,T}=0.
 $$
-于是 $B\circ C$ 的 $T^c$ 行也为零，$B$ 可逆迫使 $C_{T^c,*}=0$。故 $C_{TT}$ 可逆。从 $A^TC=A\circ C$ 再得 $A_{T,T^c}=0$。由第 48 篇的共同可达关系，两个方向在两张矩阵上都没有跨组项。因此 $T$ 是整个连通分量之并。
+Hence the rows of $B\circ C$ indexed by $T^c$ also vanish, and the invertibility of $B$ forces $C_{T^c,*}=0$. Thus $C_{TT}$ is invertible. From $A^TC=A\circ C$ we further obtain $A_{T,T^c}=0$. By the common reachability relation of Paper 48, neither matrix has nonzero entries crossing the partition in either direction. Consequently, $T$ is a union of entire connected components.
 
-由于两张输入矩阵按这些分量分块，(3) 中 $CB^T=B\circ C$ 及 $B$ 可逆也迫使 $C$ 按同样方式分块，依赖可逐块独立选取。若同一分量上有两个线性独立的依赖块，就能组合消去它们在 $d$ 中的某个坐标而保留非零块，矛盾。这个证明也独立给出 (1)，第 3 节的割估计则进一步保证可直接在每个分量上取一棵树来算。
+Since both input matrices are block diagonal with respect to these components, the equation $CB^T=B\circ C$ in (3) and the invertibility of $B$ force $C$ to be block diagonal in the same way. Relations can be chosen independently on each block. If there were two linearly independent relation blocks on the same component, a linear combination could cancel one of their coordinates in $d$ while leaving a nonzero block, a contradiction. This argument also gives an independent proof of (1). The cut estimate in Section 3 further guarantees that the computation can be carried out directly using one spanning tree per component.
 
-**上三角情形。** 假设两张矩阵能同时重排成可逆上三角。先用行列缩放把两张矩阵的对角都归一到 1。以下 $a_{ij},b_{ij}$ 均指归一化后的值。则
+**The upper triangular case.** Suppose that a simultaneous reordering of the indices makes both matrices invertible and upper triangular. First apply row and column scalings to normalize both diagonals to 1. In what follows, $a_{ij},b_{ij}$ denote the normalized entries. Then
 
 $$
 \nu(A,B)\ \le\ \dim Z(\mathcal A)+
 \#\{(i,j):i<j,\ a_{ij}=b_{ij}=1\}. \tag{8}
 $$
 
-事实上，(3) 在 $i<j$ 给出
+Indeed, for $i<j$, (3) gives
 $$
 (1-a_{ij})c_{ij}=-\sum_{k<i}a_{ki}c_{kj},\qquad
 (1-b_{ij})c_{ij}=-\sum_{k>j}b_{jk}c_{ik}.
 $$
-按 $j-i$ 从大到小递推，除非两系数同时为零，否则这一项已确定。故依赖空间投影到严格上三角的维数至多为 (8) 的第二项。投影的核满足
+Proceeding recursively in decreasing order of $j-i$, we see that each entry is determined unless both coefficients vanish. Thus the image of the relation space under projection onto the strictly upper triangular part has dimension at most the second term in (8). The matrices in the kernel of this projection satisfy
 $$
 C=A^{-T}\operatorname{diag}s=\operatorname{diag}s\,B^{-T}.
 $$
-对可达偏序的每条覆盖边 $i\prec j$，两张矩阵都必须在该位置非零，且没有中间顶点可绕行，故逆矩阵在该位置分别为 $-a_{ij},-b_{ij}$。于是 $a_{ij}s_i=b_{ij}s_j$。覆盖边已连接每个弱连通分量，投影核维数至多为中心维数。证毕。
+For every cover relation $i\prec j$ in the reachability poset, both matrices must have a nonzero entry in that position. There is no alternative path through an intermediate vertex, so the corresponding entries of the inverse matrices are $-a_{ij},-b_{ij}$, respectively. Hence $a_{ij}s_i=b_{ij}s_j$. Since the cover edges already connect each weakly connected component, the dimension of the kernel of the projection is at most the dimension of the center. This completes the proof.
 
-## 6　远处的反例与一族高余秩单分支奇点
+## 6 Counterexamples away from the identity and a family of high-corank singularities with a single branch
 
-**定理 2。** 任取 $p,q\ge2,\ n=p+1+q$。存在同为可逆、连通、上三角的精确解，保持共同代数和全部非零位置不变，能使 $\nu$ 从 0 跳到 $(p-1)(q-1)$。在后一种点，复解集局部仍只有**一个**解析分支，维数 $n^2$，局部重数为 $2^{(p-1)(q-1)}$。
+**Theorem 2.** For any $p,q\ge2,\ n=p+1+q$, there exist exact solution pairs in which both matrices are invertible and upper triangular and have connected support, such that, with the common algebra and all nonzero positions held fixed, $\nu$ can jump from 0 to $(p-1)(q-1)$. At points of the latter kind, the complex solution set still has only **one** local analytic branch, of dimension $n^2$ and local multiplicity $2^{(p-1)(q-1)}$.
 
-把指标分成 $p,1,q$ 三组。用 $J$ 表示大小由所在方块决定的全一矩阵，令
+Partition the indices into three groups of sizes $p,1,q$. Let $J$ denote the all-ones matrix of the size determined by its block and set
 
 $$
 A=\begin{pmatrix} I_p&2J&cJ\\0&1&J/3\\0&0&I_q\end{pmatrix},
@@ -203,60 +203,60 @@ A=\begin{pmatrix} I_p&2J&cJ\\0&1&J/3\\0&0&I_q\end{pmatrix},
 B=\begin{pmatrix} I_p&2J&J\\0&1&-J/2\\0&0&I_q\end{pmatrix}.
 $$
 
-对任意 $c$ 都是解。特别是右上角的普通乘积为 $(1-1+c)J=cJ$。只看 $c$ 在 1 附近，此时共同代数的中心始终一维。
+This is a solution for every $c$. In particular, the upper-right block of the ordinary matrix product is $(1-1+c)J=cJ$. We consider only $c$ near 1, where the center of the common algebra remains one-dimensional.
 
-**精确计算余秩。** 让 $C_{ab}$ 表示依赖矩阵的第 $(a,b)$ 块。由 (3) 在第 $(1,2),(2,3)$ 块分别取第一张或第二张三角矩阵给出的方程，得 $C_{12}=C_{23}=0$。再取另一张给出的条件及 $(1,3)$ 块条件，得
+**Exact computation of the corank.** Let $C_{ab}$ denote block $(a,b)$ of the relation matrix. In blocks $(1,2),(2,3)$ of (3), use the equations from the first and second triangular matrices, respectively, to obtain $C_{12}=C_{23}=0$. Using the equation from the other matrix in each of these blocks, together with the conditions in block $(1,3)$, gives
 
 $$
 C_{13}=W,\qquad W\mathbf1=0,\quad\mathbf1^TW=0,\quad (1-c)W=0.
 $$
 
-两端对角块均为对角阵。令 $C_{22}=h$，第 $(2,1),(3,2)$ 块分别比较两式，得到
+The first and last diagonal blocks are both diagonal matrices. Set $C_{22}=h$. Comparing the two equations in each of the blocks $(2,1),(3,2)$ gives
 
 $$
 C_{11}=h I_p,\quad C_{33}=-2h I_q/3,\quad
 C_{21}=-2hJ,\quad C_{32}=-hJ/3 .
 $$
 
-最后 $(3,1)$ 块要求 $C_{31}=(2/3-c)hJ=4hJ/3$。故 $c$ 在 1 附近必有 $h=0$。这些条件也充分。于是
+Finally, block $(3,1)$ requires $C_{31}=(2/3-c)hJ=4hJ/3$. Thus for $c$ near 1 we must have $h=0$. These conditions are also sufficient. Hence
 
 $$
 \boxed{\nu(A,B)=
 \begin{cases}
-0,&c\ne1\text{ 且接近 }1,\\
+0,&c\ne1\text{ and close to }1,\\
 (p-1)(q-1),&c=1 .
 \end{cases}}
 $$
 
-例如 $p=2,q=3$ 时六阶已有 $\nu=2>1$。当两组大小相近时，超出中心维数的部分可按 $n^2$ 的量级增长。
+For example, when $p=2,q=3$, we already have $\nu=2>1$ in size 6. When the two groups are of comparable size, the excess over the dimension of the center can grow on the order of $n^2$.
 
-**证明在 $c=1$ 处只有一个分支。** 记 $r=(p-1)(q-1)$。由上面的余秩计算，用 $n^2-r$ 个独立方程作隐函数消元，剩下 $n^2+r$ 个变量和 $r$ 条无一次项的方程。以 $\ker D_{A,B}$ 为参数空间，剩余方程可取 (3) 给出的 $r$ 个线性组合。它们的二次项正是将 $\Delta(X,Y)$ 与依赖矩阵配对，因为配对消掉了所有线性项，包括由消元新产生的二阶修正经 $D_{A,B}$ 给出的项。
+**Proof that there is only one branch at $c=1$.** Put $r=(p-1)(q-1)$. By the corank calculation above, we can use $n^2-r$ independent equations to eliminate variables by the implicit function theorem, leaving $n^2+r$ variables and $r$ equations with no linear terms. Taking $\ker D_{A,B}$ as the parameter space, we may use the $r$ linear combinations given by (3) as the remaining equations. Their quadratic terms are precisely the pairings of $\Delta(X,Y)$ with the relation matrices. Indeed, the pairing annihilates all linear terms, including the images under $D_{A,B}$ of the second-order corrections introduced by elimination.
 
-只动右上角，令两边增量在该块分别等于任意 $p\times q$ 矩阵 $U,V$。因 $a_{ij}=b_{ij}=1$，这 $2pq$ 个独立方向全在 $\ker D_{A,B}$ 中。把它们补成核的一组基，剩余坐标统记为 $w$。给 $U,V$ 中变量赋权一，给 $w$ 赋权二。剩余方程的最低权部分恰为
+Vary only the upper-right block, taking the increments in this block on the two sides to be arbitrary $p\times q$ matrices $U,V$, respectively. Since $a_{ij}=b_{ij}=1$, all these $2pq$ independent directions lie in $\ker D_{A,B}$. Extend them to a basis of the kernel and denote the remaining coordinates collectively by $w$. Assign weight one to the variables in $U,V$ and weight two to $w$. The lowest-weight parts of the remaining equations are precisely
 
 $$
 -\sum_{i,j} W_{ij}U_{ij}V_{ij},\qquad
 W\mathbf1=0,\quad \mathbf1^TW=0, \tag{9}
 $$
 
-其中 $W$ 取一组基。等价地，矩阵 $P_{ij}=U_{ij}V_{ij}$ 必可写成 $P_{ij}=u_i+v_j$。这是 $p+q-1$ 维线性空间，含所有位置均非零的点，例如全一阵。
+where $W$ ranges over a basis. Equivalently, the matrix with entries $P_{ij}=U_{ij}V_{ij}$ must admit a representation $P_{ij}=u_i+v_j$. This is a linear space of dimension $p+q-1$ containing points with all entries nonzero, such as the all-ones matrix.
 
-重用 [46 第 4 节](diagonal.md) 的论证。每条式 $UV=P$ 逐格有一维纤维，全 $P_{ij}\ne0$ 的开集上为底空间开集乘 $(\mathbb C^\times)^{pq}$，不可约且光滑。部分 $P_{ij}=0$ 时底空间至少降一维，纤维维数不增加。故 (9) 是余维 $r$ 的不可约完全交，稠密开集光滑，又无嵌入分量，因而约化，坐标环是整环。自由变量 $w$ 不影响此结论。
+We reuse the argument of [Section 4 of Paper 46](diagonal.md). In each cell, the equation $UV=P$ has one-dimensional fibers. Over the open set where $P_{ij}\ne0$ for every entry, the total space is the product of this open subset of the base with $(\mathbb C^\times)^{pq}$ and is therefore irreducible and smooth. Where some $P_{ij}=0$, the dimension of the base drops by at least one and the fiber dimension does not increase. By the height theorem the codimension of a component cannot exceed the number of equations, so these lower-dimensional strata cannot contain a component. Thus (9) defines an irreducible complete intersection of codimension $r$. It is smooth on a dense open subset and has no embedded components, so it is reduced and its coordinate ring is an integral domain. The free variables $w$ do not affect this conclusion.
 
-为同时求通常的重数，先只看剩余方程的**普通二次项**。它们再按上述权数取最低项，仍给出 (9)。最低项是正则序列，故普通二次项所定义的环按权过滤有上述整环作关联分次环，因而本身是整环，且普通二次项也构成正则序列。再对完整剩余方程按通常次数做一遍，得到其完备局部环是整环，普通切锥正是这 $r$ 个二次式的完全交。这里使用的过滤论证可逐式进行。首项在已有的分次商环中非零且不是零因子时，乘上该式的阶数恰好相加，取商后的分次环就等于再除以这一个首项。为正整数权的完备幂级数环使用该论证，过滤分离且完备。
+To compute the ordinary multiplicity as well, first consider only the **ordinary quadratic terms** of the remaining equations. Taking their lowest-weight parts with the weights specified above again gives (9). Since these initial forms constitute a regular sequence, the ring defined by the ordinary quadratic terms has the integral domain above as its associated graded ring for the weight filtration. It is therefore itself an integral domain, and the ordinary quadratic terms also form a regular sequence. Repeating the argument for the full remaining equations, now using ordinary degree, shows that their completed local ring is an integral domain and that the ordinary tangent cone is precisely the complete intersection of these $r$ quadrics. The filtration argument used here can be applied one equation at a time. If the initial form is nonzero and is not a zero divisor in the graded quotient already obtained, then multiplication by the equation adds orders exactly, and the associated graded ring of the new quotient is the previous graded ring modulo that one initial form. When this argument is applied to a complete power series ring with positive integer weights, the filtration is separated and complete.
 
-普通二次式齐次，所以相应多项式商环嵌入其原点完备化。上面的论证也给出普通切锥的坐标环是整环。它的希尔伯特级数为
+Since the ordinary quadratic forms are homogeneous, the corresponding polynomial quotient ring embeds in its completion at the origin. The preceding argument also shows that the coordinate ring of the ordinary tangent cone is an integral domain. Its Hilbert series is
 $$
 \frac{(1-s^2)^r}{(1-s)^{n^2+r}}=\frac{(1+s)^r}{(1-s)^{n^2}}.
 $$
-因此局部维数为 $(n^2+r)-r=n^2$，重数为 $2^r$，并且只有一个局部解析分支。特别地，这里确有奇异点，不能用多个分支相交来解释这些额外的一阶自由度。
+Hence the local dimension is $(n^2+r)-r=n^2$, the multiplicity is $2^r$, and there is only one local analytic branch. In particular, these points are indeed singular. The additional first-order degrees of freedom cannot be explained by the intersection of several branches.
 
-**进一步的余维界。** (9) 的奇异集余维恰为七。事实上，固定双零位置集 $S=\{(i,j):U_{ij}=V_{ij}=0\}$，令 $s=|S|$。对剩余位置的乘积取微分，每处都能独立变化。因此雅可比亏秩数 $b$ 恰是支撑在 $S$ 内的行列和零矩阵空间的维数。该层余维为 $2s-b$，和 [46 附录 A](diagonal.md) 的计数相同。非零行列和零矩阵至少占四格。若 $b>0$，可逐次从 $S$ 去掉让 $b$ 降一的格子，直至只亏一，故 $s\ge b+3$，于是 $2s-b\ge7$。四个格子组成矩形时取等。
+**A further codimension bound.** The singular locus of (9) has codimension exactly seven. Indeed, fix the set $S=\{(i,j):U_{ij}=V_{ij}=0\}$ of positions where both entries vanish and put $s=|S|$. On taking differentials, the products at all remaining positions can vary independently. Thus the rank deficiency $b$ of the Jacobian is exactly the dimension of the space of matrices supported on $S$ whose row and column sums all vanish. The stratum has codimension $2s-b$, by the same count as in [Appendix A of Paper 46](diagonal.md). A nonzero matrix with zero row and column sums occupies at least four cells. If $b>0$, one can successively remove from $S$ a cell that decreases $b$ by one until the deficiency is one. Hence $s\ge b+3$, so $2s-b\ge7$. Equality holds when the four cells form a rectangle.
 
-这个下界也传给普通切锥和原解集。对普通二次项取只用 $U,V$ 列的 $r$ 阶雅可比子式。只要 (9) 的对应子式不恒为零，它就是该子式的最低权部，因为含 $w$ 的线性项权至少为二。故普通切锥奇异集的加权初始零集包含于 (9) 的奇异集。再对完整剩余方程按通常次数做同样比较。取正权初始理想保持维数，故这两步都不会把实际奇异集余维降到七以下。结合完全交的深度条件与余维一处正则，依 Serre 正规性判据得到此处的局部环正规。这里没有断言原解集上的余维恰为七。
+This lower bound carries over to the ordinary tangent cone and to the original solution set. In the Jacobian of the ordinary quadratic terms, restrict to the columns corresponding to $U,V$ and take minors of order $r$. Whenever the corresponding minor for (9) is not identically zero, it is the lowest-weight part of the minor under consideration, since linear terms involving $w$ have weight at least two. Thus the zero set of the weighted initial ideal of the singular locus of the ordinary tangent cone is contained in the singular locus of (9). Repeat the same comparison for the full remaining equations using ordinary degree. Passing to an initial ideal for positive weights preserves dimension, so at neither step can the codimension of the actual singular locus fall below seven. The depth condition for complete intersections, together with regularity in codimension one, now gives normality of the local ring at this point by Serre's normality criterion. We do not assert that the codimension in the original solution set is exactly seven.
 
-## 7　两种退化共用一套计算
+## 7 A common calculation for two degenerations
 
-在单位点消元后，最先出现的是每对反向位置的乘积 $x_{ij}x_{ji}$，再要求这些乘积的顶点和为零。在这里，最先保留的乘积是相同矩形位置上两张增量矩阵的 $U_{ij}V_{ij}$，再要求结果为行势加列势。前者的线性约束来自图的无符号关联矩阵，后者来自矩形的行列和零空间。它们的共同结构都是把若干独立的坐标乘积限制到一个线性子空间。此类二次型的不可约性和正规性已有 [Bulois 定理 2.2](https://arxiv.org/pdf/1706.05456#page=7) 等更一般的来源。
+After elimination at the identity pair, the first terms to appear are the products $x_{ij}x_{ji}$ for pairs of opposite positions. The sum of these products at each vertex is then required to vanish. Here the first products retained are $U_{ij}V_{ij}$ at corresponding positions in the rectangular blocks of the two increment matrices. The resulting matrix must then be the sum of a row potential and a column potential. In the first case, the linear constraints come from the unsigned incidence matrix of a graph. In the second, they come from the space of rectangular matrices with zero row and column sums. Both constructions constrain a collection of independent coordinate products to lie in a linear subspace. For criteria for irreducibility and normality of these systems of quadrics under additional rank hypotheses, see [Bulois, Theorem 2.2](https://arxiv.org/pdf/1706.05456#page=7). We make no assertion of irreducibility or normality in every size for either model.
 
-本篇给出的是从同一重合方程中找到这两种局部模型的方法，以及中心界的成立范围与具体失效方式。远处的例子也说明，单凭共同代数不能恢复整个几何。至少还须记录哪些位置令左右线性方程同时丧失约束。这里未对所有双可逆点的局部环作分类。
+This paper gives a method for obtaining both local models from the same coincidence equation and describes the range of validity of the bound in terms of the center and the specific ways in which it fails. The examples far from the identity pair also show that the common algebra alone does not determine the full geometry. At a minimum, one must also record the positions at which the left and right linear equations simultaneously cease to impose a constraint. We do not classify the local rings at all points where both matrices are invertible.

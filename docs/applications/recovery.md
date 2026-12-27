@@ -1,74 +1,74 @@
-# 少验一格，恢复一对矩阵要多读几个数？
+# Recovery from partial equations and additional measurements
 
-[研究目录](../README.md) · D106 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D106 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/applications/recovery.md)
 
-沿用 [删格定理](../core/directions.md) 的定理 A 和性质 (L)。始终保留 $2n$ 个顶点。一般指 Zariski 一般。下文恢复的对象是 $A$ 的行方向和 $B$ 的列方向。每个方向的整体倍数本来就不受方程约束。
+We retain Theorem A and property (L) from the [entry-deletion theorem](../core/directions.md). We retain all $2n$ vertices throughout. General means Zariski general. The objects to be recovered below are the row directions of $A$ and the column directions of $B$. The equations impose no constraint on the overall scale of each direction.
 
-## 1　遮住整行、整列的精确判据
+## 1 An exact criterion for hiding entire rows and columns
 
-先从 $Y_G$ 取一般点，忘记其中 $p$ 行、$q$ 列的方向，其余读数不动。用 $\delta$ 记**至少碰到一个隐藏端点**的缺格数，每格只算一次。已知读数保证相容。
+Start with a general point of $Y_G$ and forget the directions of $p$ rows and $q$ columns, leaving all other readings unchanged. Write $\delta$ for the number of missing entries **incident with at least one hidden endpoint**, counting each entry only once. The known readings guarantee compatibility.
 
-| 隐藏模式 | 一般补全 |
+| Hiding pattern | Generic completion |
 | --- | --- |
-| 只遮一侧 | 维数 $\sum_{v\text{ 隐藏}}\max(0,N-\deg v)$，维数为零时唯一 |
-| 两侧均遮，$\min(p,q)=1,\ \delta\le1$ | 唯一 |
-| $p=q=2,\ \delta=0$ | 恰好两解 |
-| 其他两侧均遮 | 正维无穷多解 |
+| Only one side hidden | Dimension $\sum_{v\text{ hidden}}\max(0,N-\deg v)$, with a unique completion when the dimension is zero |
+| Both sides hidden, $\min(p,q)=1,\ \delta\le1$ | Unique |
+| $p=q=2,\ \delta=0$ | Exactly two solutions |
+| All other cases with both sides hidden | A positive-dimensional family of infinitely many solutions |
 
-**证明。** 单侧直接用 (L)。设两侧均遮。未知方向的总维数减去沾到它们的方程数为
+**Proof.** The one-sided case follows directly from (L). Suppose both sides are hidden. The total dimension of the unknown directions minus the number of equations involving them is
 $$
 (p+q)(n-1)-[n(p+q)-pq-\delta]=pq-p-q+\delta.
 $$
-为正即给出无穷多解。若只遮一行，先恢复所有从可见行得到至少 $N$ 条约束的隐藏列。$\delta\le1$ 时至多剩一列。若剩一列，唯一的缺格已用在它和可见行之间，故隐藏行此时恰有 $N$ 条可用约束，继而最后一列也能恢复。若不剩列，隐藏行至少有 $N$ 条。列行互换同理。
+A positive value already implies infinitely many solutions. If only one row is hidden, first recover all hidden columns for which the visible rows supply at least $N$ constraints. When $\delta\le1$, at most one column remains. If one column remains, the sole missing entry lies at its intersection with a visible row, so the hidden row now has exactly $N$ available constraints, after which the last column can also be recovered. If no column remains, the hidden row has at least $N$ constraints. The same argument applies with rows and columns interchanged.
 
-余下是 $2+2$。其余顶点的解集为不可约 $Y_{G-\mathrm{hidden}}$，维数与 $Y_G$ 相同。对任意相容于可见子图的方向，四个未知量先各受 $n-2$ 条外部约束，解空间中各能取一条射影直线。内部四个双线性式在四条线上交数为
+The remaining case is $2+2$. The solution set for the remaining vertices is the irreducible variety $Y_{G-\mathrm{hidden}}$, of the same dimension as $Y_G$. For any directions compatible with the visible subgraph, each of the four unknowns is initially subject to $n-2$ external constraints, so we can choose a projective line in each of the four solution spaces. The intersection number of the four internal bilinear forms on the product of these four lines is
 $$
 [h_1h_2l_1l_2]\prod_{i,j=1}^2(h_i+l_j)=2.
 $$
-这是四圈的两种循环定向。无公共零点会给对应直和丛一个无零截面，与顶陈类非零矛盾。故投影满射，一般纤维零维。在一般外部数据处 (L) 保证四个线性空间正好都是直线，交数即长度。特征零和源约化保证一般纤维约化。两组解的每一个隐藏方向都不同，因为固定任一个即落入唯一恢复情形。若来自一般实解，已知一组为实，另一组必也为实。$\square$
+This counts the two cyclic orientations of the four-cycle. If there were no common zero, the corresponding direct sum bundle would admit a nowhere-vanishing section, contradicting the nonvanishing of its top Chern class. Thus the projection is surjective and its general fiber is zero-dimensional. For general external data, (L) guarantees that all four linear spaces are precisely lines, so the intersection number is the length of the fiber. Characteristic zero and reducedness of the source ensure that the general fiber is reduced. The two solutions differ in every hidden direction, since fixing any one of them puts us in a case of unique recovery. If the data come from a general real solution, one solution is known to be real, so the other must also be real. $\square$
 
-**如何算出第二组？** 取四个二维核的基，把四式写成 $u_i^TM_{ij}v_j=0$。在一条边上，令 $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$，正向传递为 $v_j\sim JM_{ij}^Tu_i$，逆向为 $u_i\sim JM_{ij}v_j$。一般时矩阵均可逆。事实上由 (L)，在两组解处，边式对任一端均给出非零线性式；若矩阵秩一，配对为零时必至少一端的线性式消失。沿圈复合得到一个二阶矩阵，它的两个特征方向给出全部答案。重特征方向是需要重新查秩的预警。已知一组时，由二次方程的韦达关系可有理找回另一组。
+**How can we compute the second solution?** Choose bases for the four two-dimensional kernels and write the four equations as $u_i^TM_{ij}v_j=0$. On an edge, set $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. The forward transfer is $v_j\sim JM_{ij}^Tu_i$ and the reverse transfer is $u_i\sim JM_{ij}v_j$. Generically, all the matrices are invertible. Indeed, by (L), at both solutions the edge equation induces a nonzero linear form at either endpoint. If the matrix had rank one, the vanishing of the pairing would force the linear form at at least one endpoint to vanish. Composing the transfers around the cycle gives a matrix of order two whose two eigendirections yield all the solutions. A repeated eigendirection is a warning to recheck the ranks. Given one solution, we can recover the other rationally by Vieta's formulas for the quadratic equation.
 
-**内在对称性。** 对全图，每个 $2+2$ 窗口给出方向空间的一个双有理对合，固定可见方向，交换两个补全。不同窗口改变的方向集合不同，所以至少有 $\binom n2^2$ 个不同的非恒等对合。四阶至少 36 个。这里没有断言它们彼此可交换或生成有限群。一般点的限定不可删，例如单位阵对隐藏同标的两行两列后，对应二阶子块已有连续上三角解族。
+**Intrinsic symmetries.** For the complete graph, each $2+2$ window induces a birational involution of the direction space that fixes the visible directions and exchanges the two completions. Different windows change different sets of directions, so there are at least $\binom n2^2$ distinct nonidentity involutions. In order four there are at least 36. We do not assert that they commute with one another or generate a finite group. The generality assumption cannot be omitted. For example, for the pair of identity matrices, hiding two rows and two columns with the same indices already yields a continuous family of upper triangular solutions in the corresponding submatrix of order two.
 
-## 2　每个传感器只能读自己的向量
+## 2 Each sensor can read only its own vector
 
-第 $v$ 个传感器对本端未知向量 $x_v$ 返回 $d_v$ 个标量
+Sensor $v$ returns $d_v$ scalars from the unknown vector $x_v$ at its own endpoint
 $$
 y_{vj}=\ell_{vj}(x_v)/\ell_{v0}(x_v),\qquad 1\le j\le d_v.
 $$
-线性型预先独立一般选取，分母非零，按精确复标量计费。预算分配 $0\le d_v\le N$ 可设计。目标为一般唯一恢复。允许特意退化的读数方向、非线性编码、跨端联合读数、带噪估计都是别的问题。
+The linear forms are chosen independently and generically in advance, the denominators are nonzero, and the cost is measured in exact complex scalars. The budget allocation $0\le d_v\le N$ is a design variable. The objective is generic unique recovery. Allowing deliberately degenerate measurement directions, nonlinear encoding, joint readings across endpoints, or estimation in the presence of noise leads to different problems.
 
-**定理 B**　记 $m=2n(n-1)-|E|$，最少总读数恰为
+**Theorem B** Write $m=2n(n-1)-|E|$. The minimum total number of readings is exactly
 $$
 \boxed{m+\mathbf1_{G=K_{n,n}}.}
 $$
-因此全图和仅少一格的图都需要 $n(n-2)+1$ 个一般局部标量。前者比维数多一，后者恰等于维数。
+Thus both the complete graph and the graph with just one entry missing require $n(n-2)+1$ generic local scalar readings. For the former this is one more than the dimension, while for the latter it is exactly the dimension.
 
-**证明。** 少于维数不可能。恰好 $m$ 时，若一般有限，映射支配目标，故可取一般读数。在固定读数处约束为 $\ell_{vj}-y_{vj}\ell_{v0}=0$。在一般线性型和一般读数下这些超平面联合一般，且分母在交点上非零，因为变换到这些线性型及原分母是可逆线性换元。射影交数给出候选数
+**Proof.** Fewer readings than the dimension cannot suffice. With exactly $m$ readings, if the map is generically finite, it dominates the target, so we may take general readings. For fixed readings, the constraints are $\ell_{vj}-y_{vj}\ell_{v0}=0$. For general linear forms and general readings, these hyperplanes are jointly general, and the denominators do not vanish at the intersection points, since passing to these linear forms together with the original denominators is an invertible linear change of variables. The projective intersection number gives the number of candidates
 $$
 D_G(c)=[\prod_v z_v^{c_v}]\prod_{uv\in E}(z_u+z_v),\qquad c_v=N-d_v.
 $$
-即每条边指定一端为箭头，入度恰为 $c_v$ 的定向数。一般截面避开奇点，特征零一般光滑性保证计数无重数。若交数为零，测量不支配，一般相容读数的纤维正维。
+Equivalently, this is the number of orientations obtained by designating one endpoint of each edge as its head, with indegree exactly $c_v$ at each vertex. General sections avoid the singular locus, and generic smoothness in characteristic zero ensures that the count is without multiplicities. If the intersection number is zero, the measurement map is not dominant and the fiber over general compatible readings is positive-dimensional.
 
-在全图，每点度为 $n$，而入度最多 $n-1$，所以各点都有出边，必有有向圈。反转一圈保持全部入度，故正次数至少为二。取 $2+2$ 作为二解核心可以达到二，具体定向见下段。再在两组答案不同的一端增加一次一般局部读数即唯一。
+In the complete graph, every vertex has degree $n$ but indegree at most $n-1$, so every vertex has an outgoing edge and there must be a directed cycle. Reversing a cycle preserves all indegrees, so any positive degree is at least two. We can attain two by taking a $2+2$ core with two solutions, using the orientation described in the next paragraph. One additional generic local reading at an endpoint where the two solutions differ then gives uniqueness.
 
-具体地，在四个核心顶点间定向成有向四圈，跨边从外部指向核心，外部按任一全序从早到晚。核心各入度 $n-1$，外部各入度至多 $n-2$。同入度定向的不同边组成平衡有向子图，可分解成有向圈，这里只有核心能翻转。外部状态可顺序线性恢复，再对核心用第 1 节算法。额外一读可以放在任意预先指定的端点，只须选含它的核心。
+Specifically, orient the edges among the four core vertices as a directed four-cycle, direct the edges between the exterior and the core toward the core, and orient the exterior edges from earlier to later in any total order. Each core vertex has indegree $n-1$, and each exterior vertex has indegree at most $n-2$. The edges on which two orientations with the same indegrees differ form a balanced directed subgraph that decomposes into directed cycles. Here only the core can be reversed. The exterior states can be recovered successively by linear algebra, after which the algorithm of Section 1 applies to the core. The extra reading can be taken at any endpoint specified in advance. We need only choose a core containing it.
 
-在非全图，反复去掉一个度数 $\le N$ 的顶点，按逆序加回。每次将已连到的 $c_v$ 条边指向新点，再测 $N-c_v$ 个标量，由 (L) 和读数一般性线性解出它。总读数为 $m$。等价地，这个定向无圈，给出唯一候选。$\square$
+For an incomplete graph, repeatedly remove a vertex of degree $\le N$ and then add the vertices back in reverse order. At each step, direct the $c_v$ edges to vertices already present toward the new vertex, then measure $N-c_v$ scalars. By (L) and the generality of the readings, we can solve for its direction by linear algebra. The total number of readings is $m$. Equivalently, this orientation is acyclic and yields a unique candidate. $\square$
 
-**另一种预算。** 全图四阶，在每端各读一个比值会留下 90 解，换成上一段的外部读数分配则是 2 解。两者都是 8 个读数。第 9 次均可消除歧义。均匀方案的任意单端均能分开全部 90 个候选，见 [107](alignment.md)。临界预算下给定每端读数数目，可用最大流检查能否定向，再用有向圈检查是否唯一。图的每个边节点接它的两个端点，容量各 1，每个端点接汇的容量为 $c_v$。
+**An alternative budget allocation.** For the complete graph in order four, reading one ratio at each endpoint leaves 90 solutions, whereas the allocation of readings to exterior vertices described above leaves 2 solutions. Both use 8 readings. In either case the 9th reading can eliminate the ambiguity. Under the uniform allocation, a reading at any single endpoint can distinguish all 90 candidates, as shown in [107](alignment.md). At the critical budget, given the number of readings at each endpoint, we can use a maximum-flow computation to check whether an orientation exists and then check for directed cycles to determine uniqueness. Connect the source to every edge node by a unit-capacity arc and require all these arcs to be saturated. Connect each edge node of the graph to its two endpoints with capacity 1 on each arc, and connect each endpoint to the sink with capacity $c_v$.
 
-## 3　限制“读数一般”到底有多强
+## 3 How restrictive is the assumption of generic readings?
 
-有意让局部测量特殊化，可利用某个公共基点，使部分交数被无效点吃掉。本文没有给所有可能的特殊测量设计下界。实数据也不同，复候选可成共轭对，两个复解与一般实解同纤维时才必然都实。上述结论不保证病态核的数值稳定性。
+Deliberately specializing the local measurements can exploit a common base point, causing some of the intersection number to be absorbed by inadmissible points. We give no lower bound covering all possible special measurement designs. Real data also behave differently. Complex candidates can occur in conjugate pairs. When there are two complex solutions, both are guaranteed to be real only when their fiber contains a general real solution. The preceding results do not guarantee numerical stability for ill-conditioned kernels.
 
-文献上，[Breiding 等的 Algebraic compressed sensing](https://arxiv.org/abs/2108.13208) 系统讨论代数模型的维数、可恢复性和唯一性。[Király、Theran、Tomioka](https://arxiv.org/abs/1211.4116) 用代数组合方法研究低秩矩阵缺项。这里的区别在于所给模型、分端比值读数和整向量遮挡。局部约束与二部图定向的精确对应给出上面的算法与门槛，未据此宣称获得通常低秩矩阵补全的新下界。
+In the literature, [Algebraic compressed sensing by Breiding et al.](https://arxiv.org/abs/2108.13208) systematically discusses dimension, recoverability, and uniqueness for algebraic models. [Király, Theran, and Tomioka](https://arxiv.org/abs/1211.4116) use algebraic and combinatorial methods to study missing entries in low-rank matrices. The distinguishing features here are the given model, endpointwise ratio measurements, and the hiding of entire vectors. The exact correspondence between local constraints and orientations of a bipartite graph yields the algorithms and thresholds above. We do not claim on this basis to have obtained a new lower bound for ordinary low-rank matrix completion.
 
-## 4　直接运行的例子
+## 4 A runnable example
 
-[completion.py](../../coincidence/completion.py) 接收两个方阵和从零起算的两个行号、两个列号。隐藏位置的输入只作占位。运行脚本可看到一组完整有理样本。可见行为 $(-1,-2,0,2),(0,-2,-1,-1)$，可见列为 $(1,0,0,0)^T,(-4,1,-3,3)^T$。按程序选基，沿圈变换为
+[completion.py](../../coincidence/completion.py) takes two square matrices, two zero-based row indices, and two zero-based column indices. The inputs at hidden positions serve only as placeholders. Running the script displays a complete rational example. The visible rows are $(-1,-2,0,2),(0,-2,-1,-1)$ and the visible columns are $(1,0,0,0)^T,(-4,1,-3,3)^T$. With the bases chosen by the program, the transfer around the cycle is
 $$
 T=\frac1{16}\begin{pmatrix}15&-21\\9&-15\end{pmatrix}.
 $$
-特征值为 $\pm3/8$。程序输出两组有理补全并逐格代回原方程。两个解的第三行分别为 $(0,0,1,1)$ 和 $(0,1,7/3,1)$。测量第二个坐标与第三个坐标之比就可区分。秩下降或重特征方向时程序报告特殊情形，不将其误判为一般二解。
+The eigenvalues are $\pm3/8$. The program outputs two rational completions and substitutes them back into the original equations entry by entry. The third rows of the two solutions are $(0,0,1,1)$ and $(0,1,7/3,1)$, respectively. Measuring the ratio of the second coordinate to the third distinguishes them. If the rank drops or an eigendirection is repeated, the program reports a special case rather than misclassifying it as the generic two-solution case.

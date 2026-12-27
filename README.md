@@ -1,6 +1,8 @@
 # Ordinary–Hadamard product coincidence
 
-[Working paper v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [DOI 10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
+[Read the paper](docs/README.md) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-zh.pdf)
+
+[Working paper v1.1.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 
 We study complex matrices for which ordinary matrix multiplication agrees with entrywise multiplication.
 
@@ -11,7 +13,7 @@ $$
 
 Fix $A$. Each column $b_j$ of $B$ can be chosen independently from the kernel of $A-\operatorname{diag}(a_{1j},\ldots,a_{nj})$. The solutions form a linear space. When $A$ and $B$ vary together, those kernels change dimension and the solution set can split into several irreducible components.
 
-[From linear fibers to components](README.en.md) gives the argument behind the count in English. The [full manuscript](docs/README.md), [proofs](docs/core/classification.md) and [interactive examples](demos/README.md) are in Chinese.
+Start with the [short mathematical guide](README.en.md) or go directly to the [classification theorem and proof](docs/core/classification.md). The [manuscript](docs/README.md) includes the proofs, worked examples and bibliography in English. Every chapter links to its [Chinese counterpart](docs-zh/README.md). The five [offline demonstrations](demos/README.md) have Chinese controls.
 
 ## Classification over the complex numbers
 
@@ -72,11 +74,11 @@ Run `python -m checks --all` for the full suite or open [demos/index.html](demos
 
 ## Citation and scope
 
-> yemaodiaoling-max (2026). *小代数 · 双积重合方程* (Version 1.0.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502)
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.1.0) [Working paper]. [GitHub](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0).
 
-For a specific claim, give its chapter and theorem or section. Use the [all-versions DOI](https://doi.org/10.5281/zenodo.25673501) for the project as a whole. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
+For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Use the version link above for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
 
-The [provenance statement](docs/provenance.md) describes human and AI contributions to the derivations, writing and checks. This working paper has not undergone independent peer review. The [literature review](docs/references.md) and [bibliography](docs/bibliography.md) identify earlier work and the scope of each claim.
+The [review notes](REVIEW.md) list the corrections in this edition. The [provenance statement](docs/provenance.md) describes human and AI contributions to the derivations, writing and checks. This working paper has not undergone independent peer review. The [literature review](docs/references.md) and [bibliography](docs/bibliography.md) identify earlier work and the scope of each claim.
 
 Original prose and figures use [CC BY 4.0](LICENSES/CC-BY-4.0.txt), code uses [MIT](LICENSES/MIT.txt), and project-generated CSV and JSON data in `data/` use [CC0 1.0](LICENSES/CC0-1.0.txt). See the [license map](LICENSE) for boundaries and exceptions.
 

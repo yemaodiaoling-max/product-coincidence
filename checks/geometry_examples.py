@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations, product
 
-from sympy import Matrix, diag, eye, symbols, zeros, expand, ones
+from sympy import Matrix, cancel, diag, eye, symbols, zeros, expand, ones
 
 
 def residual(a, b):
@@ -39,6 +39,16 @@ def kernel_matrix(a, j):
 
 def geometry():
     x,y,u,v,t,d,s = symbols("x y u v t d s")
+    # D041, Section 3. The tangent line and the arc agree only to first order.
+    cycle = Matrix([[0,1,0],[0,0,1],[1,0,0]])
+    for p in (cycle, cycle.T):
+        arc = eye(3) + 2*t/((1+t)*(1+t**2)) * (p+t*p**2)
+        assert arc.diff(t).subs(t, 0) == 2*p
+        assert residual(arc, arc.subs(t, -t)).applyfunc(cancel) == zeros(3)
+        a, b = eye(3)+2*t*p, eye(3)-2*t*p
+        assert a*b == eye(3)-4*t**2*p**2
+        assert a.multiply_elementwise(b) == eye(3)-4*t**2*p
+        assert residual(a, b) == 4*t**2*(p-p**2)
     assert residual(*saddle(x,u,y,v)) == (x*y-u-v)*unit(4,1,4)
     left, right = saddle(0,0,0,0), saddle(1,0,1,1)
     assert 4*residual(*[(a+b)/2 for a,b in zip(left,right)]) == -unit(4,1,4)

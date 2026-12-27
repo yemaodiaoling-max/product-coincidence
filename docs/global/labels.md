@@ -1,10 +1,10 @@
-# 用一次秩一更新直接造出任意真标签分支
+# Components with prescribed support via a rank-one update
 
-[研究目录](../README.md) · D104 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D104 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/global/labels.md)
 
-[分支交互实验](../../demos/components.html) 的第一屏给出了以下构造。它只需要有理数，不用极限或一般点假设。
+The opening screen of the [interactive experiment on components](../../demos/components.html) presents the following construction. It requires only rational numbers, with no limits or genericity assumptions.
 
-设 $n\ge3$。记 $b_j$ 为 $B$ 的第 $j$ 列，$\mathbf1$ 为全一列向量。希望事先指定一个真子集 $S\subsetneq[n]$，选 $A$ 使
+Let $n\ge3$. Write $b_j$ for column $j$ of $B$ and $\mathbf1$ for the all-ones column vector. Given a prescribed proper subset $S\subsetneq[n]$, we seek to choose $A$ so that
 $$
  AB=A\circ B
  \iff
@@ -13,22 +13,22 @@ $$
  b_j=0,&j\notin S .
  \end{cases}
 $$
-这里同时指定了哪些列容许非零、每列的方向，以及其余列确实不能打开。
+This simultaneously specifies which columns may be nonzero, the direction of each such column, and the fact that the remaining columns cannot become nonzero.
 
-## 1　只需凑一行和为一的数
+## 1 All we need is a row of numbers summing to one
 
-取 $\sum_j r_j=1$，每个 $r_j$ 避开 $0,2$，恰在 $j\in S$ 时等于 1。令 $s=|S|$，可按下表填写。
+Choose the entries so that $\sum_j r_j=1$, with each $r_j$ avoiding $0,2$ and equal to 1 precisely when $j\in S$. Put $s=|S|$. The following choices work.
 
-| 情形 | $S$ 内 | 其余 $n-s$ 个数 |
+| Case | Entries indexed by $S$ | Remaining $n-s$ entries |
 |---|---|---|
-| $s=0$ 或 $s\ge2$ | 1 | 全取 $(1-s)/(n-s)$ |
-| $s=1$ | 1 | $n-2$ 个 3，最后一个 $-3(n-2)$ |
+| $s=0$ or $s\ge2$ | 1 | All equal to $(1-s)/(n-s)$ |
+| $s=1$ | 1 | $n-2$ entries equal to 3, with the last equal to $-3(n-2)$ |
 
-单列的例外只因剩下的数要加成零。令
+The single-column case is exceptional only because the remaining entries must sum to zero. Put
 $$
 A=2I+\mathbf1 r^T.
 $$
-它的每一行先抄 $r^T$，再给对角位置加 2。行列式 $3\cdot2^{n-1}$。例如四阶 $S=\{1,2,4\}$，有
+Each row is obtained by copying $r^T$ and then adding 2 to the diagonal entry. The determinant is $3\cdot2^{n-1}$. For example, in order four with $S=\{1,2,4\}$, we have
 $$
 r^T=(1,1,-2,1),\qquad
 A=\begin{pmatrix}3&1&-2&1\\1&3&-2&1\\1&1&0&1\\1&1&-2&3\end{pmatrix},
@@ -36,81 +36,81 @@ A=\begin{pmatrix}3&1&-2&1\\1&3&-2&1\\1&1&0&1\\1&1&-2&3\end{pmatrix},
 1&-1&0&-1\\-1&1&0&-1\\-1&-1&0&-1\\-1&-1&0&1
 \end{pmatrix}.
 $$
-交互实验中的对角阵也关了第三列。那一列还能打开。上面这对矩阵把零列的位置保留下来，同时让它再也打不开，除非改变 $A$。
+The diagonal example in the interactive experiment also has its third column switched off. That column can still be switched back on. The pair of matrices above preserves the position of the zero column while making it impossible to switch that column back on without changing $A$.
 
-## 2　为什么每个开关都听话
+## 2 Why each column switch works as prescribed
 
-只看第 $j$ 列，去掉下标写 $b=b_j$，另用 $b(i)$ 表示它的第 $i$ 个数。记 $w=r^Tb$。由于 $Ab=2b+\mathbf1w$，方程的 $n$ 格变成
+Consider only column $j$. Suppress the subscript by writing $b=b_j$, and use $b(i)$ to denote its entry in position $i$. Put $w=r^Tb$. Since $Ab=2b+\mathbf1w$, the $n$ scalar equations become
 $$
 r_j b(j)=w,\qquad (2-r_j)b(i)=-w\quad(i\ne j).
 $$
-若 $w=0$ 则整列为零。将这组数代回 $w$ 的定义，
+If $w=0$, the entire column vanishes. Substituting the entries given by these equations back into the definition of $w$ gives
 $$
 w=w-\frac{1-r_j}{2-r_j}w.
 $$
-所以非零列必须有 $r_j=1$，此时所有解正好是 $b=w(2e_j-\mathbf1)$。等价地
+Thus a nonzero column requires $r_j=1$, in which case the solutions are precisely $b=w(2e_j-\mathbf1)$. Equivalently,
 $$
 K_j=A-\operatorname{diag}(Ae_j),\quad
 \det K_j=-r_j(2-r_j)^{n-2}(1-r_j).
 $$
-后一式可对 $\operatorname{diag}(2-r_j,\ldots,-r_j,\ldots,2-r_j)+\mathbf1r^T$ 用秩一行列式公式得到。
+The latter formula follows by applying the rank-one determinant formula to $\operatorname{diag}(2-r_j,\ldots,-r_j,\ldots,2-r_j)+\mathbf1r^T$.
 
-## 3　一个点如何保证一整片
+## 3 How one point establishes the existence of an entire component
 
-把允许的列都取 $w=1$。对固定 $B$，左表第 $i$ 行 $a_i$ 受到如下 $s$ 个约束
+Set $w=1$ for every permitted column. For fixed $B$, row $i$ of the left-hand matrix, denoted by $a_i$, is subject to the following $s$ constraints
 $$
 a_i(b_j-B_{ij}e_j)=0\quad(j\in S).
 $$
-系数向量为 $(2-B_{ij})e_j-\mathbf1$。若它们有线性关系，先看 $S$ 外任一坐标，系数和为零。再逐个看 $j\in S$，由于 $2-B_{ij}$ 只会取 1 或 3，系数只能全零。空集也满足这个独立性条件。
+The coefficient vectors are $(2-B_{ij})e_j-\mathbf1$. Suppose there is a linear relation among them. Examining any coordinate outside $S$ first shows that the coefficients sum to zero. Examining each $j\in S$ in turn then shows that all coefficients must vanish, since $2-B_{ij}$ takes only the values 1 and 3. The empty set also satisfies this independence condition.
 
-以下在复代数几何意义下取闭包。让 $B$ 在 $S$ 中的列任意变化，保持非零且上述每一行的约束独立，其余列仍为零。这是 $\mathbb A^{ns}$ 的非空开集。配回 $A$ 就是其上秩 $n(n-s)$ 的向量丛，局部只需选非零子式，解出每行的 $s$ 个数。总空间光滑不可约，维数
+From now on, closures are taken in the sense of complex algebraic geometry. Allow the columns of $B$ indexed by $S$ to vary freely, subject to their remaining nonzero and the constraints above remaining independent for every row. Keep the other columns zero. This gives a nonempty open subset of $\mathbb A^{ns}$. Adjoining the corresponding matrices $A$ gives a vector bundle of rank $n(n-s)$ over this open subset. Locally, one need only choose nonvanishing minors and solve for $s$ entries in each row. The total space is smooth and irreducible, of dimension
 $$
 ns+n(n-s)=n^2.
 $$
-此时还差一步。它在整个解集中会不会只是更大片的一部分？
+One step remains. Could this total space be merely part of a larger component of the full solution set?
 
-在刚造出的点，所有 $j\notin S$ 的 $\det K_j$ 都非零。将这些不等式以及列非零、每行约束独立一起保留，得到整个解集的非空相对开集。在这里，标签外的每一列都被迫为零，所以这个开集正好是上面向量丛的一个非空开集。其闭包因而是全局不可约分支，记为 $X_S$。这也直接给出了一个仅通过该片的光滑点。对只要求列非零而不要求每行约束独立的整个层，欲证它也落在这片内，还需要 [真标签](../core/classification.md) 的上界。
+At the point just constructed, for every $j\notin S$ the determinant $\det K_j$ is nonzero. Retaining these inequalities together with the nonvanishing of the active columns and the independence of the constraints on each row gives a nonempty relatively open subset of the full solution set. On this subset, every column outside the label is forced to vanish, so the subset is precisely a nonempty open subset of the vector bundle above. Its closure is therefore a global irreducible component, denoted by $X_S$. This also gives a smooth point lying on this component alone. To prove that the entire stratum obtained by requiring only the nonvanishing of the active columns, without requiring independence of the constraints on each row, also lies in this component, we still need the upper bound in [Proper labels](../core/classification.md).
 
-各个 $S$ 的一般列支撑不同，故这些分支互异。构造中的 $A$ 可逆，故每片一般没有零行。翻转 $(A,B)\mapsto(B^T,A^T)$，得到另 $2^n-1$ 片。还有 $(I,I)$ 不在上述任何片中。由此对 $n\ge3$ 直接得到
+Different choices of $S$ give different generic column supports, so these components are distinct. The matrix $A$ in the construction is invertible, so a general point of each component has no zero row. Applying the involution $(A,B)\mapsto(B^T,A^T)$ gives another $2^n-1$ components. Moreover, $(I,I)$ lies on none of the components just listed. Thus, for $n\ge3$, we obtain directly
 $$
 \#\operatorname{Irr}\Gamma^{(n)}_0\ge (2^n-1)+1+(2^n-1).
 $$
 
-三阶给下界 15，实际 21，见 [37](order-three.md)。四阶起能把不等号换成等号，须另用 [全阶分类](../core/classification.md) 的排除论证。$S=[n]$ 无法用 $\sum r_j=1$ 填出，这是构造的范围。$n=2$ 的单列要求仅剩的一个数为零，破坏了设计。二阶直接由 $A_{12}B_{21}=A_{21}B_{12}=0$ 看单向退化，这里的构造不能覆盖它。
+In order three, this gives a lower bound of 15, whereas the actual count is 21, as shown in [37](order-three.md). From order four onward, replacing the inequality by equality requires the separate exclusion argument in the [classification in all orders](../core/classification.md). The case $S=[n]$ cannot be accommodated under the condition $\sum r_j=1$, which limits the scope of the construction. For $n=2$, prescribing a single column forces the sole remaining entry to be zero, defeating the construction. In order two, the one-sided degeneration is apparent directly from $A_{12}B_{21}=A_{21}B_{12}=0$, and the present construction does not cover it.
 
-## 4　再多一个用途，区分实际开了哪些和允许开哪些
+## 4 A further application distinguishing active columns from permitted columns
 
-保持 $A$ 不变，把 $S$ 中一些列关掉，只留 $T\subseteq S$。那么这一点位于所有
+Keep $A$ fixed and switch off some of the columns indexed by $S$, retaining only those indexed by $T\subseteq S$. The resulting point lies on all the components
 $$
 X_P,\qquad T\subseteq P\subseteq S
 $$
-上。必要性由 $P$ 外的列恒为零、$P$ 内的行列式恒为零得到。充分性只需在 $P\setminus T$ 补上非零小倍数的 $2e_j-\mathbf1$，行约束仍独立，再取极限。由第 3 节构造的向量丛闭包即 $X_P$。
+in this interval. Necessity follows from the identical vanishing of the columns outside $P$ and of the determinants indexed by $P$. For sufficiency, simply fill the positions indexed by $P\setminus T$ with small nonzero multiples of $2e_j-\mathbf1$. The row constraints remain independent, and we can then pass to the limit. The closure of the vector bundle constructed in Section 3 is precisely $X_P$.
 
-**甚至不用先知道全局清单。** 在这个点的邻域里，$S$ 外各 $K_j$ 保持可逆。对 $j\in S$，取在该点非零的一个 $n-1$ 阶子式。解出 $b_j$ 的 $n-1$ 个分量，剩下一个尺度 $z_j$ 以及一个方程
+**We do not even need to know the global list in advance.** In a neighborhood of this point, the matrices $K_j$ indexed outside $S$ remain invertible. For $j\in S$, choose a minor of order $n-1$ that is nonzero at the point. Solve for $n-1$ components of $b_j$, leaving one scale parameter $z_j$ and one equation
 $$
 z_j\,f_j(A)=0,\qquad f_j(A)=\det K_j(A).
 $$
-这里允许把等式除以邻域内处处非零的因子。这是普通消元得到的 Schur 补。可令 $z_j$ 就取第 $j$ 个分量，因为核向量的此分量非零，故其余 $n-1$ 列独立。
+Here we may divide the equation by a factor that is nowhere zero in the neighborhood. This is the Schur complement obtained by ordinary elimination. We may take $z_j$ to be the component in position $j$ itself, since this component of the kernel vector is nonzero and hence the other $n-1$ columns are independent.
 
-这些 $f_j$ 的微分在所造点线性独立。限制到 $\sum r_i=1$ 的秩一更新族，$r_j$ 对 $j\in S$ 可以独立变化，只用 $S$ 外一个位置调总和。由行列式公式，在 $r_j=1$ 处有 $df_j=dr_j$ 在这个族上的限制。故 $f_j$ 可以同时充当 $A$ 的一部分解析坐标。
+The differentials of these $f_j$ are linearly independent at the constructed point. Restrict to the family of rank-one updates satisfying $\sum r_i=1$. The entries $r_j$ for $j\in S$ can vary independently, with just one position outside $S$ used to adjust the sum. By the determinant formula, at $r_j=1$ we have $df_j=dr_j$ upon restriction to this family. Thus the $f_j$ can simultaneously serve as part of a system of analytic coordinates on the space of matrices $A$.
 
-$T$ 内各尺度非零，迫使相应 $f_j=0$。剩下 $q=|S|-|T|$ 组互不干扰。用复解析芽记号，原方程在此点等价于
+The scale factors indexed by $T$ are nonzero, forcing the corresponding $f_j=0$. The remaining $q=|S|-|T|$ pairs are independent of one another. In the notation of complex analytic germs, the original equations at this point are equivalent to
 $$
 (\mathbb C^{\,n^2-q},0)\ \times
 \prod_{j=1}^q\big(\{(z,f):zf=0\},0\big).
 $$
-局部恰有 $2^q$ 个不可约分支。前面已构造同样多的不同全局分支经过此点，每个全局分支至少占一个局部分支，不同全局分支不能共用同一个局部分支。故通过该点的全局分支也恰为 $2^q$，一一对应上述区间。这对 $n\ge3$ 成立，不依赖全阶分类。
+There are exactly $2^q$ irreducible local branches. We have already constructed the same number of distinct global irreducible components through this point. Each global component accounts for at least one local branch, and distinct global components cannot share a local branch. Hence exactly $2^q$ global components pass through the point, in one-to-one correspondence with the interval above. This holds for $n\ge3$ and does not depend on the classification in all orders.
 
-也可以直接排除其他全局分支。在一个 Zariski 开邻域内同时保留 $S$ 外的可逆性、$T$ 上的非零性，并让上述消元得到的所有候选方向保持每行约束独立。后者在构造点选取的全部方向上成立，从而对任意子集都成立。邻域里任一解按实际支撑 $P$ 就落在第 3 节的向量丛中。由此，这个邻域已被列出的 $2^q$ 片覆盖。
+We can also exclude other global components directly. In a Zariski open neighborhood, simultaneously retain invertibility outside $S$ and nonvanishing on $T$, and require all the candidate directions obtained by the elimination above to preserve the independence of the constraints on each row. The latter condition holds for the full collection of directions chosen at the constructed point and hence for every subset. Every solution in this neighborhood lies in the vector bundle of Section 3 corresponding to its actual support $P$. Thus the neighborhood is already covered by the $2^q$ components listed above.
 
-还能把这些十字直接切出来。固定 $T$ 内的列，$S$ 外的列保持零。对每个 $j\in S\setminus T$，将 $r_j$ 改成 $1+x_j$，把第 $j$ 列取为 $z_j(2e_j-\mathbf1)$。在 $S$ 外挑一个位置扣掉 $\sum x_j$，使全行和仍为 1。直接相乘可得
+We can also exhibit these crosses directly by taking a slice. Fix the columns indexed by $T$ and keep the columns outside $S$ zero. For each $j\in S\setminus T$, replace $r_j$ by $1+x_j$ and take column $j$ to be $z_j(2e_j-\mathbf1)$. Choose one position outside $S$ and subtract $\sum x_j$ from its entry so that the entire row still sums to 1. Put $F(A,B)=AB-A\circ B$. Direct multiplication gives
 $$
 F(A,B)e_j=z_jx_j(3\mathbf1-2e_j)\quad(j\in S\setminus T).
 $$
-其他列的差恒为零。这个 $2q$ 维仿射截面精确地切出 $q$ 个独立的十字。这里只是显式截面，上面消元才证明它记录了整个局部分支结构。
+The difference vanishes identically in all other columns. This $2q$-dimensional affine slice cuts out exactly $q$ independent crosses. This is only an explicit slice. It is the elimination above that proves that the slice captures the entire local branch structure.
 
-例如取四阶 $S=1101,T=1000$，经过的片就是 $1000,1100,1001,1101$。实际只开了第一列。若换成 $A=I$ 并取对角 $B$ 也只开第一列，则能补到 $1111$，片数变成 8。
+For example, in order four, take $S=1101,T=1000$. The components through the point are precisely $1000,1100,1001,1101$. Only the first column is actually active. If instead we take $A=I$ and a diagonal $B$ with only the first column active, we can complete the support to $1111$, and the number of components becomes 8.
 
-## 5　复核
+## 5 Verification
 
-[geometry_examples.py](../../checks/geometry_examples.py) 枚举 $3\le n\le8$ 所有 498 个真子集，以精确有理数检查原式、$A$ 的行列式、各 $K_j$ 的行列式和允许方向维数、每行系数矩阵的秩。任意阶由上面的代数证明给出。
+[geometry_examples.py](../../checks/geometry_examples.py) enumerates all 498 proper subsets for $3\le n\le8$ and uses exact rational arithmetic to check the original equation, the determinant of $A$, the determinants of the individual $K_j$ and the dimensions of their permitted direction spaces, and the rank of the coefficient matrix for each row. The algebraic proof above covers arbitrary orders.

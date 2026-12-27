@@ -1,12 +1,12 @@
-# 怎样判定一对解属于哪些分支
+# Components through a given solution pair
 
-[研究目录](../README.md) · D101 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D101 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/global/membership.md)
 
-在 $\mathbb C$ 上取 $n\ge4$。以下使用 [全阶分类](../core/classification.md) 在全一权重下的结论。
+Work over $\mathbb C$ and let $n\ge4$. We use the results of the [classification in all orders](../core/classification.md) with all weights equal to one.
 
-## 1　输入一对解，输出它经过的全部分支
+## 1 From a given solution pair to all components through it
 
-[branches.py](../../coincidence/branches.py) 对 $n\ge4$ 实现下列判据。只需 Python 3.10 或更新版本和 SymPy。用精确整数或有理数，程序不接受浮点数。这里是代数分类的一个可直接使用的结果。
+[branches.py](../../coincidence/branches.py) implements the following criterion for $n\ge4$. It requires only Python 3.10 or later and SymPy. Use exact integers or rational numbers. The program does not accept floating-point numbers. This is a directly applicable consequence of the algebraic classification.
 
 ~~~python
 from sympy import eye, diag
@@ -16,59 +16,59 @@ result = branch_info(eye(4), diag(1, 1, 1, 0))
 print(result)
 ~~~
 
-输出中 main 表示是否属于主分支。A_rows 表示按 $A$ 非零行标号的分支族，B_columns 表示按 $B$ 非零列标号的分支族。每族取 required 的全部指标，任取 optional 的一部分，再排除全标签。编号从 1 起。number 是总片数。这个例子恰好经过主分支和 $X_{\{1,2,3\}}$ 两片。
+In the output, main indicates membership in the main component. A_rows denotes the family of components indexed by the nonzero rows of $A$, and B_columns denotes the family indexed by the nonzero columns of $B$. For each family, take all indices in required, add any subset of optional, and exclude the full label. Indexing starts at 1. The value of number is the total number of components. In this example, the point lies on exactly two components, the main component and $X_{\{1,2,3\}}$.
 
-写 $e_j$ 为第 $j$ 个标准基向量，$K_j(A)=A-\operatorname{diag}(Ae_j)$。令 $X_S$ 为 $B$ 恰有 $S$ 中各列非零的解的闭包，$X_T^\vee$ 为互换并转置后的对应行族。对 $B$ 列标签，记实际非零列集为 $J$，允许非零列集为 $D=\{j:\det K_j(A)=0\}$。则
+Write $e_j$ for standard basis vector $j$ and set $K_j(A)=A-\operatorname{diag}(Ae_j)$. For proper subsets $S,T\subsetneq[n]$, let $X_S$ be the closure of the set of solutions for which the nonzero columns of $B$ are precisely those indexed by $S$, and let $X_T^\vee$ denote the corresponding member of the row family obtained by interchanging and transposing the two matrices. For column labels of $B$, write $J$ for the set of actually nonzero columns and $D=\{j:\det K_j(A)=0\}$ for the set of columns permitted to be nonzero. Then
 $$
 (A,B)\in X_S\quad\Longleftrightarrow\quad J\subseteq S\subseteq D,\quad S\subsetneq[n].
 $$
-一边由闭性，另一边用核中的向量把缺失列补上再分别缩到零。因此该族计数为
+One implication follows from closedness. For the other, fill in the missing columns with kernel vectors and then scale them independently to zero. Thus the number of components in this family containing the point is
 $$
 2^{\lvert D\setminus J\rvert}-\mathbf1_{D=[n]} .
 $$
-另一族翻转计算。无需生成指数多个标签。
+Compute the count for the other family by interchanging and transposing the two matrices. There is no need to generate exponentially many labels.
 
-主分支另判。设 $A$ 有 $p$ 条零行，$B$ 有 $q$ 条零列。主分支闭包的方向入射条件等价于把每一条缺失的行和列分别补成非零，且同时满足原方程。充分性由缩放得到，必要性来自方向空间的射影性，下文给出证明。
+Membership in the main component is tested separately. Suppose $A$ has $p$ zero rows and $B$ has $q$ zero columns. The incidence condition on directions for the closure defining the main component is equivalent to the existence of a completion in which every missing row and column is replaced by a nonzero vector and all the original equations hold simultaneously. Sufficiency follows by rescaling, and necessity follows from the projectivity of the direction space. A proof is given below.
 
-- 只缺一侧时，检查所有要补的空间是否非零即可。
-- 若仅有一条零行，且有至少一条零列，先拿每个一维列核的生成向量约束该行。若还能选到非零行，其余维数至少二的列核再受一条条件，仍然可以选非零列。仅有一条零列时翻转。
-- $p,q\ge2$ 时复数域上总能补齐，见下文的最高陈类计算。这一步并未保证每个实输入都有实方向补全。
+- If vectors are missing on only one side, it suffices to check that all the spaces from which the missing vectors must be chosen are nonzero.
+- If there is exactly one zero row and at least one zero column, first constrain that row using a generator of each one-dimensional column kernel. If a nonzero row can still be chosen, each remaining column kernel, of dimension at least two, is subject to just one further condition, so a nonzero column can still be chosen. If there is exactly one zero column, interchange and transpose the two matrices.
+- For $p,q\ge2$, a completion always exists over the complex numbers, as shown by the top Chern class calculation below. This step does not guarantee a completion by real directions for every real input.
 
-### 补方向的依据
+### Justification of completion by directions
 
-必要性来自射影投影的闭性。给每个原向量指定一条包含它的方向直线，各方向同时满足所有配对方程。这是方向空间与仿射环境乘积中的闭集，投影仍闭，且包含全部满支撑解。反过来，有了这些方向，可将原来缺失的各向量沿所选方向缩到零。
+Necessity follows from the closedness of projective projections. Assign to each original vector a direction line containing it, with all directions simultaneously satisfying all pairing equations. This defines a closed subset of the product of the direction space and the ambient affine space. Its projection is again closed and contains all solutions of full support. Conversely, given these directions, we can scale the originally missing vectors to zero along the chosen directions.
 
-记缺失行列集为 $P,Q$，$U_i,V_j$ 为分别满足所有已知对端约束的行列空间。
+Write $P,Q$ for the sets of missing rows and columns, respectively, and $U_i,V_j$ for the respective row and column spaces satisfying all constraints imposed by the known vectors on the opposite side.
 
-当 $p,q\ge2$ 时，$\dim U_i\ge q,\ \dim V_j\ge p$。各选 $q$ 维与 $p$ 维子空间。在
+When $p,q\ge2$, we have $\dim U_i\ge q,\ \dim V_j\ge p$. In each row space choose a subspace of dimension $q$ and in each column space a subspace of dimension $p$. On the product
 $$
 (\mathbb P^{q-1})^p\times(\mathbb P^{p-1})^q
 $$
-上，待补的配对条件是 $pq$ 个双线性截面。相应直和丛的最高陈类为
+the remaining pairing conditions are given by $pq$ bilinear sections. The top Chern class of the corresponding direct sum bundle is
 $$
 \prod_{i\in P,j\in Q}(\alpha_i+\beta_j),\quad
 \alpha_i^q=\beta_j^p=0 .
 $$
-这里 $\alpha_i,\beta_j$ 是各因子的超平面类。乘积不为零。具体地，将每列指定一行，要求至少有两种行号被用到。被指定的格选 $\alpha_i$，其余格选 $\beta_j$。每行至多选 $q-1$ 个 $\alpha_i$，每列恰选 $p-1$ 个 $\beta_j$，故此项存活，系数全正。若这些配对方程没有公共零点，这个直和丛有处处非零截面，商去一条平凡线丛就会迫使最高陈类为零，矛盾。此证明不要求这些配对一般或独立。
+Here $\alpha_i,\beta_j$ are the hyperplane classes of the respective factors. The product is nonzero. Indeed, designate one row for each column, using at least two distinct row indices in all. Choose $\alpha_i$ in the designated cells and $\beta_j$ in all other cells. Each row contributes at most $q-1$ factors of $\alpha_i$, and each column contributes exactly $p-1$ factors of $\beta_j$. Thus this term survives, and all coefficients are positive. If the pairing equations had no common zero, the direct sum bundle would admit a nowhere-vanishing section. Taking the quotient by the resulting trivial line subbundle would force the top Chern class to vanish, a contradiction. This proof requires neither genericity nor independence of the pairings.
 
-因而，当两边各缺至少两条时，纯靠维数就能**保证**补齐所有方向。这一双线性存在性论证对任意阶成立。将它解释为单一主分支的归属，还需要该阶全行全列关联集不可约。
+Consequently, when at least two vectors are missing on each side, dimension alone **guarantees** that all directions can be completed. This bilinear existence argument holds in arbitrary order. Interpreting it as a criterion for membership in a single main component additionally requires irreducibility of the incidence variety with full row and column support in that order.
 
-## 2　从单点到相交关系
+## 2 From individual points to intersections
 
-把主分支视为两侧共享的全标签。对同侧标签 $S,T$ 和不同侧的两个真标签，分别有
+Regard the main component as the full label shared by both sides. For labels $S,T$ on the same side and for two proper labels on opposite sides, respectively, we have
 $$
 \dim(X_S\cap X_T)=n^2-\lvert S\triangle T\rvert,\qquad
 \dim(X_S\cap X_T^\vee)=n^2-(n-\lvert S\rvert)(n-\lvert T\rvert).
 $$
-同侧的第一式允许其中一个是主分支。证明见 [76](intersections.md)。该篇所需的支撑分类、一般核、维数和约化性，现在由全阶分类对每个 $n\ge4$ 提供。
+The first formula, for labels on the same side, allows one of the two components to be the main component. See [76](intersections.md) for the proof. The classification by support, the generic kernel statements, the dimension results, and the reducedness required there are now supplied by the classification in all orders for every $n\ge4$.
 
-把交集恰为余维一的两片用边相连，两侧各给一个 $n$ 维立方体图，共享全开顶点，另有 $n^2$ 条跨侧边。因此共有
+Join two components by an edge precisely when their intersection has codimension one. Each side gives the graph of an $n$-dimensional cube. The two cubes share the vertex at which all positions are active, and there are $n^2$ additional edges between the two sides. Thus the graph has
 $$
-2^{n+1}-1\ \text{个顶点},\qquad n2^n+n^2\ \text{条边}.
+2^{n+1}-1\ \text{ vertices},\qquad n2^n+n^2\ \text{ edges}.
 $$
-这是分支之间的图。它与单位点附近用来记录速度的完全图不同。下面的数字是代入公式的值。
+This is a graph of irreducible components. It differs from the complete graph used to record velocities near the identity point. The following numbers are obtained by substitution into the formulas.
 
-| 阶数 | 全局分支 | 各片维数 | 余维一相交的无序分支对 |
+| Order | Global irreducible components | Dimension of each component | Unordered pairs of components meeting in codimension one |
 |---:|---:|---:|---:|
 | 4 | 31 | 16 | 80 |
 | 5 | 63 | 25 | 185 |

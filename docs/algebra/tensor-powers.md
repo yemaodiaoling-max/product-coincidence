@@ -1,15 +1,15 @@
-# 黄金比例张量幂与连续重合的障碍
+# Tensor powers of the golden-ratio example and an obstruction to longer chains
 
-[研究目录](../README.md) · D032 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D032 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/tensor-powers.md)
 
-接[第 25 篇](golden-ratio.md)。记
+Continuing [Paper 25](golden-ratio.md), write
 
 $$
 M_j(X)=X-\operatorname{diag}(Xe_j),\quad K_j(X)=\ker M_j(X),\quad
 \kappa(X)=\min_j\dim K_j(X).
 $$
 
-**结论。** 实数域上，对每个 $d\ge1$，令 $N=4^d$，存在逐项非零、可逆、对称且相互交换的 $N$ 阶矩阵 $A,B$，使
+**Result.** For every $d\ge1$, set $N=4^d$. Over the real numbers, there exist two commuting, symmetric, invertible, entrywise nonzero matrices of order $N$, say $A,B$, such that
 
 $$
 \boxed{
@@ -19,9 +19,9 @@ K_j(AB)=0\quad(\forall j).
 }
 $$
 
-所以 $\kappa(A)$ 可以远大于 $\sqrt N$。与此同时，固定这两张表，甚至找不到非零的 $C$ 使 $(AB)C=(AB)\circ C$，更不可能满足三段连续重合。
+Thus $\kappa(A)$ can be much larger than $\sqrt N$. At the same time, with these two matrices fixed, there is not even a nonzero matrix $C$ satisfying $(AB)C=(AB)\circ C$, let alone one giving coincidence on all consecutive segments of the three-factor chain.
 
-| $d$ | 阶数 $N$ | 每个首项列核的维数 | $\sqrt N$ | 每个乘积列核的维数 |
+| $d$ | Order $N$ | Dimension of each column kernel of the first factor | $\sqrt N$ | Dimension of each column kernel of the product |
 |---:|---:|---:|---:|---:|
 | 1 | 4 | 2 | 2 | 0 |
 | 2 | 16 | 6 | 4 | 0 |
@@ -30,48 +30,48 @@ $$
 | 5 | 1024 | 252 | 32 | 0 |
 | 10 | 1048576 | 184756 | 1024 | 0 |
 
-## 1　连续链的精确延长条件
+## 1 An Exact Criterion for Extending a Consecutive Chain
 
-设 $A_1,\ldots,A_m$ 已经满足任意连续段重合。记每个后缀积为 $P_i=A_i\cdots A_m$。在右边接上一张 $C$ 后仍满足全部要求，当且仅当
+Suppose that $A_1,\ldots,A_m$ already satisfy coincidence on every consecutive segment. Write $P_i=A_i\cdots A_m$ for the suffix products. Appending a matrix $C$ on the right preserves all the requirements if and only if
 
 $$
 \boxed{C\in \bigcap_{i=1}^m R(P_i).}
 $$
 
-因为新增的每段只有 $P_i C$。旧段已重合，逐项要求恰为 $P_iC=P_i\circ C$。逐列写成
+Indeed, the only new nontrivial segments have products $P_i C$. Since coincidence already holds on the old segments, the requirement for each new segment is precisely $P_iC=P_i\circ C$. Column by column, this reads
 
 $$
 W_j=\bigcap_{i=1}^m K_j(P_i),\qquad Ce_j\in W_j.
 $$
 
-因此，能接非零矩阵当且仅当某个 $W_j\ne0$。能接可逆且逐项非零的矩阵当且仅当同时满足下列两项。
+Thus a nonzero matrix can be appended if and only if $W_j\ne0$ for some index. An invertible, entrywise nonzero matrix can be appended if and only if both of the following conditions hold.
 
-1. 对每个 $I\subseteq[N]$，$\dim\sum_{j\in I}W_j\ge |I|$。
-2. 对每个 $j$ 和坐标 $a$，$W_j$ 不包含于 $\{x:x_a=0\}$。
+1. For every $I\subseteq[N]$, $\dim\sum_{j\in I}W_j\ge |I|$.
+2. For every $j$ and every coordinate $a$, $W_j$ is not contained in $\{x:x_a=0\}$.
 
-第一条是独立代表定理，第二条保证每个坐标可非零。在实数或复数域，行列式与各坐标的乘积是非零多项式，可同时实现，详见[第 26 篇](partners.md)。
+The first condition is the criterion in the theorem on independent representatives, and the second ensures that each coordinate can be nonzero. Over the real or complex numbers, the determinant times the product of all the coordinates is a nonzero polynomial, so all the nonvanishing requirements can be met simultaneously. See [Paper 26](partners.md) for details.
 
-特别地，已有 $A,B$ 时，应检查 $K_j(B)\cap K_j(AB)$。只看 $\dim K_j(A)\ge2$ 是[第 24 篇](products.md)给出的必要条件。这个区别对高阶搜索很重要。
+In particular, given $A,B$, one should examine $K_j(B)\cap K_j(AB)$. For a nondegenerate three-term chain, checking $\dim K_j(A)\ge2$ tests a necessary condition established in [Paper 24](products.md). This distinction is important for searches in higher orders.
 
-## 2　把张量幂的列核化成一次谱计算
+## 2 Reducing the Column Kernels of Tensor Powers to a Single Spectral Calculation
 
-对逐项非零的 $X$ 定义
+For an entrywise nonzero matrix $X$, define
 
 $$
 T_j(X)=\operatorname{diag}(Xe_j)^{-1}X.
 $$
 
-于是 $K_j(X)$ 就是 $T_j(X)$ 的特征值一的特征空间。按多重下标取列，直接有
+Then $K_j(X)$ is the eigenspace of $T_j(X)$ for the eigenvalue one. Indexing the columns by multi-indices, we obtain directly
 
 $$
 T_{(i,j)}(X\otimes Y)=T_i(X)\otimes T_j(Y).
 $$
 
-原因是张量积的一列是两列的张量积，列向量形成的对角阵也同样分解。若各 $T_j(X)$ 可对角化且谱相同，张量幂中每个列核的维数恰为从谱中按重数选出 $d$ 项、乘积为一的有序选择数。若只想排除特征值一，三角化已足够。
+Indeed, a column of a tensor product is the tensor product of two columns, and the diagonal matrix formed from that column factors in the same way. If all the $T_j(X)$ are diagonalizable and have the same spectrum, the dimension of each column kernel of the tensor power is exactly the number of ordered choices of $d$ spectral values, counted with multiplicity, whose product is one. If the sole aim is to rule out the eigenvalue one, triangularization suffices.
 
-## 3　黄金比例的两次作用
+## 3 The Two Roles of the Golden Ratio
 
-令 $r=(\sqrt5-1)/2$，$q=-1/r$。取
+Let $r=(\sqrt5-1)/2$ and $q=-1/r$. Take
 
 $$
 P=\begin{pmatrix}
@@ -88,17 +88,17 @@ q&1&1/2&1/2\\
 \end{pmatrix}.
 $$
 
-利用 $r^2+r=1$ 得 $PQ=QP=P\circ Q=:H$。$P$ 的特征值为 $1+r^2\pm2r$ 和两个 $1-r^2$，$Q$ 的特征值为 $2+q,q,1-q,1-q$，均非零。取
+Using $r^2+r=1$ gives $PQ=QP=P\circ Q=:H$. The eigenvalues of $P$ are $1+r^2\pm2r$ and two copies of $1-r^2$. The eigenvalues of $Q$ are $2+q,q,1-q,1-q$. All these eigenvalues are nonzero. Take
 
 $$
 A=P^{\otimes d},\qquad B=Q^{\otimes d}.
 $$
 
-普通乘法与逐项乘法都与这个张量分解相容，故 $AB=A\circ B=H^{\otimes d}$。
+Both ordinary multiplication and Hadamard multiplication are compatible with this tensor decomposition, so $AB=A\circ B=H^{\otimes d}$.
 
-### 3.1　首项的特征值成倒数对
+### 3.1 The Eigenvalues for the First Factor Occur in Reciprocal Pairs
 
-交换同组的两个指标以及交换两组，同时保持 $P,Q,H$ 不变。这些置换在四个指标上传递，只需检查第一列。由 $r^2=1-r$，
+Interchanging the two indices within either pair and interchanging the two pairs leave $P,Q,H$ simultaneously invariant. These permutations act transitively on the four indices, so it suffices to examine the first column. Using $r^2=1-r$, we obtain
 
 $$
 \begin{aligned}
@@ -107,7 +107,7 @@ $$
 \end{aligned}
 $$
 
-第二行可代回验证，含指标一的二阶主子式非零保证核至多二维。故 $T_1(P)$ 可对角化，谱为 $1,1,\alpha,\alpha^{-1}$，其中 $\alpha>1$。形成乘积一恰须后两个数使用相同次数。因此
+The second line can be verified by substitution. A nonzero principal minor of order two involving index one ensures that the kernel has dimension at most two. Hence $T_1(P)$ is diagonalizable, with spectrum $1,1,\alpha,\alpha^{-1}$, where $\alpha>1$. A product equals one precisely when the last two values occur equally often. Therefore
 
 $$
 \dim K_j(A)=[z^0]\,(2+z+z^{-1})^d
@@ -115,37 +115,37 @@ $$
 =\binom{2d}{d}.
 $$
 
-### 3.2　乘积的全部特征值都离开单位圆
+### 3.2 All the Eigenvalues for the Product Lie off the Unit Circle
 
-这里指 $T_1(H)$ 的谱。直接计算得
+The spectrum in question is that of $T_1(H)$. Direct calculation gives
 
 $$
 \chi_{T_1(H)}(x)=(x-3-\sqrt5)\big[x^3-rx^2+(r-2)x-2\big].
 $$
 
-把三次因子记为 $f$。$f(1)=-3,\ f(2)=2-2r>0$，由符号变化法则恰有一个正实根 $\rho\in(1,2)$。对 $0\le x\le1$，
+Denote the cubic factor by $f$. We have $f(1)=-3,\ f(2)=2-2r>0$, so by Descartes’ rule of signs there is exactly one positive real root $\rho\in(1,2)$. For $0\le x\le1$,
 
 $$
 f(-x)=-x^3-rx^2+(2-r)x-2<0.
 $$
 
-对 $x\ge1$，$x^3+rx^2\ge(1+r)x>(2-r)x$，仍有 $f(-x)<0$。故余下两根共轭，模长为 $\sqrt{2/\rho}>1$。包括 $3+\sqrt5$ 在内，四个特征值的模都严格大于一。
+For $x\ge1$, we have $x^3+rx^2\ge(1+r)x>(2-r)x$, so again $f(-x)<0$. Hence the remaining two roots are complex conjugates of modulus $\sqrt{2/\rho}>1$. Including $3+\sqrt5$, all four eigenvalues have modulus strictly greater than one.
 
-任何张量幂的特征值都是这些数的乘积，模仍大于一。于是 $T_j(AB)$ 无特征值一，$R(AB)=0$。定理得证。
+The eigenvalues of any tensor power are products of these numbers and therefore still have modulus greater than one. Thus $T_j(AB)$ does not have the eigenvalue one, and $R(AB)=0$. This proves the theorem.
 
-## 4　张量幂下的适用范围
+## 4 Scope of the Tensor-Power Construction
 
-[第 24 篇](products.md)证明长度 $m$ 的非退化连续链满足 $m-1\le\kappa(A_1)$。所以列核上界能推出长度上界。反向蕴含还需要独立论证。
+[Paper 24](products.md) proves that a nondegenerate consecutive chain of length $m$ satisfies $m-1\le\kappa(A_1)$. Thus an upper bound on the column kernel dimensions yields an upper bound on the chain length. The converse requires a separate argument.
 
-本篇给出
+Here we obtain
 
 $$
 \frac{\kappa(A)}{\sqrt N}=
 \frac{\binom{2d}{d}}{2^d}\ge\frac{2^d}{2d+1}\longrightarrow\infty.
 $$
 
-更精确地，$\kappa(A)\sim N/\sqrt{\pi d}$。故即使有逐项非零的可逆搭档，也无法保证 $\max_j\operatorname{rank}M_j(A)\ge N-O(\sqrt N)$。把每个降秩条件的余维数直接相加会遗漏这些共同退化的族。
+More precisely, $\kappa(A)\sim N/\sqrt{\pi d}$. Thus even the existence of an invertible, entrywise nonzero partner does not guarantee $\max_j\operatorname{rank}M_j(A)\ge N-O(\sqrt N)$. Simply adding the codimensions of the individual rank-drop conditions overlooks these families in which the ranks drop simultaneously.
 
-已推翻的是同步列核上界。对指定的 $A,B$，已证明无法接第三张。并未排除给同一 $A$ 改选其他 $B$ 后接上第三张，也未判定真正的 $m_{\max}(N)$ 是否恒为二或为 $O(\sqrt N)$。最有用的搜索条件是第 1 节中所有后缀积的列核交。
+What has been disproved is the simultaneous upper bound on the column kernel dimensions. For the specified $A,B$, we have proved that no third matrix can be appended. We have not ruled out appending a third matrix after choosing a different partner $B$ for the same $A$, nor have we determined whether the actual maximum $m_{\max}(N)$ is always two or is $O(\sqrt N)$. The most useful search criterion is the intersection of the column kernels of all the suffix products described in Section 1.
 
-[精确核验](../../checks/rank_spectrum.py) 在 $\mathbb Q(\sqrt5)$ 内核对两张归一化矩阵的特征多项式，另在模 $101$ 且 $\sqrt5=45$ 的表示下直接计算前三级张量幂的一列，得到 $2,6,20$ 与 $0,0,0$。模运算仅作独立对照。
+The [exact verification script](../../checks/rank_spectrum.py) checks the characteristic polynomials of the two normalized matrices over $\mathbb Q(\sqrt5)$. It also computes the kernels for one column of each of the first three tensor powers directly modulo $101$, using the representation in which $\sqrt5=45$, and obtains $2,6,20$ and $0,0,0$. The modular computation serves only as an independent check.

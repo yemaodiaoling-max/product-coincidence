@@ -1,3 +1,25 @@
+# Reviewing a result
+
+[English manuscript](docs/README.md) · [中文维护说明](#参与复核) · [Review notes](REVIEW.md) · [Release process](RELEASING.md)
+
+For a proposed correction, identify the version, chapter, equation or theorem and state the field, order, weights and nonvanishing assumptions. A counterexample with rational entries or a short exact calculation is especially useful. For numerical evidence, give the precision and residual.
+
+Keep the English text in `docs/` and the Chinese counterpart at the same relative path in `docs-zh/`. Edit both when a mathematical statement, hypothesis, proof, equation number or citation changes. Preserve the chapter identifiers and the link to the other language. In each bibliography, link back to the chapters using that source. Cite prior work at the point of use.
+
+From a clean, up-to-date branch, run the following checks before submitting a change.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/check_docs.py
+python tools/check_references.py
+python tools/check_release.py
+python -m checks --all
+```
+
+Document the scope of a new check in both verification guides. Stage only intended changes and preserve the [licenses](LICENSE) and third-party attribution. Keep private paths, credentials, exploration logs and media projects out of the repository.
+
+---
+
 # 参与复核
 
 最有帮助的反馈是能定位到原式的一步推导、一个反例或一个缺失的适用条件。请注明文档路径、章节或公式、矩阵阶数、基域与权重，列出你使用的非零、可逆和一般性条件。
@@ -29,7 +51,7 @@ cd product-coincidence
 
 | 改动 | 一起检查 |
 |---|---|
-| 新增命题或修正证明 | 正文放进 `docs/` 下对应专题，从[研究目录](docs/README.md)链入。变动涉及主结论时同步中英文首页。保留稳定路径和命题编号 |
+| 新增命题或修正证明 | 英文正文放进 `docs/` 下对应专题，中文对应稿同步放进 `docs-zh/`，从[研究目录](docs/README.md)链入。变动涉及主结论时同步中英文首页。保留稳定路径和命题编号 |
 | 修改算法或证书 | 检查 `coincidence/`、`checks/` 和 `data/` 中的对应项。更新[数据说明](data/README.md)和[复现说明](docs/reproducing.md)，留下可以重现的输入 |
 | 调整演示 | 检查[演示入口](demos/README.md)和[离线目录](demos/index.html)，断网打开页面，核对例子和公式 |
 | 结论范围变化 | 在[更新记录](CHANGELOG.md)顶部写明旧结论、修正、受影响章节和依据。纯排版修改可省略 |
@@ -51,7 +73,7 @@ git diff --check
 例如修订分类定理且改了更新记录时，只暂存这两个文件。其他情况按实际路径列出。检查差异中是否包含本机路径、账号凭据、原始日志及无关数据。
 
 ```sh
-git add -- docs/core/classification.md CHANGELOG.md
+git add -- docs/core/classification.md docs-zh/core/classification.md CHANGELOG.md
 git diff --cached --check
 git diff --cached --stat
 git diff --cached

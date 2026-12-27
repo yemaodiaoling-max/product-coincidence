@@ -1,0 +1,95 @@
+# 引用书目
+
+[研究目录](README.md) · [文献对照](references.md) · [成果来源](provenance.md) · [English](../docs/bibliography.md)
+
+右栏列出使用该资料的章节，点入可见用途和原文定位。预印本按 arXiv 首次提交年份列出，定理编号以正文链接的版本为准。期刊与预印本有对应关系时合列。IMAGE 同一问题的两份解答分别列出。标准教材常识不逐条列名。
+
+## 矩阵乘积、幂与线性空间
+
+| 资料 | 引用位置 |
+|---|---|
+| Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [原刊](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md)、[D023](algebra/symmetries.md)、[D030](algebra/triangular-partners.md)、[D045](local/obstruction.md)、[D048](local/motion-algebra.md)、[D082](global/triangular.md)、[D114](core/classification.md)、[文献与结论边界](references.md) |
+| Moubinool Omarjee (2013). *Matrix Power Coefficients*. IMAGE 50, problem 50-4, p. 44 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44) | [文献与结论边界](references.md) |
+| Eugene A. Herman (2013). *Solution 50-4.1*. IMAGE 51, pp. 38–40 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38) | [文献与结论边界](references.md) |
+| Bojan Kuzma (2013). *Solution 50-4.2*. IMAGE 51, pp. 40–41 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=40) | [文献与结论边界](references.md) |
+| Roman Drnovšek (2015). *When powers of a matrix coincide with its Hadamard powers*. Special Matrices 3(1), 18–21 · [arXiv:1509.00241](https://arxiv.org/abs/1509.00241) · [DOI](https://doi.org/10.1515/spma-2015-0002) | [D002](algebra/subalgebras.md)、[D003](algebra/powers.md)、[平方与立方足以决定所有实矩阵幂](algebra/power-test.md)、[文献与结论边界](references.md) |
+| R. Rado (1942). *A theorem on independence relations*. The Quarterly Journal of Mathematics os-13(1), 83–89 · [DOI](https://doi.org/10.1093/qmath/os-13.1.83) | [D026](algebra/partners.md)、[D028](algebra/square-scope.md)、[D033](algebra/rank-threshold.md) |
+| H. Flanders (1962). *On Spaces of Linear Transformations with Bounded Rank*. Journal of the London Mathematical Society s1-37(1), 10–16 · [DOI](https://doi.org/10.1112/jlms/s1-37.1.10) | [D042](local/linear-sections.md) |
+| Matej Brešar, Mateja Grašič, Juana Sánchez Ortega (2009). *Zero product determined matrix algebras*. Linear Algebra and its Applications 430(5-6), 1486–1498 · [原刊](https://www.sciencedirect.com/science/article/pii/S0024379507005289) | [D023](algebra/symmetries.md) |
+| B. David Saunders, Hans Schneider (1978). *Flows on graphs applied to diagonal similarity and diagonal equivalence for matrices*. Discrete Mathematics 24(2), 205–220 · [原文](https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs058.pdf) | [D030](algebra/triangular-partners.md) |
+| Fulvio Gesmundo, Young In Han, Benjamin Lovitz (2024). *Linear preservers of secant varieties and other varieties of tensors* · [arXiv:2407.16767](https://arxiv.org/abs/2407.16767) | [D033](algebra/rank-threshold.md) |
+| Stephan Földes, Gerasimos Meletiou (2010). *Some remarks on structural matrix rings and matrices with ideal entries* · [arXiv:1012.1887](https://arxiv.org/abs/1012.1887) | [D048](local/motion-algebra.md) |
+| M. Masuda, T. E. Panov (2008). *Semifree circle actions, Bott towers and quasitoric manifolds*. Sbornik: Mathematics 199(8), 1201–1223 · [DOI](https://doi.org/10.1070/SM2008v199n08ABEH003959) | [D048](local/motion-algebra.md) |
+| Suyoung Choi (2008). *The number of small covers over cubes*. Algebraic & Geometric Topology 8, 2391–2399 · [原文](https://msp.org/agt/2008/8-4/agt-v8-n4-p19-p.pdf) | [D048](local/motion-algebra.md) |
+
+## 图、箭图与多射影几何
+
+| 资料 | 引用位置 |
+|---|---|
+| Aldo Conca, Volkmar Welker (2018). *Lovász–Saks–Schrijver ideals and coordinate sections of determinantal varieties* · [arXiv:1801.07916](https://arxiv.org/abs/1801.07916) | [D047](local/relaxed-rank.md)、[D111](core/directions.md)、[D113](core/graph-deletion.md)、[文献与结论边界](references.md) |
+| Emiliano Liwski (2025). *Lovász–Saks–Schrijver Ideals and the Irreducible Components of the Variety of Orthogonal Representations of a Graph* · [arXiv:2512.22954](https://arxiv.org/abs/2512.22954) | [D113](core/graph-deletion.md)、[文献与结论边界](references.md) |
+| Federico Castillo, Yairon Cid-Ruiz, Binglin Li, Jonathan Montaño, Naizhen Zhang (2020). *When are multidegrees positive?* · [arXiv:2005.07808](https://arxiv.org/abs/2005.07808) | [D107](applications/alignment.md)、[文献与结论边界](references.md) |
+| Giovanni Cerulli Irelli, Evgeny Feigin, Markus Reineke (2011). *Quiver Grassmannians and degenerate flag varieties* · [arXiv:1106.2399](https://arxiv.org/abs/1106.2399) | [D111](core/directions.md)、[文献与结论边界](references.md) |
+| Giovanni Cerulli Irelli, Evgeny Feigin, Markus Reineke (2026). *Extremality of principal quiver Grassmannians* · [arXiv:2607.20336](https://arxiv.org/abs/2607.20336) | [文献与结论边界](references.md) |
+| Nicolas Poettering (2010). *Euler characteristic of quiver Grassmannians and Ringel-Hall algebras of string algebras* · [arXiv:1002.3040](https://arxiv.org/abs/1002.3040) | [D112](core/cycles.md)、[文献与结论边界](references.md) |
+| Philippe Caldero, Frédéric Chapoton (2004). *Cluster algebras as Hall algebras of quiver representations* · [arXiv:math/0410187](https://arxiv.org/abs/math/0410187) | [D112](core/cycles.md)、[文献与结论边界](references.md) |
+| Philippe Caldero, Markus Reineke (2006). *On the quiver Grassmannian in the acyclic case* · [arXiv:math/0611074](https://arxiv.org/abs/math/0611074) | [D112](core/cycles.md)、[文献与结论边界](references.md) |
+| Oliver Lorscheid, Thorsten Weist (2017). *Representation type via Euler characteristics and singularities of quiver Grassmannians* · [arXiv:1706.00860](https://arxiv.org/abs/1706.00860) | [D112](core/cycles.md)、[文献与结论边界](references.md) |
+| Giovanni Cerulli Irelli, Francesco Esposito, Hans Franzen, Markus Reineke (2018). *Cell decompositions and algebraicity of cohomology for quiver Grassmannians* · [arXiv:1804.07736](https://arxiv.org/abs/1804.07736) | [文献与结论边界](references.md) |
+| The Stacks Project Authors. *The Stacks Project*, Cohomology of projective space, Tag 01XS · [原文](https://stacks.math.columbia.edu/tag/01XS) | [D082](global/triangular.md) |
+| The Stacks Project Authors. *The Stacks Project*, Irreducible components of fibres, Tag 0559 · [原文](https://stacks.math.columbia.edu/tag/0559) | [D094](global/sections.md)、[D107](applications/alignment.md) |
+| The Stacks Project Authors. *The Stacks Project*, Geometric and arithmetic fundamental groups, Tag 0BTX · [原文](https://stacks.math.columbia.edu/tag/0BTX) | [D108](applications/nine-solutions.md) |
+
+## 局部几何、变分与算子
+
+| 资料 | 引用位置 |
+|---|---|
+| Paolo Valabrega, Giuseppe Valla (1978). *Form rings and regular sequences*. Nagoya Mathematical Journal 72, 93–101 · [DOI](https://doi.org/10.1017/S0027763000018225) | [D046](local/diagonal.md) |
+| Michael Bulois (2017). *On the normality of the null-fiber of the moment map for $\theta$- and tori representations* · [arXiv:1706.05456](https://arxiv.org/abs/1706.05456) | [D041](local/velocities.md)、[D046](local/diagonal.md)、[D051](local/jacobian.md)、[文献与结论边界](references.md) |
+| Hans-Christian Herbig, Gerald W. Schwarz, Christopher Seaton (2023). *Isomorphisms of Symplectic Torus Quotients* · [arXiv:2306.17349](https://arxiv.org/abs/2306.17349) | [D046](local/diagonal.md) |
+| Konstantin Rybnikov, Thomas Zaslavsky (2002). *Criteria for Balance in Abelian Gain Graphs, with Applications to Piecewise-Linear Geometry* · [arXiv:math/0210052](https://arxiv.org/abs/math/0210052) | [D051](local/jacobian.md) |
+| J. Frédéric Bonnans, Roberto Cominetti, Alexander Shapiro (1999). *Second Order Optimality Conditions Based on Parabolic Second Order Tangent Sets*. SIAM Journal on Optimization 9(2), 466–492 · [DOI](https://epubs.siam.org/doi/10.1137/S1052623496306760) | [D045](local/obstruction.md) |
+| Le Cong Trinh (2026). *On directional second-order tangent sets of analytic sets and applications in optimization* · [arXiv:2601.09991](https://arxiv.org/abs/2601.09991) | [D045](local/obstruction.md) |
+| Yan Yang, Bin Gao, Ya-xiang Yuan (2025). *Variational analysis of determinantal varieties* · [arXiv:2511.22613v3](https://arxiv.org/abs/2511.22613v3) | [D047](local/relaxed-rank.md) |
+| E. A. Azoff (1986). *On finite rank operators and preannihilators*. Memoirs of the American Mathematical Society 64(357) · [DOI](https://doi.org/10.1090/memo/0357) | [D050](local/operators.md) |
+| K. R. Davidson, L. W. Marcoux, H. Radjavi (2007). *Transitive spaces of operators* · [arXiv:0706.2449](https://arxiv.org/abs/0706.2449) | [D050](local/operators.md) |
+| M. Sanz, D. Pérez-García, M. M. Wolf, J. I. Cirac (2009). *A quantum version of Wielandt's inequality* · [arXiv:0909.5347](https://arxiv.org/abs/0909.5347) | [D050](local/operators.md) |
+| Javier Alejandro Chávez-Domínguez, Andrew T. Swift (2019). *Connectivity for quantum graphs* · [arXiv:1911.00446](https://arxiv.org/abs/1911.00446) | [D050](local/operators.md) |
+| Alexander Lubotzky, Efim Zelmanov (2008). *Dimension expanders*. Journal of Algebra 319(2), 730–738 · [DOI](https://doi.org/10.1016/j.jalgebra.2005.12.033) | [D050](local/operators.md) |
+
+## 补全、单值群及计数
+
+| 资料 | 引用位置 |
+|---|---|
+| Shmuel Friedland (1972). *Matrices with prescribed off-diagonal elements*. Israel Journal of Mathematics 11(2), 184–189 · [DOI](https://doi.org/10.1007/BF02762620) | [D000](completion/derangements.md) |
+| Shmuel Friedland (1977). *Inverse eigenvalue problems*. Linear Algebra and its Applications 17(1), 15–51 · [原刊](https://www.sciencedirect.com/science/article/pii/0024379577900398) | [D000](completion/derangements.md) |
+| Richard D. McKelvey, Andrew McLennan (1997). *The Maximal Number of Regular Totally Mixed Nash Equilibria*. Journal of Economic Theory 72(2), 411–425 · [DOI](https://doi.org/10.1006/jeth.1996.2214) | [D000](completion/derangements.md) |
+| Edan Orzech, Martin Rinard (2026). *Nash Equilibria with Derangement Degree Probabilities* · [arXiv:2605.27257](https://arxiv.org/abs/2605.27257) | [D036](completion/monodromy.md) |
+| Alexander Esterov (2018). *Galois theory for general systems of polynomial equations* · [arXiv:1801.08260](https://arxiv.org/abs/1801.08260) | [D036](completion/monodromy.md)、[D094](global/sections.md) |
+| Borys Kadets (2018). *Sectional monodromy groups of projective curves* · [arXiv:1809.07293](https://arxiv.org/abs/1809.07293) | [D094](global/sections.md)、[D107](applications/alignment.md) |
+| Gareth A. Jones (2012). *Primitive permutation groups containing a cycle* · [arXiv:1209.5169](https://arxiv.org/abs/1209.5169) | [D013](completion/five-certificate.md) |
+| Frank Sottile, Thomas Yahl (2021). *Galois Groups in Enumerative Geometry and Applications* · [arXiv:2108.07905](https://arxiv.org/abs/2108.07905) | [D108](applications/nine-solutions.md) |
+| Liviu I. Nicolaescu (2003). *Residues and Hodge theory*, Theorem 2.8 · [原文](https://academicweb.nd.edu/~lnicolae/residues.pdf) | [D007](completion/partial.md) |
+| Keith Conrad. *Galois groups over ℚ and factorizations mod p* · [原文](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf) | [D008](completion/order-four.md)、[D010](completion/four-certificate.md)、[D013](completion/five-certificate.md) |
+| OEIS Foundation Inc. *The On-Line Encyclopedia of Integer Sequences*, A047920（阶乘的逐次差与部分禁位排列） · [原文](https://oeis.org/A047920) | [D007](completion/partial.md) |
+| OEIS Foundation Inc. *The On-Line Encyclopedia of Integer Sequences*, A058527（行列和均为阶数一半的零一方阵） · [原文](https://oeis.org/A058527) | [D094](global/sections.md) |
+| OEIS Foundation Inc. *The On-Line Encyclopedia of Integer Sequences*, A086922（实数域上幂等零一方阵） · [原文](https://oeis.org/A086922) | [D002](algebra/subalgebras.md) |
+
+## 概率、恢复与干扰对齐
+
+| 资料 | 引用位置 |
+|---|---|
+| Lee Altenberg (2012). *A Sharpened Condition for Strict Log-Convexity of the Spectral Radius via the Bipartite Graph* · [arXiv:1208.1036](https://arxiv.org/abs/1208.1036) | [D014](applications/positive.md) |
+| S. Friedland, S. Gaubert, L. Han (2009). *Perron-Frobenius theorem for nonnegative multilinear forms and extensions* · [arXiv:0905.1626](https://arxiv.org/abs/0905.1626) | [D015](applications/convolution.md) |
+| Theodore P. Hill (2008). *Conflations of Probability Distributions* · [arXiv:0808.1808](https://arxiv.org/abs/0808.1808) | [D016](applications/dice.md) |
+| Ian Morrison, David Swinarski (2013). *Can you play a fair game of craps with a loaded pair of dice?* · [arXiv:1308.6816](https://arxiv.org/abs/1308.6816) | [D017](applications/inverse.md) |
+| Yves Benoist (2022). *Convolution and square in abelian groups I* · [arXiv:2205.08749](https://arxiv.org/abs/2205.08749) | [D016](applications/dice.md) |
+| R. Dedekind (1897). *Ueber Gruppen, deren sämmtliche Theiler Normaltheiler sind*. Mathematische Annalen 48(4), 548–561 · [DOI](https://doi.org/10.1007/BF01447922) | [三连重合与有限群上的均匀输出](applications/chains.md) |
+| Persi Diaconis, Mehrdad Shahshahani (1986). *On square roots of the uniform distribution on compact groups*. Proceedings of the American Mathematical Society 98(2), 341–348 · [技术报告](https://statistics.stanford.edu/technical-reports/square-roots-uniform-distribution-compact-groups) · [原刊](https://www.ams.org/journals/proc/1986-098-02/S0002-9939-1986-0854044-9) | [D021](applications/uniform.md)、[三连重合与有限群上的均匀输出](applications/chains.md) |
+| Uwe Franz, Adam Skalski, Reiji Tomatsu (2010). *On Square Roots of the Haar State on Compact Quantum Groups* · [arXiv:1012.2004](https://arxiv.org/abs/1012.2004) | [三连重合与有限群上的均匀输出](applications/chains.md) |
+| Paul Breiding, Fulvio Gesmundo, Mateusz Michałek, Nick Vannieuwenhoven (2021). *Algebraic compressed sensing* · [arXiv:2108.13208](https://arxiv.org/abs/2108.13208) | [D106](applications/recovery.md) |
+| Franz J. Király, Louis Theran, Ryota Tomioka (2012). *The Algebraic Combinatorial Approach for Low-Rank Matrix Completion* · [arXiv:1211.4116](https://arxiv.org/abs/1211.4116) | [D106](applications/recovery.md) |
+| Cenk M. Yetis, Syed A. Jafar, Ahmet H. Kayran (2009). *Feasibility Conditions for Interference Alignment* · [arXiv:0904.4526](https://arxiv.org/abs/0904.4526) | [D107](applications/alignment.md) |
+| Guy Bresler, Dustin Cartwright, David Tse (2013). *Interference alignment for the MIMO interference channel* · [arXiv:1303.5678](https://arxiv.org/abs/1303.5678) | [D107](applications/alignment.md) |
+| Óscar González, Carlos Beltrán, Ignacio Santamaría (2013). *On the Number of Interference Alignment Solutions for the K-User MIMO Channel with Constant Coefficients* · [arXiv:1301.6196](https://arxiv.org/abs/1301.6196) | [D107](applications/alignment.md) |
+| Conggai Li, Chen He, Lingge Jiang (2016). *Robust beamforming with block diagonalisation for MIMO interference channels*. IET Communications 10(8), 945–949 · [DOI](https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-com.2015.0321) | [D108](applications/nine-solutions.md) |

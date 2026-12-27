@@ -1,8 +1,10 @@
 # 小代数 · 双积重合方程
 
-**Product coincidence of ordinary and Hadamard multiplication**
+**Ordinary–Hadamard product coincidence**
 
-[研究工作稿 v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [DOI 10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs/provenance.md) · [引用书目](docs/bibliography.md) · [授权范围](LICENSE)
+[中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [本版勘误](REVIEW.md)
+
+[研究工作稿 v1.1.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
 
 $$
 \Gamma_n=\{(A,B)\in M_n(\mathbb C)^2: AB=A\circ B\},
@@ -11,7 +13,7 @@ $$
 
 固定 $A$ 时，找出全部 $B$ 只需要解 $n$ 个线性方程组。把两张矩阵一起当作未知量，解集会弯曲，也会分成多片。本项目研究这些分支从哪里来、如何相交，以及改变系数或删去部分方程后哪些性质仍然成立。
 
-[从一个例子开始](docs/tour.md) · [全部专题](docs/README.md) · [交互演示](demos/README.md) · [复现指南](docs/reproducing.md) · [文献与边界](docs/references.md) · [English overview](README.md) · [English mathematical guide](README.en.md)
+[从一个例子开始](docs-zh/tour.md) · [全部专题](docs-zh/README.md) · [交互演示](demos/README.md) · [复现指南](docs-zh/reproducing.md) · [文献与边界](docs-zh/references.md) · [English overview](README.md) · [English mathematical guide](README.en.md)
 
 ## 一个贯穿全题的结果
 
@@ -26,18 +28,18 @@ $$
 | 5 | 1 | 63 | 25 |
 | $n\ge4$ | 1 | $2^{n+1}-1$ | $n^2$ |
 
-三阶的额外六片来自六种同时三角化的坐标次序。四阶起，完整清单由一个主分支和两族真子集标号组成。参见[全阶分类的证明](docs/core/classification.md)及[单点分支归属](docs/global/membership.md)。
+三阶的额外六片来自六种同时三角化的坐标次序。四阶起，完整清单由一个主分支和两族真子集标号组成。参见[全阶分类的证明](docs-zh/core/classification.md)及[单点分支归属](docs-zh/global/membership.md)。
 
 ## 研究路线
 
 | 想知道什么 | 从哪里开始 | 接下来 |
 |---|---|---|
-| 固定一侧能解出什么 | [列核与最大秩](docs/algebra/partners.md) | [平方封闭](docs/algebra/squares.md) |
-| 为什么三阶和四阶不同 | [单位点的可实现速度](docs/local/velocities.md) | [同时三角族](docs/global/triangular.md) |
-| 哪些一般配对也有同样的分类 | [系数识别与换基证书](docs/core/recognition.md) | [全阶分类](docs/core/classification.md) |
-| 少验几格会怎样 | [方向空间与删格](docs/core/directions.md) | [一般图上的传递与计数](docs/core/graph-deletion.md) |
-| 分支数相同，还能区分什么 | [单环的谱与欧拉数](docs/core/cycles.md) | [所有简单环光滑的反例](docs/core/hidden-singularity.md) |
-| 方程能恢复多少数据 | [错位排列与补全](docs/completion/derangements.md) | [局部恢复](docs/applications/recovery.md) · [干扰对齐](docs/applications/alignment.md) |
+| 固定一侧能解出什么 | [列核与最大秩](docs-zh/algebra/partners.md) | [平方封闭](docs-zh/algebra/squares.md) |
+| 为什么三阶和四阶不同 | [单位点的可实现速度](docs-zh/local/velocities.md) | [同时三角族](docs-zh/global/triangular.md) |
+| 哪些一般配对也有同样的分类 | [系数识别与换基证书](docs-zh/core/recognition.md) | [全阶分类](docs-zh/core/classification.md) |
+| 少验几格会怎样 | [方向空间与删格](docs-zh/core/directions.md) | [一般图上的传递与计数](docs-zh/core/graph-deletion.md) |
+| 分支数相同，还能区分什么 | [单环的谱与欧拉数](docs-zh/core/cycles.md) | [所有简单环光滑的反例](docs-zh/core/hidden-singularity.md) |
+| 方程能恢复多少数据 | [错位排列与补全](docs-zh/completion/derangements.md) | [局部恢复](docs-zh/applications/recovery.md) · [干扰对齐](docs-zh/applications/alignment.md) |
 
 ## 跑一个例子
 
@@ -60,12 +62,12 @@ print([len(K) for K in kernels(A)])  # [1, 1, 1, 1]
 print(branch_info(A, B)["number"])    # 2
 ```
 
-运行 `python -m checks --all` 检查全部有限算例，或直接用浏览器打开下载后的 [demos/index.html](demos/index.html)。[复现指南](docs/reproducing.md) 解释了精确证书、浮点例子与一般性证明的区别。
+运行 `python -m checks --all` 检查全部有限算例，或直接用浏览器打开下载后的 [demos/index.html](demos/index.html)。[复现指南](docs-zh/reproducing.md) 解释了精确证书、浮点例子与一般性证明的区别。
 
 ## 版本与使用范围
 
 本仓库是有人类参与选题和审阅、由多个 AI 模型辅助推导及整理的**研究工作稿**。文稿给出证明和可核验例子，尚未经独立同行评议。没有宣称所有结果首创。复代数分支数不能读成实点集连通分支数。识别算法覆盖指定加权家族，其他系数表仍需独立分析。
 
-数学正文在 `docs/`，可复用算法在 `coincidence/`，核验和标准数据分别在 `checks/` 与 `data/`。[更新记录](CHANGELOG.md) · [复核与维护流程](CONTRIBUTING.md) · [自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
+英文数学正文在 `docs/`，中文对应稿在 `docs-zh/`，可复用算法在 `coincidence/`，核验和标准数据分别在 `checks/` 与 `data/`。[更新记录](CHANGELOG.md) · [复核与维护流程](CONTRIBUTING.md) · [自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
 
 数学文字与原创图示采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)，代码采用 [MIT](LICENSES/MIT.txt)，项目生成的原始数据采用 [CC0 1.0](LICENSES/CC0-1.0.txt)。完整边界见[分区授权](LICENSE)。引用定理时请标明版本、文档和命题位置。参见 [BibTeX](CITATION.bib) 及[版本管理](RELEASING.md)。

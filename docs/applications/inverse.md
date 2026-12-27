@@ -1,149 +1,149 @@
-# 只从输出恢复两枚骰子
+# Recovering two dice from the output distribution
 
-[研究目录](../README.md) · D017 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D017 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/applications/inverse.md)
 
-[Morrison 与 Swinarski](https://arxiv.org/abs/1308.6816) 研究普通总和分布对各骰子分布的确定性。这里已知模和分布，还要求条件同点分布与它一致。下文的逆问题同时使用这两个约束。
+[Morrison and Swinarski](https://arxiv.org/abs/1308.6816) study the extent to which the distribution of the ordinary sum determines the individual distributions of the dice. Here the distribution of the modular sum is known, and the conditional distribution of the common value given a match is also required to coincide with it. The inverse problem below uses both constraints.
 
-设两枚独立的 $n$ 面骰子具有严格正的分布 $p,q$，标签取 $\mathbb Z_n$。两种实验的结果有同一分布 $r$，
+Suppose that two independent $n$-sided dice have strictly positive distributions $p,q$ and labels in $\mathbb Z_n$. The two experiments yield the same distribution $r$,
 
 $$
 p*q=r,\qquad p_iq_i=\alpha r_i,\qquad \alpha=\sum_i p_i q_i.
 $$
 
-实验一记录两数之和模 $n$，实验二只在两枚相同时记录点数。现在只给出 $r$，要求恢复两枚骰子的概率表。标签固定，交换两枚骰子算同一个无序解。
+The first experiment records the sum of the two values modulo $n$. The second records the common value only when the dice match. Given only $r$, we seek to recover the probability tables of the two dice. The labels are fixed, and interchanging the dice gives the same unordered solution.
 
-## 1　五面情形的精确分类
+## 1 Exact Classification for Five-Sided Dice
 
-**定理**　任取 $0<t<1/5$，令
+**Theorem** For any $0<t<1/5$, let
 
 $$
 r=\left(t,\frac{1-t}4,\frac{1-t}4,\frac{1-t}4,\frac{1-t}4\right).
 $$
 
-恰有两组无序解。它们的同点概率都等于 $t$，所以即使补充给出等待轮数的全部分布，仍不能区分这两组。
+There are exactly two unordered solutions. Both have match probability $t$, so for independent, identically distributed rounds even knowing the entire distribution of the number of rounds until a match does not distinguish them.
 
-**第一组**　记 $P(a)=(a,(1-a)/4,(1-a)/4,(1-a)/4,(1-a)/4)$。取 $p=P(a),q=P(d)$，其中 $a,d$ 是
+**First pair** Write $P(a)=(a,(1-a)/4,(1-a)/4,(1-a)/4,(1-a)/4)$. Take $p=P(a),q=P(d)$. To obtain $a,d$, solve
 
 $$
 X^2-(1-4t+5t^2)X+t^2=0
 $$
 
-的两根。
+and take both roots.
 
-**第二组**　取
+**Second pair** Take
 
 $$
 p=(t,b,c,c,b),\quad q=(t,c,b,b,c),\quad
 b,c=\frac{1-t\pm\sqrt{(1-t)(1-5t)}}4 .
 $$
 
-例如 $t=1/10$ 时，第一组的零面概率为 $(13\pm3\sqrt{17})/40$，第二组的非零面概率为 $(9\pm3\sqrt5)/40$。两组概率表即使任意重排面标也不相同。前者各有一个值重复四次，后者各有两个值分别重复两次。
+For example, when $t=1/10$, the probabilities of the face labeled zero in the first pair are $(13\pm3\sqrt{17})/40$, and the probabilities of the nonzero faces in the second pair are $(9\pm3\sqrt5)/40$. The probability tables of the two pairs remain distinct even under arbitrary permutations of the face labels. Each table in the first pair has one value of multiplicity four, whereas each table in the second has two values of multiplicity two each.
 
-### 证明
+### Proof
 
-**第一步，证明输入必为偶函数。** 取离散 Fourier 变换 $\widehat p(k)=\sum_jp_j e^{-2\pi i kj/5}$。对每个非零频率，
+**Step 1. Show that the inputs are even functions.** Take the discrete Fourier transform $\widehat p(k)=\sum_jp_j e^{-2\pi i kj/5}$. At every nonzero frequency,
 
 $$
 \widehat p(k)\widehat q(k)=\widehat r(k)=(5t-1)/4<0.
 $$
 
-故 $\widehat q(k)$ 是 $\overline{\widehat p(k)}$ 的严格负实倍数。两者虚部 $\Im\widehat p(k),\Im\widehat q(k)$ 的乘积非负。定义 $p^-_i=p_i-p_{-i}$，$q^-_i=q_i-q_{-i}$。Parseval 给出
+Thus $\widehat q(k)$ is a strictly negative real multiple of $\overline{\widehat p(k)}$. The product of the two imaginary parts $\Im\widehat p(k),\Im\widehat q(k)$ is nonnegative. Define $p^-_i=p_i-p_{-i}$ and $q^-_i=q_i-q_{-i}$. Parseval's identity gives
 
 $$
 \sum_i p^-_iq^-_i
 =\frac45\sum_k \Im\widehat p(k)\,\Im\widehat q(k)\ge0.
 $$
 
-另一方面，$q_i=\alpha r_i/p_i$，且 $r_i=r_{-i}$，故
+On the other hand, $q_i=\alpha r_i/p_i$ and $r_i=r_{-i}$, so
 
 $$
 p^-_i q^-_i=-\alpha r_i\frac{(p_i-p_{-i})^2}{p_i p_{-i}}\le0.
 $$
 
-逐项必须为零，故 $p,q$ 都是偶函数。这个论证对任意 $n$ 及所有非零频率的 Fourier 系数均为负实数的 $r$ 同样成立。
+Every term must vanish, so both $p,q$ are even functions. The same argument applies to arbitrary $n$ and any $r$ whose Fourier coefficients at all nonzero frequencies are negative real numbers.
 
-**第二步，确定同点概率。** 由偶性，
+**Step 2. Determine the match probability.** By evenness,
 
 $$
 t=(p*q)_0=\sum_i p_iq_{-i}=\alpha.
 $$
 
-写 $p=(a,b,c,c,b),q=(d,e,f,f,e)$，令 $k=t(1-t)/4$。逐点乘积条件给出
+Write $p=(a,b,c,c,b),q=(d,e,f,f,e)$ and let $k=t(1-t)/4$. The pointwise product condition gives
 
 $$
 ad=t^2,\qquad be=cf=k.
 $$
 
-**第三步，穷尽解。** 把卷积在标签 $1$ 和 $2$ 处的值相减，并用 $be=cf$ 抵消，得
+**Step 3. Exhaust all solutions.** Subtracting the value of the convolution at label $2$ from its value at label $1$ and using $be=cf$ to cancel terms gives
 
 $$
 0=a(e-f)+d(b-c)=(b-c)\left(d-\frac{ak}{bc}\right).
 $$
 
-若 $b=c$，必有 $e=f$。归一化后 $b=(1-a)/4,e=(1-d)/4$，所以 $ad=t^2$，$(1-a)(1-d)=4t(1-t)$，即第一组方程。根和减去 $2t$ 为 $(1-t)(1-5t)>0$。两根相异、均正且和小于一，均为合法概率。
+If $b=c$, then necessarily $e=f$. Normalization gives $b=(1-a)/4,e=(1-d)/4$, so $ad=t^2$ and $(1-a)(1-d)=4t(1-t)$, which yield the equation for the first pair. The sum of the roots minus $2t$ is $(1-t)(1-5t)>0$. The roots are distinct and positive, and their sum is less than one, so both are valid probabilities.
 
-若 $b\ne c$，必有 $d/a=k/(bc)$，于是 $e=(d/a)c,f=(d/a)b$。两张表的总和均为一，故 $d/a=1$。所以 $a=d=t$，$b+c=(1-t)/2$ 且 $bc=k$，即第二组。两个数均正且相异。
+If $b\ne c$, then necessarily $d/a=k/(bc)$, whence $e=(d/a)c,f=(d/a)b$. Both tables sum to one, so $d/a=1$. Thus $a=d=t$, $b+c=(1-t)/2$, and $bc=k$, giving the second pair. The two numbers are positive and distinct.
 
-反过来，两组均满足逐点条件，卷积为偶函数，零点值为 $t$，标签 $1,2$ 上相等。由总和为一，卷积恰为所给 $r$。故没有遗漏。$\square$
+Conversely, both pairs satisfy the pointwise condition. Their convolutions are even, take the value $t$ at zero, and have equal values at labels $1,2$. Since the values sum to one, each convolution is precisely the prescribed $r$. This exhausts all possibilities. $\square$
 
-## 2　任意阶在均匀输出附近的识别数
+## 2 The Number of Solutions Near the Uniform Output for Arbitrary Order
 
-令 $u=(1/n,\ldots,1/n)$，$v$ 是实零和向量，且 $\widehat v(k)\ne0$ 对 $k=1,\ldots,n-1$ 成立。考虑
+Assume $n\ge2$. Let $u=(1/n,\ldots,1/n)$ and let $v$ be a real zero-sum vector such that $\widehat v(k)\ne0$ for $k=1,\ldots,n-1$. Consider
 
 $$
 r_\varepsilon=u+\varepsilon^2v,\qquad \varepsilon>0.
 $$
 
-**定理**　固定 $v$，当 $\varepsilon$ 充分小时，严格正的无序伙伴对数量为
+**Theorem** For fixed $v$ and all sufficiently small $\varepsilon$, the number of unordered pairs of strictly positive partners is
 
 $$
 \boxed{
 \begin{cases}
-2^{(n-3)/2},& n\text{ 为奇数},\\
-2^{n/2-1},& n\text{ 为偶数且 }\widehat v(n/2)<0,\\
-0,& n\text{ 为偶数且 }\widehat v(n/2)>0.
+2^{(n-3)/2},& n\text{ odd},\\
+2^{n/2-1},& n\text{ even and }\widehat v(n/2)<0,\\
+0,& n\text{ even and }\widehat v(n/2)>0.
 \end{cases}}
 $$
 
-例如五面有两组，七面有四组。六面在两类方向上分别有四组和零组。这里要求每个非零频率均非零，邻域大小可以依赖方向。五面第 1 节的结论适用于完整区间，范围比局部定理更大。
+For example, there are two pairs for five-sided dice and four for seven-sided dice. For six-sided dice, the two classes of directions yield four pairs and no pairs, respectively. Here the Fourier coefficient at every nonzero frequency must be nonzero, and the size of the neighborhood may depend on the direction. The five-sided result in Section 1 holds throughout the entire interval and thus has a wider range of validity than the local theorem.
 
-### 证明
+### Proof
 
-记 [16](dice.md) 给出的唯一正伙伴为 $q=\mathcal P(p)$，它在概率单纯形内部实解析。令 $p=u+x$，$q=u+y$，其中 $x,y$ 零和。因为
+Write $q=\mathcal P(p)$ for the unique positive partner given by [16](dice.md). The partner map is real analytic on the interior of the probability simplex. Let $p=u+x$ and $q=u+y$, where $x,y$ have coordinate sum zero. Since
 
 $$
 p*q=u+x*y,\qquad
 \frac{p\cdot q}{\sum_i p_iq_i}=u+x+y+O((\|x\|+\|y\|)^2),
 $$
 
-在 $u$ 处有 $D\mathcal P=-I$（限制在零和空间）。因此输出映射的首个非零项为
+at $u$ we have $D\mathcal P=-I$ when restricted to the zero-sum space. Hence the first nonzero term in the expansion of the output map about the uniform distribution gives
 
 $$
 R(u+x)=u-x*x+O(\|x\|^3).
 $$
 
-**先排除远处解。** 若一列正解的输出趋于均匀，取子列使输入收敛到闭单纯形中的 $p_0,q_0$。极限卷积均匀，故 Fourier 支撑在非零频率上不交。由 Parseval，$\sum_i(p_0)_i(q_0)_i=1/n$。对逐点方程取极限得各乘积为 $1/n^2$，故极限仍在内部。由 [16 第 3 节](dice.md) 的等号条件，只能 $p_0=q_0=u$。
+**First exclude distant solutions.** Suppose that the outputs of a sequence of positive solutions converge to the uniform distribution. Pass to a subsequence along which the inputs converge to $p_0,q_0$ in the closed simplex. The limiting convolution is uniform, so the Fourier supports are disjoint at nonzero frequencies. By Parseval's identity, $\sum_i(p_0)_i(q_0)_i=1/n$. Passing to the limit in the pointwise equations shows that every product equals $1/n^2$, so the limiting inputs still lie in the interior. By the equality condition in [16, Section 3](dice.md), the only possibility is $p_0=q_0=u$.
 
-**再控制解的尺度。** 若 $x*x=0$，则每个 $\widehat x(k)^2=0$，所以 $x=0$。由单位球面紧性，存在 $c>0$ 使 $\|x*x\|\ge c\|x\|^2$。前面的展开因而迫使任一解满足 $\|x\|=O(\varepsilon)$。
+**Next control the scale of the solutions.** If $x*x=0$, then $\widehat x(k)^2=0$ at every frequency, so $x=0$. By compactness of the unit sphere, there exists $c>0$ such that $\|x*x\|\ge c\|x\|^2$. The preceding expansion therefore forces every solution to satisfy $\|x\|=O(\varepsilon)$.
 
-令 $x=\varepsilon w$，把 $R(u+\varepsilon w)-u$ 除以 $\varepsilon^2$。所得函数在 $\varepsilon=0$ 解析延拓，极限方程为
+Set $x=\varepsilon w$ and divide $R(u+\varepsilon w)-u$ by $\varepsilon^2$. The resulting function extends analytically across $\varepsilon=0$, and the limiting equation is
 
 $$
 -\widehat w(k)^2=\widehat v(k)\qquad(1\le k<n),\qquad\widehat w(0)=0.
 $$
 
-每对共轭频率有两种选择。偶数阶的 $k=n/2$ 必须用实数平方根，故仅在 $\widehat v(n/2)<0$ 时有两种选择。所有根的线性化 $h\mapsto-2w*h$ 在实零和空间可逆，因为全部非零频率的 $\widehat w(k)$ 非零。
+Each pair of conjugate frequencies admits two choices. For even order, the frequency $k=n/2$ requires a real square root, so there are two choices only when $\widehat v(n/2)<0$. At every root, the linearization $h\mapsto-2w*h$ is invertible on the real zero-sum space because $\widehat w(k)$ is nonzero at every nonzero frequency.
 
-每个极限根由隐函数定理唯一延拓成正的有序解。有界性保证无额外解，否则一列额外解有子列趋于某个已计的简单根，违背局部唯一性。非均匀输出没有 $p=q$ 的可能，除以二即得无序对数。$\square$
+By the implicit function theorem, each limiting root extends uniquely to a positive ordered solution. Boundedness rules out additional solutions. Otherwise, a sequence of additional solutions would have a subsequence converging to one of the simple roots already counted, contradicting local uniqueness. A nonuniform output precludes $p=q$, so dividing by two gives the number of unordered pairs. $\square$
 
-## 3　区分两组的最少补充信息
+## 3 The Least Additional Information Needed to Distinguish the Two Pairs
 
-对第 1 节的五面族，若知道第一枚的零面概率是否恰为 $t$，即可区分两组。第二组两枚均为 $t$。第一组中任一根若为 $t$，由乘积 $t^2$ 另一根也为 $t$，与根相异矛盾。
+For the five-sided family in Section 1, it suffices to know whether the probability of the face labeled zero on the first die is exactly $t$. In the second pair, this probability is $t$ for both dice. If either root in the first pair were $t$, their product $t^2$ would force the other root to be $t$ as well, contradicting the distinctness of the roots.
 
-因此，在概率精确已知的模型下，一条二值附加信息足以恢复无序伙伴对。若样本有限，需要另做统计误差分析。这里没有把有限次观测当作已知精确分布。
+Thus, in a model where probabilities are known exactly, one additional bit of information suffices to recover the unordered partner pair. Finite samples require a separate analysis of statistical error. We do not treat finitely many observations as providing an exactly known distribution.
 
-## 反演的观测条件
+## Observation Requirements for Inversion
 
-严格正、独立、固定标签，且模和分布与条件同点分布必须相等。若只规定模和分布，下面的计数不适用。五面的一参数族结论覆盖整个开区间，一般阶结论仅限于给定非退化方向且充分靠近均匀分布的情形。
+The distributions must be strictly positive, the dice independent, and the labels fixed. The distribution of the modular sum must coincide with the conditional distribution of the common value given a match. If only the distribution of the modular sum is prescribed, the counts below do not apply. The result for the one-parameter family of five-sided dice covers the entire open interval. The result for arbitrary order applies only along a prescribed nondegenerate direction and sufficiently close to the uniform distribution.
 
-[独立验算](../../checks/inversion.py) 用多项式取余检验恒等式，无漏解的结论仍需正文的证明。
+The [independent verification](../../checks/inversion.py) checks the identities by polynomial reduction modulo the defining equations. The proof in the main text is still needed to establish that no solutions have been missed.

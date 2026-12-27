@@ -1,95 +1,95 @@
-# 部分对角补全与错位数
+# Partial diagonal completion and derangement numbers
 
-[研究目录](../README.md) · D007 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D007 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/partial.md)
 
-下文的组合数 $R(k,t)$ 是 [OEIS A047920](https://oeis.org/A047920) 中的 $T(k,t)$。第一条容斥式见条目中 Philippe Deléham 的公式，排列解释见 Robert Ferreol 的注释。这里要证明的是补全问题何时给出这些数。
+The combinatorial numbers $R(k,t)$ used below appear in [OEIS A047920](https://oeis.org/A047920) as $T(k,t)$. The first inclusion–exclusion formula appears in the formula by Philippe Deléham in that entry, and the permutation interpretation appears in the comment by Robert Ferreol. Our aim here is to prove when the completion problem yields these numbers.
 
-取 $n\ge3$，给定矩阵 $A$ 的所有非对角元。选两个指标集 $I,J\subseteq[n]$。
+Let $n\ge3$ and fix all off-diagonal entries of a matrix $A$. Choose two index sets $I,J\subseteq[n]$.
 
-- $I$ 指出可改的对角元，其他对角元预先写定。
-- $J$ 指出 $B$ 中要求非零的列，其余列取零。
+- $I$ specifies the diagonal entries that may be changed. All other diagonal entries are fixed in advance.
+- $J$ specifies the columns of $B$ that are required to be nonzero. All other columns are set to zero.
 
-满足 $AB=A\circ B$ 的对角元取值称为一次补全。两组 $B$ 只差各列的独立缩放时视为相同。以下固定数据均取一般复数，即避开某个真代数闭集。
+A choice of diagonal entries for which $AB=A\circ B$ holds is called a completion. Two choices of $B$ are identified if they differ only by independent column scalings. Throughout, the fixed data are general complex numbers, meaning that they lie outside some proper Zariski closed subset.
 
-## 1　计数定理
+## 1 The counting theorem
 
-记 $k=|I|$，$m=|J|$，$t=|I\cap J|$。令 $D_0=1$，$D_1=0$。
+Write $k=|I|$, $m=|J|$, and $t=|I\cap J|$. Set $D_0=1$ and $D_1=0$.
 
 $$
 R(k,t)=\sum_{r=0}^t(-1)^r\binom tr(k-r)!
       =\sum_{r=0}^{k-t}\binom{k-t}rD_{k-r}.
 $$
 
-**定理 2**　补全空间有下列三种情形。
+**Theorem 2** The completion space falls into the following three cases.
 
-| 条件 | 对角元的解 |
+| Condition | Solutions for the diagonal entries |
 |---|---|
-| $m>k$ | 无解 |
-| $m=k$ | 恰有 $R(k,t)-\mathbf1_{k=n}$ 个互异单解 |
-| $m<k$ | 非空，每个不可约分支维数为 $k-m$ |
+| $m>k$ | No solutions |
+| $m=k$ | Exactly $R(k,t)-\mathbf1_{k=n}$ distinct simple solutions |
+| $m<k$ | Nonempty, with every irreducible component of dimension $k-m$ |
 
-在有限非空的情形，每组补全唯一决定 $B$ 的各条非零列直线。$A$ 可逆且逐项非零，指定的 $m$ 列线性无关且逐项非零，其他列没有取成非零的可能。正维时，这些性质在各分支的一般点成立。可逆性及逐项非零性用到 [定理 1](generic-pairs.md)，计数本身只要原稿。
+In the finite nonempty case, each completion uniquely determines the lines spanned by the nonzero columns of $B$. The matrix $A$ is invertible and has no zero entries. The prescribed $m$ columns are linearly independent and have no zero entries, and no other column can be nonzero. In positive dimension, these properties hold at a general point of each irreducible component. The proofs of invertibility and entrywise nonvanishing use [Theorem 1](generic-pairs.md), whereas the count itself requires only the original paper.
 
-例如，固定六阶矩阵的后三个对角元，放开前三个。只改变要求非零的三列。
+For example, in a matrix of order six, fix the last three diagonal entries and leave the first three free. Vary only the choice of the three columns required to be nonzero.
 
-| $J$ | 共同指标数 | 补全数 |
+| $J$ | Number of common indices | Number of completions |
 |---|---:|---:|
 | $\{4,5,6\}$ | 0 | 6 |
 | $\{1,5,6\}$ | 1 | 4 |
 | $\{1,2,6\}$ | 2 | 3 |
 | $\{1,2,3\}$ | 3 | 2 |
 
-四个空位也能看出边界的作用。五阶中固定 $x_5$，要求前四列非零，有 $9$ 解。把要求换成第 $1,2,3,5$ 列，有 $11$ 解。四阶全放开且要求四列非零，只有 $8$ 解。
+The role of the boundary is also apparent with four free entries. In order five, fixing $x_5$ and requiring the first four columns to be nonzero gives $9$ solutions. Requiring instead that columns $1,2,3,5$ be nonzero gives $11$ solutions. In order four, leaving all diagonal entries free and requiring all four columns to be nonzero gives only $8$ solutions.
 
-## 2　几何引理
+## 2 A geometric lemma
 
-记 $X=(\mathbb P^1)^n$，$F_j=\det(A-\operatorname{diag}(Ae_j))$，按 $i\ne j$ 各一次的次数齐次化。记
+Write $X=(\mathbb P^1)^n$ and $F_j=\det(A-\operatorname{diag}(Ae_j))$, homogenizing to degree one in each coordinate $i\ne j$. Set
 
 $$
 Y_J=V(F_j:j\in J),\quad Z=Y_{[n]},\quad
 L_j=\sum_{i\ne j}h_i,\quad p=(\infty,\ldots,\infty).
 $$
 
-这里 $h_i$ 是固定第 $i$ 个坐标的除子类。原稿给出 $Z$ 是 $D_n$ 个单点，其中只有 $p$ 在边界上。
+Here $h_i$ is the divisor class obtained by fixing coordinate $i$. The original paper shows that $Z$ consists of $D_n$ simple points, of which only $p$ lies on the boundary.
 
-**引理**　若 $J\subsetneq[n]$，则 $Y_J$ 是纯维 $n-m$ 的约化完全交。每个不可约分支都经过一个 $Z$ 中的点，且没有分支完全落在边界。
+**Lemma** If $J\subsetneq[n]$, then $Y_J$ is a reduced complete intersection of pure dimension $n-m$. Every irreducible component passes through a point of $Z$, and no irreducible component lies entirely in the boundary.
 
-**证明**　从 $Z$ 开始，对 $d=n-m$ 递增归纳。取分支 $C$，有 $\dim C\ge d$。选 $a\notin J$。
+**Proof** Starting with $Z$, we proceed by induction on increasing $d=n-m$. Take an irreducible component $C$. We have $\dim C\ge d$. Choose $a\notin J$.
 
-若 $C$ 不碰 $F_a=0$，忘掉坐标 $a$ 后，$C$ 的像在 Segre 嵌入下避开一个超平面。像既是射影的又是仿射的，只能是点。所以 $C$ 是一条只改变 $x_a$ 的坐标直线，仅当 $d=1$ 才可能。
+If $C$ is disjoint from $F_a=0$, then after we forget coordinate $a$, the image of $C$ under the Segre embedding avoids a hyperplane. The image is both projective and affine and must therefore be a point. Thus $C$ is a coordinate line along which only $x_a$ varies, which is possible only when $d=1$.
 
-排除这种直线只需小一阶的全系统。对 $i\ne a$ 写齐次形式
-$F_i=X_aP_i+U_aQ_i$，其中 $x_a=X_a/U_a$。若整条直线都满足方程，则底点处全部 $P_i=Q_i=0$。全部 $P_i=0$ 正好是删去 $a$ 的全系统。底点若是全无穷点，$Q_i=-a_{ia}a_{ai}\ne0$。若是有限单点 $y$，记删去 $a$ 后的矩阵为 $M_i^-$，第 $a$ 行列剩余部分为 $\omega,\rho$，则
+To rule out such a line, we need only the full system of order one less. When the order drops from three to two, each homogenized equation is a nonzero multiple of the homogenizing variable of the other coordinate. Their only solution is the simple point at infinity. For $i\ne a$, write the homogeneous form
+$F_i=X_aP_i+U_aQ_i$, where $x_a=X_a/U_a$. If the entire line satisfies the equations, then $P_i=Q_i=0$ for every index at the base point. The equations $P_i=0$ are precisely the full system obtained by deleting index $a$. If all coordinates of the base point are infinite, then $Q_i=-a_{ia}a_{ai}\ne0$. If the base point is a finite simple point $y$, denote the matrix obtained by deleting index $a$ by $M_i^-$ and the remaining parts of row and column $a$ by $\omega,\rho$, respectively. Then
 
 $$
 Q_i(y)=-\omega\operatorname{adj}(M_i^-(y))\rho.
 $$
 
-小系统的简单性保证伴随矩阵非零。底点只有有限个，一般的 $\omega,\rho$ 可同时避开这些零值。
+Simplicity of the points of the smaller system ensures that the adjugate is nonzero. There are only finitely many base points, so general $\omega,\rho$ avoid all these zero values simultaneously.
 
-因此 $C$ 与 $F_a=0$ 相交。交集维数至少 $\dim C-1$，而 $Y_{J\cup\{a\}}$ 纯维 $d-1$。故 $\dim C=d$，交集包含后者的一个分支。归纳知 $C$ 含一个全解。在这个点，完整雅可比的任意行子集独立，故 $Y_J$ 光滑。每条分支都有这样的点，所以在一般点约化。方程数等于余维，环境光滑，完全交没有嵌入分支，故整体约化。
+Consequently, $C$ meets $F_a=0$. The intersection has dimension at least $\dim C-1$, whereas $Y_{J\cup\{a\}}$ has pure dimension $d-1$. Hence $\dim C=d$, and the intersection contains an irreducible component of the latter variety. By induction, $C$ contains a solution of the full system. At this point, every subset of the rows of the full Jacobian is linearly independent, so $Y_J$ is smooth there. Every irreducible component contains such a point and is therefore generically reduced. The number of equations equals the codimension, the ambient variety is smooth, and a complete intersection has no embedded components. Hence the entire scheme is reduced.
 
-若 $C$ 落在边界，它经过的全解只能是 $p$。用 $u_i=1/x_i$，完整雅可比是 $-P$，其中 $P_{ii}=0$，$P_{ij}=a_{ij}a_{ji}$。向量
+If $C$ lies in the boundary, the only solution of the full system through which it can pass is $p$. In the coordinates $u_i=1/x_i$, the full Jacobian is $-P$, where $P_{ii}=0$ and $P_{ij}=a_{ij}a_{ji}$. The vector
 
 $$
 v=P^{-1}e_a\in T_pY_J
 $$
 
-所有分量一般都非零。取全部非对角元为 $1$ 时，$P^{-1}=\mathbf1\mathbf1^T/(n-1)-I_n$ 即可验证。$Y_J$ 在 $p$ 光滑，故 $C$ 不可能包含于任何一个 $u_i=0$。证毕。
+generically has no zero components. This can be verified by setting all off-diagonal entries equal to $1$, in which case $P^{-1}=\mathbf1\mathbf1^T/(n-1)-I_n$. Since $Y_J$ is smooth at $p$, the irreducible component $C$ cannot be contained in any of the hypersurfaces $u_i=0$. This completes the proof.
 
-**附加性质**　每个分支在一般点都满足定理 2 中关于 $A,B$ 的要求。过有限全解的分支用定理 1 和开性即可。经过 $p$ 的分支取切向量 $v$ 的光滑弧 $u=sv+O(s^2)$。把 $M_j$ 除 $j$ 外的各行乘 $u_i$，极限核为 $\langle e_j\rangle$，故所选核线独立。归一化 $(\beta_j)_j=1$ 后，
+**Additional properties** At a general point of each irreducible component, the requirements on $A,B$ in Theorem 2 hold. For a component passing through a finite solution of the full system, this follows from Theorem 1 and openness. For a component passing through $p$, take a smooth arc with tangent vector $v$, written as $u=sv+O(s^2)$. In $M_j$, multiply every row except row $j$ by the corresponding $u_i$. The limiting kernel is $\langle e_j\rangle$, so the selected kernel lines are independent. After normalizing $(\beta_j)_j=1$, we obtain
 
 $$
 (\beta_j)_i=-s\,v_i a_{ij}+O(s^2)\quad(i\ne j).
 $$
 
-沿弧 $A$ 各行乘 $u_i$ 后趋于单位阵。这也证明了附加性质。
+Along the arc, $A$ tends to the identity matrix after its rows are multiplied by the corresponding $u_i$. This gives the required open conditions. For each omitted index $a\notin J$, the extra equation cuts out $Y_{J\cup\{a\}}$ of dimension $n-m-1$, which cannot contain a component of $Y_J$. Remove the finite union of these closed sets.
 
-## 3　投影与计数
+## 3 Projection and counting
 
-考虑投影 $\pi:Y_J\to(\mathbb P^1)^{I^c}$，记录写定的对角元。若 $m>k$，源的维数 $n-m$ 小于目标维数 $n-k$，一般纤维为空。
+Consider the projection $\pi:Y_J\to(\mathbb P^1)^{I^c}$ that records the prescribed diagonal entries. If $m>k$, the dimension $n-m$ of the source is less than the dimension $n-k$ of the target, so the general fiber is empty.
 
-设 $m=k<n$。源和目标等维。不支配目标的分支、边界、奇点和附加性质失败的闭集，其像都落在真闭集里。对支配目标的分支，特征零下一般纤维由有限个单点组成。这也可由函数域的有限可分扩张看出。于是一般纤维完全在仿射部分，计数等于
+Suppose that $m=k<n$. The source and target have the same dimension. The images of the nondominant irreducible components, the boundary, the singular locus, and the closed locus where the additional properties fail all lie in proper closed subsets. For each dominant irreducible component, the general fiber in characteristic zero consists of finitely many simple points. This also follows from the fact that the extension of function fields is finite and separable. Thus the general fiber lies entirely in the affine part, and its cardinality is
 
 $$
 [h_1\cdots h_n]\,
@@ -97,18 +97,18 @@ $$
 \prod_{h\notin I}h_h,\qquad h_i^2=0.
 $$
 
-剩下的每个方程要各取一个不同的 $i\in I$，且不能取自己的编号。也就是数双射 $\sigma:J\to I$ 满足 $\sigma(j)\ne j$。禁位恰好有 $t$ 个，容斥给出第一式。把两侧剩余编号任意配对并重标号，再按 $k-t$ 个允许的固定点中实际固定了哪些计数，得到第二式。
+From each remaining equation we must select a distinct index $i\in I$ different from the index of the equation itself. Equivalently, we count bijections $\sigma:J\to I$ satisfying $\sigma(j)\ne j$. There are exactly $t$ forbidden positions, so inclusion–exclusion gives the first formula. Pair the remaining labels on the two sides arbitrarily and relabel them. Counting according to which of the $k-t$ permissible fixed points are actually fixed gives the second formula.
 
-当 $m=k=n$，投影没有切掉 $p$。原稿说明它是唯一的边界单点，故只在此处减一。有限单点处 $\partial(F_j)_{j\in J}/\partial(x_i)_{i\in I}$ 可逆，每个 $M_j$ 至少有一个非零的 $(n-1)$ 阶余子式，故核恰为一维。
+When $m=k=n$, the projection does not eliminate $p$. The original paper shows that this is the unique boundary point and that it is simple, so we subtract one only in this case. At a finite simple point, $\partial(F_j)_{j\in J}/\partial(x_i)_{i\in I}$ is invertible, and each $M_j$ has at least one nonzero minor of order $(n-1)$. Hence its kernel is exactly one-dimensional.
 
-设 $m<k$。再固定 $k-m$ 个对角元，留下 $I'\subset I$，$|I'|=m$。总能使 $R(m,|I'\cap J|)>0$。$m\ge2$ 时用 $D_m>0$，$m=1$ 时留一个与所要求列不同的指标，$m=0$ 直接成立。于是原投影支配目标，一般纤维非空。每个支配分支的一般纤维维数为 $k-m$，每个纤维分支又由 $m$ 个方程定义，维数至少 $k-m$。同样的维数论证表明边界及例外集不会含一般纤维的整个分支。再要求任何额外一列非零都使维数至少下降一，或解集变空。定理得证。$\square$
+Suppose that $m<k$. Fix a further $k-m$ diagonal entries, leaving $I'\subset I$ with $|I'|=m$. We can always arrange that $R(m,|I'\cap J|)>0$. For $m\ge2$, use $D_m>0$. For $m=1$, leave free an index different from that of the required column. The case $m=0$ is immediate. Thus the original projection is dominant and its general fiber is nonempty. The general fiber of each dominant irreducible component has dimension $k-m$, and the fiber itself is defined by $m$ equations. By the height theorem, each of its irreducible components has dimension at least $k-m$. The same dimension argument shows that neither the boundary nor the exceptional locus contains an entire irreducible component of the general fiber. Requiring any additional column to be nonzero either lowers the dimension by at least one or makes the solution set empty. This proves the theorem. $\square$
 
-## 4　三条推论
+## 4 Three corollaries
 
-**实解的奇偶性**　设给定数据为一般实数，$1\le k=m<n$。非实解两两共轭，故
+**Parity of the number of real solutions** Suppose that the given data are general real numbers and that $1\le k=m<n$. Nonreal solutions occur in conjugate pairs, so
 
 $$
-\#\{\text{实补全}\}\equiv R(k,t)\equiv
+\#\{\text{real completions}\}\equiv R(k,t)\equiv
 \begin{cases}
 0&t\le k-2,\\
 1&t=k-1,\\
@@ -116,11 +116,11 @@ k+1&t=k
 \end{cases}\pmod 2.
 $$
 
-容斥式中仅 $0!,1!$ 有贡献。特别地，要求的列与可改的对角元恰好错开一个指标，就保证至少有一组实解。全系统则有 $D_n-1\equiv n\pmod2$，故奇数阶必有实解。每个实补全的核线都能取实向量。
+Only $0!,1!$ contribute to the inclusion–exclusion formula. In particular, if the index sets of the required columns and the variable diagonal entries differ by just one replacement, at least one real solution is guaranteed. For the full system, we have $D_n-1\equiv n\pmod2$, so there must be a real solution in every odd order. For each real completion, the kernel lines admit real representatives.
 
-**特殊数据的尖锐上界**　即使固定数据很特殊，$m=k$ 时孤立仿射复解的局部重数之和也不超过 $R(k,t)-\mathbf1_{k=n}$。在每个孤立零点周围取两两不交的小球，球面上方程组无公共零点。小扰动保持各球内的复零点总重数，这是局部映射度的不变性。扰动到一般数据便得上界。出现正维解族时这里只计孤立点。
+**A sharp upper bound for special data** Even for highly special fixed data, when $m=k$ the sum of the local multiplicities of the isolated affine complex solutions is at most $R(k,t)-\mathbf1_{k=n}$. Choose pairwise disjoint small balls around the isolated zeros such that the equations have no common zero on their boundary spheres. Small perturbations preserve the total multiplicity of the complex zeros in each ball by invariance of the local mapping degree. Perturbing to general data gives the upper bound. When positive-dimensional families of solutions occur, only isolated points are counted here.
 
-**只删一个方程的曲线**　设 $J=[n]\setminus\{a\}$。固定 $x_i$ 到一个一般值，留在曲线上的点数为
+**The curve obtained by omitting a single equation** Let $J=[n]\setminus\{a\}$. Fixing $x_i$ at a general value leaves the following number of points on the curve
 
 $$
 d_i=\begin{cases}
@@ -129,19 +129,19 @@ D_{n-1}+D_{n-2}&i\ne a.
 \end{cases}
 $$
 
-所以补回 $F_a$ 的相交数为 $\sum_{i\ne a}d_i=(n-1)(D_{n-1}+D_{n-2})=D_n$。错位数递推也可从一条曲线的各个坐标投影直接读出。
+Thus the intersection number obtained by restoring $F_a$ is $\sum_{i\ne a}d_i=(n-1)(D_{n-1}+D_{n-2})=D_n$. The recurrence for the derangement numbers can therefore also be read off directly from the coordinate projections of a single curve.
 
-由完全交伴随公式，曲线的对偶化层类为 $(n-3)h_a+(n-4)\sum_{i\ne a}h_i$ 的限制，故算术亏格满足
+By the adjunction formula for complete intersections, the class of the dualizing sheaf of the curve is the restriction of $(n-3)h_a+(n-4)\sum_{i\ne a}h_i$, so the arithmetic genus satisfies
 
 $$
 \boxed{2p_a-2=(n-3)D_{n-1}+(n-4)D_n.}
 $$
 
-$n=3,4,5,6$ 时分别为 $0,2,32,332$。这里使用算术亏格 $1-\chi(\mathcal O_C)$，没有假设曲线光滑或不可约。
+For $n=3,4,5,6$, the arithmetic genera are $0,2,32,332$, respectively. Here we use the arithmetic genus $1-\chi(\mathcal O_C)$ without assuming that the curve is smooth or irreducible.
 
-## 5　一个只涉及全解的加权恒等式
+## 5 A weighted identity involving only solutions of the full system
 
-设 $S$ 是全系统的有限解集，$J_F(x)=\det(\partial F_j/\partial x_i)_{j,i=1}^n$。对任意每个变量次数至多 $n-3$ 的多项式 $Q$，
+Let $S$ be the set of finite solutions of the full system, and let $J_F(x)=\det(\partial F_j/\partial x_i)_{j,i=1}^n$. For any polynomial of degree at most $n-3$ in each variable, say $Q$, we have
 
 $$
 \boxed{\displaystyle
@@ -149,21 +149,21 @@ $$
 =-\frac{[x_1^{n-3}\cdots x_n^{n-3}]Q}{\det P}.}
 $$
 
-**证明**　取 $X$ 上的亚纯微分形式
+**Proof** Consider the meromorphic differential form on $X$
 $$
 \omega=\frac{Q(x)\,dx_1\wedge\cdots\wedge dx_n}{F_1\cdots F_n}.
 $$
-每个变量在分母的齐次化次数共为 $n-1$，微分消耗两次，故没有额外边界极点。在 $p$ 的坐标图里，分子系数为
-$(-1)^n\prod_i u_i^{n-3}Q(1/u)$，分母由 $\widehat F_j$ 相乘，雅可比为 $\det(-P)$。故此处留数为所示最高项系数除以 $\det P$。有限单点留数为 $Q/J_F$。应用[全局留数定理，定理 2.8](https://academicweb.nd.edu/~lnicolae/residues.pdf#page=10) 即得。$\square$
+The total homogenizing degree of the denominator in each variable is $n-1$. The differential accounts for two degrees, so there are no additional poles along the boundary. In the coordinate chart at $p$, the coefficient in the numerator is
+$(-1)^n\prod_i u_i^{n-3}Q(1/u)$, the denominator is the product of the $\widehat F_j$, and the Jacobian determinant is $\det(-P)$. The residue at this point is therefore the indicated leading coefficient divided by $\det P$. The residue at a finite simple point is $Q/J_F$. The result follows from the [global residue theorem, Theorem 2.8](https://academicweb.nd.edu/~lnicolae/residues.pdf#page=10). $\square$
 
-四阶时，八个点的 $1/J_F$ 之和为零，按 $x_1x_2x_3x_4$ 加权后的和却是 $-1/\det P$。
+In order four, the sum of $1/J_F$ over the eight points is zero, whereas the sum weighted by $x_1x_2x_3x_4$ is $-1/\det P$.
 
-**避值推论**　任给有限集 $E_i\subset\mathbb C$，$|E_i|\le n-3$。同时满足 $x_i\notin E_i$ 的全解至少有
+**Value-avoidance corollary** Let $E_i\subset\mathbb C$ be arbitrary finite sets with $|E_i|\le n-3$. The conditions $x_i\notin E_i$ can be satisfied simultaneously by at least
 
 $$
 1+\sum_i(n-3-|E_i|)
 $$
 
-组。取 $Q=\prod_i\prod_{a\in E_i}(x_i-a)$，再用同类一次因子把每个变量的次数补满。若剩余的解不多于空着的因子数，就能用一个因子消掉一组剩余解，令左侧为零，右侧却是 $-1/\det P$。矛盾。
+solutions of the full system. Take $Q=\prod_i\prod_{a\in E_i}(x_i-a)$ and bring the degree in each variable up to the bound by adjoining further linear factors of the same form. If the number of remaining solutions were no greater than the number of unused factors, we could use one factor to eliminate each remaining solution, making the left-hand side zero while the right-hand side would be $-1/\det P$. This is a contradiction.
 
-这条推论只需要全系统有指定的简单边界点且其余点有限、简单。禁值可以在看到解之后再选。
+This corollary requires only that the full system have the specified simple boundary point and that all other points be finite and simple. The forbidden values may be chosen after the solutions are known.

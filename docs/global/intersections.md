@@ -1,8 +1,8 @@
-# 任意多片的交集与方程理想
+# Intersections of components and the defining ideal
 
-[研究目录](../README.md) · D076 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D076 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/global/intersections.md)
 
-设 $n\ge4$，底域为 $\mathbb C$。采用 [全阶分类](../core/classification.md) 在全一权重下的结论。
+Let $n\ge4$ and take $\mathbb C$ as the ground field. We use the results of the [classification in all orders](../core/classification.md) with all weights equal to one.
 
 $$
 \Delta(A,B)=AB-A\circ B,\qquad
@@ -10,27 +10,27 @@ K_j(A)=A-\operatorname{diag}(Ae_j),\qquad
 N_i(B)=B-\operatorname{diag}(B_{i,*}).
 $$
 
-$X_S$ 表示 $B$ 非零列集恰为 $S$ 的解的闭包，$Y_T$ 表示 $A$ 非零行集恰为 $T$ 的解的闭包。两者只用真子集。主分支记为 $P$。这里 $Y_T$ 是 [分支归属](membership.md) 的 $X_T^\vee$，下标为集合，和按阶数标记的行列式簇分开使用。
+Let $X_S$ denote the closure of the set of solutions for which the set of nonzero columns of $B$ is exactly $S$, and let $Y_T$ denote the closure of the set of solutions for which the set of nonzero rows of $A$ is exactly $T$. Only proper subsets are used in either family. Write $P$ for the main component. Here $Y_T$ is the component denoted by $X_T^\vee$ in [Component membership](membership.md). We use set subscripts to distinguish these components from the determinantal varieties indexed by order.
 
-## 1　全局定理在这一篇需要的输入
+## 1 Results from the global theorem needed here
 
-以下三点连接全局分支分类与交集的计算。
+The following three observations connect the global classification of irreducible components with the computation of their intersections.
 
-1. $X_S$ 上一般 $A$ 可逆，$K_j$ 在 $j\in S$ 时一般为一维核。前者由 $(I,0)\in X_S$ 得到，后者由同一点的核维数及 $X_S$ 上的行列式恒为零得到。$j\notin S$ 时一般可逆，否则可在一般点补一非零列增加至少一维，违背总维数。翻转同理。
-2. 固定 $B$ 的 $|S|$ 个活跃列，给每个 $A$ 行的约束一般独立，见 [真标签](../core/classification.md)。在 $P$ 上，两侧全部核一般一维，可在 $(I,I)$ 检验。
-3. 在 $P$ 上，单位阵对附近方程理想约化，见 [41](../local/velocities.md)、[46](../local/diagonal.md)。其余分支在一般点由第 1、2 条可知微分满秩。故所有分支一般约化。整个理想以及预先限定只允许若干 $B$ 列非零所得的理想，都由预期条数的方程定义，纯维数 $n^2$，故为完全交。完全交没有嵌入伴随素理想，因此这些理想都约化。
+1. At a general point of $X_S$, the matrix $A$ is invertible, and $K_j$ has a one-dimensional kernel for $j\in S$. The former assertion follows from $(I,0)\in X_S$, and the latter from the kernel dimension at the same point and the identical vanishing of the determinant on $X_S$. For $j\notin S$, the matrix is generically invertible. Otherwise, one could add a nonzero column at a general point and gain at least one dimension, contradicting the dimension of the full solution set. The same argument applies after interchanging and transposing the two matrices.
+2. For $B$ with its $|S|$ active columns fixed, the constraints on each row of $A$ are generically independent, as shown in [Proper labels](../core/classification.md). On $P$, all kernels on both sides are generically one-dimensional, as can be checked at $(I,I)$.
+3. On $P$, the ideal of the equations defines a reduced scheme near the pair of identity matrices, as shown in [41](../local/velocities.md) and [46](../local/diagonal.md). On the remaining components, observations 1 and 2 show that the differential has full rank at a general point. Thus every component is generically reduced. Both the full ideal and the ideals obtained by prescribing in advance which columns of $B$ may be nonzero are defined by the expected number of equations and have pure dimension $n^2$. They are therefore complete intersections. For a column restriction, the height theorem gives the same dimension lower bound as for the ambient solution set. Each component is therefore an ambient component. At its generic point the ambient local ring is already a field and the extra equations vanish there. Since complete intersections have no embedded associated primes, all these ideals define reduced schemes.
 
-以下交集均取约化支撑。没有用根理想的结论去断言两个素理想的和也一定是根理想。
+All intersections below are taken with their reduced structure. We do not use the radicality of these ideals to infer that the sum of two prime ideals must also be radical.
 
-## 2　先把两边同时置零
+## 2 First impose zeros on both sides simultaneously
 
-固定 $K,T\subseteq[n]$。令 $\rho_K$ 把 $B$ 在 $K$ 外的列置零，令 $\pi_T$ 把 $A$ 在 $T$ 外的行置零。令
+Fix $K,T\subseteq[n]$. Let $\rho_K$ set the columns of $B$ outside $K$ to zero, and let $\pi_T$ set the rows of $A$ outside $T$ to zero. Put
 $$
 p=n-|T|,\qquad q=n-|K|.
 $$
-每个分支对各行列独立缩放都稳定，允许某些尺度取零后仍然稳定。于是对任一分支 $Z$，$\pi_T\rho_K(Z)$ 恰为 $Z$ 内相应行列为零的闭集，也是不可约集。
+Every irreducible component is invariant under independent rescaling of the rows and columns and remains so when some scale factors are allowed to vanish. Thus, for any irreducible component $Z$, the image $\pi_T\rho_K(Z)$ is precisely the closed subset of $Z$ on which the corresponding rows and columns vanish, and is itself irreducible.
 
-若 $p,q>0$，每个 $K_j$ 都有一条零行，每个 $N_i$ 都有一条零列。此时 [分支归属](membership.md) 中的两个行列式条件自动成立。故
+If $p,q>0$, every $K_j$ has a zero row and every $N_i$ has a zero column. Both determinant conditions in [Component membership](membership.md) then hold automatically. Hence
 $$
 \begin{aligned}
 R_{T,K}
@@ -38,59 +38,59 @@ R_{T,K}
 &=X_K\cap Y_T=\pi_T(X_K).
 \end{aligned}
 $$
-它不可约，一般点补回被删的 $p$ 行恰有 $pq$ 个参数。于是
+This set is irreducible. At a general point, restoring the $p$ deleted rows involves exactly $pq$ parameters. Thus
 $$
 \boxed{\dim R_{T,K}=n^2-pq .} \tag{1}
 $$
 
-**再要求属于主分支**时，对所有 $p,q\ge0$ 有统一公式
+**If we also require membership in the main component**, the following uniform formula holds for all $p,q\ge0$
 $$
 \boxed{\dim\pi_T\rho_K(P)=n^2-\max\{p+q,pq\}.} \tag{2}
 $$
 
-分三种情况证明。
+We divide the proof into three cases.
 
-- $p=0$ 或 $q=0$。在主分支一般点，缺失的每个向量留下唯一方向，纤维只含 $p+q$ 个尺度参数。
-- $p=1,\ q\ge1$。在主分支一般点，去掉一行以后，每个待补列所受的 $n-1$ 条方程仍然独立。证明见下一段。因此待补列方向唯一。加回这些方向后，原来缺失的行也只有一条核直线。故一般纤维恰有 $1+q$ 维，取非零尺度的部分即可计算一般纤维维数。$q=1$ 由翻转得到。
-- $p,q\ge2$。任一满足 (1) 的部分解都可以补齐所缺的非零方向，见分支归属一文中的最高陈类计算。这里若所留向量中另有零向量，就把它们一同列为待补项。于是 $\pi_T\rho_K(P)=R_{T,K}$，使用 (1) 即可。
+- $p=0$ or $q=0$. At a general point of the main component, the retained data determine a unique direction for each missing vector, so the only parameters in the fiber are the $p+q$ scale factors.
+- $p=1,\ q\ge1$. At a general point of the main component, after one row is deleted, the $n-1$ equations imposed on each column to be restored remain independent. The next paragraph proves this assertion. Thus the direction of each missing column is unique. Once these directions have been restored, the kernel for the originally missing row is also a single line. Hence the general fiber has dimension exactly $1+q$. To compute its dimension, it suffices to consider the locus where the scale factors are nonzero. The case $q=1$ follows by interchanging and transposing the two matrices.
+- $p,q\ge2$. Every partial solution with the support restrictions above admits a completion by the missing nonzero directions, as shown by the top Chern class calculation in the paper on component membership. If any of the retained vectors are themselves zero, we include them among the vectors to be restored. Thus $\pi_T\rho_K(P)=R_{T,K}$, and (1) applies.
 
-**删去指定的一行仍满秩。** 对 $K_j$ 只需证明一般左核向量的每个坐标非零。取 $A=I$ 可验第 $j$ 项。对 $i\ne j$，取 $A=I+sE_{ji}$，$B=I-sE_{ji}/(1-s)$，$s\ne0,1$。这时 $K_j$ 第 $j$ 行是 $s e_i^T$，第 $i$ 行是 $e_i^T$，左核由 $e_j^T-se_i^T$ 张成。故每个要求分别在主分支上给出非空开集，由不可约性可同时满足。删去一行仍有秩 $n-1$ 当且仅当这行在唯一的行关系中系数非零。
+**Full rank persists after deletion of any prescribed row.** For $K_j$, it suffices to show that every coordinate of a general left kernel vector is nonzero. Taking $A=I$ verifies this for coordinate $j$. For $i\ne j$, take $A=I+sE_{ji}$, $B=I-sE_{ji}/(1-s)$, with $s\ne0,1$. Then in $K_j$, row $j$ is $s e_i^T$ and row $i$ is $e_i^T$, and the left kernel is spanned by $e_j^T-se_i^T$. Thus each requirement separately defines a nonempty open subset of the main component, and irreducibility ensures that all the requirements can be met simultaneously. Deleting a row leaves rank $n-1$ if and only if the coefficient of that row in the unique row relation is nonzero.
 
-因此当两边都缺、其中一边恰只缺一条时，能进主分支的点在 $R_{T,K}$ 中恰是一个不可约的余维一闭集。两边分别单独能补，并不保证同时能补。两边都至少缺两条时，全部点都能同时补。一般补法的方向参数维数为
+Consequently, when vectors are missing on both sides and exactly one vector is missing on one of them, the points of $R_{T,K}$ that lie on the main component form an irreducible closed subset of codimension one. The possibility of completing each side separately does not guarantee a simultaneous completion. When at least two vectors are missing on each side, every point admits a simultaneous completion. The dimension of the space of direction parameters for a general completion is
 $$
 \max\{0,pq-p-q\}.
 $$
-这里一般指主分支投影像的一般点。维数为零时还可以有多个方向解，$p=q=2$ 正好对应 [39](../completion/mixed.md) 讨论的两解情形，其中该篇具体要求所删的两组指标相同且其余数据一般。
+Here general refers to a general point of the image of the main component under the projection. Even when this dimension is zero, there may be several solutions for the directions. The case $p=q=2$ is precisely the two-solution case discussed in [39](../completion/mixed.md), where the two sets of deleted indices are specifically required to coincide and the remaining data to be general.
 
-## 3　任意非空一组分支的公共部分
+## 3 The common intersection of any nonempty collection of components
 
-选若干 $X_{S_a}$、若干 $Y_{T_b}$，并决定是否选 $P$。置
+Select some components $X_{S_a}$ and some components $Y_{T_b}$, and decide whether to include $P$. Put
 $$
 K=\bigcap_a S_a,\qquad T=\bigcap_b T_b,
 $$
-空交取全集。仍用 $p=n-|T|,\ q=n-|K|$。
+We take the empty intersection to be the full index set. As before, write $p=n-|T|,\ q=n-|K|$.
 
-**含 $P$。** 公共部分就是 $\pi_T\rho_K(P)$，不可约，维数由 (2) 给出。因为在 $P$ 上全部相关行列式恒为零，只需满足选择的零位置。
+**The collection includes $P$.** The common intersection is precisely $\pi_T\rho_K(P)$. It is irreducible, and its dimension is given by (2). Indeed, all the relevant determinants vanish identically on $P$, so only the prescribed zero conditions remain to be imposed.
 
-**不含 $P$ 且两侧都选。** 公共部分就是 $R_{T,K}$，不可约，维数由 (1) 给出。
+**The collection excludes $P$ and includes components from both sides.** The common intersection is precisely $R_{T,K}$. It is irreducible, and its dimension is given by (1).
 
-**只选 $X$ 一侧。** 再取 $L=\bigcup_a S_a$。公共部分的维数为
+**Only components on the $X$ side are selected.** Put $L=\bigcup_a S_a$ as well. The dimension of the common intersection is
 $$
 \boxed{n^2-|L\setminus K|.}
 $$
-若 $L\ne[n]$，公共部分就是 $\rho_K(X_L)$，不可约。因为需要 $K$ 外的列为零、$L$ 中所有列核非零，故可先补回 $L\setminus K$ 中各列再置零。一般纤维恰有 $|L\setminus K|$ 个尺度。
+If $L\ne[n]$, the common intersection is precisely $\rho_K(X_L)$ and is irreducible. Indeed, the columns outside $K$ must vanish, and all column kernels indexed by $L$ must be nonzero. We can therefore first restore the columns indexed by $L\setminus K$ and then set them to zero. The general fiber has exactly $|L\setminus K|$ scale parameters.
 
-若 $L=[n]$，恰有 $n+1$ 个等维不可约分量
+If $L=[n]$, there are exactly $n+1$ irreducible components, all of the same dimension, whose union is
 $$
 \boxed{\rho_K(P)\ \cup\ \bigcup_{i=1}^n R_{[n]\setminus\{i\},K}.}
 $$
-有零行时落在后 $n$ 片之一。无零行时所有列核非零，可补入 $P$。反向包含由各列行列式条件得到。每片都有 $n^2-q$ 维，第一片一般 $A$ 可逆，其余各片一般恰缺指定的一行，故没有重计。只选 $Y$ 一侧时翻转即得。
+A point with a zero row belongs to one of the last $n$ components. If there is no zero row, all column kernels are nonzero, so the point can be completed to a point of $P$. The reverse inclusion follows from the determinant conditions for the individual columns. Every component has dimension $n^2-q$. On the first component, $A$ is generically invertible, whereas on each of the others exactly the prescribed row is generically missing. Thus no component is counted twice. If only components on the $Y$ side are selected, interchange and transpose the two matrices.
 
-这给出了全部多重交集的分量及维数。所有片均经过原点，所以若只记录哪些交集非空，只能得到一个单形。维数和分量才保留了这里的区别。
+This determines the irreducible components and dimensions of all multiple intersections. Since every component contains the origin, recording only which intersections are nonempty yields nothing more than a simplex. It is the dimensions and the irreducible components of the intersections that retain the distinctions at issue here.
 
-## 4　把分类写成方程理想的素分解
+## 4 Expressing the classification as a prime decomposition of the ideal of the equations
 
-在复多项式环 $\mathcal R=\mathbb C[a_{ij},b_{ij}]$ 中，令 $I=(\Delta_{ij})$，记 $\mathfrak a_i$ 为 $A$ 第 $i$ 行各坐标生成的理想，$\mathfrak b_j$ 为 $B$ 第 $j$ 列各坐标生成的理想。令
+In the complex polynomial ring $\mathcal R=\mathbb C[a_{ij},b_{ij}]$, let $I=(\Delta_{ij})$ and write $\mathfrak a_i$ for the ideal generated by the entries of $A$ in row $i$ and $\mathfrak b_j$ for the ideal generated by the entries of $B$ in column $j$. Put
 $$
 \begin{aligned}
 P_S^B&=\left(I+\sum_{j\notin S}\mathfrak b_j\right):
@@ -100,28 +100,28 @@ P_T^A&=\left(I+\sum_{i\notin T}\mathfrak a_i\right):
 P_*&=I:\left(\prod_i\mathfrak a_i\prod_j\mathfrak b_j\right)^\infty .
 \end{aligned}
 $$
-空乘积为单位理想。饱和 $J:L^\infty$ 指所有满足 $fL^k\subseteq J$ 对某个 $k$ 成立的多项式 $f$。这里各被饱和的初始理想都已约化。饱和正好保留未被 $V(L)$ 整体包含的分支，因此三个公式分别给出 $X_S,Y_T,P$ 的素理想。特别地
+The empty product is the unit ideal. For the saturation $J:L^\infty$, the condition $fL^k\subseteq J$ for some $k$ is necessary and sufficient for membership of a polynomial $f$. Here all the initial ideals to be saturated already define reduced schemes. Saturation retains precisely the components not contained entirely in $V(L)$, so the three formulas give the prime ideals of $X_S,Y_T,P$, respectively. In particular,
 $$
 \boxed{I=P_*\cap\bigcap_{S\subsetneq[n]}P_S^B
              \cap\bigcap_{T\subsetneq[n]}P_T^A.}
 $$
-这是无冗余的素分解，可直接用于指定某一片的消元。它未列出每个素理想的极小生成集。
+This is an irredundant prime decomposition and can be used directly for elimination on any specified component. It does not provide a minimal generating set for each prime ideal.
 
-## 5　全局 Hilbert 级数和次数
+## 5 The global Hilbert series and degrees
 
-第 $i$ 行变量赋权 $x_i$，第 $j$ 列变量赋权 $y_j$。完全交的 Koszul 解消立即给出
+Give the variables in row $i$ weight $x_i$ and those in column $j$ weight $y_j$. The Koszul resolution of the complete intersection immediately gives
 $$
 H_{\mathcal R/I}(\mathbf x,\mathbf y)
 =\frac{\prod_{i,j}(1-x_i y_j)}
 {\prod_i(1-x_i)^n\prod_j(1-y_j)^n}.
 $$
-令所有权都为 $s$，得到
+Setting all weights equal to $s$ gives
 $$
 H_{\mathcal R/I}(s)=\frac{(1+s)^{n^2}}{(1-s)^{n^2}}.
 $$
-按 [60](degrees.md) 的子集容斥，
+By inclusion–exclusion over subsets as in [60](degrees.md),
 $$
 \deg X_S=\deg Y_S=(2^n-1)^{|S|},\qquad
 \deg P=2(2^n-1)^n-2^{n^2}.
 $$
-计算级数本身只用了完全交。需要解集具体结构的，是前面按支撑得到的无冗余素分解、每片的次数，以及任意多片之间的交集公式。
+Computing the series itself requires only the complete intersection property. What requires knowledge of the specific structure of the solution set is the irredundant prime decomposition by support obtained above, the degree of each component, and the formulas for intersections of arbitrarily many components.

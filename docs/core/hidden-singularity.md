@@ -1,80 +1,80 @@
-# 所有简单环都光滑，满图仍有奇点
+# A singularity undetected by simple cycles
 
-[研究目录](../README.md) · D116 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D116 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/core/hidden-singularity.md)
 
-[112](cycles.md) 给出每个可逆环的精确光滑性判据。用这些判据筛查固定配对时，一个自然问题是检查全部简单环是否足够。以下给出否定答案。**本篇使用一般边矩阵，和加权分类里有奇异对角边的加权家族分开。**
+[112](cycles.md) gives an exact smoothness criterion for every cycle with invertible pairings. When using these criteria to screen fixed pairings, a natural question is whether checking all simple cycles suffices. We give a negative answer. **This paper treats general edge matrices separately from the weighted family with singular diagonal edges in the weighted classification.**
 
-**定理。** 每个 $n\ge4$ 都存在 $n^2$ 个可逆复矩阵 $H_{ij}$，同时满足以下断言。
+**Theorem.** For every $n\ge4$, there exist $n^2$ invertible complex matrices $H_{ij}$ satisfying all of the following assertions simultaneously.
 
-* 每条简单环单独取出的方向空间都光滑。等价地，每个简单环的环积都有 $n$ 个不同特征值。
-* 满图方向空间 $W\subset(\mathbb P^{n-1})^{2n}$ 是正规、不可约、维数 $m=n(n-2)$ 的完全交。因此 [111](directions.md) 的所有分支结论成立。
-* $W$ 有一个指定奇点。该点的雅可比行关系恰好一维，唯一最小支撑是 $K_{3,3}$ 的九条边。任何不包含完整九格的子图在**这一点**的限制都满秩。
+* The direction space of every simple cycle taken in isolation is smooth. Equivalently, the cycle product of every simple cycle has $n$ distinct eigenvalues.
+* The direction space $W\subset(\mathbb P^{n-1})^{2n}$ of the full graph is a normal, irreducible complete intersection of dimension $m=n(n-2)$. Thus all the conclusions concerning irreducible components in [111](directions.md) hold.
+* $W$ has a prescribed singular point. At this point, the space of relations among the Jacobian rows is exactly one-dimensional, and its unique minimal support consists of the nine edges of $K_{3,3}$. The Jacobian restricted to any subgraph that does not contain all nine cells has full row rank at **this point**.
 
-这把拓扑和分支问题分开了。即使全图分类与独立一般系数一样，每个简单环也都通过光滑性检查，仍会遗漏涉及多个环共同作用的奇点。
+This separates questions of topology from those of irreducible components. Even when the classification for the full graph agrees with that for independent general coefficients and every simple cycle passes the smoothness test, singularities arising from the joint action of several cycles can still escape detection.
 
-## 1　把一条微分关系固定在九格上
+## 1 Prescribing a differential relation on nine cells
 
-令 $N=n-1$，每个方向空间的向量写成首坐标和 $N$ 个尾坐标。记 $e_0$ 为首轴，$e_1,\ldots,e_N$ 为尾空间的基。在尾空间取两组各 $n$ 个向量
+Let $N=n-1$ and write a vector in each direction space in terms of its first coordinate and $N$ trailing coordinates. Let $e_0$ denote the first coordinate axis and $e_1,\ldots,e_N$ a basis of the space of trailing coordinates. In the latter space, take two collections of $n$ vectors each
 $$
  v=(e_1,e_2,-e_1-e_2,e_3,\ldots,e_N),\qquad
  z=(e_1,\ldots,e_N,e_1+\cdots+e_N).
 $$
-令 $R=\{1,2,3\}$，并置
+Let $R=\{1,2,3\}$ and set
 $$
  H_{ij}=\begin{pmatrix}0&w_{ij}^T\\u_{ij}&D_{ij}\end{pmatrix},\qquad
  u_{ij}=\begin{cases}v_j&i\in R\\z_j&i\notin R,\end{cases}\qquad
  w_{ij}=\begin{cases}v_i&j\in R\\z_i&j\notin R.\end{cases}
 $$
-每个 $D_{ij}\in M_N$ 独立变化。因 $u,w$ 非零，均可用合适的 $D$ 补成可逆矩阵，故一般全可逆。
+Each $D_{ij}\in M_N$ varies independently. Since $u,w$ are nonzero, each block matrix can be completed to an invertible matrix by a suitable choice of $D$. Thus all the matrices are invertible for general choices.
 
-所有行列方向取首轴得到解 $p$。在其仿射图中有
+Taking the first coordinate axis for every row and column direction gives a solution $p$. In its affine chart, we have
 $$
  f_{ij}=x_i^T u_{ij}+w_{ij}^T y_j+x_i^T D_{ij}y_j .
 $$
-一行中 $v$ 的唯一关系是前三项和为零，$z$ 的唯一关系全支撑。列同理。若系数矩阵 $\Lambda$ 给出微分相关，前三行在第 $4$ 列均为零。该列按 $z$ 的全支撑关系只能全零，故每个 $i\ge4$ 的整行也为零。回到前三行和前三列，恰好得到
+Within a row, the only relation among the vectors in $v$ is that the first three sum to zero, whereas the unique relation among the vectors in $z$ has full support. The same holds for columns. If a coefficient matrix $\Lambda$ gives a linear dependence among the differentials, its first three rows all have zero in column $4$. By the full-support relation among the vectors in $z$, that entire column must vanish. Hence the entire row vanishes for every $i\ge4$ as well. Returning to the first three rows and the first three columns, we obtain precisely
 $$
  \Lambda\in\mathbb C\,\mathbf1_R\mathbf1_R^T,\qquad
  \operatorname{rank}J(p)=n^2-1.
 $$
 
-## 2　为何每一个环都能同时通过
+## 2 Why all cycles can pass the test simultaneously
 
-对所选简单环考虑含所有 $D$ 的总零点空间。称方向等于首轴的顶点为固定点，其余称为活动点。若微分相关，在两端都活动的边上，独立改变对应 $D_{ij}$ 使该边微分任意，迫使相关系数为零。对任一活动顶点，余下只与至多两个固定邻居配对。来自这两个邻居的尾向量线性独立，因为 $v$ 与 $z$ 内任两个都独立。故这些边的系数也为零。最后固定点间的边同样独立。射影中可在向量代表上检验，因为在零点微分消灭尺度方向。
+For a chosen simple cycle, consider the total zero locus with all $D$ included as parameters. Call a vertex fixed if its direction is the first coordinate axis and active otherwise. Suppose there is a linear dependence among the differentials. On an edge with both endpoints active, independently varying the corresponding $D_{ij}$ allows the differential of that edge equation to take an arbitrary value, forcing its coefficient in the relation to vanish. At any active vertex, the remaining pairings involve at most two fixed neighbors. The trailing-coordinate vectors contributed by these two neighbors are linearly independent because any two vectors within either $v$ or $z$ are independent. Thus the coefficients of these edges also vanish. Finally, the differentials for edges between fixed vertices are likewise independent. In projective space, one can perform the check on vector representatives because the differentials annihilate the scaling directions at a zero.
 
-于是环的总空间光滑，复数域上的泛光滑性保证一般 $D$ 的环纤维光滑。环只有有限多个，可以同时满足。这个证明也适用于最大度不超过二的任意子图。
+The total space of the cycle is therefore smooth, and generic smoothness over the complex numbers guarantees that the cycle fiber is smooth for general $D$. There are only finitely many cycles, so all these conditions can be satisfied simultaneously. The proof also applies to any subgraph of maximum degree at most two.
 
-## 3　满图仍有预期维数，且在余维一处光滑
+## 3 The full graph still has the expected dimension and is smooth in codimension one
 
-全体顶点活动时，由各自的 $D_{ij}$ 得到总空间满秩。故对一般参数，这个开层若非空便光滑、预期维。下面控制其他层。
+When all vertices are active, variation of the individual $D_{ij}$ gives full Jacobian rank on the total space. Thus, for general parameters, this open stratum is smooth and of the expected dimension if nonempty. We now bound the dimensions of the other strata.
 
-固定行标集 $I$ 和固定列标集 $J$ 的大小分别为 $a,b$。若一侧全固定，另一侧也必须全固定，因为 $v,z$ 各自张满。其余只看 $a,b\le n-1$ 且 $a+b>0$。每个活动列先受 $a$ 条线性条件，只在列标属于 $R$ 且 $R\subset I$ 时少一条。行侧相同。两端活动的每条边再对独立参数 $D_{ij}$ 施加一个条件。总关联空间维数减去参数空间维数为至多
+Let $I$ and $J$ be the index sets of fixed rows and fixed columns, of sizes $a,b$, respectively. If all vertices on one side are fixed, all vertices on the other side must also be fixed, since $v,z$ each span the entire space of trailing coordinates. It remains to consider only $a,b\le n-1$ with $a+b>0$. Each active column is initially subject to $a$ linear conditions, with one fewer condition precisely when its column index belongs to $R$ and $R\subset I$. The same holds on the row side. Each edge with both endpoints active then imposes one condition on its independent parameter $D_{ij}$. The dimension of the total incidence space minus the dimension of the parameter space is at most
 $$
  (n-b)(N-a)+(n-a)(N-b)-(n-a)(n-b)
  +3\mathbf1_{a\ge3}+3\mathbf1_{b\ge3}
  =m-N(a+b)+ab+3\mathbf1_{a\ge3}+3\mathbf1_{b\ge3}.
 $$
-若线性条件已迫使某个活动点固定，则该层为空。以上上界至多 $m-3$。事实上 $N(a+b)-ab$ 在此范围分别非减，无加项时最小为 $N\ge3$，一项时至少 $3N$，两项时至少 $6N-9$。故一般纤维中所有这些层连同 $p$ 都至多 $m-3$ 维。
+If the linear conditions already force some active vertex to be fixed, the stratum is empty. The preceding upper bound is at most $m-3$. Indeed, $N(a+b)-ab$ is nondecreasing in each variable on this range. With neither correction term present, its minimum is $N\ge3$. With one correction term present, it is at least $3N$, and with both present, it is at least $6N-9$. Thus, in a general fiber, all these strata together with $p$ have dimension at most $m-3$.
 
-每个分支至少 $m$ 维且有点 $p$，所以必有全活动点，每片都恰为预期维。全图为局部完全交，满足 $S_2$，又在余维一处光滑，故正规。还须排除不交的多个分支。
+The point $p$ ensures nonemptiness. Every component has dimension at least $m$. The bound above forces each component to contain a point at which all vertices are active, and each has exactly the expected dimension. The direction space of the full graph is a local complete intersection, satisfies $S_2$, and is smooth in codimension one. It is therefore normal. We must still rule out the possibility of several disjoint irreducible components.
 
-## 4　连通性和奇点
+## 4 Connectedness and singularities
 
-用满图方程的 Koszul 分解计算 $H^0(W,\mathcal O_W)$。每个边子集 $F$ 对应线丛 $\mathcal O(-\deg_F)$，复形位置 $-|F|$。在 $\mathbb P^{n-1}$ 上，$\mathcal O(-d)$ 对 $1\le d\le n-1$ 无任何上同调。故每个顶点的度只能为零或 $n$，才可能有贡献。满图连通，只剩空集与全集，分别位于总次数 $0$ 与 $2n(n-1)-n^2=m$。由于 $m\ge8$，零次只剩常数。于是 $W$ 连通，结合正规性即得不可约。§1 的关系现在确实给出奇点，定理证毕。
+Use the Koszul resolution associated with the equations of the full graph to compute $H^0(W,\mathcal O_W)$. Each edge subset $F$ contributes the line bundle $\mathcal O(-\deg_F)$ in degree $-|F|$ of the complex. On $\mathbb P^{n-1}$, the line bundle $\mathcal O(-d)$ has no cohomology in any degree for $1\le d\le n-1$. Thus a contribution is possible only if every vertex has degree zero or $n$. Since the full graph is connected, only the empty set and the entire edge set remain, in total degrees $0$ and $2n(n-1)-n^2=m$, respectively. Since $m\ge8$, only the constants remain in degree zero. Hence $W$ is connected and, by normality, irreducible. The relation in §1 now indeed gives a singular point, completing the proof of the theorem.
 
-## 5　四阶的整数证书
+## 5 An integer certificate in order four
 
-[hidden_singularity.py](../../checks/hidden_singularity.py) 列出 16 个具体整数块 $D_{ij}$ 并作有理数精确验算。四阶共有 36 个四环、96 个六环和 72 个八环（不区分起点和方向）。对每个环算环积特征多项式与其导数的最大公因式，全是常数。16 个格均可逆。
+[hidden_singularity.py](../../checks/hidden_singularity.py) lists 16 explicit integer blocks $D_{ij}$ and performs exact verification over the rationals. In order four, there are 36 four-cycles, 96 six-cycles, and 72 eight-cycles, disregarding the starting point and orientation. For each cycle, the greatest common divisor of the characteristic polynomial of the cycle product and its derivative is computed. All these greatest common divisors are constant. The matrices in all 16 cells are invertible.
 
-在指定点雅可比秩为 15，切空间维数为 9。取脚本中的核基 $L$，把九条方程之和的 Hessian 限制到切空间，得到
+At the prescribed point, the Jacobian has rank 15 and the tangent space has dimension 9. Taking the kernel basis $L$ from the script and restricting the Hessian of the sum of the nine equations to the tangent space gives
 $$
  \det\big(L^T\operatorname{Hess}(\sum_{i,j\le3} f_{ij})L\big)=237068542968\ne0.
 $$
-先消去十五条独立方程，剩下一条的线性项为零，二次项正是上述限制。故这个具体整数例子在该点是普通二重点。数值依赖基，非零性不依赖。
+First eliminate fifteen independent equations. The remaining equation has vanishing linear term, and its quadratic term is one half of the restricted Hessian above evaluated twice on the same tangent vector. Thus this explicit integer example has an ordinary double point at the prescribed point. The numerical value depends on the basis, but its nonvanishing does not.
 
-**范围。** 明确给出的整数表证明全部简单环光滑且满图有普通二重点。§§2–4 对参数族的一般成员证明全局正规不可约。没有把一般成员的全局结论自动套给整数表。因为整数表还验证了二次型非退化这一开条件，四阶一般成员也同时有这个普通二重点。
+**Scope.** The explicit integer table proves that all simple cycles are smooth and that the full graph has an ordinary double point. §§2–4 establish global normality and irreducibility for a general member of the parameter family. The global conclusions for a general member have not been applied automatically to the integer table. Since the integer table also verifies the open condition that the quadratic form be nondegenerate, a general member in order four likewise has this ordinary double point.
 
-## 6　另一个方向也成立
+## 6 The other direction also holds
 
-若某可逆四环已有奇点，$n\ge4$，可把它扩充为满图雅可比不满秩点。固定四个方向，剩下每个顶点先受两条约束，至少保留 $\mathbb P^{n-3}$。在每个剩余空间选一个这样的线性子空间。余下 $K_{n-2,n-2}$ 的边对应线丛直和的顶陈类 $\prod(h_i+h'_j)$ 非零，因可从一组完美匹配选行变量，从其他边选列变量，每个指数至多 $n-3$。因此有公共零点。旧的相关式延长为零系数仍成立。若满图是预期维约化完全交，扩充点确为奇点。
+If a four-cycle with invertible pairings already has a singular point and $n\ge4$, that point can be extended to a point where the Jacobian of the full graph fails to have full rank. Fix the four directions. Each remaining vertex is initially subject to two constraints, leaving at least a $\mathbb P^{n-3}$. Choose such a linear subspace in each remaining space. The top Chern class $\prod(h_i+h'_j)$ of the direct sum of the line bundles corresponding to the edges of the remaining $K_{n-2,n-2}$ is nonzero, because one can choose the row variables from the edges of a perfect matching and the column variables from all other edges, with every exponent at most $n-3$. Hence there is a common zero. The original dependence relation remains valid when extended by zero coefficients. If the direction space of the full graph is a reduced complete intersection of the expected dimension, the extended point is indeed singular.
 
-所以四环能给出充分的奇异性证据，而全部环的光滑性仍不足以保证满图光滑。这里的局部障碍是九边共同的线性相关，和逐个环积的谱数据不同。
+Thus a four-cycle can provide sufficient evidence of singularity, whereas smoothness of all cycles still does not guarantee smoothness of the full graph. The local obstruction here is a linear dependence involving all nine edges, distinct from the spectral data of the individual cycle products.

@@ -1,29 +1,33 @@
-# 成果来源与研究说明
+# Provenance and authorship
 
-[首页](../README.md) · [专题目录](README.md) · [文献对照](references.md) · [引用书目](bibliography.md) · [引用方式](../CITING.md)
+[Home](../README.md) · [Topic index](README.md) · [Comparison with the literature](references.md) · [Bibliography](bibliography.md) · [How to cite](../CITING.md) · [中文对照](../docs-zh/provenance.md)
 
-## 怎样辨认一项贡献
+## How to identify a contribution
 
-“已知”表示表中给出了先例。“本稿推导”表示此处有论证，即使曾独立算出也不据此认定优先权。“待比对”指仍需逐项比较假设、结论与既有文献的部分。独立推导的时间顺序缺少可核实记录时，不列为独立发现。
+“Known” means that the table cites a precedent. “Derived here” means that this manuscript supplies an argument. Even if a result was obtained independently, that fact alone does not establish priority. “Pending comparison” identifies material whose hypotheses and conclusions still need to be compared point by point with the existing literature. A result is not listed as an independent discovery if there is no verifiable record of the chronology of its independent derivation.
 
-| 主题与正文 | 已知结果或使用的工具 | 本稿推导及仍需比对的范围 |
+| Topic and main text | Known results or tools used | What is derived here and what remains to be compared |
 |---|---|---|
-| [单矩阵幂](algebra/power-test.md)与[重合子代数](algebra/subalgebras.md) | [D1–D4](references.md) 给出原问题、锚定矩形、路径表述和有限次检查。0–1 幂等阵的计数已有 OEIS 条目 | 实数域只验平方与立方的证明、复数域的下界例和带标号子代数计数分别核对。不能把一般幂问题的提出归给本稿 |
-| [上三角搭档](algebra/triangular-partners.md)与[可逆搭档](algebra/partners.md) | Copenhaver、Hiller、Sciortino 已研究同一方程。Rado 定理用于线性独立代表 | 逐列求核是线性消元。列核的特殊形状、[平方判据的适用范围](algebra/square-scope.md)与一般选列定理分别讨论 |
-| [全阶分类](core/classification.md)与[系数识别](core/recognition.md) | 题目有同题文献，箭图格拉斯曼簇也有广泛的不可约性研究，见[对照表](references.md) | 待比对的是逐格加权且保留对角的一族、三阶额外方向分支的附着以及可复核的换基证书。算法拒绝时不能断言几何类型 |
-| [方向空间](core/directions.md)与[一般图删边](core/graph-deletion.md) | Conca–Welker 有子图传递结论，Liwski 研究森林。Castillo 等给出多重次数正性的投影判据 | 重点比较方向空间输入、各边异配对、顶点维数与度约束，以及仿射分支的计数条件 |
-| [环](core/cycles.md)与[满图奇点](core/hidden-singularity.md) | Poettering 的带模公式与 Caldero–Chapoton 的直和公式已能给出相应欧拉数 | 本稿的整数例同时检验全部简单环和满图。具体例子的证书与一般参数的论证须分开使用 |
-| [单位点速度](local/velocities.md)、[对角点](local/diagonal.md)与[四阶奇异集](local/singular-locus.md) | Bulois 的环面零纤维结果可用于比较二次模型 | 要另证解弧可实现性和高次障碍。四阶的 178 只计文中指定的局部奇异集最高维分支，不能替代全局解集分支数 |
-| [对角补全](completion/derangements.md)与[单值群](completion/monodromy.md) | McKelvey–McLennan 的均衡计数、Friedland 的逆特征值问题、Esterov 的一般支撑系统提供对照 | 共享矩阵参数、全无穷点及剩下的有限根是本题的限制。类似的排列计数不能直接推出本题单根性 |
-| [骰子](applications/dice.md)、[反演](applications/inverse.md)与[群卷积](applications/chains.md) | 同点条件分布、普通和反演、均匀分布的卷积平方根各有前例 | 反演使用模和与同点条件分布相等的约束。有限群部分沿用已有的群类分界，另处理两个不同输入和逐点约束 |
-| [干扰对齐](applications/alignment.md)、[九解例](applications/nine-solutions.md)与[抗扰动](applications/stability.md) | 一般信道下的可行性、零一表计数和错排现象见原文所引通信文献 | 本稿固定结构化信道并改变读数或调节量。算例给出可验收的充分界，尚无实测数据支持工程外推 |
+| [Powers of a single matrix](algebra/power-test.md) and [coincidence subalgebras](algebra/subalgebras.md) | [D1–D4](references.md) give the original problem, anchored rectangles, a path formulation, and a finite test. Counts of 0–1 idempotent matrices already have entries in the OEIS | The proof that checking squares and cubes suffices over the reals, the example giving a lower bound over the complex numbers, and the count of labeled subalgebras should each be checked separately. The formulation of the general power problem cannot be attributed to this manuscript |
+| [Upper triangular partners](algebra/triangular-partners.md) and [invertible partners](algebra/partners.md) | Copenhaver, Hiller, and Sciortino have studied the same equation. Rado’s theorem is used to select linearly independent representatives | Computing the kernels column by column is a matter of linear elimination. The special form of the column kernels, the [scope of the square criterion](algebra/square-scope.md), and the general column selection theorem are discussed separately |
+| [Classification in all orders](core/classification.md) and [coefficient recognition](core/recognition.md) | There is prior work on this very problem, as well as an extensive literature on the irreducibility of quiver Grassmannians. See the [comparison table](references.md) | What remains to be compared is the family with entrywise weights and the diagonal retained, the attachment of the additional components of the direction space in order three, and the verifiable change-of-basis certificates. If the algorithm rejects an input, no conclusion about its geometric type is warranted |
+| [Direction space](core/directions.md) and [edge deletion in general graphs](core/graph-deletion.md) | Conca–Welker give results on passage to subgraphs, and Liwski studies forests. Castillo et al. give a projection criterion for positivity of multidegrees | The main points to compare are the hypothesis on the direction space, the use of different pairings on different edges, the constraints on vertex dimensions and degrees, and the conditions for counting affine irreducible components |
+| [Cycles](core/cycles.md) and [singularities of the full graph](core/hidden-singularity.md) | Poettering’s formula for band modules and the direct sum formula of Caldero–Chapoton already yield the corresponding Euler characteristics | The integer example in this manuscript tests all simple cycles and the full graph simultaneously. The certificate for the specific example and the argument for general parameters must be used separately |
+| [Velocities at the identity](local/velocities.md), [diagonal points](local/diagonal.md), and [the singular locus in order four](local/singular-locus.md) | Bulois’s results on zero fibers for torus actions provide a point of comparison for the quadratic model | Realizability by solution arcs and higher-order obstructions require separate proofs. In order four, 178 counts only the top-dimensional branches of the particular local singular locus specified in the text. It cannot be used in place of the number of irreducible components of the global solution set |
+| [Diagonal completion](completion/derangements.md) and [the monodromy group](completion/monodromy.md) | The equilibrium count of McKelvey–McLennan, Friedland’s inverse eigenvalue problem, and Esterov’s work on generic systems with prescribed supports provide points of comparison | The shared matrix parameters, the point with all coordinates at infinity, and the remaining finite roots are constraints specific to this problem. Similar permutation counts do not by themselves establish that the roots in this problem are simple |
+| [Dice](applications/dice.md), [inversion](applications/inverse.md), and [group convolution](applications/chains.md) | The conditional distribution given equal outcomes, inversion for ordinary sums, and convolution square roots of the uniform distribution all have precedents | The inversion uses the constraint that the distribution of the modular sum equals the conditional distribution given equal outcomes. The finite group analysis retains the established distinction between classes of groups and also treats two distinct inputs and pointwise constraints |
+| [Interference alignment](applications/alignment.md), [the nine-solution example](applications/nine-solutions.md), and [robustness to perturbations](applications/stability.md) | For feasibility, counts of 0–1 tables, and the occurrence of derangements for generic channels, see the communications literature cited in the original text | This manuscript fixes structured channels and varies the readings or control parameters. The numerical examples give verifiable sufficient bounds. No measured data yet support extrapolation to engineering applications |
 
-## 谁做了什么
+## Who did what
 
-维护者以 GitHub 账号 **yemaodiaoling-max** 发布，提出研究问题，选择方向，要求反例与复核，决定收录和发布范围。项目在探索、推导、寻找反例、程序实现、文献检索及文稿整理中大量使用了 AI，参与工具包括 Codex、Claude 和 Gemini。不同章节的具体参与程度不一，没有据此虚构逐篇作者分工。AI 工具未列为论文作者。
+The maintainer, who publishes under the GitHub username **yemaodiaoling-max**, posed the research questions, chose the directions of inquiry, requested counterexamples and verification, and decided what to include and publish. The project made extensive use of AI in exploration, derivation, searches for counterexamples, software implementation, literature searches, and manuscript preparation. The tools involved included Codex, Claude, and Gemini. The extent of their involvement varied from chapter to chapter. No fictitious breakdown of author contributions by paper has been constructed on that basis. AI tools are not listed as authors of the papers.
 
-本稿未经过独立同行评议。程序复核的范围见[复现说明](reproducing.md)和[数据字典](../data/README.md)。本页只记录可追溯的贡献与相邻工作，未作穷尽性检索。引用某个外部结论时，应核实原文的假设和版本。
+This manuscript has not undergone independent peer review. For the scope of the computational checks, see the [reproduction instructions](reproducing.md) and the [data dictionary](../data/README.md). This page records only traceable contributions and related work. The literature search was not exhaustive. When citing an external result, verify the hypotheses and the version of the original source.
 
-## 改正与追溯
+## Corrections and revision history
 
-发现更早的相同结果、错误归属或证明缺口时，请在[复核说明](../CONTRIBUTING.md)所列信息之外，给出原文页码或命题号。修订时保留旧版本，记录旧结论、变化的假设、受影响章节及修正证据。
+If you find an earlier occurrence of the same result, a misattribution, or a gap in a proof, please provide the page or proposition number in the original source in addition to the information listed in the [review guidelines](../CONTRIBUTING.md). When revising, retain the previous version and record the previous conclusion, the changes in hypotheses, the chapters affected, and the evidence supporting the correction.
+
+## Editorial work on v1.1.0
+
+AI tools assisted with the English translation and a second reading of the proofs. The two texts were revised together. Chapter identifiers and numbered formulas refer to the same results in both languages. See the [review notes](../REVIEW.md) for substantive corrections and the limits of the checks.

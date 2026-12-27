@@ -1,26 +1,26 @@
-# 对角补全在无穷远处的分裂
+# Splitting of diagonal completions at infinity
 
-[研究目录](../README.md) · D053 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D053 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/at-infinity.md)
 
-[06](../completion/generic-pairs.md) 从一般非对角数据出发，算出 $D_n-1$ 个有限补全。[41](velocities.md) 从单位点出发，研究解弧的速度。两者看起来相距很远，但只要把待补对角元取倒数，便会出现完全相同的二次、三次式。
+[06](../completion/generic-pairs.md) starts from general off-diagonal data and finds $D_n-1$ finite completions. [41](velocities.md) starts at the identity point and studies the velocities of solution arcs. The two problems may seem far apart, yet taking reciprocals of the diagonal entries to be completed yields exactly the same quadratic and cubic forms.
 
-以下设 $n\ge3$，在复数域工作。无穷远点指 $(\mathbb P^1)^n$ 上**所有**待补对角元同时为无穷大的那一点。只计这一个点附近的解，不把其他边界点包括进来。把每个非零搭档列视为一个方向。
+Throughout, assume $n\ge3$ and work over the complex numbers. By the point at infinity we mean the point of $(\mathbb P^1)^n$ at which **all** the diagonal entries to be completed are simultaneously infinite. We count solutions only near this point, excluding all other boundary points. We regard each nonzero partner column as a direction.
 
-## 1　同一个消元式的两种用法
+## 1 Two uses of the same elimination formula
 
-给定零对角矩阵 $c$，要求补出
+Given a matrix $c$ with zero diagonal, we seek a completion satisfying
 $$
 A=\operatorname{diag}(d_i)+c,\qquad
 \det(A-\operatorname{diag}(Ae_j))=0 \quad(1\le j\le n).
 $$
-令 $u_i=1/d_i,\ X=\operatorname{diag}(u)c$。当所有 $u_i\ne0$ 时，按行缩放后 $A$ 变成 $I+X$。$u=0$ 正好对应所说的无穷远点。
+Set $u_i=1/d_i,\ X=\operatorname{diag}(u)c$. When $u_i\ne0$ for every index, row scaling takes $A$ to $I+X$. The point $u=0$ corresponds precisely to the point at infinity just defined.
 
-按 [41](velocities.md) 的记号，用非对角方程解出归一化搭档 $I+Y(X)$，令 $F_j(X)=(XY(X))_{jj}$。设
+In the notation of [41](velocities.md), solve the off-diagonal equations for the normalized partner $I+Y(X)$ and set $F_j(X)=(XY(X))_{jj}$. Define
 $$
 P(c)_{ji}=c_{ji}c_{ij},\quad
 G_j(u,c)=\frac{F_j(\operatorname{diag}(u)c)}{u_j}.
 $$
-由于 $X$ 的第 $j$ 行含因子 $u_j$，此商解析，而且有
+In $X$, row $j$ is divisible by $u_j$, so this quotient is analytic and satisfies
 $$
 \boxed{
 G(u,c)=-P(c)u+H_c(u)+O(\|u\|^3),\qquad
@@ -29,61 +29,61 @@ G(u,c)=-P(c)u+H_c(u)+O(\|u\|^3),\qquad
 -\sum_i c_{ji}c_{ij}^2u_i^2 .
 } \tag{1}
 $$
-这里 $H_c$ 关于 $u$ 是二次的。第 41 篇的 $q,T$ 给出
+Here $H_c$ is quadratic in $u$. The forms $q,T$ of Chapter 41 give
 $$
 q(\operatorname{diag}(u)c)=\operatorname{diag}(u)P(c)u,\qquad
 T(\operatorname{diag}(u)c)=\operatorname{diag}(u)H_c(u).
 $$
 
-**为何必须除去 $u_j$。** 在原列方程中第 $j$ 个待补对角元抵消。其行列式在此坐标图中的多重齐次化是
+**Why we must divide out $u_j$.** The unknown diagonal entry with index $j$ cancels in the original column equation. In this chart, the multihomogenization of the corresponding determinant is
 $$
 \widehat f_j(u)=\left(\prod_{i\ne j}u_i\right)
 \det(A-\operatorname{diag}(Ae_j)).
 $$
-把每行乘以 $u_i$，再对除第 $j$ 行列以外的主块 $M_{\widehat j,\widehat j}$ 取 Schur 补。这里 $M=I+X-\operatorname{diag}((I+X)e_j)$。该主块在原点为单位阵，补出的标量正是取搭档列第 $j$ 项为 1 后第 $j$ 条方程的剩余量 $F_j$。因此
+Multiply each row by $u_i$. For index $j$, take the Schur complement of the principal block $M_{\widehat j,\widehat j}$ obtained by deleting the corresponding row and column. Here $M=I+X-\operatorname{diag}((I+X)e_j)$. At the origin, this principal block is the identity matrix. Upon normalizing entry $j$ of the partner column to 1, the resulting scalar is precisely the residual of equation $j$, namely $F_j$. Hence
 $$
 \widehat f_j(u)=\det M_{\widehat j,\widehat j}\ G_j(u,c).
 $$
-等式先在 $u_i\ne0$ 处成立，再解析延拓。前面的因子是单位。这说明 $G=0$ 精确给出计数时的局部理想。若未除去 $u_j$，在无穷远处就平添了退化条件。
+The identity holds first where $u_i\ne0$ and then extends analytically. The prefactor is a unit. Thus $G=0$ defines precisely the local ideal used in the count. Failing to divide out $u_j$ would introduce a spurious degeneracy condition at infinity.
 
-一般数据有 $P(c)$ 可逆，$u=0$ 是单点，故总交数 $D_n$ 需减一。下面回答 $P(c)$ 退化时这一点能容纳多少解。
+For general data, $P(c)$ is invertible and $u=0$ is a simple point, so we must subtract one from the total intersection number $D_n$. We now ask how many solutions can coalesce at this point when $P(c)$ is singular.
 
-## 2　余秩一时的充要条件
+## 2 A necessary and sufficient condition in corank one
 
-**定理 1。** 若 $\ker P(c)=\langle w\rangle$，记
+**Theorem 1.** Suppose that $\ker P(c)=\langle w\rangle$ and write
 $$
 Z=\operatorname{diag}(w)c,\qquad
 \tau=w^T H_c(w)=\sum_jT_j(Z).
 $$
-则 $q(Z)=0$，无穷远点是孤立二重点当且仅当 $\tau\ne0$。若 $\tau=0$，则它或者不是孤立解，或者重数至少为三。
+Then $q(Z)=0$, and the point at infinity is an isolated double point if and only if $\tau\ne0$. If $\tau=0$, it is either nonisolated or of multiplicity at least three.
 
-再令 $c(s)=c+sE+O(s^2)$ 为零对角解析扰动，$\dot P=dP_c(E)$。若 $\tau\ne0$ 且 $\gamma=w^T\dot P w\ne0$，在 $u=0$ 附近除恒有的无穷远解外，恰有一组解
+Now let $c(s)=c+sE+O(s^2)$ be an analytic perturbation with zero diagonal and put $\dot P=dP_c(E)$. If $\tau\ne0$ and $\gamma=w^T\dot P w\ne0$, then, apart from the persistent solution at infinity, there is exactly one solution near $u=0$. It is given by
 $$
 \boxed{u(s)=s\frac{\gamma}{\tau}w+O(s^2).} \tag{2}
 $$
-若 $w_i$ 全部非零，这组解对小非零 $s$ 是有限补全，而且
+If all $w_i$ are nonzero, this solution gives a finite completion for sufficiently small nonzero $s$, and
 $$
 d_i(s)=\frac{\tau}{s\gamma w_i}+O(1),\qquad
 \operatorname{diag}(u(s))c(s)=s\frac{\gamma}{\tau}Z+O(s^2).
 $$
-最后一式给出这组补全回到单位点的归一化速度。
+The last formula gives the normalized velocity with which this family of completions returns to the identity point.
 
-**证明。** 对称矩阵 $P$ 的像是 $\ker(w^T)$，不要求 $w^Tw\ne0$。取源空间中 $\langle w\rangle$ 的任意直补 $U$，写 $u=aw+v$，$v\in U$。把 $G$ 投到 $\operatorname{im}P$，沿任意补空间投影。对 $v$ 的微分可逆，故可唯一解出 $v(a,s)$。由 $G(0,c(s))=0$，$v(0,s)=0$，且 $\partial_a v(0,0)=0$，因此 $v=O(|a|^2+|as|)$。
+**Proof.** The image of the symmetric matrix $P$ is $\ker(w^T)$. We do not require $w^Tw\ne0$. In the source space, choose for $\langle w\rangle$ an arbitrary direct complement $U$ and write $u=aw+v$ with $v\in U$. Project $G$ onto $\operatorname{im}P$ along any complementary subspace. The differential with respect to $v$ is invertible, so we can solve uniquely for $v(a,s)$. Since $G(0,c(s))=0$, we have $v(0,s)=0$. Moreover, $\partial_a v(0,0)=0$, so $v=O(|a|^2+|as|)$.
 
-剩下的标量方程为
+The remaining scalar equation is
 $$
 w^TG(aw+v(a,s),c(s))
 =a[-\gamma s+\tau a+O((|s|+|a|)^2)]=0 .
 $$
-在 $s=0$ 取一元零点阶数即得重数结论。去掉恒有的 $a=0$ 因子，再用隐函数定理即得 (2)，同时排除了附近的其他解。$\square$
+At $s=0$, the order of vanishing in the single variable gives the assertion about multiplicity. Factoring out the persistent solution $a=0$ and applying the implicit function theorem gives (2) and simultaneously excludes all other nearby solutions. $\square$
 
-**适用性。** 若 $w$ 全支撑且 $c$ 至少有一条非零有向边，改变其反向位置就能使 $\gamma\ne0$。对于每个 $n\ge4$，[41 第 7 节](velocities.md) 的环权例子给出 $w=\mathbf1$、$\operatorname{rank}P=n-1$ 且 $\tau\ne0$ 的数据。因而那里控制对角雅可比首项的 $\sum T_j$，同时控制无穷远点的重数和逸出补全的速度。
+**Applicability.** If $w$ has full support and $c$ has at least one nonzero directed edge, changing the entry in the reverse position suffices to make $\gamma\ne0$. For every $n\ge4$, the cycle-weight example in [Chapter 41, Section 7](velocities.md) gives data with $w=\mathbf1$, $\operatorname{rank}P=n-1$, and $\tau\ne0$. Thus the quantity $\sum T_j$ that controls the leading term of the diagonal Jacobian there also controls the multiplicity of the point at infinity and the velocity of the escaping completion.
 
-这里的 $\tau$ 是**所有** $T_j$ 之和。第 41 篇的 $L_C$ 是特定二分分量上的**交替和**。前者对应固定非对角数据、只调各行比例，后者允许整个速度矩阵的二阶修正。两种投影的余核不同。
+Here $\tau$ is the sum of **all** the $T_j$. In Chapter 41, $L_C$ is the **alternating sum** over a particular bipartite component. The former corresponds to fixing the off-diagonal data and varying only the row scales, whereas the latter allows a second-order correction to the entire velocity matrix. The two projections have different cokernels.
 
-## 3　四阶的一次四重分裂
+## 3 A fourfold splitting in order four
 
-考虑一族实系数例子，参数 $x\ne0$，
+Consider the following family of examples with real coefficients and parameter $x\ne0$
 $$
 c_x=\begin{pmatrix}
 0&x&0&-1\\
@@ -92,50 +92,50 @@ c_x=\begin{pmatrix}
 1&0&1&0
 \end{pmatrix}.
 $$
-所有成员的 $P$ 相同，四条环边上为 $1,-1,1,-1$，另两条边为零。令 $e_+=(1,0,1,0)^T,\ e_-=(0,1,0,1)^T$。则
+All members have the same $P$, with weights $1,-1,1,-1$ on the four edges of the cycle and zero on the other two edges. Let $e_+=(1,0,1,0)^T,\ e_-=(0,1,0,1)^T$. Then
 $$
 \ker P=\langle e_+,e_-\rangle,\qquad q(c_x)=0 .
 $$
-以两色的和为投影，记
+Project by summing over each color class and write
 $$
 A_+=e_+^TT(c_x)=1-1/x,\qquad A_-=e_-^TT(c_x)=-x-3.
 $$
 
-**定理 2。** 若 $x\notin\{0,1,-3\}$，无穷远点为孤立四重点。一般直线扰动 $c_x+sE$ 下，除恒有的无穷远解外，恰有**三个**有限补全趋向这个点。对小非零 $s$，它们都不重。四阶一般数据总共有八个有限补全，故这三个只是其中一部分。
+**Theorem 2.** If $x\notin\{0,1,-3\}$, the point at infinity is an isolated point of multiplicity four. Under a general linear perturbation $c_x+sE$, exactly **three** finite completions approach this point in addition to the persistent solution at infinity. All three are simple for sufficiently small nonzero $s$. General data in order four have eight finite completions in all, so these three account for only part of the total.
 
-**证明。** 把 $u$ 分成 $a e_++b e_-$ 与一个直补方向。照定理 1 先消掉后者，它在无扰动时从二次起步。对 (1) 分别左乘 $e_+^T,e_-^T$，因支撑图为二分图，三步闭路项恒为零，得到两个剩余方程
+**Proof.** Decompose $u$ as the sum of $a e_++b e_-$ and a vector in a complementary subspace. As in Theorem 1, first eliminate the latter vector. In the absence of a perturbation, its expansion starts in degree two. Multiply (1) on the left by each of $e_+^T,e_-^T$ in turn. Since the support graph is bipartite, the terms from closed walks of length three vanish identically, giving the two remaining equations
 $$
 A_+ b^2+O((|a|+|b|)^3)=0,\qquad
 A_- a^2+O((|a|+|b|)^3)=0.
 $$
-二次首项构成正则序列，关联分次商环为 $\mathbb C[a,b]/(b^2,a^2)$，长度四，故局部重数为四。
+The leading quadratic forms constitute a regular sequence, and the associated graded ring of the quotient is $\mathbb C[a,b]/(b^2,a^2)$. It has length four, so the local multiplicity is four.
 
-令 $\gamma=e_+^T\dot P e_-$。两条缺边的两向系数均为零，所以 $\dot P$ 在同色组内为零。改变任意环边即可取到 $\gamma\ne0$。扰动后令 $R=|a|+|b|$，消掉的直补项是 $O(R^2+|s|R)$。两条剩余式为
+Set $\gamma=e_+^T\dot P e_-$. For each of the two missing edges, the coefficients in both directions vanish, so $\dot P$ vanishes within each color class. Varying any one of the cycle edges allows us to achieve $\gamma\ne0$. After perturbation, put $R=|a|+|b|$. The eliminated component in the complementary subspace is $O(R^2+|s|R)$. The two remaining equations are
 $$
 A_+ b^2-\gamma sb+O(R(R+|s|)^2)=0,\qquad
 A_- a^2-\gamma sa+O(R(R+|s|)^2)=0.
 $$
-对非零解必有 $R=O(|s|)$。否则沿 $R/|s|\to\infty$ 的序列除以 $R^2$，取收敛子列会迫使 $a/R,b/R$ 同时趋于零，矛盾。
+Every nonzero solution must satisfy $R=O(|s|)$. Otherwise, along a sequence with $R/|s|\to\infty$, dividing by $R^2$ and passing to a convergent subsequence would force $a/R,b/R$ both to tend to zero, a contradiction.
 
-令 $a=s\alpha,\ b=s\beta$，再除以 $s^2$。在 $s=0$ 恰有四个单解
+Set $a=s\alpha,\ b=s\beta$ and divide by $s^2$. At $s=0$ there are exactly four simple solutions
 $$
 \alpha\in\{0,\gamma/A_-\},\qquad
 \beta\in\{0,\gamma/A_+\}.
 $$
-每个解唯一解析延拓，前面的有界性排除了其他趋近解。$(0,0)$ 对应恒有的无穷远点。选一般 $E$，使 $\gamma\ne0$，且直线进入第 06 篇所用的一般参数开集。沿直线的例外参数是有限集，故充分小的非零 $s$ 没有其他边界解。其余三组必为有限补全。某一颜色的首项为零，只说明该组对角元发散得更快，不能把该解直接丢弃。$\square$
+Each solution extends uniquely and analytically, and the preceding bound excludes any other solutions approaching the point. The solution $(0,0)$ corresponds to the persistent point at infinity. Choose a general $E$ so that $\gamma\ne0$ and the line meets the open set of general parameters used in Chapter 06. The exceptional parameter values on the line form a finite set, so there are no other boundary solutions for sufficiently small nonzero $s$. The other three solutions must therefore be finite completions. A vanishing leading term for one color class merely means that the corresponding diagonal entries diverge faster. It is not a reason to discard the solution. $\square$
 
-## 4　相同的补全重数，不同的速度
+## 4 The same completion multiplicity but different velocities
 
-将 $c_x$ 本身当作单位点的 $A$ 侧速度，$B$ 侧取 $-c_x$。其图为连通二分图，故第 41 篇的全部三次检验只有
+Take $c_x$ itself as the velocity on the $A$ side at the identity point, and on the $B$ side take $-c_x$. Its graph is connected and bipartite, so all the cubic tests of Chapter 41 reduce to the single expression
 $$
 L=A_+-A_-=x+4-1/x .
 $$
 
-| 参数 | 无穷远点重数 | 速度 $(c_x,-c_x)$ 的可实现性 |
+| Parameter | Multiplicity at infinity | Realizability of the velocity $(c_x,-c_x)$ |
 |---|---:|---|
-| $x=\sqrt5-2$ | 4 | $L=0$，有解析解弧 |
-| $x=2$ | 4 | $L=11/2$，可达 $C^{1,1/2}$，不可达 $C^2$ |
+| $x=\sqrt5-2$ | 4 | $L=0$, realized by an analytic solution arc |
+| $x=2$ | 4 | $L=11/2$, realizable by a $C^{1,1/2}$ arc but not by a $C^2$ arc |
 
-这也能从分裂公式直接看出。只有两种颜色都取非零首项时才可能让 $u'(0)$ 与 $\mathbf1$ 成比例。此时正好需要 $A_+=A_-$。所以在这个四环族中，第 41 篇的三次条件还等价于**一般扰动分裂出的三个补全中，有一个补全的四个逆对角元具有相同的非零一阶系数**。
+This can also be seen directly from the splitting formula. Only when both color classes have nonzero leading terms can $u'(0)$ be proportional to $\mathbf1$. In that case, the precise requirement is $A_+=A_-$. Thus, in this four-cycle family with $x\notin\{0,1,-3\}$, the cubic condition of Chapter 41 is also equivalent to the following statement. **Of the three completions that split off under a general perturbation, one has the same nonzero first-order coefficient in all four reciprocal diagonal entries.**
 
-$x=1$ 是第 41 篇原始四阶反例。此时 $A_+=0$，不能套用四重结论，故比较表特意选用另两个值。这里的计算处理局部交数和特定参数扰动，未对所有退化数据的全局有限补全数作分类。所用的隐函数消元、正则序列与局部交数都是标准方法。本篇新增的是它们在本题的具体公式和两种速度的对应。
+The case $x=1$ is the original order-four counterexample in Chapter 41. Here $A_+=0$, so the fourfold multiplicity result does not apply. This is why the comparison table deliberately uses two other values. These calculations concern local intersection numbers and specific parameter perturbations. They do not classify the global number of finite completions for all degenerate data. Elimination by the implicit function theorem, regular sequences, and local intersection numbers are standard methods. The contributions of this chapter are the explicit formulas for this problem and the correspondence between the two velocities.

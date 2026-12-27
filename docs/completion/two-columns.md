@@ -1,235 +1,235 @@
-# 两边的非对角元与两列恢复法
+# Off-diagonal entries of both matrices and recovery from two columns
 
-[研究目录](../README.md) · D038 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D038 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/two-columns.md)
 
-方程始终是 $AB=A\circ B$。记
+Throughout, the equation is $AB=A\circ B$. Write
 
 $$
 A=X+\operatorname{diag}d,\qquad B=Y+\operatorname{diag}e,
 \qquad x_{ii}=y_{ii}=0.
 $$
 
-固定 $X$，要求 $B$ 没有零列。由[错位排列补全定理](generic-pairs.md)，一般复数据有 $D_n-1$ 种补法，$B$ 的每列只差独立缩放。四阶有 8 种，五阶 43 种，六阶 264 种。
+Fix $X$ and require that $B$ have no zero columns. By the [derangement completion theorem](generic-pairs.md), general complex data admit $D_n-1$ completions up to independent rescaling of the columns of $B$. There are 8 completions in order four, 43 in order five, and 264 in order six.
 
-**定理 A　任意两列都够。** $n\ge4$。对一般的 $X$，事先随便选定两列 $j,k$，只给出 $Y$ 这两列各自的方向，就能区分全部 $D_n-1$ 种补法。恢复 $d$ 只需解一个二元一次方程组，再逐行代回。两列都不需要提供对角元。选哪两列都行，同一个 $X$ 的所有解同时成立。
+**Theorem A Any two columns suffice.** Let $n\ge4$. For general $X$, fix any two columns $j,k$ in advance. The directions of these two columns of $Y$ alone distinguish all $D_n-1$ completions. Recovering $d$ requires only solving a linear system in two unknowns and then back-substituting row by row. Neither diagonal entry need be given. Any pair of columns works, simultaneously for all solutions with the same $X$.
 
-这里“一般”指某个非空 Zariski 开集。恢复算法也适用于实数，是否可用能直接从给定数据判断。两个方向的好处是只需线性方程。若只求区分补法，已知一个方向也够，见第 3 节。
+Here “general” means belonging to some nonempty Zariski open set. The recovery algorithm also works over the reals, and its applicability can be checked directly from the given data. The advantage of having two directions is that only linear equations are needed. If the sole objective is to distinguish the completions, one known direction also suffices, as shown in Section 3.
 
-**定理 B　两边非对角元都给定时。** 对任意零元模式，补法为空集或仿射空间，维数可以逐个连通分量求出。若 $n\ge3$ 且两阵所有非对角元均非零，补法只可能是空集、单点、直线。直线在三阶不出现，在每个 $n\ge4$ 都有逐项非零且可逆的实例。这样的例外在整个复解集里维数至多 $n^2-1$，不能单独形成不可约分支。
+**Theorem B When the off-diagonal entries of both matrices are given.** This theorem initially allows zero columns in the partner. For any zero pattern, the set of completions is either empty or an affine space whose dimension can be computed one connected component at a time. If $n\ge3$ and all off-diagonal entries of both matrices are nonzero, the set of completions can only be empty, a single point, or a line. No line occurs in order three. For every $n\ge4$, there are examples of lines containing solutions in which both matrices are entrywise nonzero and invertible. The locus of such exceptions in the full complex solution set has dimension at most $n^2-1$ and cannot itself form an irreducible component.
 
-## 1　计算方法
+## 1 Computational procedure
 
-令 $c_{ij}=x_{ij}y_{ij}-(XY)_{ij}$。展开原方程得
+Let $c_{ij}=x_{ij}y_{ij}-(XY)_{ij}$. Expanding the original equation gives
 
 $$
 \boxed{\quad (XY)_{ii}=0,\qquad y_{ij}d_i+x_{ij}e_j=c_{ij}\quad(i\ne j).\quad} \tag{1}
 $$
 
-右侧的 $(XY)_{ij}$ 只用 $X$ 第 $i$ 行与 $Y$ 第 $j$ 列。特别地，处理一列时完全不需要 $Y$ 的其他列。
+Computing $(XY)_{ij}$ on the right requires only the row of $X$ indexed by $i$ and the column of $Y$ indexed by $j$. In particular, processing a given column requires no other column of $Y$.
 
-### 已知两列的方向
+### Given the directions of two columns
 
-任选这两个方向的非零代表，先核对对应的 $(XY)_{jj}=(XY)_{kk}=0$。以下假定两列非对角部分逐项非零。令
+Choose an arbitrary nonzero representative of each direction and first check the corresponding conditions $(XY)_{jj}=(XY)_{kk}=0$. In what follows, assume that the off-diagonal parts of both columns are entrywise nonzero. Set
 
 $$
 r_{ij}=\frac{x_{ij}}{y_{ij}},\qquad h_{ij}=\frac{c_{ij}}{y_{ij}}.
 $$
 
-在每个 $i\notin\{j,k\}$ 上分别计算
+For each $i\notin\{j,k\}$, form the equation
 
 $$
 r_{ij}e_j-r_{ik}e_k=h_{ij}-h_{ik}. \tag{2}
 $$
 
-只要找到两个不同行 $i,\ell\notin\{j,k\}$ 满足
+If we can find two distinct rows $i,\ell\notin\{j,k\}$ such that
 
 $$
 \boxed{\quad r_{ij}r_{\ell k}\ne r_{ik}r_{\ell j},\quad} \tag{3}
 $$
 
-就能解出 $e_j,e_k$，再取
+then we can solve for $e_j,e_k$ and set
 
 $$
 d_i=h_{ij}-r_{ij}e_j\quad(i\ne j),\qquad d_j=h_{jk}-r_{jk}e_k.
 $$
 
-若改变一列代表的倍数，该列的 $e$ 同倍变化，$d$ 保持不变。输入未必来自真解时，还要核对剩余各行的 (2)。最后对其余列 $m$ 求
+Rescaling a column representative rescales the corresponding entry of $e$ by the same factor and leaves $d$ unchanged. If the input is not known to come from an actual solution, also check (2) in all remaining rows. Finally, for each remaining column $m$, compute
 
 $$
-K_m=\ker(A-\operatorname{diag}(Ae_m)).
+K_m=\ker(A-\operatorname{diag}(A\mathbf e_m)).
 $$
 
-要求 $B$ 无零列时，每个 $K_m$ 必须非零，任选非零向量即可。一般数据时每个 $K_m$ 都是一维。
+If $B$ is required to have no zero columns, each $K_m$ must be nonzero, and any nonzero vector in it will do. For general data, each $K_m$ is one-dimensional.
 
-### 给定两边所有非对角元，包括零元
+### Given all off-diagonal entries of both matrices, including zeros
 
-先核对所有 $(XY)_{ii}=0$。画一张二部图，左边是 $d_1,\ldots,d_n$，右边是 $e_1,\ldots,e_n$。对每个 $i\ne j$ 处理 (1)。
+First check all the conditions $(XY)_{ii}=0$. Construct a bipartite graph with $d_1,\ldots,d_n$ on the left and $e_1,\ldots,e_n$ on the right. For each $i\ne j$, process (1) as follows.
 
-- 两个系数都非零，连一条边。沿任一方向都能把另一端表示成斜率非零的仿射函数。
-- 只有一个系数非零，直接指定相应端点的值。
-- 两个系数都为零，要求 $c_{ij}=0$。
+- If both coefficients are nonzero, draw an edge. The value at either endpoint can be expressed as an affine function of the value at the other endpoint, with nonzero slope.
+- If exactly one coefficient is nonzero, prescribe the value at the corresponding vertex directly.
+- If both coefficients are zero, require $c_{ij}=0$.
 
-每个连通分量选一个根，设根的值为 $t$，沿生成树把所有点写成 $t$ 的一次式。代入剩余边和指定值，每条只会给出恒等式、矛盾或一个指定的 $t$ 值。孤立点也照此处理。若没有矛盾且指定值一致，未被确定的根的个数就是全体补法的维数。这证明了定理 B 的第一部分。
+Choose a root in each connected component, assign it the value $t$, and follow a spanning tree to express every vertex value as an affine function of $t$. Substitute these expressions into the remaining edge equations and the prescribed-value constraints. Each gives an identity, a contradiction, or a prescribed value of $t$. Treat isolated vertices in the same way. If there are no contradictions and the prescribed values are consistent, the number of roots whose values remain undetermined is the dimension of the space of all completions. This proves the first part of Theorem B. Here $\mathbf e_m$ denotes the standard basis vector. If $B$ must have no zero columns, also remove the hyperplanes $e_j=0$ for every $j$ with $Y_{\bullet j}=0$. The remaining open subset may be empty.
 
-## 2　直线出现的精确条件
+## 2 An exact criterion for the occurrence of a line
 
-本节假设 $n\ge3$，$X,Y$ 的非对角元全非零，且至少有一组补法。图为去掉对角匹配的完全二部图，连通。因此补法至多一维。取两组不同补法的差 $(\alpha,\beta)$，则
+Throughout this section, assume that $n\ge3$, that all off-diagonal entries of $X,Y$ are nonzero, and that at least one completion exists. The graph is the complete bipartite graph with the diagonal matching removed and is therefore connected. Thus the space of completions has dimension at most one. Let $(\alpha,\beta)$ be the difference between two distinct completions. Then
 
 $$
 y_{ij}\alpha_i+x_{ij}\beta_j=0\qquad(i\ne j).
 $$
 
-由连通性，非零差的每个坐标均非零。令 $u_i=1/\alpha_i,\ v_j=-\beta_j$，得到等价条件
+By connectedness, every coordinate of a nonzero difference is nonzero. Setting $u_i=1/\alpha_i,\ v_j=-\beta_j$ gives the equivalent condition
 
 $$
-\boxed{\quad \text{补法不唯一}
+\boxed{\quad \text{the completion is not unique}
 \iff y_{ij}=u_i v_j x_{ij}\quad(i\ne j),\qquad u_i v_j\ne0.\quad} \tag{4}
 $$
 
-右侧给出的全部补法为 $(d+tu^{-1},e-tv)$，这里 $u^{-1}$ 表示逐项倒数。并且
+Under the condition on the right, all completions are given by $(d+tu^{-1},e-tv)$, where $u^{-1}$ denotes the entrywise reciprocal. Moreover,
 
 $$
 0=(XY)_{ii}=v_i\sum_{k\ne i}x_{ik}x_{ki}u_k,\qquad
 \boxed{(X\circ X^T)u=0.}
 $$
 
-这恰好是[补全定理](generic-pairs.md)里在无穷远点出现的矩阵。它可逆时，单看 $X$ 就能保证符合本节条件的每个 $Y$ 至多对应一组补法。三阶时该矩阵行列式是 $2\prod_{i\ne j}x_{ij}$，故在实、复数上排除直线。
+This is precisely the matrix that appears at the point at infinity in the [completion theorem](generic-pairs.md). When it is invertible, $X$ alone guarantees that each $Y$ satisfying the hypotheses of this section admits at most one completion. In order three, this matrix has determinant $2\prod_{i\ne j}x_{ij}$, ruling out lines over both the real and the complex numbers.
 
-当 $n\ge4$ 时，**至少有一对列可用 (3) 恢复，等价于双边补法唯一。** 一向由 (4) 立即得出。反过来，若每对列都无法使用 (3)，则 $r_{ij}/r_{ik}=\rho_{jk}$ 与 $i\notin\{j,k\}$ 无关。任意三列外都有同一个可用行，因此 $\rho_{jk}\rho_{km}=\rho_{jm}$。取定参考列可写 $\rho_{jk}=s_j/s_k$，从而 $r_{ij}/s_j$ 在每行内为常数，得到 (4)。
+For $n\ge4$, **recovery by (3) is possible from at least one pair of columns if and only if the two-sided completion is unique.** One implication follows immediately from (4). Conversely, if (3) fails for every pair of columns, then $r_{ij}/r_{ik}=\rho_{jk}$ is independent of $i\notin\{j,k\}$. For any three columns, there is a common admissible row outside the three column indices, so $\rho_{jk}\rho_{km}=\rho_{jm}$. Fixing a reference column, we may write $\rho_{jk}=s_j/s_k$. Thus $r_{ij}/s_j$ is constant within each row, giving (4).
 
-## 3　为什么任意预先选定的两列都有效
+## 3 Why any two columns chosen in advance work
 
-[第 36 篇](monodromy.md)证明，一般的 $D_n-1$ 个补全都在一个支配 $X$ 空间的不可约分支上。一般的 $X$ 满足 $\det(X\circ X^T)\ne0$，例如非对角元全为 1 时这个行列式非零。由第 2 节，该分支的一般点至少有一对列满足 (3)。
+[Paper 36](monodromy.md) proves that the $D_n-1$ completions for general data all lie on a single irreducible component that dominates the space of $X$. For general $X$, we have $\det(X\circ X^T)\ne0$. For example, this determinant is nonzero when all off-diagonal entries are 1. By Section 2, at a general point of this component at least one pair of columns satisfies (3). Here and in the appendix we use the entrywise nonvanishing conclusion of [D006, Theorem 1](generic-pairs.md), which holds for every solution over general data.
 
-对每对指定列，存在见证 (3) 的两行是开条件。同步重排指标保留唯一的主分支，故每一个列对都给出非空开集。由不可约性，这些开集的交仍是稠密开集。
+For each specified pair of columns, the existence of two rows witnessing (3) is an open condition. Simultaneous permutations of the indices preserve the unique principal component, so every pair of columns gives a nonempty open set. By irreducibility, the intersection of these open sets is again a dense open set.
 
-最后，失败条件不受 $B$ 独立列缩放影响。把各列方向射影化后，到 $X$ 空间的投影一般有限，因此主分支中失败的真闭子集不能支配 $X$ 空间。对一般 $X$，**全部补全同时满足所有列对的检验**。这证明了定理 A。文末另给一个仅用线性消元和升阶的证明，不依赖第 36 篇。
+Finally, failure of the test is invariant under independent rescaling of the columns of $B$. After projectivizing the individual columns, the projection to the space of $X$ is generically finite. Hence the proper closed subset of the principal component on which the test fails cannot dominate the space of $X$. For general $X$, **all completions simultaneously pass the test for every pair of columns**. This proves Theorem A. At the end of the paper we give another proof using only linear elimination and induction on the order, independent of Paper 36.
 
-### 区分补法与算出补法
+### Distinguishing completions versus computing them
 
-[第 36 篇](monodromy.md)还给出更少的信息量。一般数据下，预先指定一列中两个非对角元的比值已经可以区分全部补法。如果给出整列非对角方向，也能直接构造一个一元多项式算法。
+[Paper 36](monodromy.md) also shows that even less information suffices. For general data, the ratio of two off-diagonal entries chosen in advance in a single column already distinguishes all completions. Given the direction of the entire off-diagonal part of that column, we can also construct an algorithm directly using univariate polynomials.
 
-不妨给的是第 1 列。在 (1) 中置 $e_1=t$，$d_1=s$，$d_i=h_{i1}-r_{i1}t$（$i\ge2$）。因数据来自真解，第 1 列的条件已满足。记 $A(t,s)=X+\operatorname{diag}d$。其余列要求
+Suppose without loss of generality that the first column is given. In (1), set $e_1=t$, $d_1=s$, and $d_i=h_{i1}-r_{i1}t$ ($i\ge2$). Since the data come from an actual solution, the conditions for the first column are already satisfied. Write $A(t,s)=X+\operatorname{diag}d$. The remaining columns require
 
 $$
 F_j(t,s)=\det\big(A(t,s)-\operatorname{diag}(A(t,s)\mathbf e_j)\big)
 =a_j(t)s+b_j(t)=0,\qquad 2\le j\le n .
 $$
 
-由于行列式中非零的置换项至少占用两个非对角位置，$\deg a_j\le n-3$，$\deg b_j\le n-2$。取所有 $a_j b_k-a_k b_j$ 的最大公因式，参与运算的多项式次数至多 $2n-5$。对一般 $X$ 和真实输入方向，最大公因式恰为一次多项式，按首一规范即可读出 $t$，再代回求 $s$。
+Since every nonzero term in the permutation expansion of the determinant uses at least two off-diagonal positions, $\deg a_j\le n-3$ and $\deg b_j\le n-2$. Take the greatest common divisor of all $a_j b_k-a_k b_j$. The polynomials involved have degree at most $2n-5$. For general $X$ and an input direction arising from an actual solution, the greatest common divisor has degree exactly one. Its monic normalization immediately gives $t$, after which back-substitution gives $s$.
 
-证明如下。对任一有限 $t$，各 $a_j(t)$ 不会同时为零，否则把 $d_1$ 置于无穷远，其余 $d_i$ 保持有限，就得到补全方程的另一个边界点，与[第 06 篇](generic-pairs.md)所述唯一边界点 $(\infty,\ldots,\infty)$ 矛盾。因此子式的任一公共根都给出有限补全。同一方向已区分所有补全，公共根只有一个。若所有子式在该根至少二重，选 $a_j\ne0$，令 $s(t)=-b_j(t)/a_j(t)$，则沿此曲线所有 $F_k$ 一阶导数都为零。然而 $d_i'(t)=-r_{i1}\ne0$（$i\ge2$），与一般补全都是单点、对角变量的雅可比可逆矛盾。故最大公因式一次。
+Here is the proof. At any finite $t$, the coefficients $a_j(t)$ cannot all vanish. Otherwise, setting $d_1$ to infinity while keeping the remaining $d_i$ finite would give another boundary point of the completion equations, contrary to the uniqueness of the boundary point $(\infty,\ldots,\infty)$ stated in [Paper 06](generic-pairs.md). Thus every common root of the minors yields a finite completion. Since the given direction already distinguishes all completions, there is only one common root. If all the minors vanished to order at least two at this root, choose an index with $a_j\ne0$ at the root and set $s(t)=-b_j(t)/a_j(t)$. Then the first derivatives of all $F_k$ along this curve would vanish at the root. But $d_i'(t)=-r_{i1}\ne0$ ($i\ge2$), contradicting the fact that for general data all completions are isolated points and the Jacobian with respect to the diagonal variables is invertible at each of them. Hence the greatest common divisor has degree one.
 
-两列法的优点在计算量。它只用给定的两列，连行列式都无需展开，就能恢复 $A$。
+The advantage of the two-column method is its low computational cost. It recovers $A$ using only the two given columns, without even expanding a determinant.
 
-## 4　例外直线确实存在
+## 4 Exceptional lines do exist
 
-令 $n=p+q$，$p,q\ge2$，取
+Let $n=p+q$ with $p,q\ge2$, and set
 
 $$
 a=\sqrt{q(q-1)},\quad b=-\sqrt{p(p-1)},\quad s=pa+qb,\quad
 r=\sqrt{s^2+(p-1)(q-1)},\quad c=s+r,\quad f=s-r.
 $$
 
-用 $J$ 表示全 1 矩阵，下标表示尺寸。令
+Let $J$ denote the all-ones matrix, with subscripts indicating its dimensions. Set
 
 $$
 P=\begin{pmatrix}aJ_p&cJ_{p\times q}\\fJ_{q\times p}&bJ_q\end{pmatrix},
 \qquad T=\operatorname{diag}(rI_p,0_q).
 $$
 
-则任意实数 $t$ 都给出一对解
+Then every real $t$ gives a solution pair
 
 $$
 \boxed{\quad A_t=P+T+tI,\qquad B_t=P-T-tI.\quad}
 $$
 
-事实上，记 $S=T+tI$，普通乘积为 $P^2+[T,P]-S^2$，逐项乘积为 $P\circ P-S^2$。在两个对角块中有
+Indeed, writing $S=T+tI$, we obtain $P^2+[T,P]-S^2$ for the ordinary product and $P\circ P-S^2$ for the Hadamard product. In the two diagonal blocks we have
 
 $$
 pa^2+qcf=a^2,\qquad pcf+qb^2=b^2,
 $$
 
-因为 $cf=-(p-1)(q-1)$。右上、左下两块分别有 $sc+rc=c^2$ 和 $sf-rf=f^2$。所以两积相等。
+since $cf=-(p-1)(q-1)$. In the upper right and lower left blocks we have $sc+rc=c^2$ and $sf-rf=f^2$, respectively. Thus the two products agree.
 
-每个非对角元都非零。两行列式关于 $t$ 的最高次项分别为 $t^n,(-t)^n$，所有对角元都随 $t$ 一次变化，故除有限多个 $t$ 外，两阵同时可逆且逐项非零。这整条直线共享完全相同的 $X,Y$。
+Every off-diagonal entry is nonzero. As polynomials in $t$, the two determinants have leading terms $t^n,(-t)^n$, respectively, and every diagonal entry is a nonconstant affine function of $t$. Hence for all but finitely many values of $t$, both matrices are invertible and entrywise nonzero. The entire line shares exactly the same $X,Y$.
 
-## 5　直线所在的集合不单独成分支
+## 5 The locus swept out by the lines does not form a separate irreducible component
 
-现在在复数上讨论。只计算两边非对角元全非零且补法不唯一的解对 $(A,B)$ 的维数。三阶已经排除，以下设 $n\ge4$。
+We now work over the complex numbers. We consider only the dimension of the locus of solution pairs $(A,B)$ for which all off-diagonal entries of both matrices are nonzero and the completion is not unique. Order three has already been ruled out, so assume $n\ge4$.
 
-由 (4)，规范 $u_1=1$。把 $A$ 左乘 $\operatorname{diag}u$，把 $B$ 右乘 $\operatorname{diag}(v^{-1})$，仍是解，且两边非对角部分相同，记作 $Z$。还原时最多需要 $2n-1$ 个缩放参数。
+In (4), normalize by setting $u_1=1$. Left-multiply $A$ by $\operatorname{diag}u$ and right-multiply $B$ by $\operatorname{diag}(v^{-1})$. The resulting pair is still a solution, and the two off-diagonal parts are now identical. Denote their common value by $Z$. Recovering the original pair requires at most $2n-1$ scaling parameters.
 
-由 (1)，
+Equation (1) gives
 
 $$
 (Z^2)_{ii}=0,\qquad H_{ij}=z_{ij}-\frac{(Z^2)_{ij}}{z_{ij}}=d'_i+e'_j\quad(i\ne j).
 $$
 
-先只看第一组条件。令 $p_{ij}=p_{ji}=z_{ij}z_{ji}$，则 $\sum_{j\ne i}p_{ij}=0$。这 $n$ 个线性条件独立，因为系数间任何依赖都会给出 $\alpha_i+\alpha_j=0$ 对所有 $i\ne j$ 成立，迫使 $\alpha=0$。在该线性核中要求各 $p_{ij}\ne0$，再给每条无向边任选一个非零方向值 $z_{ij}$ 即可恢复 $Z$。所以这部分是不可约的，维数为 $n(n-1)-n$。
+First consider only the first set of conditions. Set $p_{ij}=p_{ji}=z_{ij}z_{ji}$. Then $\sum_{j\ne i}p_{ij}=0$. These $n$ linear conditions are independent, since any linear dependence among them would give $\alpha_i+\alpha_j=0$ for all $i\ne j$, forcing $\alpha=0$. Within this linear kernel, require $p_{ij}\ne0$ for every pair. Then, for each undirected edge, choose an arbitrary nonzero value $z_{ij}$ for one orientation to recover $Z$. Thus this locus is irreducible of dimension $n(n-1)-n$.
 
-第二组条件至少还要求
+The second set of conditions requires, at a minimum,
 
 $$
 H_{13}-H_{14}-H_{23}+H_{24}=0.
 $$
 
-它不是恒等式。做对角共轭 $Z\mapsto L Z L^{-1}$，$L=\operatorname{diag}(\ell_i)$，第一组条件及各比值 $(Z^2)_{ij}/z_{ij}$ 不变，但四个 $z_{ij}$ 分别乘上四个不同的 Laurent 单项式 $\ell_i/\ell_j$，系数都非零，故左边不恒为零。维数再降至少一。
+This is not an identity. Under diagonal conjugation $Z\mapsto L Z L^{-1}$ with $L=\operatorname{diag}(\ell_i)$, the first set of conditions and all the ratios $(Z^2)_{ij}/z_{ij}$ remain unchanged. The four entries $z_{ij}$, however, are multiplied by four distinct Laurent monomials $\ell_i/\ell_j$, all of which occur with nonzero coefficients. Hence the left-hand side is not identically zero. The dimension drops by at least one more.
 
-给定 $Z$，两组对角元合计至多一维。加回缩放参数，得到
+For fixed $Z$, the two diagonals together contribute at most one dimension. Adding back the scaling parameters gives
 
 $$
-\dim\{(A,B):\text{非对角全非零且双边补法不唯一}\}
+\dim\{(A,B):\text{all off-diagonal entries nonzero, two-sided completion nonunique}\}
 \le n(n-1)-n-1+1+(2n-1)=n^2-1.
 $$
 
-而整个解集由 $2n^2$ 个变量、$n^2$ 条方程给出，每个不可约分支的维数至少 $n^2$。因此，任何与两边非对角全非零开集相交的分支，一般点都能从两边的非对角元唯一、有理地恢复。这个结论也适用于尚不清楚是否支配一般 $X$ 的分支。对这些分支，第 2 节保证能选到一对可用列，第 3 节的“任意预先指定两列”只在一般 $X$ 的条件下主张。
+On the other hand, the full solution set is defined in $2n^2$ variables by $n^2$ equations, so every irreducible component has dimension at least $n^2$. Thus a general point of any irreducible component meeting the open set where all off-diagonal entries of both matrices are nonzero can be recovered uniquely and rationally from those entries. This conclusion also applies to components for which it is not yet known whether they dominate the space of $X$. For these components, Section 2 guarantees that some pair of columns works. The assertion in Section 3 that “any two columns chosen in advance” work is made only for general $X$.
 
-本文只证明上述恢复与维数结论，不据此推断整个解集不可约或分支总数，也不主张文献优先权。
+This paper proves only the recovery and dimension results stated above. We draw no inference from them about the irreducibility of the full solution set or the total number of irreducible components, nor do we claim priority in the literature.
 
-## 附录　定理 A 的独立证明
+## Appendix An independent proof of Theorem A
 
-第 2 节给出“至少有一对”。要证明定理 A，需排除某个补法恰在预先选好的列上失效。以下给一个不依赖单值群的证明。
+Section 2 gives us “at least one pair.” To prove Theorem A, we must rule out the possibility that some completion happens to fail the test on the columns chosen in advance. The following proof does not rely on the monodromy group.
 
-重排指标，只需考虑列 $1,2$。若所有可用行都不满足 (3)，则两列的 $y_{ij}/x_{ij}$ 在共同的行 $i\ge3$ 上成比例。独立缩放两列后可写为
+By permuting the indices, it suffices to consider columns $1,2$. If no pair of admissible rows satisfies (3), the ratios $y_{ij}/x_{ij}$ in the two columns are proportional on the common rows $i\ge3$. After rescaling the two columns independently, we may write
 
 $$
 y_{ij}=u_i x_{ij},\qquad j\in\{1,2\},\ i\ne j.
 $$
 
-第 1、2 行各只有一个可见位置，故也能这样写。$u_i$ 均非零。令
+Rows 1 and 2 each have only one visible position, so the same representation applies there as well. All the $u_i$ are nonzero. Set
 
 $$
 U=\operatorname{diag}u,\qquad V=XUX,\qquad
 g_{ij}=u_i x_{ij}-\frac{V_{ij}}{x_{ij}}\qquad(j=1,2,\ i\ne j).
 $$
 
-由 (1) 得 $u_i d_i+e_j=g_{ij}$。记 $c=e_1-e_2$，必要条件为
+Equation (1) gives $u_i d_i+e_j=g_{ij}$. Writing $c=e_1-e_2$, we obtain the necessary conditions
 
 $$
 V_{11}=V_{22}=0,\qquad
 g_{i1}-g_{i2}=c\quad(3\le i\le n). \tag{5}
 $$
 
-这是关于 $(u_1,\ldots,u_n,c)$ 的 $n$ 个齐次线性方程。若秩为 $n$，则取定一个非零核向量即可，共同比例可由两列一起缩放吸收。只剩一个未知量 $t=e_1$，对角线为
+This is a system of $n$ homogeneous linear equations in $(u_1,\ldots,u_n,c)$. If its rank is $n$, it suffices to fix any nonzero kernel vector, since a common factor can be absorbed by rescaling both columns together. This leaves only one unknown $t=e_1$, and the diagonal is given by
 
 $$
 d_1(t)=\frac{g_{12}-t+c}{u_1},\qquad
 d_i(t)=\frac{g_{i1}-t}{u_i}\quad(i\ge2). \tag{6}
 $$
 
-设 $A(t)=X+\operatorname{diag}d(t)$，用 $\mathbf e_j$ 表示标准基向量。第 3、4 列都能非零要求
+Let $A(t)=X+\operatorname{diag}d(t)$ and denote the standard basis vectors by $\mathbf e_j$. For columns 3 and 4 both to be nonzero, we must have
 
 $$
 F_3(t)=F_4(t)=0,\qquad
 F_j(t)=\det\bigl(A(t)-\operatorname{diag}(A(t)\mathbf e_j)\bigr). \tag{7}
 $$
 
-每个 $F_j$ 次数至多 $n-2$，因为行列式中 $(j,j)$ 元为零，非零置换项至少有两个位置用非对角元。
+Each $F_j$ has degree at most $n-2$, since the $(j,j)$ entry of the matrix in the determinant is zero and every nonzero term in the permutation expansion uses at least two off-diagonal entries.
 
-**只需每阶给一个见证。** 要求 (5) 秩为 $n$，核向量各 $u_i\ne0$，$F_3,F_4$ 次数均为 $n-2$ 且没有公共复根。这些都是开条件。在一个非零最大子式给出的坐标中，核向量可取为有理函数，后两项用首项系数和结式非零表达。构造见证时仅需 $X$ 的第 1、2 列非对角元非零，其余位置允许为零。只要见证存在，对一般 $X$ 也成立。
+**One witness in each order suffices.** We require that (5) have rank $n$, that the kernel vector satisfy $u_i\ne0$ for every index, and that $F_3,F_4$ both have degree $n-2$ and have no common complex root. These are all open conditions. On a coordinate chart defined by a nonvanishing maximal minor, the kernel vector can be chosen to depend rationally on the entries. The last two conditions are expressed by the nonvanishing of the leading coefficients and the resultant. To construct a witness, only the off-diagonal entries in columns 1 and 2 of $X$ need be nonzero. Zeros are allowed elsewhere. Once a witness exists, the conditions hold for general $X$ as well.
 
-**四阶见证。** 取
+**A witness of order four.** Take
 
 $$
 X=\begin{pmatrix}
@@ -237,7 +237,7 @@ X=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-(5) 的系数矩阵为
+The coefficient matrix of (5) is
 
 $$
 \begin{pmatrix}
@@ -248,37 +248,37 @@ $$
 \end{pmatrix},
 $$
 
-行秩为 4，核由 $(-30,-25,26,-6,36)$ 张成。代入 (6) 得
+It has row rank 4, and its kernel is spanned by $(-30,-25,26,-6,36)$. Substitution into (6) gives
 
 $$
 d(t)=\left(\frac t{30}+\frac{22}5,\ \frac t{25}+\frac{49}{25},\
 \frac{68}{13}-\frac t{26},\ \frac t6+6\right).
 $$
 
-直接展开 (7) 得
+Direct expansion of (7) gives
 
 $$
 F_3=-\frac{69t^2-826t+2832}{1500},\qquad
 F_4=\frac{293t^2-27512t+469644}{19500}.
 $$
 
-前者判别式为负，后者与它不成比例，两个实系数二次多项式没有公共复根。
+The first quadratic has negative discriminant, and the second is not proportional to it. Hence these two quadratics with real coefficients have no common complex root.
 
-**升一阶。** 假设已有 $m$ 阶见证，记新指标为 $N=m+1$。取
+**Increasing the order by one.** Suppose we have a witness of order $m$ and denote the new index by $N=m+1$. Take
 
 $$
 X'=\begin{pmatrix}X&0\\ z^T&0\end{pmatrix},\qquad
 z=(\alpha,\beta,z_3,\ldots,z_m)^T.
 $$
 
-选 $\alpha,\beta$ 使
+Choose $\alpha,\beta$ so that
 
 $$
 \alpha\beta(\alpha-\beta)\ne0,\qquad
 x_{31}/\alpha\ne x_{32}/\beta.
 $$
 
-(5) 的原有各行不变，新添一行
+The original rows of (5) are unchanged, and one new row is added
 
 $$
 (\alpha-\beta)u_N
@@ -286,19 +286,19 @@ $$
 \left(\frac{x_{\ell1}}{\alpha}-\frac{x_{\ell2}}{\beta}\right).
 $$
 
-故秩增一。$u_N$ 是 $z_3,\ldots,z_m$ 的仿射函数，$z_3$ 的系数不为零。设
+Hence the rank increases by one. The new coordinate $u_N$ is an affine function of $z_3,\ldots,z_m$ in which the coefficient of $z_3$ is nonzero. Set
 
 $$
 g_{N1}=\alpha u_N-\frac1\alpha\sum_{\ell=1}^m z_\ell u_\ell x_{\ell1},
 \qquad d_N(t)=\frac{g_{N1}-t}{u_N}.
 $$
 
-分块行列式给出
+The block determinant formula gives
 
 $$
 F'_j(t)=F_j(t)\bigl(d_N(t)-z_j\bigr),\qquad j=3,4.
 $$
 
-新根为 $\tau_j=g_{N1}-u_N z_j$。两个根都不是常数函数，$\tau_3$ 有非零的 $z_3^2$ 项，$\tau_4$ 有非零的 $z_3z_4$ 项。取一般的 $z_3,\ldots,z_m$ 可同时使 $u_N\ne0$、$z_3\ne z_4$，并使两个新根避开旧的全部根。又 $\tau_3-\tau_4=u_N(z_4-z_3)\ne0$，故新阶仍满足次数和无公根条件。归纳完成。
+The new roots are $\tau_j=g_{N1}-u_N z_j$. Neither root is a constant function. In $\tau_3$ the coefficient of $z_3^2$ is nonzero, and in $\tau_4$ the coefficient of $z_3z_4$ is nonzero. For general $z_3,\ldots,z_m$, we can simultaneously ensure that $u_N\ne0$, that $z_3\ne z_4$, and that both new roots avoid all the old roots. Moreover, $\tau_3-\tau_4=u_N(z_4-z_3)\ne0$, so the degree and coprimality conditions still hold in the new order. This completes the induction.
 
-因此，对一般 $X$，第 1、2 列失效会迫使 (7) 出现公共根，矛盾。对所有列对取有限个非空开集的交，再与[一般补全定理](generic-pairs.md)的开集相交，仍是非空开集。于是任一列对对所有补法都满足 (3)，定理 A 得证。
+Thus for general $X$, failure of the test for columns 1 and 2 would force a common root in (7), a contradiction. Intersecting the finitely many nonempty open sets for all column pairs with the open set from the [generic completion theorem](generic-pairs.md) still yields a nonempty open set. Hence every pair of columns satisfies (3) for every completion, proving Theorem A.

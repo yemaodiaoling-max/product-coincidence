@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import urllib.request
+import urllib.error
+import time
 
 import yaml
 
@@ -28,8 +30,15 @@ def validate_schema(data, name):
     import jsonschema
 
     if name == "official":
-        with urllib.request.urlopen(SCHEMA, timeout=30) as response:
-            source = response.read()
+        for delay in (1, 3, 0):
+            try:
+                with urllib.request.urlopen(SCHEMA, timeout=30) as response:
+                    source = response.read()
+                break
+            except (urllib.error.URLError, TimeoutError) as exc:
+                if not delay or getattr(exc, "code", None) not in (None, 429, 500, 502, 503, 504):
+                    raise
+                time.sleep(delay)
     else:
         source = Path(name).read_bytes()
     require(hashlib.sha256(source).hexdigest() == EXPECTED, "Unexpected CFF schema digest")

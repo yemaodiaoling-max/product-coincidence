@@ -1,108 +1,108 @@
-# 四阶奇异分支的定向分类
+# Local branches of the singular locus in order four
 
-[研究目录](../README.md) · D054 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D054 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/singular-locus.md)
 
-在复数域研究 $AB=A\circ B$。固定四阶单位点 $(I,I)$。[46 附录](diagonal.md) 证明，解集在这里只有一个分支，维数为 16，其中奇异集的维数为 11。[51 第 4 节](jacobian.md) 直接构造了奇异集的 70 个最高维分支。本篇继续数这些分支。
+We study $AB=A\circ B$ over the complex numbers. Fix the identity pair $(I,I)$ in order four. The [appendix to 46](diagonal.md) shows that the solution set has only one local branch at this point, of dimension 16, and that its singular locus has dimension 11. [51, Section 4](jacobian.md) directly constructs 70 branches of maximal dimension in the singular locus. We continue the enumeration of these branches here.
 
-**定理。** 记 $N$ 为奇异集在单位点处的最高维不可约复解析分支数。则
+**Theorem.** Let $N$ denote the number of irreducible complex analytic branches of maximal dimension of the singular locus at the identity pair. Then
 $$
 \boxed{N=178.}
 $$
-已确定的 178 个分支，按指标标号分别计入。它们的切锥共有 202 个不同的三维方向空间。这里和下文的三维都指除去对角参数以后的维数。
+The count of 178 branches identified so far treats different index labelings separately. Their tangent cones contain a total of 202 distinct three-dimensional direction spaces. Here and throughout, three-dimensional refers to the dimension after removing the diagonal parameters.
 
-| 一般方向的有向支撑 | 三维方向空间数 | 已确定的分支数 |
+| Directed support of a general direction | Number of three-dimensional direction spaces | Number of branches identified |
 |---|---:|---:|
-| 孤立一点，另三点构成定向三角形 | 32 | 32 |
-| 定向星形 | 32 | 32 |
-| 四点路径，三边未顺着同一方向贯通 | 72 | 72 |
-| 二部图 $K_{2,2}$，四边从一组指向另一组 | 6 | 6 |
-| 菱形，源与汇之间有两条长二有向路 | 12 | 12 |
-| 三步全链，以及全链另加一条首尾同向边 | $24+24$ | 24 |
-| 沿四边同向绕行的有向环 | 0 | 0 |
+| One isolated vertex and an oriented triangle on the other three vertices | 32 | 32 |
+| Oriented star | 32 | 32 |
+| Path on four vertices whose three edges are not all directed from one end to the other | 72 | 72 |
+| Bipartite graph $K_{2,2}$ with all four edges directed from one part to the other | 6 | 6 |
+| Diamond with two directed paths of length two from the source to the sink | 12 | 12 |
+| Full chain of length three, and such a chain with an additional edge directed from its first vertex to its last | $24+24$ | 24 |
+| Directed cycle with all four edges oriented consistently around the cycle | 0 | 0 |
 
-表里最容易重复计算的是倒数第二行。每条全链都给出一个不可约的三维分支，但这个分支在原点有两个不同的切平面。其余已确定的分支都光滑。下文先逐一构造，再证明每个三维方向空间至多属于一个最高维分支。这里没有计算更低维的分支。
+The penultimate row of the table is particularly susceptible to double counting. Each full chain gives an irreducible three-dimensional branch, but this branch has two distinct tangent planes at the origin. All the other branches identified so far are smooth. We first construct the branches individually and then prove that each three-dimensional direction space belongs to at most one branch of maximal dimension. We do not count branches of lower dimension here.
 
-## 1　把奇异性转成上三角方程
+## 1 Recasting singularity in terms of upper triangular equations
 
-两条可逆对角线可自由缩放。以下只写
+The two invertible diagonal parts can be rescaled freely. We therefore work throughout with
 $$
 A=I+X,\qquad B=I+Y,\qquad x_{ii}=y_{ii}=0 .
 $$
-固定小的 $X$，由非对角方程唯一解析解出 $Y=Y(X)$。余下的四条方程写成 $f_i=-(XY)_{ii}=0$。由第 46 篇，它们定义约化八维完全交，归一化后的奇异集记为 $\Sigma$，有 $\dim_0\Sigma=3$。恢复对角参数只需乘上八维光滑芽。
+For fixed sufficiently small $X$, the off-diagonal equations determine $Y=Y(X)$ uniquely and analytically. Write the four remaining equations as $f_i=-(XY)_{ii}=0$. By Paper 46, they define a reduced eight-dimensional complete intersection. Denote the singular locus in these normalized coordinates by $\Sigma$. Then $\dim_0\Sigma=3$. Restoring the diagonal parameters amounts to taking the product with a smooth eight-dimensional germ.
 
-先取一张无环有向图。按拓扑顺序排列指标，只在有向路径可达的位置允许非对角项。这样 $A,B$ 都为上三角。若能找到各项非零的 $s_i$，使得
+Start with an acyclic directed graph. Arrange the indices in topological order and allow off-diagonal entries only in positions corresponding to reachability by directed paths. Thus $A,B$ are both upper triangular. If we can find scalars $s_i$, all nonzero, such that
 $$
 x_{ij}=g_{ij} y_{ij},\qquad g_{ij}=s_j/s_i ,
 \tag{1}
 $$
-所得精确解就一定奇异。事实上，令 $S=\operatorname{diag}s$，则 $A^TS=SB^T$，因此
+the resulting exact solution is necessarily singular. Indeed, setting $S=\operatorname{diag}s$ gives $A^TS=SB^T$, whence
 $$
 C=A^{-T}S=SB^{-T},\qquad
 A^TC=CB^T=S=A\circ C=B\circ C .
 $$
-最后两个等式用到 $C$ 为下三角且对角线为 $s$。由 [51 式 (3)](jacobian.md)，$C$ 给出非零的方程微分依赖。
+The last two equalities use the fact that $C$ is lower triangular with diagonal $s$. By [51, equation (3)](jacobian.md), $C$ gives a nontrivial linear dependence among the differentials of the equations.
 
-矩阵乘法的非对角方程现在化成
+The off-diagonal equations for the matrix product now reduce to
 $$
 (1+g_{ij})y_{ij}-g_{ij}y_{ij}^2
        +\sum_{i\to k\to j}x_{ik}y_{kj}=0 .
 \tag{2}
 $$
-这里求和取遍可达关系中介于两端的指标。不可达位置两边自动为零。若没有中间指标，可任选小的 $x_{ij}$ 并置
+Here the sum runs over all indices lying between the two endpoints in the reachability order. Both sides vanish automatically at positions not corresponding to reachability. If there is no intermediate index, we may choose any sufficiently small $x_{ij}$ and set
 $$
 y_{ij}=-\frac{x_{ij}}{1-x_{ij}},\qquad s_j=-(1-x_{ij})s_i .
 \tag{3}
 $$
-若 $i,j$ 之间的最长有向路长为二，按 (3) 传递所得的 $g_{ij}$ 接近 1。此时 (2) 对 $y_{ij}$ 的导数在原点为 2，唯一解出小的 $y_{ij}$，其展开从二次起步。再按 (1) 解出 $x_{ij}$。这一步同时适用于有两个中间指标的情形。
+If the longest directed path from $i,j$ has length two, the ratio $g_{ij}$ obtained by propagating (3) is close to 1. The derivative of (2) with respect to $y_{ij}$ at the origin is then 2, so (2) uniquely determines a small $y_{ij}$ whose expansion begins in degree two. We then obtain $x_{ij}$ from (1). This step also applies when there are two intermediate indices.
 
-## 2　154 个光滑分支
+## 2 The 154 smooth branches
 
-下面每个构造都是闭的三维光滑解析芽。它们包含在 $\Sigma$ 内，故由维数相等，每个都是 $\Sigma$ 的一个不可约分支。为辨认不同的分支，记录 $X$ 侧的切平面即可。
+Each construction below gives a closed, smooth three-dimensional analytic germ. These germs lie in $\Sigma$, so equality of dimensions makes each an irreducible component of $\Sigma$. To distinguish the branches, it suffices to record their tangent planes in the $X$ coordinates.
 
-**孤立一点。** 选一个指标，令它在 $X$ 中的行和列均为零。分块性给出 $Y$ 的同样结论。该指标对应的 $df_i$ 为零，余下的三阶解集有八个光滑分支，切平面对应三角形的八种定向，见 [41](velocities.md)。共 $4\cdot8=32$ 个。
+**One isolated vertex.** Choose an index and set its row and column in $X$ equal to zero. The block structure gives the same conclusion for $Y$. The differential $df_i$ corresponding to this index vanishes. The remaining solution set of order three has eight smooth branches whose tangent planes correspond to the eight orientations of a triangle, as shown in [41](velocities.md). This gives $4\cdot8=32$ branches in all.
 
-**没有三步有向路的树。** 四个标号点上有 4 棵星形树、$4!/2=12$ 棵路径树。每棵树有八种定向，路径树中各有两种定向贯通首尾，留给下一节。任选根并令根上的 $s=1$，沿树用 (3) 或其逆传递。树没有回路，所以三个边值都能独立选取。长二可达位置按 (2) 唯一补出。所有新增位置都没有一次项，切平面恰为原来三条定向边的坐标空间。这样得到 $4\cdot8+12\cdot6=104$ 个。
+**Trees with no directed path of length three.** On four labeled vertices there are 4 stars and $4!/2=12$ paths. Each tree has eight orientations. For each path, two orientations give a directed path from one end to the other, and we reserve these for the next section. Choose any root, set $s=1$ at the root, and propagate (3) or its inverse along the tree. Since a tree has no cycles, the three edge values can be chosen independently. Equation (2) uniquely determines the entries at positions reachable in two steps. None of the additional entries has a linear term, so the tangent plane is precisely the coordinate space of the original three directed edges. This gives $4\cdot8+12\cdot6=104$ branches.
 
-**四条边均为覆盖关系的无环定向。** 无向 $K_{2,2}$ 有三种标号方式。固定一种，先取两种从一组全指向另一组的定向，再取四种菱形定向，后者由指定唯一的源点决定，对面的点为汇。四条原始边上均无中间指标。沿任意生成树传递 (3)，剩下一条边也必须满足 (3)。因此其边值由前三个唯一解析确定。
+**Acyclic orientations in which all four edges are cover relations.** There are three ways to label the undirected graph $K_{2,2}$. Fix one of them. First take the two orientations in which all edges point from one part to the other, then the four diamond orientations. Each of the latter is determined by specifying the unique source, with the opposite vertex as the sink. None of the four original edges has an intermediate index. Propagate (3) along any spanning tree. The remaining edge must also satisfy (3), so its value is uniquely determined as an analytic function of the first three.
 
-更明确地，取两色为 $\{1,2\}$ 和 $\{3,4\}$，按 $13,14,23,24$ 顺序记
+More explicitly, take the two color classes to be $\{1,2\}$ and $\{3,4\}$ and, in the order $13,14,23,24$, write
 $$
 \varepsilon=(1,-1,-1,1),\qquad
-\tau_e=\begin{cases}1&\text{从第一色指向第二色},\\-1&\text{反向}.\end{cases}
+\tau_e=\begin{cases}1&\text{from the first color to the second},\\-1&\text{in the reverse direction}.\end{cases}
 $$
-以 $u_e$ 表示所选方向的边值，沿四边绕行一周的相容条件是
+Let $u_e$ denote the edge value in the chosen direction. The compatibility condition obtained by traversing all four edges once around the cycle is
 $$
 \prod_e(1-u_e)^{\tau_e\varepsilon_e}=1,\qquad
-L(u):=\sum_e\tau_e\varepsilon_e u_e=0\quad\text{给出其切平面}.
+L(u):=\sum_e\tau_e\varepsilon_e u_e=0\quad\text{defines its tangent plane}.
 \tag{4}
 $$
-菱形另有源到汇的位置，按 (2) 求出，仍从二次起步。于是得到 $3(2+4)=18$ 个三维光滑芽。切平面的一般向量有四个非零位置，支撑恰好恢复所选定向。
+A diamond has one additional position from the source to the sink. Its entry is determined by (2) and again begins in degree two. We thus obtain $3(2+4)=18$ smooth three-dimensional germs. A general vector in each tangent plane has four nonzero entries, and its support recovers precisely the chosen orientation.
 
-以上切平面两两不同，合计 $32+104+18=154$ 个分支。
+The tangent planes above are pairwise distinct, giving a total of $32+104+18=154$ branches.
 
-## 3　每条全链给出一个分支和两个切平面
+## 3 Each full chain gives one branch and two tangent planes
 
-重排后可设全链为 $1\to2\to3\to4$。令
+After relabeling, we may take the full chain to be $1\to2\to3\to4$. Set
 $$
 x_{12}=a,\qquad x_{23}=b,\qquad x_{34}=c .
 $$
-按 (3) 和 (2) 先解到长二的位置。令 $z=y_{14}$，则
+First use (3) and (2) to solve for the entries up to and including positions at distance two. Setting $z=y_{14}$, we have
 $$
 g=g_{14}=-(1-a)(1-b)(1-c),\qquad h=1+g,\qquad x_{14}=gz .
 $$
-最后一个方程是
+The last equation is
 $$
 -g z^2+h z+R=0,\qquad R=a y_{24}+x_{13}y_{34}.
 \tag{5}
 $$
-因为 $g$ 为单位，$(a,b,c,z)$ 可从 $X$ 解析读回。因而只需研究 (5) 的超曲面芽。
+Since $g$ is a unit, we can recover $(a,b,c,z)$ analytically from $X$. It therefore suffices to study the hypersurface germ defined by (5).
 
-用 $O(k)$ 表示总次数至少 $k$。对于相邻边值 $a,b$，长二方程为
+Write $O(k)$ for terms of total degree at least $k$. For adjacent edge values $a,b$, the equation at distance two is
 $$
 \big(1+(1-a)(1-b)\big)y_{13}
  -(1-a)(1-b)y_{13}^2=\frac{ab}{1-b}.
 $$
-故
+Hence
 $$
 \begin{aligned}
 y_{13}&=ab/2+ab(a+3b)/4+O(4),\\
@@ -110,225 +110,225 @@ x_{13}&=ab/2+ab(-a+b)/4+O(4),\\
 y_{24}&=bc/2+bc(b+3c)/4+O(4).
 \end{aligned}
 $$
-代入 $y_{34}=-c/(1-c)$，三次项正好抵消，得
+Substituting $y_{34}=-c/(1-c)$, we find that the cubic terms cancel exactly, giving
 $$
 R=\tfrac14abc(a+c)+O(5).
 $$
 
-**不可约性。** (5) 的判别式为
+**Irreducibility.** The discriminant of (5) is
 $$
 D=h^2+4gR=h^2-abc(a+c)+O(5).
 $$
-若它是解析平方，改变平方根的符号后，其一次项为 $a+b+c$。比较三次项，平方根与 $h$ 的差必须是 $O(3)$。于是 $D-h^2$ 的四次项必能被 $a+b+c$ 整除。可是代入 $c=-a-b$，$-abc(a+c)$ 不是零多项式，矛盾。将 (5) 除以首系数后是关于 $z$ 的二次 Weierstrass 多项式。若解析芽可约，由 Weierstrass 预备定理必能分成两个一次因子，判别式便是解析平方。故 (5) 不可约。
+If it were an analytic square, we could choose the sign of its square root so that the linear term was $a+b+c$. Comparing cubic terms shows that the difference between the square root and $h$ must be $O(3)$. The quartic term of $D-h^2$ would then have to be divisible by $a+b+c$. But on substituting $c=-a-b$, we find that $-abc(a+c)$ is not the zero polynomial, a contradiction. After division by its leading coefficient, (5) is a quadratic Weierstrass polynomial in $z$. If the analytic germ were reducible, the Weierstrass preparation theorem would force this polynomial to split into two linear factors, making the discriminant an analytic square. Thus (5) is irreducible.
 
-这给出一个三维奇异集分支。其切锥的方程为
+This gives a three-dimensional branch of the singular locus. Its tangent cone has equation
 $$
 z(z+a+b+c)=0 .
 $$
-由于 $x_{14}=-z+O(2)$，在 $X$ 侧两个平面分别为
+Since $x_{14}=-z+O(2)$, the two planes in the $X$ coordinates are respectively
 $$
 x_{14}=0,\qquad x_{14}=a+b+c ,
 \tag{6}
 $$
-其余未列出的位置均为零。第一个平面的一般方向恰为三步全链，第二个是全链加首尾同向边，符合 (4) 的线性关系。两平面属于同一不可约芽。这个芽自身在原点奇异，重数为二。
+All entries not listed are zero. A general direction in the first plane has precisely a full chain of length three as its support. In the second plane, the support is the full chain with an additional edge directed from its first vertex to its last, in accordance with the linear relation in (4). The two planes belong to the same irreducible germ. The germ itself is singular at the origin and has multiplicity two.
 
-四个标号点上有 $4!=24$ 条全链。由其切锥中的三边平面即可区分它们，且没有一条与上一节的光滑分支相同。至此下界为 $154+24=178$。
+There are $4!=24$ full chains on four labeled vertices. The three-edge planes in their tangent cones distinguish them from one another, and none coincides with a smooth branch from the preceding section. We have now established the lower bound $154+24=178$.
 
-## 4　所有可能的三维方向
+## 4 All possible three-dimensional direction spaces
 
-以下在 $X$ 的十二个非对角坐标中工作。记 $R=(r_{ij})$，令
+We now work in the twelve off-diagonal coordinates of $X$. Write $R=(r_{ij})$ and set
 $$
 \Phi(t,R)=f(tR)/t^2=q(R)-tT(R)+O(t^2),
 $$
-其中
+where
 $$
 q_i=\sum_{j\ne i}r_{ij}r_{ji},\qquad
 T_i=(R^3)_{ii}-\sum_{j\ne i}r_{ij}r_{ji}^2 .
 $$
-当 $t\ne0$，$tR\in\Sigma$ 等价于 $\Phi=0$ 且 $d_R\Phi$ 的秩小于四。取极限可知每个切锥方向均满足 $q=0$ 且 $\operatorname{rank}dq<4$。
+When $t\ne0$, the condition $tR\in\Sigma$ is equivalent to $\Phi=0$ together with the condition that $d_R\Phi$ have rank less than four. Passing to the limit shows that every direction in the tangent cone satisfies $q=0$ and $\operatorname{rank}dq<4$.
 
-按 [46 附录 A、C、D](diagonal.md) 的分层，三维方向只可能出现在以下情形。这里把 $r_{ij},r_{ji}$ 至少一个非零的指标对计作一条无向边。
+By the stratification in [46, Appendices A, C, and D](diagonal.md), three-dimensional families of directions can occur only in the following cases. We count a pair of indices as an undirected edge if at least one of $r_{ij},r_{ji}$ is nonzero.
 
-1. **三条边。** 图为树或三角形加孤点。三条边的无符号关联矩阵列独立，故三个乘积 $p_{ij}=r_{ij}r_{ji}$ 必须全为零。每条边恰有一个非零方向，闭包给出一个三维坐标空间。
-2. **四条边。** 图为 $K_{2,2}$。仍按 (4) 排列，$q=0$ 要求 $p_e=\lambda\varepsilon_e$。在每条边选一个非零方向，记其坐标为 $u_e$，由此决定 $\tau_e$。令 $\sigma=(1,1,-1,-1)^T$，则在这一层上
+1. **Three edges.** The graph is a tree or a triangle together with an isolated vertex. The three columns of its unsigned incidence matrix are linearly independent, so the three products $p_{ij}=r_{ij}r_{ji}$ must all vanish. Each edge has exactly one nonzero direction, and taking the closure gives a three-dimensional coordinate space.
+2. **Four edges.** The graph is $K_{2,2}$. With the ordering in (4), the condition $q=0$ requires $p_e=\lambda\varepsilon_e$. Choose a nonzero direction on each edge and denote its coordinate by $u_e$, thereby determining $\tau_e$. Set $\sigma=(1,1,-1,-1)^T$. Then on this stratum
    $$
    G=\sigma^TT=\lambda L(u)-\lambda^2 M(u),\qquad
    M(u)=\sum_e\tau_e/u_e .
    \tag{7}
    $$
-   实际奇异方向还要求 $dG=0$。若 $\lambda\ne0$，则 $u_e^2=-\lambda\varepsilon_e$，故至多一维。若 $\lambda=0$，须有 $L(u)=0$。后者的闭包恰为四个定向坐标中的三维超平面。
+   Directions arising from actual singular points must also satisfy $dG=0$. If $\lambda\ne0$, then $u_e^2=-\lambda\varepsilon_e$, so the locus has dimension at most one. If $\lambda=0$, we must have $L(u)=0$. The closure of the latter locus is precisely a three-dimensional hyperplane in the four oriented coordinates.
 
-其他图的相应方向至多二维，或者根本不亏秩。特别是有五条以上边时，图连通且含奇环，$dq$ 满秩。
+For all other graphs, the corresponding directions form a locus of dimension at most two, or there is no rank deficiency at all. In particular, a graph with five or more edges is connected and contains an odd cycle, so $dq$ has full rank.
 
-每个最高维分支的切锥维数为三。由上述有限分层，它至少含有一个完整的三维候选平面。这样共有
+The tangent cone of each branch of maximal dimension has dimension three. By the finite stratification above, it contains at least one entire three-dimensional candidate plane. This gives a total of
 $$
 4\cdot 8 + (4+12)\cdot 8 + 3\cdot16=208
 $$
-个不同的候选平面。要用这个数给分支数设上界，必须排除不同分支沿同一个平面相切的可能性。
+distinct candidate planes. To use this number as an upper bound on the number of branches, we must rule out the possibility that distinct branches are tangent along the same plane.
 
-## 5　每个三维方向空间至多属于一个分支
+## 5 Each three-dimensional direction space belongs to at most one branch
 
-固定候选平面上的一般点 $R_0$，支撑取满该平面的指定边。以下在 $(0,R_0)$ 附近证明，所有 $t\ne0$ 且 $tR\in\Sigma$ 的点，都落在某一个四维光滑解析图像上。图像只给出必要条件，未必整个都满足奇异点方程。
+Fix a general point $R_0$ of a candidate plane whose support contains all the edges specified by that plane. We prove that, near $(0,R_0)$, all points satisfying $t\ne0$ and $tR\in\Sigma$ lie on a single smooth four-dimensional analytic graph. The graph gives only necessary conditions. It need not satisfy the singularity equations everywhere.
 
-### 5.1　先解释为什么四维就够了
+### 5.1 Why four dimensions suffice
 
-假设已得到这样的图像 $\mathcal G$。若三维不可约分支 $W$ 的切锥含该平面，可取 $t_\nu\ne0$，$t_\nu\to0$，$R_\nu\to R_0$，使 $t_\nu R_\nu\in W$。缩小后取 $W$ 的纯三维代表，$\mathcal G$ 取连通的小片。
+Suppose we have obtained such a graph $\mathcal G$. If the tangent cone of a three-dimensional irreducible branch $W$ contains the plane, we can choose $t_\nu\ne0$ with $t_\nu\to0$ and $R_\nu\to R_0$ such that $t_\nu R_\nu\in W$. After shrinking the neighborhoods, take a representative of $W$ of pure dimension three and a small connected patch of $\mathcal G$.
 
-在每个这样的非零 $t_\nu$ 处，坐标变换 $(t,R)\mapsto(t,tR)$ 双全纯，故条件 $tR\in W$ 给出四维解析集。它局部包含于四维光滑的 $\mathcal G$，于是占据 $\mathcal G$ 的相对开片。由恒等原理，整片 $\mathcal G$ 都满足 $tR\in W$。
+At each such nonzero $t_\nu$, the coordinate change $(t,R)\mapsto(t,tR)$ is biholomorphic, so the condition $tR\in W$ defines a four-dimensional analytic set. This set lies locally in the smooth four-dimensional graph $\mathcal G$ and therefore contains a relatively open patch of $\mathcal G$. By the identity theorem, the entire patch of $\mathcal G$ satisfies $tR\in W$.
 
-若另一个分支 $W'$ 也有同样的切平面，同理 $\mathcal G$ 上恒有 $tR\in W\cap W'$。但不同的三维不可约芽相交至多二维。取足够小的代表后，在 $t\ne0$ 处加上自由参数 $t$ 也至多三维，无法容纳上述四维开片。由此得到唯一性。多出来的一维正是未固定方向尺度所保留的参数。
+If another branch $W'$ has the same tangent plane, the same argument shows that everywhere on $\mathcal G$ we have $tR\in W\cap W'$. But two distinct irreducible three-dimensional germs intersect in dimension at most two. For sufficiently small representatives, even after adjoining the free parameter at $t\ne0$, namely $t$, the resulting set has dimension at most three and cannot contain the four-dimensional open patch above. This proves uniqueness. The extra dimension comes precisely from leaving the scale of the direction free.
 
-### 5.2　消去三条独立的方程
+### 5.2 Eliminating three independent equations
 
-在三角形加孤点或树上，取全部三条边。在 $K_{2,2}$ 上，取任一生成树的三条边。每条选中边均在指定方向上非零，用这个方向坐标 $u_e$ 及乘积 $p_e$ 代替原来的两向坐标。因为 $u_e$ 为单位，这是合法的局部坐标变换。
+For a triangle together with an isolated vertex or for a tree, take all three edges. For $K_{2,2}$, take the three edges of any spanning tree. Each selected edge is nonzero in the specified direction. Replace its two original directed coordinates by the coordinate $u_e$ in that direction and the product $p_e$. Since $u_e$ is a unit, this is a valid local change of coordinates.
 
-这三个乘积在 $q$ 中的系数列为三个独立的 $e_i+e_j$。取 $\Phi$ 的三个独立线性组合，借助隐函数定理解出它们。最后一条组合取 $\sigma^T\Phi$，其中 $\sigma$ 在三角形加孤点时为孤点对应的单位向量，在树和 $K_{2,2}$ 时为两色的正负号向量。它恰好消掉选中三列。代入已解出的乘积后，记剩余方程为 $g(t,\cdot)=0$。
+The coefficient columns of these three products in $q$ are three linearly independent vectors $e_i+e_j$. Choose three linear combinations of $\Phi$ whose restrictions to the three selected columns form an invertible matrix, and use the implicit function theorem to solve for the three products. For the last combination take $\sigma^T\Phi$, where $\sigma$ is the standard basis vector corresponding to the isolated vertex in the case of a triangle together with an isolated vertex, and the vector assigning opposite signs to the two color classes in the case of a tree or $K_{2,2}$. This combination annihilates the three selected columns. After substituting the expressions obtained for the products, denote the remaining equation by $g(t,\cdot)=0$.
 
-固定 $t$ 时，$d_R\Phi$ 降秩等价于 $g$ 对剩余九个坐标的微分为零。此处不对 $t$ 求导。下文只用其中若干条偏导方程。
+For fixed $t$, a drop in the rank of $d_R\Phi$ is equivalent to the vanishing of the differential of $g$ with respect to the remaining nine coordinates. We do not differentiate with respect to $t$ here. In what follows, we use only some of these partial derivative equations.
 
-### 5.3　孤点和星形
+### 5.3 An isolated vertex and a star
 
-三角形加孤点时，$g(0,\cdot)$ 是孤点到其余三个指标的三对反向坐标乘积之和。星形时，$g(0,\cdot)$ 是三片叶子之间三对反向坐标乘积之和乘以 $2$ 或 $-2$。这来自恒等式
+For a triangle together with an isolated vertex, $g(0,\cdot)$ is the sum of the three products of opposite directed coordinates on the pairs joining the isolated vertex to the other three indices. For a star, $g(0,\cdot)$ is the sum of the three products of opposite directed coordinates on the pairs of leaves, multiplied by $2$ or $-2$. This follows from the identity
 $$
 \sigma^T q=\sum_{i<j}(\sigma_i+\sigma_j)r_{ij}r_{ji}.
 $$
-两种情形的六个坐标在 $R_0$ 处都为零，关于它们的 Hessian 可逆。由对应的六条偏导方程唯一解出这六个坐标。自由参数只剩 $t$ 和三条原边的 $u_e$，得到所需四维图像。
+In both cases, the six coordinates vanish at $R_0$, and the Hessian with respect to them is invertible. The six corresponding partial derivative equations uniquely determine these six coordinates. The only free parameters left are $t$ and the coordinates $u_e$ of the three original edges, giving the required four-dimensional graph.
 
-### 5.4　路径与四边图
+### 5.4 Paths and four-edge graphs
 
-这两种图的两色各有两个指标。记两个同色指标对上的四个有向坐标为 $\xi$，另五个剩余坐标记为 $\eta$。重标后有
+For both types of graph, each color class contains two indices. Denote the four directed coordinates on the two pairs of indices of the same color by $\xi$ and the other five remaining coordinates by $\eta$. After relabeling, we have
 $$
 g(0,\xi,\eta)=2r_{12}r_{21}-2r_{34}r_{43}.
 $$
-四条偏导 $\partial_\xi g=0$ 唯一解出 $\xi=\xi(t,\eta)$，且 $\xi(0,\eta)=0$。代入后有
+The four partial derivative equations $\partial_\xi g=0$ uniquely determine $\xi=\xi(t,\eta)$, with $\xi(0,\eta)=0$. Substitution gives
 $$
 \widetilde g(t,\eta)=g(t,\xi(t,\eta),\eta)
                    =-tG(\eta)+O(t^2).
 \tag{8}
 $$
-为看清一次项，注意 $\sigma^Tq$ 不含先前消掉的三个乘积，且关于 $\xi$ 为纯二次。因此 $\xi=O(t)$ 只从二次起影响这项。$G$ 就是 $t=0$ 时令 $\xi=0$、解完三个乘积后所得的 $\sigma^TT$。由链式法则，实际奇异点必满足 $\partial_\eta\widetilde g=0$。在 $t\ne0$ 处可先把 $\widetilde g$ 除以 $-t$，所得函数解析延拓到 $t=0$，在那里正是 $G$。
+To identify the linear term, note that $\sigma^Tq$ does not involve the three products eliminated earlier and is purely quadratic in $\xi$. Thus the substitution $\xi=O(t)$ affects this term only from degree two onward. The function $G$ is precisely the value obtained at $t=0$ by setting $\xi=0$ and solving for the three products in $\sigma^TT$. By the chain rule, actual singular points must satisfy $\partial_\eta\widetilde g=0$. For $t\ne0$, we may first divide $\widetilde g$ by $-t$. The resulting function extends analytically to $t=0$, where it is precisely $G$.
 
-**四条边非零。** 取 $\eta=(u_e,\lambda)$，其中 $\lambda$ 由未选中那条边的乘积除以相应 $\varepsilon_e$ 给出。式 (7) 在整个坐标图中成立。用 $L$ 替代某一个 $u_e$，则在 $\lambda=L=0$ 处，$G$ 关于 $(\lambda,L)$ 的 Hessian 为
+**All four edges nonzero.** Take $\eta=(u_e,\lambda)$, where $\lambda$ is the product on the unselected edge divided by the corresponding $\varepsilon_e$. Equation (7) holds throughout the coordinate chart. Use $L$ in place of one of the $u_e$. Then at $\lambda=L=0$, the Hessian of $G$ with respect to $(\lambda,L)$ is
 $$
 \begin{pmatrix}-2M&1\\1&0\end{pmatrix}.
 $$
-这两条偏导方程唯一解出两个坐标，剩下 $t$ 和三个自由参数。
+The two corresponding partial derivative equations uniquely determine these two coordinates, leaving $t$ and three free parameters.
 
-**只有路径的三条边非零。** 这三条边记为 $T_0$。跨色的第四个指标对 $e_0$ 上两向坐标记为 $z,w$，其中 $z$ 取从第一色到第二色的方向。此时 $\eta=(u_e\ (e\in T_0),z,w)$。在 $t=0$、$\xi=0$ 处，配平方程给出
+**Only the three edges of a path nonzero.** Denote these three edges by $T_0$. Write the two directed coordinates on the fourth pair $e_0$ joining the two color classes as $z,w$, with $z$ taken in the direction from the first color class to the second. We now have $\eta=(u_e\ (e\in T_0),z,w)$. At $t=0$ and $\xi=0$, the balance equations give
 $$
 \lambda=\varepsilon_{e_0}zw,\qquad
 p_e=\lambda\varepsilon_e\quad(e\in T_0).
 $$
-缺边的两向坐标在 $R_0$ 同时为零，不能除以其中任何一个。直接保留该边对 $G$ 的贡献 $zw(z-w)$，得到
+Both directed coordinates of the missing edge vanish at $R_0$, so we cannot divide by either of them. Retaining the contribution of this edge to $G$ directly in the form $zw(z-w)$ gives
 $$
 G=zw\left(
 \varepsilon_{e_0}\sum_{e\in T_0}\tau_e\varepsilon_e u_e
 +z-w-zw\sum_{e\in T_0}\tau_e/u_e
 \right).
 $$
-括号在 $z=w=0$ 处是三个自由边值的非零线性式，故可取一般 $R_0$ 使其不消失。于是 $G$ 关于 $z,w$ 的 Hessian 也可逆。相应两条偏导方程唯一解出 $z,w$。仍剩 $t$ 和三个自由参数。
+At $z=w=0$, the expression in parentheses is a nonzero linear form in the three free edge values, so we may choose a general $R_0$ at which it does not vanish. The Hessian of $G$ with respect to $z,w$ is therefore also invertible. The two corresponding partial derivative equations uniquely determine $z,w$. Again, $t$ and three free parameters remain.
 
-至此所有三维候选平面都满足第 5.1 节所需的图像条件，每个平面至多由一个最高维分支占据。
+All three-dimensional candidate planes now satisfy the graph condition required in Section 5.1. Each plane belongs to at most one branch of maximal dimension.
 
-## 6　上下界合拢到六种标号
+## 6 Narrowing the gap between the bounds to six labelings
 
-三角形加孤点与全部定向树的三维平面均已出现。每个无向 $K_{2,2}$ 的十六种定向可以逐一分成四组。
+All the three-dimensional planes corresponding to a triangle together with an isolated vertex and to oriented trees have already occurred. For each undirected $K_{2,2}$, the sixteen orientations fall into four groups.
 
-- 两种定向有两个源、两个汇。
-- 四种定向有一对相对的源与汇，构成菱形。
-- 八种定向有一对相邻的源与汇，构成全链另加首尾边。
-- 两种定向沿四边形成有向环。
+- Two orientations have two sources and two sinks.
+- Four orientations have a source and a sink at opposite vertices, forming a diamond.
+- Eight orientations have a source and a sink at adjacent vertices, forming a full chain with an additional edge joining its endpoints.
+- Two orientations form a directed cycle around all four edges.
 
-前三组的平面也都由第 2、3 节的分支占据。尤其是第三组的 $3\cdot8=24$ 个平面，每一个都已与一个三步全链平面同属一个不可约分支。故 $208$ 个候选平面中，$202$ 个属于已确定的 $178$ 个分支。由第 5 节，剩下的每个分支都必须取用一个尚未出现的平面，至多再有六个。
+The planes in the first three groups also belong to branches constructed in Sections 2 and 3. In particular, each of the $3\cdot8=24$ planes in the third group already belongs to the same irreducible branch as a plane corresponding to a full chain of length three. Thus, of the $208$ candidate planes, $202$ belong to the $178$ branches already identified. By Section 5, each remaining branch must contain in its tangent cone a plane that has not yet occurred, so there can be at most six additional branches.
 
-这六个有向环平面由指标置换相互变换。上面的计数本身只推出 $178\le N\le184$。要确定 $N$，还须检查有向环平面的一般方向能否延拓成实际奇异点。以下直接排除这种可能。
+The six directed-cycle planes are permuted transitively by permutations of the indices. The count above alone yields only $178\le N\le184$. To determine $N$, we must still check whether general directions in the directed-cycle planes extend to actual singular points. We now rule out this possibility directly.
 
-## 7　有向四环的守恒条件
+## 7 A conservation law for directed four-cycles
 
-现在处理沿四条边同向绕行的六种选择。这一节直接在原矩阵方程上计算。即使趋向奇点的序列没有任何幂级数展开，结论仍然成立。
+We now treat the six choices in which all four edges are oriented consistently around the cycle. In this section we work directly with the original matrix equations. The conclusion holds even if the sequence approaching the singularity admits no power series expansion of any kind.
 
-**引理。** 设 $X=tZ+o(t)$ 沿归一化奇异点序列趋于零，$t\to0$。设 $Z$ 恰好是一条有向四环，四条非零边依次为 $a_i=z_{i,i+1}$，下标按模四计算。若 $\sum_i a_i=0$，则
+**Lemma.** Suppose that $X=tZ+o(t)$ tends to zero along a sequence of normalized singular points, with $t\to0$. Suppose that the support of $Z$ is precisely a directed four-cycle, with successive nonzero edge values $a_i=z_{i,i+1}$, where indices are taken modulo four. If $\sum_i a_i=0$, then
 $$
 a_1=a_3,\qquad a_2=a_4=-a_1 .
 $$
 
-**一条守恒等式。** 取 [51 式 (3)](jacobian.md) 中的非零依赖矩阵 $C$，令 $W=C^T$，则
+**A conservation identity.** Take a nonzero dependence matrix $C$ as in [51, equation (3)](jacobian.md) and set $W=C^T$. Then
 $$
 WA=A^T\circ W,\qquad BW=B^T\circ W .
 $$
-把 $(BW)A=B(WA)$ 的第 $i$ 个对角元用上面两式分别展开，得
+Expanding the two sides of $(BW)A=B(WA)$ at the $i$th diagonal entry using the two equations above, respectively, gives
 $$
 \sum_{j\ne i}\tau_{ji}=\sum_{j\ne i}\tau_{ij},
 \qquad \tau_{ij}=x_{ij}y_{ij}W_{ji}. \tag{A}
 $$
-这条恒等式同样适用于任意阶的归一化解与相应的一阶依赖。它用到了左右两边的线性依赖，单独解列核看不到这个约束。
+This identity also holds for normalized solutions of arbitrary order and their corresponding first-order dependencies. It uses the linear dependencies on both the left and the right. Solving for the column kernel alone does not reveal this constraint.
 
-**先算两步位置。** 把 $W$ 归一到有界且范数不趋于零，取收敛子列。极限必为对角阵，记 $s_i=W_{ii}$。因为 $Y=-X+O(t^2)$，两式的非对角项给出
+**Computing the two-step entries first.** Normalize $W$ to have unit norm, and pass to a convergent subsequence. The limit must be diagonal. Write $s_i=W_{ii}$. Since $Y=-X+O(t^2)$, the off-diagonal entries of the two equations give
 $$
 W_{ij}=-s_i x_{ij}+O(t^2)=s_j x_{ij}+O(t^2).
 $$
-沿四环传递可知 $s_i\to\sigma_i$，经共同常数缩放可取 $\sigma=(1,-1,1,-1)$。于是同色位置 $x_{i,i+2}=O(t^2)$。下面记 $d_i=x_{i,i+2}$。由 $AB=A\circ B$ 及 $WA=A^T\circ W$ 依次得到
+Propagating around the four-cycle shows that $s_i\to\sigma_i$. After rescaling by a common constant, we may take $\sigma=(1,-1,1,-1)$. It follows that the entries joining indices of the same color satisfy $x_{i,i+2}=O(t^2)$. Write $d_i=x_{i,i+2}$. From $AB=A\circ B$ and $WA=A^T\circ W$, in turn, we obtain
 $$
 y_{i,i+2}=-d_i+t^2a_i a_{i+1}+o(t^2),\qquad
 W_{i,i+2}=\sigma_i(-d_i+t^2a_i a_{i+1})+o(t^2).
 $$
-再从 $BW=B^T\circ W$ 得到
+Next, $BW=B^T\circ W$ gives
 $$
 W_{i,i+2}=-\sigma_{i+2}y_{i,i+2}
  +t^2a_i a_{i+1}\sigma_{i+2}+o(t^2)=\sigma_i d_i+o(t^2).
 $$
-比较两式可知
+Comparing the two expressions yields
 $$
 x_{i,i+2}=y_{i,i+2}+o(t^2)=\tfrac12 t^2 a_i a_{i+1}+o(t^2),
 \qquad W_{i,i+2}=\tfrac12 t^2\sigma_i a_i a_{i+1}+o(t^2). \tag{B}
 $$
 
-**控制反向位置，不能先假定它们是三阶。** 令
+**Controlling the reverse entries without assuming at the outset that they are of order three.** Set
 $$
 m=\max\{|t|^3,\max_i|x_{i,i-1}|\}=o(|t|).
 $$
-在 $(i,i-1)$ 位置的矩阵乘积中，除去对角项后只有两种两步路径，分别是前向一步再走一条弦，或先走弦再前向一步。由 (B)，在 $XY$ 中它们的三次主项为
+In the matrix product at position $(i,i-1)$, once the diagonal terms are excluded, there are only two types of two-step path, either a forward step followed by a chord or a chord followed by a forward step. By (B), their leading cubic terms in $XY$ are
 $$
 \tfrac12t^3a_i a_{i+1}a_{i+2},\qquad
 -\tfrac12t^3a_i a_{i+1}a_{i+2}.
 $$
-两项抵消。同理，$WA$ 中来自非对角位置的两项分别为同一乘积乘上 $-\sigma_i/2,\sigma_i/2$。因此
+The two terms cancel. Likewise, the two contributions from off-diagonal positions in $WA$ are the same product multiplied by $-\sigma_i/2,\sigma_i/2$, respectively. Hence
 $$
 y_{i,i-1}=-x_{i,i-1}+o(m),\qquad
 W_{i,i-1}=-\sigma_i x_{i,i-1}+o(m). \tag{C}
 $$
-这里第一式左边求解时除以 $1-x_{i,i-1}$，第二式除以 $1-x_{i-1,i}$，二者都趋于 1。
+Here solving for the left-hand side of the first equation requires division by $1-x_{i,i-1}$, and solving for that of the second requires division by $1-x_{i-1,i}$. Both divisors tend to 1.
 
-取子列使 $x_{i,i-1}/m\to b_i$ 且 $t^3/m\to\theta$，置
+Pass to a subsequence such that $x_{i,i-1}/m\to b_i$ and $t^3/m\to\theta$, and set
 $$
 P=\prod_i a_i\ne0,\qquad r_i=b_i a_{i-1}/P .
 $$
-将 $(XY)_{ii}=0$ 除以 $tm$，配合 (B)、(C)，得到
+Dividing $(XY)_{ii}=0$ by $tm$ and using (B) and (C), we obtain
 $$
 r_i+r_{i+1}=\theta/4 . \tag{D}
 $$
-将 (A) 除以 $t^2m$。反向边流为 $O(m^2|t|)$，弦流为 $O(|t|^6)$，约去后均趋零。每条前向边的极限为 $-\sigma_i a_i^2 b_{i+1}$。因此沿环必须有
+Divide (A) by $t^2m$. The reverse-edge flows are $O(m^2|t|)$ and the chord flows are $O(|t|^6)$, so both tend to zero after division. The limit for each forward edge is $-\sigma_i a_i^2 b_{i+1}$. Consequently, around the cycle we must have
 $$
-\sigma_i a_i r_{i+1}\quad\text{与 }i\text{ 无关}. \tag{E}
+\sigma_i a_i r_{i+1}\quad\text{independent of }i\text{ }. \tag{E}
 $$
-若该常数为零，所有 $r_i$ 都为零，(D) 再给出 $\theta=0$。这与 $m$ 的定义矛盾，因为 $|t^3/m|$ 与四个 $|x_{i,i-1}/m|$ 的最大值恒为 1。故全部 $r_i$ 非零。由 (D) 得 $r_i=r_{i+2}$，再由 (E) 得 $a_i=a_{i+2}$。最后用 $\sum a_i=0$ 即得引理。$\square$
+If this constant were zero, all $r_i$ would vanish, and (D) would then give $\theta=0$. This contradicts the definition of $m$, since the maximum of $|t^3/m|$ and the four quantities $|x_{i,i-1}/m|$ is identically 1. Thus all $r_i$ are nonzero. Equation (D) gives $r_i=r_{i+2}$, and (E) then gives $a_i=a_{i+2}$. Finally, using $\sum a_i=0$ proves the lemma. $\square$
 
-第 46 篇附录 D 已证明，四条单向边的 $K_{2,2}$ 上，实际奇异方向必须满足 (4) 中的 $L=0$。若四边沿环同向，这就是 $\sum a_i=0$，因为沿绕行方向 $\tau_e\varepsilon_e$ 同号。引理将可能的方向从三维平面进一步限制到一维直线。因此六种定向四环都不贡献最高维分支。
+Appendix D of Paper 46 has already shown that, on a $K_{2,2}$ with four unidirectional edges, directions arising from actual singular points must satisfy the condition $L=0$ in (4). If all four edges are oriented consistently around the cycle, this becomes $\sum a_i=0$, since the coefficients $\tau_e\varepsilon_e$ all have the same sign in the direction of traversal. The lemma further restricts the possible directions from a three-dimensional plane to a one-dimensional line. Thus none of the six orientations forming a directed four-cycle contributes a branch of maximal dimension.
 
-合并上文的构造与上界，奇异集在四阶单位点的最高维局部解析分支数**恰为 178**。其中 154 个光滑，24 个有两个切平面，故总共对应 $154+2\cdot24=202$ 个三维方向空间。原解集本身仍然只有一个局部解析分支。三个数字分别计数不同对象。
+Combining the constructions and the upper bound above, we conclude that the number of local analytic branches of maximal dimension of the singular locus at the identity pair in order four is **exactly 178**. Of these, 154 are smooth and 24 have two tangent planes, giving a total of $154+2\cdot24=202$ three-dimensional direction spaces. The original solution set itself still has only one local analytic branch. The three numbers count different objects.
 
-**重数。** 若把奇异集取约化结构，其在单位点的重数也恰为 $202$。由重数的加法公式，只需对最高维不可约分支的重数求和，得到 $154\cdot1+24\cdot2$。这不等于原解集在该点的重数 $16$，也没有计算直接由雅可比子式给出的可能非约化结构。
+**Multiplicity.** If the singular locus is given its reduced structure, its multiplicity at the identity pair is also exactly $202$. By the additivity formula for multiplicities, it suffices to sum the multiplicities of the irreducible components of maximal dimension, giving $154\cdot1+24\cdot2$. This is not the multiplicity $16$ of the original solution set at that point. Nor have we computed the multiplicity of the possibly nonreduced structure defined directly by the Jacobian minors.
 
-本篇使用了完全交的雅可比判据、隐函数定理、Weierstrass 预备定理和切锥等维等标准工具。与已有环面零纤维定理的区别见 [46](diagonal.md)。精确数目依赖上三角解的乘积关系、四次判别式和 (A) 的守恒条件。
+This paper uses standard tools including the Jacobian criterion for complete intersections, the implicit function theorem, the Weierstrass preparation theorem, and the equidimensionality of tangent cones. For the distinction from the existing zero-fiber theorem for tori, see [46](diagonal.md). The exact count depends on the product relations for upper triangular solutions, the quartic discriminant calculation, and the conservation law (A).
 
-## 计数对象与边界
+## Objects counted and scope of the count
 
-| 对象 | 数目 | 计算 |
+| Object | Number | Calculation |
 |---|---:|---|
-| 三次临界检验后，仍可容纳三维一般方向的候选平面 | 208 | $160+48$ |
-| 实际出现的三维切锥平面 | 202 | $208-6$ |
-| 最高维解析分支 | 178 | $202-24$ |
+| Candidate planes that can still accommodate a three-dimensional family of general directions after the cubic criticality test | 208 | $160+48$ |
+| Three-dimensional tangent-cone planes that actually occur | 202 | $208-6$ |
+| Analytic branches of maximal dimension | 178 | $202-24$ |
 
-一个不可约芽可以有两片切锥，故方向空间数不能直接充当分支数。
+An irreducible germ can have two tangent-cone components, so the number of direction spaces cannot be used directly as the number of branches.
 
-这里计数的是奇异集在四阶单位点处的最高维复解析分支，保留指标标号。没有断言奇异集纯维，也不把约化奇异集的重数当成雅可比子式理想的重数。
+We count the complex analytic branches of maximal dimension of the singular locus at the identity pair in order four, retaining the index labels. We make no claim that the singular locus is equidimensional, nor do we identify the multiplicity of the reduced singular locus with that of the ideal of Jacobian minors.

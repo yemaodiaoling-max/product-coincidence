@@ -1,108 +1,108 @@
-# 四阶的独立证明与证书
+# An independent certificate for order-four completion
 
-[研究目录](../README.md) · D010 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D010 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/four-certificate.md)
 
-给定 $4\times4$ 矩阵 $A$ 的十二个非对角元 $c$，对角元记为 $x=(x_1,x_2,x_3,x_4)$。记 $M_j=A-\operatorname{diag}(Ae_j)$，$F_j=\det M_j$。要求 $B$ 每一列非零，允许各列独立缩放。
+Let the twelve off-diagonal entries $c$ of a $4\times4$ matrix $A$ be given, and denote its diagonal entries by $x=(x_1,x_2,x_3,x_4)$. Write $M_j=A-\operatorname{diag}(Ae_j)$ and $F_j=\det M_j$. Every column of $B$ is required to be nonzero, and the columns may be scaled independently.
 
-**四阶定理**　一般复参数下恰有八组补全，均为单解，每组解的 $A,B$ 都可逆且逐项非零。实参数下，$0,2,4,6,8$ 个实补全都在非空欧氏开集上出现。以 $c$ 为独立参数，每一对角坐标的最小多项式在 $\mathbb Q(c)$ 和 $\mathbb C(c)$ 上均为八次，伽罗瓦群均为 $S_8$。
+**Order-Four Theorem** For general complex parameters there are exactly eight completions, all simple. For each solution, both $A,B$ are invertible and have no zero entries. For real parameters, each of the numbers $0,2,4,6,8$ of real completions occurs on a nonempty Euclidean open set. With $c$ as independent parameters, the minimal polynomial of each diagonal coordinate has degree eight over both $\mathbb Q(c)$ and $\mathbb C(c)$, with Galois group $S_8$ in each case.
 
-本篇只用普通射影空间的 Bézout 定理、局部消元及五组可复算整数证书。无需一般阶错位数定理。实际计算还可用 08 的 Gröbner 基交叉核对。
+The geometric count and computational certificates use Bézout's theorem in ordinary projective space, local elimination, and five reproducible integer certificates. The general derangement-number theorem for arbitrary order is not needed. The computations can also be cross-checked against the Gröbner bases in 08.
 
-## 1　普通射影空间中的四个二重点
+## 1 Four Double Points in Ordinary Projective Space
 
-置 $p_{ij}=a_{ij}a_{ji}$，$p_{ii}=0$，$P=(p_{ij})$。由行列式的对角展开，$F_j$ 的次数至多为二，其二次部为
+Set $p_{ij}=a_{ij}a_{ji}$, $p_{ii}=0$, and $P=(p_{ij})$. Expanding the determinant in the diagonal entries shows that $F_j$ has degree at most two, with quadratic part
 
 $$
 Q_j(x)=-\sum_{k\ne j}p_{jk}\prod_{\ell\notin\{j,k\}}x_\ell .
 $$
 
-设所有 $p_{jk}\ne0$（$j\ne k$），$\det P\ne0$。把四式按总次数二齐次化为 $\widetilde F_j$，使用 $\mathbb P^4$ 中的坐标 $[X_1:X_2:X_3:X_4:W]$。
+Suppose that $p_{jk}\ne0$ for all $j\ne k$ and that $\det P\ne0$. Homogenize the four equations to total degree two to obtain $\widetilde F_j$, using coordinates $[X_1:X_2:X_3:X_4:W]$ on $\mathbb P^4$.
 
-在 $W=0$ 上，若 $X_i$ 均非零，则 $Q_j=0$ 等价于
+On $W=0$, if all $X_i$ are nonzero, then $Q_j=0$ is equivalent to
 
 $$
 P(1/X_1,\ldots,1/X_4)^T=0,
 $$
 
-不可能。若恰有三个非零，选 $j$ 在这三个中，求和只剩 $k$ 为唯一零坐标的一项。若恰有两个非零，选 $j$ 在其余两个中，同样只剩一个非零项。于是无穷远处只有四个坐标点 $E_i$。
+which is impossible. If exactly three coordinates are nonzero, choose $j$ among their indices. The only surviving term in the sum is the one for which $k$ indexes the unique zero coordinate. If exactly two coordinates are nonzero, choose $j$ among the other two indices. Again, exactly one nonzero term survives. Thus the only points at infinity are the four coordinate points $E_i$.
 
-**局部长度**　固定 $i$，取 $X_i=1$，记 $Y=(X_j)_{j\ne i}$，$w=W$。对 $j\ne i$ 按 $x_i$ 展开，
+**Local length** Fix $i$, take $X_i=1$, and write $Y=(X_j)_{j\ne i}$ and $w=W$. For $j\ne i$, expand in $x_i$ to obtain
 
 $$
 F_j=x_i F_j^{(-i)}+R_j,\qquad
 \widetilde F_j= L_j(Y)+b_jw+\widetilde R_j(Y,w).
 $$
 
-$F_j^{(-i)}$ 为删去指标 $i$ 的三阶系统，仿射一次，写作 $L_j+b_j$。余项齐次二次。若余下指标是 $a,b,c$，三条线性式的系数行列式为 $-2p_{ab}p_{ac}p_{bc}\ne0$。故局部前三条方程定义一条光滑曲线，
+Here $F_j^{(-i)}$ is the corresponding equation of the order-three system obtained by deleting index $i$. It is affine linear and can be written as $L_j+b_j$. The remainder is homogeneous of degree two. If the remaining indices are $a,b,c$, the determinant of the coefficient matrix of the three linear forms is $-2p_{ab}p_{ac}p_{bc}\ne0$. Thus the first three local equations define a smooth curve,
 
 $$
 Y=w y^{(i)}+O(w^2),
 $$
 
-其中 $y^{(i)}$ 是三阶系统的唯一补全。由于 $F_i$ 不含 $x_i$，余下一条方程沿此曲线为
+where $y^{(i)}$ is the unique completion of the order-three system. Since $F_i$ is independent of $x_i$, the remaining equation restricts to this curve as
 
 $$
 \widetilde F_i(Y(w),w)=w^2F_i(y^{(i)})+O(w^3).
 $$
 
-若 $F_i(y^{(i)})\ne0$，完成局部环即 $\mathbb C[[w]]/(w^2)$，长度为二。这四条非消失条件在第 2 节的整数样本均成立，故对一般参数成立。
+If $F_i(y^{(i)})\ne0$, the completed local ring is $\mathbb C[[w]]/(w^2)$ and has length two. All four nonvanishing conditions hold for the integer samples in Section 2 and hence for general parameters.
 
-所有无穷远点都孤立。正维射影分支必遇无穷远超平面，故没有正维分支。四个二次式的完全交长度为 $16$，仿射部分长度恰为
+All points at infinity are isolated. Every positive-dimensional projective irreducible component must meet the hyperplane at infinity, so there are no positive-dimensional irreducible components. The complete intersection of the four quadrics has length $16$, and the affine part has length exactly
 
 $$
 \boxed{2^4-4\cdot2=8.}
 $$
 
-这是按重数的结论。八个解互异、矩阵逐项非零及可逆性还需下文的横截样本。
+This count includes multiplicities. To establish that the eight solutions are distinct and that the matrices have no zero entries and are invertible, we still need the transverse samples below.
 
-这里的紧化与 06 的 $(\mathbb P^1)^4$ 不同。普通射影空间给 $16-8$，分开齐次化给 $9-1$。两种紧化的边界点数和局部重数不能混用。
+The compactification used here differs from $(\mathbb P^1)^4$ in 06. Ordinary projective space gives $16-8$, whereas separate homogenization gives $9-1$. The boundary point counts and local multiplicities of the two compactifications must not be mixed.
 
-## 2　两个独立的消元步骤
+## 2 Two Independent Elimination Steps
 
-用 [four_real.py](../../checks/four_real.py) 可复算本篇。样本与 [08 的表格](order-four.md) 相同，输入在新程序中按完整四行重录。记 $(x,y,z,t)=(x_1,x_2,x_3,x_4)$。取
+The computations in this paper can be reproduced with [four_real.py](../../checks/four_real.py). The samples are the same as those in [the table in 08](order-four.md), with the input reentered in the new program as four full rows. Write $(x,y,z,t)=(x_1,x_2,x_3,x_4)$. Take
 
 $$
 F_2=ax-b,\qquad F_1=uy-v,\qquad a,b,u,v\in\mathbb Q[z,t].
 $$
 
-令
+Set
 
 $$
 H=auF_3(b/a,v/u,z,t),\qquad
 K=auF_4(b/a,v/u,z,t).
 $$
 
-五个样本中按 $z$ 的子结式序列次数依次为 $3,2,1,0$。记最后两个非平凡项为 $l(t)z+m(t)$ 和 $R(t)$。以
+For all five samples, the successive degrees in $z$ of the subresultant sequence are $3,2,1,0$. Denote the last two nontrivial terms by $l(t)z+m(t)$ and $R(t)$. Take the primitive part of
 
 $$
 \frac{R(t)}{\operatorname{Res}_z(a,b)\operatorname{Res}_z(u,v)}
 $$
 
-的本原部分作为候选 $g(t)$。程序逐例确认整除、次数八及无重根。这里不假设一般的结式除法能自动给出正确消元理想。
+as the candidate $g(t)$. For each sample, the program verifies exact divisibility, degree eight, and squarefreeness. We do not assume here that dividing resultants in general automatically yields the correct elimination ideal.
 
-以六实解样本为例，$R$ 除去常数为
+For example, in the sample with six real solutions, $R$ is, up to a nonzero constant factor,
 
 $$
 (t-11)(t-3)(16t-285)(25t-84)\,g(t).
 $$
 
-分母中的两个结式给出前四个一次因子。若把清分母后的全部根计入，将多算四个。
+The two resultants in the denominator account for the first four linear factors. Counting all roots after clearing denominators would overcount by four.
 
-**证书**　在 $\mathcal R=\mathbb Q[t]/(g)$ 内检验 $l$ 是单位，取
+**Certificate** In $\mathcal R=\mathbb Q[t]/(g)$, verify that $l$ is a unit and set
 
 $$
 Z=-m/l,\quad X=b(Z,t)/a(Z,t),\quad Y=v(Z,t)/u(Z,t).
 $$
 
-两个分母均检验为单位。逐一验证 $F_j(X,Y,Z,t)=0$，雅可比行列式为单位。这样得到八个不同的简单解，且 $t$ 区分它们。第 1 节给出上界，故已穷尽。这里不用反向假定消元过程中没有漏解。
+Both denominators are verified to be units. Check each equation $F_j(X,Y,Z,t)=0$ and verify that the Jacobian determinant is a unit. This yields eight distinct simple solutions, separated by $t$. The upper bound from Section 1 shows that these exhaust the solutions. There is no need to assume in advance that the elimination process has lost no solutions.
 
-再以 $(\beta_j)_j=1$ 归一化，去掉第 $j$ 行列的主块行列式在 $\mathcal R$ 内为单位，用 Cramer 法则求出各列。程序重验全部十六个标量等式、每个元素及两矩阵的行列式。对无平方因子的 $g$，商环里为单位恰指在每个根上都非零。
+Next normalize each column by $(\beta_j)_j=1$. The determinant of the principal submatrix obtained by deleting row and column $j$ is a unit in $\mathcal R$, so Cramer's rule determines each column. The program rechecks all sixteen scalar equations and verifies the nonvanishing of every entry and of the determinants of both matrices. For squarefree $g$, being a unit in the quotient ring is equivalent to being nonzero at every root.
 
-## 3　实根数和开性
+## 3 Real Root Counts and Openness
 
-对 $g,g'$ 连续取带负号的欧几里得余式，记两端的符号变号数为 $V_-,V_+$。实根数由 Sturm 定理给出。最后一列依次为第 1 节的四个局部首项系数。
+Starting with $g,g'$, successively take the negatives of the Euclidean remainders. Denote the numbers of sign variations at the two ends of the real line by $V_-,V_+$. Sturm's theorem gives the number of real roots. The last column lists, in order, the four local leading coefficients from Section 1.
 
-| $V_-$ | $V_+$ | 实解数 | $\det P$ | $F_i(y^{(i)})$ |
+| $V_-$ | $V_+$ | Number of real solutions | $\det P$ | $F_i(y^{(i)})$ |
 |---:|---:|---:|---:|---|
 | 4 | 4 | 0 | 183204 | $885,31216/15,24039/25,678$ |
 | 5 | 3 | 2 | 61225 | $-495365/64,9471/2,-720,-5/6$ |
@@ -110,13 +110,13 @@ $$
 | 7 | 1 | 6 | −114975 | $-266381/160,-7932701/1600,2008,511821/100$ |
 | 8 | 0 | 8 | 240400 | $51708/25,-14405/12,-34659/25,-1036027/96$ |
 
-各根单且以 $t$ 分离，非实根成对，故 $V_--V_+$ 就是实补全数。样本附近第 1 节的非消失条件保持，八条解支由隐函数定理延拓，仿射总长度仍为八。因此各行均代表实参数中的开集。
+All roots are simple and separated by $t$, and nonreal roots occur in pairs. Thus $V_--V_+$ is precisely the number of real completions. Near each sample, the nonvanishing conditions of Section 1 persist, the eight local solution branches extend by the implicit function theorem, and the total affine length remains eight. Hence each row represents an open set in real parameter space.
 
-为得到代数一般性，可将“存在八个由第四坐标分离的单点，并满足上述非消失条件”写成有限组多项式等式与不等式的投影。由 Chevalley 定理，这是可构造集。它含复欧氏开集，故 Zariski 稠密，包含非空 Zariski 开集。此论证避开了一个容易混淆之处，在本篇的紧化中，边界处的射影族本身并非 étale。
+To establish algebraic genericity, one can express the condition “there exist eight simple points separated by the fourth coordinate and satisfying the preceding nonvanishing conditions” as the projection of a set defined by finitely many polynomial equations and inequations. By Chevalley's theorem, this is a constructible set. It contains a complex Euclidean open set and is therefore Zariski dense, so it contains a nonempty Zariski open set. This argument avoids a potential source of confusion. In the compactification used here, the projective family itself is not étale along the boundary.
 
-## 4　伽罗瓦群的独立证书
+## 4 An Independent Certificate for the Galois Group
 
-取六实解样本。$g$ 的降幂系数为
+Take the sample with six real solutions. The coefficients of $g$ in descending order are
 
 ~~~
 52308106200000
@@ -130,32 +130,32 @@ $$
 12903384411613193736
 ~~~
 
-取 $\ell=23,41$，模 $\ell$ 均保持次数且无重根。程序用模幂和多项式最大公因式计算
+Take $\ell=23,41$. In both cases, reduction modulo $\ell$ preserves the degree and yields a squarefree polynomial. The program uses modular exponentiation and polynomial greatest common divisors to compute
 
 $$
 d_r=\deg\gcd(g,T^{\ell^r}-T),\qquad 1\le r\le8.
 $$
 
-| $\ell$ | $(d_1,\dots,d_8)$ | 因子次数 |
+| $\ell$ | $(d_1,\dots,d_8)$ | Factor degrees |
 |---:|---|---|
 | 23 | $(0,0,0,0,0,0,0,8)$ | $8$ |
 | 41 | $(1,1,1,1,1,1,8,1)$ | $1+7$ |
 
-$d_r$ 是次数整除 $r$ 的所有不可约因子的次数之和。第一行说明有理数域上不可约。第二行由 [Dedekind 循环型定理](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf) 给出七循环。若要求首一整系数形式，令 $a$ 为首项系数，改用 $a^7g(T/a)$，两个素数均不整除 $a$，分解型不变。
+$d_r$ is the sum of the degrees of all irreducible factors whose degrees divide $r$. The first row establishes irreducibility over the rationals. By [Dedekind's cycle type theorem](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf), the second row gives a seven-cycle. If a monic polynomial with integer coefficients is required, let $a$ be the leading coefficient and use $a^7g(T/a)$ instead. Neither prime divides $a$, so the factorization types are unchanged.
 
-传递性加一个七循环意味着点稳定子在余下七点上传递，所以二重传递。复共轭为单换位。它的共轭产生全部换位，样本群为 $S_8$。
+Transitivity together with the existence of a seven-cycle implies that a point stabilizer acts transitively on the remaining seven points. Thus the group is doubly transitive. Complex conjugation is a single transposition. Its conjugates generate all transpositions, so the Galois group of the sample is $S_8$.
 
-**一般参数**　令 $c=c_0+h$，$c_0$ 为六实解样本，$h$ 有十二个独立分量。以样本分裂域 $L$ 为系数域，各解由可逆雅可比唯一提升到 $L[[h]]$。取分式域，$\mathbb Q(c)$ 由平移嵌入其中。样本的八个第四坐标彼此不同，一般仿射长度为八，所以八个级数给出全部一般解。一般坐标代数的乘 $x_4$ 特征多项式 $p_c$ 在 $\mathbb Q(c)$ 上首一八次。逐项作用的 $\operatorname{Gal}(L/\mathbb Q)$ 固定 $c_0+h$，由提升唯一性在八个级数上诱导全部 $S_8$，从而一般算术群就是 $S_8$。传递性给出不可约性。
+**Generic parameters** Set $c=c_0+h$, where $c_0$ is the sample with six real solutions and $h$ has twelve independent components. Taking the splitting field $L$ of the sample as the coefficient field, the invertible Jacobian at each solution gives a unique lift to $L[[h]]$. Pass to the field of fractions, into which $\mathbb Q(c)$ embeds by translation. The eight fourth coordinates of the sample are pairwise distinct, and the generic affine length is eight, so the eight series give all generic solutions. Multiplication by $x_4$ in the generic coordinate algebra has characteristic polynomial $p_c$, which is monic of degree eight over $\mathbb Q(c)$. Acting coefficientwise, $\operatorname{Gal}(L/\mathbb Q)$ fixes $c_0+h$ and, by uniqueness of the lifts, induces the full $S_8$ on the eight series. Thus the generic arithmetic group is $S_8$. Transitivity gives irreducibility.
 
-**几何群**　判别式 $\Delta=\operatorname{disc}p_c$ 在实六根开集与实八根开集分别为负、正。这里在两个开集内分别选一般点，避开有理函数可能的极点。若 $\Delta=f^2$，$f\in\mathbb C(c)$，则 $\bar f=\pm f$，所以 $\Delta$ 为实有理函数的平方或其相反数，与异号矛盾。故几何群含奇置换。常数扩张到 $\overline{\mathbb Q}$ 给出算术群的正规子群，再扩到 $\mathbb C$ 保持群。因 $S_8$ 的正规子群只有 $1,A_8,S_8$，几何群也是 $S_8$。对任一对角坐标可同时重排指标。八次多项式不可约且群不可解，故一般情形无法用根式给出任意一组补全。
+**Geometric group** The discriminant $\Delta=\operatorname{disc}p_c$ is negative on the real open set with six real roots and positive on the one with eight real roots. Here we choose general points in the two open sets, avoiding possible poles of the rational functions. If $\Delta=f^2$ with $f\in\mathbb C(c)$, then $\bar f=\pm f$, so $\Delta$ would be the square of a real rational function or the negative of such a square, contradicting the opposite signs. Thus the geometric group contains an odd permutation. Extending the constants to $\overline{\mathbb Q}$ gives a normal subgroup of the arithmetic group, and extending them further to $\mathbb C$ leaves the group unchanged. Since the only normal subgroups of $S_8$ are $1,A_8,S_8$, the geometric group is also $S_8$. A simultaneous permutation of the indices gives the result for any diagonal coordinate. The degree-eight polynomial is irreducible and its group is not solvable, so in the general case no single completion can be expressed by radicals.
 
-## 5　复算
+## 5 Reproducing the Computations
 
-在本目录用 Python 3 和 SymPy 运行，保留断言。
+Run the following commands in the repository root using Python 3 and SymPy, with assertions enabled.
 
 ~~~powershell
 python -m checks.four_real
 python -m checks.derangements
 ~~~
 
-第一份程序用行列式的排列展开、子结式、Sturm 变号、模幂与最大公因式、Cramer 法则。第二份用 Gröbner 基、实根隔离、模分解和伴随矩阵。两者共享 SymPy 的基础算术及相同样本，消元与证书校验路线不同。
+The first program uses the permutation expansion of determinants, subresultants, Sturm sign variations, modular exponentiation and greatest common divisors, and Cramer's rule. The second uses Gröbner bases, real root isolation, modular factorization, and adjugate matrices. The two programs share SymPy's underlying arithmetic and the same samples, but use different approaches to elimination and certificate verification.

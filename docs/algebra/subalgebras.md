@@ -1,142 +1,144 @@
-# 矩阵乘法与逐项乘法何时在一个代数上相同
+# Algebras on which ordinary and Hadamard multiplication agree
 
-[研究目录](../README.md) · D002 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D002 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/subalgebras.md)
 
-给定矩阵大小和基域，分类所有嵌入在 $M_n(F)$ 中的重合子代数，刻画其包含关系、极大成员及数量。
+Given a matrix size and a base field, we classify all coincidence subalgebras embedded in $M_n(F)$ and describe their inclusion relations, maximal members, and numbers.
 
-只看抽象同构类型，答案只有 $F^r$。有意思的是同一个 $F^r$ 在哪些位置取相同的值、哪些参数能解开、又有哪些新位置可以加入。本文固定行列标号。符号 [D1]–[D4] 见[文献比对](../references.md)。下面给出自足证明，推导与文献的重叠在相应位置说明，不主张首创。
+Up to abstract isomorphism, the only possibilities are $F^r$. The interesting questions are which positions in a given realization of $F^r$ take equal values, which parameters can be made independent, and which new positions can be added. We keep the row and column labels fixed throughout. For the references [D1]–[D4], see the [literature comparison](../references.md). We give self-contained proofs below and indicate overlaps with the literature where they arise. We make no claim of priority.
 
-## 1　从一个例子看清两个层次
+## 1 An example illustrating the two levels of classification
 
-取
+Take
 $$
 P=\begin{pmatrix}1&0&1\\0&1&0\\0&0&0\end{pmatrix},
 \qquad
 R_1=\begin{pmatrix}1&0&1\\0&0&0\\0&0&0\end{pmatrix},
 \qquad R_2=e_{22}.
 $$
-这里 $e_{ij}$ 表示矩阵单位。既可以只允许 $aP$，也可以允许
+Here $e_{ij}$ denotes a matrix unit. We may either allow only matrices of the form $aP$ or allow
 $$
 aR_1+bR_2=\begin{pmatrix}a&0&a\\0&b&0\\0&0&0\end{pmatrix}.
 $$
-两个代数有同一个内部单位 $P$，前者把参数绑在一起，后者允许它们独立。后者已经不能严格扩大，尽管维数只有 2。下面要说明，在零特征下，每个例子都可这样读。
+The two algebras have the same internal identity $P$. The former ties the parameters together, whereas the latter allows them to vary independently. The latter admits no proper enlargement, although its dimension is only 2. We shall show that in characteristic zero every example can be understood in this way.
 
-## 2　任意域上的起点
+## 2 The starting point over an arbitrary field
 
-设 $n\ge1$。线性子空间 $\mathcal A\subset M_n(F)$ 称为重合子代数，若对任意 $A,B\in\mathcal A$，
+Let $n\ge1$. A linear subspace $\mathcal A\subset M_n(F)$ is called a coincidence subalgebra if, for all $A,B\in\mathcal A$,
 $$
 AB=A\circ B\in\mathcal A,\qquad (A\circ B)_{ij}=a_{ij}b_{ij}.
 $$
-不预设含 $I_n$，允许零代数。若含 $I_n$，由 $A=I_n\circ A$ 得所有矩阵均对角。
+We do not assume that it contains $I_n$, and we allow the zero algebra. If it contains $I_n$, then $A=I_n\circ A$ implies that all its matrices are diagonal.
 
-### 定理 1　原子及其包含关系
+### Theorem 1 Atoms and their inclusion relations
 
-存在唯一的无序非零 0–1 矩阵族 $E_1,\ldots,E_r$ 满足
+There is a unique unordered family $E_1,\ldots,E_r$ of nonzero 0–1 matrices satisfying
 $$
 \mathcal A=\bigoplus_{i=1}^r FE_i,\qquad E_iE_j=E_i\circ E_j=\delta_{ij}E_i.
 $$
-称它们为 $\mathcal A$ 的原子。$P=\sum_iE_i$ 是内部单位，也是整个代数的支撑示性矩阵。零代数约定 $P=0$，原子族空。反之，满足上式乘法表的任意非零 0–1 矩阵族都给出一个重合子代数。
+We call them the atoms of $\mathcal A$. The matrix $P=\sum_iE_i$ is the internal identity and also the indicator matrix of the support of the entire algebra. For the zero algebra, we set $P=0$ and take the family of atoms to be empty. Conversely, any family of nonzero 0–1 matrices satisfying the multiplication table above defines a coincidence subalgebra.
 
-**证明。** 在所有至少有一个代数元素取非零值的位置上，按“对所有元素取值一致”划分等价类。取线性基 $A_1,\dots,A_r$。一个位置属于哪个类，完全由它在这些基向量上的取值元组决定。
+**Proof.** Partition the positions at which at least one element of the algebra takes a nonzero value into equivalence classes, declaring two positions equivalent if every element takes the same value at both. Choose a linear basis $A_1,\dots,A_r$. The class of a position is completely determined by the tuple of its values on these basis vectors.
 
-对某个基向量的非零取值 $\lambda$，在包括 0 的有限取值集合上作拉格朗日插值，得到在 $\lambda$ 为 1、其余为 0 的多项式。它的常数项为 0，故逐项代入得到的示性矩阵仍在 $\mathcal A$ 中。对一个非零元组，先取非零分量对应的示性矩阵的交，再剔除本该取零的各分量的一切非零位置。交的运算是 $X\circ Y$，剔除是 $X-X\circ Y$。这样每个类的示性矩阵都在代数里，无需对任意两个示性矩阵直接相减。
+For a nonzero value $\lambda$ of a given basis vector, use Lagrange interpolation on the finite set of values, including 0, to obtain a polynomial that takes the value 1 at $\lambda$ and 0 elsewhere on that set. Its constant term is zero, so the indicator matrix obtained by evaluating it entrywise still belongs to $\mathcal A$. For a nonzero tuple, first intersect the indicator matrices corresponding to its nonzero coordinates, then remove all positions at which any coordinate that should be zero is nonzero. Intersection is implemented by $X\circ Y$ and removal by $X-X\circ Y$. Thus the indicator matrix of every class belongs to the algebra, without any need to subtract two arbitrary indicator matrices directly.
 
-这些示性矩阵支撑不交，且张成每个元素。任何满足上述乘法表的基都必须给出同样的等价类。反向结论由双线性立即得到。$\square$
+These indicator matrices have pairwise disjoint supports and span every element of the algebra. Any basis satisfying the multiplication table above must give rise to the same equivalence classes. The converse follows immediately from bilinearity. $\square$
 
-**包含判据。** $\mathcal A\subseteq\mathcal B$ 当且仅当 $\mathcal A$ 的每个原子都是 $\mathcal B$ 若干原子之和。因为在 $\mathcal B$ 的原子基下，一个 0–1 元的系数只能是 0 或 1。不同旧原子用到的新原子互不相交。严格扩大只有两种来源，细分旧原子或在旧支撑外增加原子。两种变化可以同时发生。
+**Inclusion criterion.** We have $\mathcal A\subseteq\mathcal B$ if and only if every atom of $\mathcal A$ is a sum of atoms of $\mathcal B$. Indeed, in the atom basis of $\mathcal B$, the coefficients of a 0–1 element can only be 0 or 1. Distinct old atoms use disjoint collections of new atoms. A proper enlargement can arise in only two ways, by refining old atoms or by adding atoms outside the old support. Both changes may occur simultaneously.
 
-**维数。** 作为线性变换，各 $E_i$ 的像直和为 $\operatorname{im}P$，对一个和式左乘 $E_i$ 即可看出直和性。所以
+**Dimension.** Viewed as linear transformations, the $E_i$ have images whose direct sum is $\operatorname{im}P$. Directness follows by multiplying a sum on the left by $E_i$. Thus
 $$
 \dim\mathcal A=r\le \sum_i\operatorname{rank} E_i=\operatorname{rank}P\le n.
 $$
-若 $r=n$，满秩幂等元 $P=I_n$，每个原子只占一个对角位置，故 $\mathcal A=D_n$。这是**唯一的最大维数成员**。按包含关系极大的成员可以小得多，例如二阶时 $F(e_{11}+e_{12})$ 只能是一维，任何严格扩张都会迫使它包含在 $D_2$ 中。
+If $r=n$, the full-rank idempotent satisfies $P=I_n$, and each atom occupies a single diagonal position. Hence $\mathcal A=D_n$. This is the **unique member of maximum dimension**. Members maximal under inclusion can have much smaller dimension. For example, in order 2, $F(e_{11}+e_{12})$ has dimension only 1, yet any proper extension would force it to be contained in $D_2$.
 
-### 和单矩阵问题相差多远
+### How far is this from the single-matrix problem?
 
-若 $|F|-1\ge r$（无限域自动满足），选互异非零 $\lambda_i$，令 $X=\sum_i\lambda_iE_i$。同样的无常数项插值给出
+If $|F|-1\ge r$, a condition automatically satisfied over an infinite field, choose pairwise distinct nonzero $\lambda_i$ and let $X=\sum_i\lambda_iE_i$. The same interpolation argument using polynomials with zero constant term gives
 $$
 \mathcal A=\operatorname{span}\{X,X^2,\ldots\}.
 $$
-反之，一个矩阵若满足所有正整数次幂重合，则它的正次幂张成重合子代数，因为 $X^iX^j=X^{i+j}=X^i\circ X^j$。由 [D4，定理 1](https://arxiv.org/pdf/1509.00241)，只需检验次数 $2,\dots,n+1$。
+Conversely, if a matrix exhibits coincidence of all positive integer powers, its positive powers span a coincidence subalgebra because $X^iX^j=X^{i+j}=X^i\circ X^j$. By [D4, Theorem 1](https://arxiv.org/pdf/1509.00241), it suffices to check the powers of degrees $2,\dots,n+1$.
 
-这说明无限域上单个代数的存在和构造已蕴含在前人工作里。有限域 $F_q$ 上，非含幺生成意义下的单生成条件恰为 $r\le q-1$，因为相等或为零的两个坐标无法被正次幂多项式分开或激活。一般的最少生成元数是满足 $q^d-1\ge r$ 的最小非负整数 $d$。必要性来自非零取值元组的数量，充分性由定理 1 的同一插值构造给出。
+Thus, over an infinite field, the existence and construction of individual algebras are already implicit in earlier work. Over a finite field $F_q$, the exact condition for generation by a single element in the nonunital sense is $r\le q-1$, since polynomials in positive powers cannot separate two equal coordinates or activate a zero coordinate. In general, the minimum number of generators is the smallest nonnegative integer $d$ satisfying $q^d-1\ge r$. Necessity follows from the number of available nonzero value tuples, and sufficiency follows from the same interpolation construction as in Theorem 1.
 
-## 3　固定单位，把分类变成集合分拆
+## 3 Fixing the identity reduces the classification to set partitions
 
-称 0–1 内部单位 $P$ **满足整数幂等条件**，若把它的元素当作整数计算仍有 $P^2=P$。本节只对 $P$ 作这个假设，基域本身可以任意。
+We say that a 0–1 internal identity $P$ **satisfies the integer idempotence condition** if $P^2=P$ still holds when its entries are treated as integers. In this section, we impose this assumption only on $P$. The base field itself may be arbitrary.
 
-**适用范围。** 特征 0 或 $p\ge n$ 时该条件自动成立。每个整数路径数 $c_{ij}=\sum_kP_{ik}P_{kj}$ 在 0 与 $n$ 之间。若 $p>n$，同余就是相等。若 $p=n$，唯一疑点是 $P_{ij}=0$ 而 $c_{ij}=n$。取 $k=j$ 的那一项必为 0，矛盾。当 $p<n$，补零嵌入的 $J_{p+1}$ 已经表明不能对所有单位保证此条件。这里的边界 $p=n$ 比 [D4] 定理 2 的陈述多一步简单检查。
+**Scope.** The condition holds automatically in characteristic 0 or in characteristic $p\ge n$. Each integer path count $c_{ij}=\sum_kP_{ik}P_{kj}$ lies between 0 and $n$. If $p>n$, congruence implies equality. If $p=n$, the only possible difficulty is that $P_{ij}=0$ while $c_{ij}=n$. But the summand corresponding to $k=j$ must be zero, a contradiction. When $p<n$, the matrix $J_{p+1}$ embedded by padding with zeros already shows that the condition cannot be guaranteed for all identities. The boundary case $p=n$ requires one simple check beyond the statement of [D4], Theorem 2.
 
-令 $D=\{d:P_{dd}=1\}$，$k=|D|$。对每个 $d\in D$ 定义
+Let $D=\{d:P_{dd}=1\}$ and $k=|D|$. For each $d\in D$, define
 $$
 R_d=P_{:d}P_{d:},\qquad (R_d)_{ij}=P_{id}P_{dj}.
 $$
-即取第 $d$ 列乘第 $d$ 行。每个 $R_d$ 是一块全为 1 的矩形，其余位置为 0。
+That is, multiply column $d$ by row $d$. Each $R_d$ consists of a rectangle of ones with zeros elsewhere.
 
-### 引理 2　单位的规范分解
+### Lemma 2 Canonical decomposition of the identity
 
-有
+We have
 $$
 P=\sum_{d\in D}R_d,\qquad R_dR_e=R_d\circ R_e=\delta_{de}R_d.
 $$
-这些秩一项由带标号的 $P$ 唯一指定。
+These rank-one summands are uniquely determined by the labeled matrix $P$.
 
-**证明。** 在有理数上计算，幂等矩阵的秩等于迹，故为 $k$。不同 $d,e\in D$ 之间若有 $P_{de}=1$，则经 $d,e$ 至少有两条两步路径，矛盾。因此 $P_{DD}=I_k$。列 $P_{:D}$ 构成列空间基，从第 $D$ 行读出每一列的系数就得 $P=P_{:D}P_{D:}$。等式两端均为整数，右边展开没有抵消，所以各项支撑互不相交。又 $P_{D:}P_{:D}=I_k$，得到普通乘法表。整数等式可传到任意域。$k=0$ 时 $P=0$。$\square$
+**Proof.** Working over the rational numbers, the rank of an idempotent matrix equals its trace and is therefore $k$. If $P_{de}=1$ for distinct $d,e\in D$, there would be at least two paths of length two, through $d,e$, a contradiction. Thus $P_{DD}=I_k$. The columns $P_{:D}$ form a basis of the column space. Reading off the coefficients of each column from the rows indexed by $D$ gives $P=P_{:D}P_{D:}$. Both sides of this equality have integer entries, and there is no cancellation in the expansion of the right-hand side, so the summands have pairwise disjoint supports. Moreover, $P_{D:}P_{:D}=I_k$, which gives the multiplication table for ordinary matrix multiplication. These integer identities carry over to any field. When $k=0$, we have $P=0$. $\square$
 
-这是 [D2] 锚定矩形和 [D4] 定理 2、3 的坐标写法。用 $P_{:d}P_{d:}$ 的好处是无需先选置换或排序。
+This is a coordinate formulation of the anchored rectangles in [D2] and of Theorems 2 and 3 in [D4]. The advantage of using $P_{:d}P_{d:}$ is that no permutation or ordering need be chosen in advance.
 
-### 定理 3　固定内部单位的分类
+### Theorem 3 Classification for a fixed internal identity
 
-固定这样的 $P$。以 $P$ 为内部单位的全部重合子代数，与集合 $D$ 的全部分拆一一对应。对分拆 $\pi$，相应代数为
+Fix such a matrix $P$. The coincidence subalgebras with internal identity $P$ are in bijection with the set partitions of $D$. For a partition $\pi$, the corresponding algebra is
 $$
 \boxed{\quad \mathcal A(P,\pi)=
 \bigoplus_{C\in\pi} F\left(\sum_{d\in C}R_d\right).\quad}
 $$
-维数为块数。$\mathcal A(P,\pi)\subseteq\mathcal A(P,\sigma)$ 当且仅当 $\sigma$ 细化 $\pi$。最小者为 $FP$，最大者为 $\mathcal M(P)=\bigoplus_d FR_d$。
+Its dimension is the number of blocks. We have $\mathcal A(P,\pi)\subseteq\mathcal A(P,\sigma)$ if and only if $\sigma$ refines $\pi$. The least member is $FP$, and the greatest is $\mathcal M(P)=\bigoplus_d FR_d$.
 
-**证明。** 任一原子 $E$ 支撑包含于 $P$，且 $E=PEP$。代入引理的分解可得
+**Proof.** Every atom $E$ has support contained in that of $P$ and satisfies $E=PEP$. Substituting the factorization of $P$ gives a middle factor $P_{D:}EP_{:D}$. Restricting $E=PEP$ to $D\times D$ identifies this factor with $E_{DD}$. Hence
 $$
 E=P_{:D}\,E_{DD}\,P_{D:}.
 $$
-因 $P_{DD}=I_k$，中间矩阵是只含 0、1 的对角阵。于是 $E$ 正好是它在对角线上所选的 $R_d$ 之和。不同原子所选的指标构成分拆。反向由引理 2 和定理 1 完成。包含判据直接来自参数是否仍须相等。$\square$
+Since $P_{DD}=I_k$, the middle matrix is diagonal with entries in 0 and 1. Thus $E$ is precisely the sum of the $R_d$ selected by its diagonal entries. The sets of indices selected by the different atoms form a partition. The converse follows from Lemma 2 and Theorem 1. The inclusion criterion follows directly from which parameters are still required to be equal. $\square$
 
-**两个直接结果。** 固定单位时总数为 Bell 数 $B_k$，其中维数为 $r$ 的个数为第二类 Stirling 数 $\left\{\begin{smallmatrix}k\\r\end{smallmatrix}\right\}$。同时，若 $P$ 的元素有孤立位置，一个固定单位下的最大者还可能继续扩大。下面解决这个差别。
+**Two immediate consequences.** For a fixed identity, the total number of algebras is the Bell number $B_k$, and the number of dimension $r$ is the Stirling number of the second kind $\left\{\begin{smallmatrix}k\\r\end{smallmatrix}\right\}$. Moreover, if $P$ has isolated indices, the greatest algebra for that fixed identity may still admit a proper enlargement. We address this distinction next.
 
-## 4　按包含关系极大，和极大扩张的唯一性
+## 4 Maximality under inclusion and uniqueness of maximal extensions
 
-本节假设 $\operatorname{char} F=0$ 或 $p\ge n$，保证潜在扩张的单位也满足整数幂等条件。若第 $i$ 行和第 $i$ 列同时为零，称 $i$ 为 $P$ 的孤立点，集合记为 $Z$。
+Throughout this section, assume $\operatorname{char} F=0$ or $p\ge n$, so that the identities of potential extensions also satisfy the integer idempotence condition. If row $i$ and column $i$ are both zero, we call $i$ an isolated vertex of $P$. Denote the set of isolated vertices by $Z$.
 
-### 定理 4　极大判据
+### Theorem 4 A criterion for maximality
 
-$\mathcal A(P,\pi)$ 按包含关系极大，当且仅当 $\pi$ 是单点分拆且 $Z=\varnothing$。等价地，每个原子秩一，且无孤立点。
+The algebra $\mathcal A(P,\pi)$ is maximal under inclusion if and only if $\pi$ is the partition into singletons and $Z=\varnothing$. Equivalently, every atom has rank one and there are no isolated vertices.
 
-**证明。** 非单点块可以拆开，孤立点 $i$ 可以加入 $e_{ii}$。反之，若已有全部秩一矩形，任何更大代数都不能细分它们，因为正交幂等元的秩可加。因此严格扩张必须有额外原子 $H$。由扩张单位的分解，$H$ 有某个 $H_{dd}=1$。又 $PH=HP=0$。这两个等式也能在整数中读取，因为相应计数是扩张单位平方中的部分和，而该平方逐项至多为 1。于是 $P_{:d}=0$ 且 $P_{d:}=0$，矛盾。$\square$
+**Proof.** A nonsingleton block can be split, and for an isolated vertex $i$ we can adjoin $e_{ii}$. Conversely, if all the rank-one rectangles are already present, no larger algebra can refine them, since ranks are additive for orthogonal idempotents. A proper extension must therefore contain an additional atom $H$. By the decomposition of the identity of the extension, $H$ has some diagonal entry $H_{dd}=1$. Moreover, $PH=HP=0$. These two equalities also hold over the integers, since the corresponding counts are partial sums of entries in the square of the identity of the extension, and every entry of that square is at most 1. It follows that $P_{:d}=0$ and $P_{d:}=0$, a contradiction. $\square$
 
-**维数谱。** 对 $1\le r\le n$，取 $R_1=e_{11}+\sum_{j=r+1}^n e_{1j}$，再取 $e_{22},\dots,e_{rr}$。由定理 4，这给出了每个可能维数的极大例子。
+**Dimension spectrum.** For $1\le r\le n$, take $R_1=e_{11}+\sum_{j=r+1}^n e_{1j}$ together with $e_{22},\dots,e_{rr}$. By Theorem 4, this gives a maximal example of every possible dimension.
 
-### 推论 5　一个代数何时只有一个极大扩张
+### Corollary 5 When does an algebra have a unique maximal extension?
 
-把代数本身也允许作为扩张。唯一性恰好出现于以下两种情形。
+We allow the algebra itself as an extension. Uniqueness holds in precisely the following two cases.
 
-- $Z=\varnothing$。唯一极大扩张为 $\mathcal M(P)$。
-- $|Z|=1$ 且 $P$ 为对角阵。唯一极大扩张为 $D_n$。
+- $Z=\varnothing$. The unique maximal extension is $\mathcal M(P)$.
+- $|Z|=1$ and $P$ is diagonal. The unique maximal extension is $D_n$.
 
-**证明。** 每个极大扩张都要把旧原子拆到秩一。这样的拆分由旧原子自身的第 $d$ 列乘第 $d$ 行唯一确定，故都包含 $\mathcal M(P)$。若无孤立点，定理 4 收尾。若 $P$ 对角且只缺一个位置，新增原子由双向正交只能支撑在该位置。
+**Proof.** Every maximal extension must split the old atoms into rank-one atoms. Such a splitting is uniquely determined by multiplying column $d$ of each old atom by its row $d$, so every maximal extension contains $\mathcal M(P)$. If there are no isolated vertices, Theorem 4 completes the argument. If $P$ is diagonal and lacks just one diagonal entry, orthogonality in both orders forces any additional atom to be supported at that position alone.
 
-反过来，先取一种极大扩张 $\mathcal M(P)+\sum_{z\in Z}Fe_{zz}$。若有两个不同孤立点 $a,b$，把二者对应的两项换成 $F(e_{aa}+e_{ab})$，又得另一极大扩张。若只剩一个孤立点 $z$ 且 $P$ 非对角，必有非孤立点 $s$ 的列或行全零。事实上，行列均非零的点只能是枢纽，证明见下一节。若第 $s$ 列零，把 $e_{zz}$ 换成 $e_{zz}+e_{sz}$，若第 $s$ 行零则换成 $e_{zz}+e_{zs}$。两种替换分别满足双向正交、支撑不交、秩一并覆盖原孤立点，定理 4 给出极大性。$\square$
+Conversely, first take the maximal extension $\mathcal M(P)+\sum_{z\in Z}Fe_{zz}$. If there are two distinct isolated vertices $a,b$, replace their two corresponding summands by $F(e_{aa}+e_{ab})$ to obtain another maximal extension. If there is just one isolated vertex $z$ and $P$ is not diagonal, there must be a nonisolated vertex $s$ whose column or row is zero. Indeed, only hubs can have both a nonzero row and a nonzero column, as proved in the next section. If column $s$ is zero, replace $e_{zz}$ by $e_{zz}+e_{sz}$. If row $s$ is zero, replace it by $e_{zz}+e_{zs}$. In each case, the replacement is orthogonal to the old atoms in both orders, has disjoint support from them, has rank one, and covers the formerly isolated vertex. Theorem 4 gives maximality. $\square$
 
-## 5　带标号计数
+## 5 Labeled enumeration
 
-将非枢纽分成源、汇、孤立点。这里源指行非零列零，汇指列非零行零。由 $P=P_{:D}P_{D:}$，若某非枢纽行列都非零，就会有从某个枢纽经它到另一个或同一个枢纽的两步路径，违反 $P_{D:}P_{:D}=I_k$ 中已由枢纽自己贡献的全部计数。
+The counts of maximal algebras and of all algebras in this section retain the hypothesis $\operatorname{char} F=0$ or $p\ge n$. The combinatorial count of integer-idempotent units is independent of the field.
 
-每个源选择非空枢纽子集 $S_i$，每个汇选择非空枢纽子集 $T_j$。唯一的额外约束是 $|S_i\cap T_j|\le1$。当交集为单点时，在源到汇的位置写 1，否则写 0。枢纽各有自环。由引理 2 的外积表达，这个构造可逆，并自动满足整数幂等。
+Divide the nonhubs into sources, sinks, and isolated vertices. Here a source has a nonzero row and a zero column, while a sink has a nonzero column and a zero row. By $P=P_{:D}P_{D:}$, if a nonhub had both a nonzero row and a nonzero column, there would be a path of length two through it from one hub to another or back to the same hub. This would contradict $P_{D:}P_{:D}=I_k$, since the hubs themselves already account for all the path counts in that identity.
 
-令 $L(k,s,t)$ 统计固定标号、$k$ 个枢纽、$s$ 个源、$t$ 个汇时的合法选择。精确公式为
+Each source chooses a nonempty subset $S_i$ of the hubs, and each sink chooses a nonempty subset $T_j$ of the hubs. The only additional constraint is $|S_i\cap T_j|\le1$. When the intersection is a singleton, put 1 in the position from the source to the sink. Otherwise put 0 there. Each hub has a loop. By the outer-product representation in Lemma 2, this construction is reversible and automatically satisfies integer idempotence.
+
+Let $L(k,s,t)$ count the admissible choices for fixed labels with $k$ hubs, $s$ sources, and $t$ sinks. The exact formula is
 $$
 L(k,s,t)=\sum_{\varnothing\ne S_1,\ldots,S_s\subseteq[k]}
 \left|\{T\subseteq[k]:T\ne\varnothing,\ \forall i,\ |T\cap S_i|\le1\}\right|^t .
 $$
-空元组有一种选择，$0^0=1$。设 $M_{n,k}$ 是 $k$ 维极大代数数目，$U_{n,k}$ 是秩 $k$ 的整数幂等 0–1 单位数，$A_{n,r}$ 是 $r$ 维重合子代数数目。依次选枢纽与源，补入孤立点，再给枢纽分拆，得到
+There is one choice of the empty tuple, and $0^0=1$. Let $M_{n,k}$ denote the number of maximal algebras of dimension $k$, let $U_{n,k}$ denote the number of 0–1 identities of rank $k$ that are idempotent over the integers, and let $A_{n,r}$ denote the number of coincidence subalgebras of dimension $r$. Choosing the hubs and sources in turn, adding the isolated vertices, and then partitioning the hubs gives
 $$
 \begin{aligned}
 M_{n,k}&=\binom nk\sum_{s=0}^{n-k}\binom{n-k}sL(k,s,n-k-s),\\
@@ -144,9 +146,9 @@ U_{n,k}&=\sum_{z=0}^{n-k}\binom nz M_{n-z,k},\\
 A_{n,r}&=\sum_{k=r}^{n} U_{n,k}\left\{\begin{matrix}k\\r\end{matrix}\right\}.
 \end{aligned}
 $$
-约定 $M_{0,0}=1$。第一式用到无孤立点时每个单位对应唯一极大代数。第二式中的 $M_{n-z,k}$ 只是对删掉孤立点后的单位计数，不表示极大扩张唯一。总数含零代数，未对同时置换行列取商。
+We adopt the convention $M_{0,0}=1$. The first formula uses the fact that in the absence of isolated vertices each identity corresponds to a unique maximal algebra. In the second formula, $M_{n-z,k}$ merely counts the identities remaining after the isolated vertices are deleted. It does not assert uniqueness of the maximal extension. The totals include the zero algebra, and we do not take the quotient by simultaneous permutations of rows and columns.
 
-| $n$ | 单位总数（含 0） | 代数总数 | 极大代数总数 |
+| $n$ | Total identities (including 0) | Total algebras | Total maximal algebras |
 |---:|---:|---:|---:|
 | 1 | 2 | 2 | 1 |
 | 2 | 8 | 9 | 5 |
@@ -159,23 +161,23 @@ $$
 | 9 | 2,541,153,698 | 80,182,431,523 | 2,026,411,675 |
 | 10 | 130,010,179,448 | 8,029,724,867,798 | 107,285,181,125 |
 
-例如 $n=3$ 时 $U_{3,k}$ 依次为 $1,27,21,1$。按 Bell 数加权，$1+27+21\cdot2+1\cdot5=75$。三阶极大成员按维数 1、2、3 分别有 12、18、1 个。另有两个简便校验式，$M_{n,1}=n2^{n-1}$（选唯一枢纽，其余点各自选源或汇），$A_{n,1}=\sum_k U_{n,k}-1$（选非零内部单位）。
+For example, when $n=3$, the successive values of $U_{3,k}$ are $1,27,21,1$. Weighting by the Bell numbers gives $1+27+21\cdot2+1\cdot5=75$. In order 3, there are respectively 12, 18, and 1 maximal members of dimensions 1, 2, and 3. Two further convenient checks are $M_{n,1}=n2^{n-1}$ (choose the unique hub and let every remaining vertex independently be a source or a sink) and $A_{n,1}=\sum_k U_{n,k}-1$ (choose a nonzero internal identity).
 
-第一列计数在 $1\le n\le8$ 与 [OEIS A086922](https://oeis.org/A086922) 所列值逐项相符。9、10 阶由这里的公式计算，未找到独立表值核对。详见[按维数数据](../../data/counts.csv)及[计算说明](../reproducing.md)。
+For $1\le n\le8$, the counts in the first counting column agree term by term with the values listed in [OEIS A086922](https://oeis.org/A086922). The values for orders 9 and 10 were computed from the formulas given here. No independent tabulated values were found for comparison. See the [data by dimension](../../data/counts.csv) and the [computational notes](../reproducing.md) for details.
 
-## 6　小特征到底破坏了什么
+## 6 What exactly fails in small characteristic?
 
-定理 1 及其包含判据只涉及有限个 0–1 矩阵和乘法表。因此对固定 $n$，带标号的原子支撑族及其包含关系只依赖于域的特征，不依赖域的大小。域大小会改变单生成性。定理 3 对仍满足整数幂等条件的单个单位依然适用。定理 4 还需要控制更大的单位。
+Theorem 1 and its inclusion criterion involve only finitely many 0–1 matrices and their multiplication tables. Thus, for fixed $n$, the labeled families of atom supports and their inclusion relations depend only on the characteristic of the field, not on its cardinality. The cardinality of the field does affect generation by a single element. Theorem 3 continues to apply to any individual identity that satisfies the integer idempotence condition. Theorem 4 additionally requires control over the identities of larger algebras.
 
-**例一，秩二原子也能极大。** 在特征 2 的三阶空间取 $H=J_3-I_3$。有 $H^2=H$，秩为 2，主对角全零。若拆成两个非零正交幂等元，它们只能各秩一，而秩一幂等元迹为 1，不可能支撑于 $H$。额外原子只能是对角阵，$H$ 没有零列，故不存在非零对角阵 $Q$ 使 $HQ=0$。从而 $FH$ 极大。这个例子直接击中了秩一判据。
+**Example 1. A rank-two atom can also yield a maximal algebra.** In matrix order 3 over a field of characteristic 2, take $H=J_3-I_3$. Then $H^2=H$, its rank is 2, and its main diagonal is zero. If it splits into two nonzero orthogonal idempotent atoms with disjoint supports, each must have rank one. But a rank-one idempotent has trace 1 and cannot be supported on $H$. Any additional atom would have to be diagonal. Since $H$ has no zero column, there is no nonzero diagonal matrix $Q$ satisfying $HQ=0$. Hence $FH$ is maximal. This example directly contradicts the rank-one criterion.
 
-**例二，旧单位能按整数计算，也未必足够。** 在特征 2 取
+**Example 2. Integer idempotence of the original identity need not suffice.** In characteristic 2, take
 $$
 P=\begin{pmatrix}1&1&1\\0&0&0\\0&0&0\end{pmatrix},\qquad
 Q=\begin{pmatrix}0&0&0\\0&1&0\\0&1&0\end{pmatrix}.
 $$
-两者各自是秩一整数幂等矩阵，$P$ 无孤立点。$PQ=2e_{12}$ 在域内为零，$QP=P\circ Q=0$，所以 $FP$ 仍能扩张。由此可见必须检查跨原子的路径抵消。
+Both matrices are rank-one idempotents over the integers, and $P$ has no isolated vertices. The product $PQ=2e_{12}$ vanishes in the field, and $QP=P\circ Q=0$, so $FP$ still admits a proper extension. This shows that cancellation of path counts between different atoms must be checked.
 
-**任意特征下仍可精确判定极大性。** 对每个旧原子 $E$，检查是否有支撑严格介于空集和其支撑之间的 0–1 幂等元 $H$ 满足 $HE=EH=H$。若有，则 $H,E-H$ 给出合法细分，其他旧原子与它们的正交性由 $HE=EH=H$ 保证。再检查是否存在非零 0–1 幂等元 $Q$，支撑在 $P$ 外且 $PQ=QP=0$。这也保证它同各旧原子双向正交。两类候选都不存在恰好等价于极大，必要性和充分性来自定理 1 的包含判据。
+**An exact maximality test remains available in every characteristic.** For each old atom $E$, check whether there is a 0–1 idempotent $H$ whose support lies strictly between the empty set and the support of the atom and which satisfies $HE=EH=H$. If so, $H,E-H$ give a valid refinement, and $HE=EH=H$ guarantees their orthogonality to the other old atoms. Next check whether there is a nonzero 0–1 idempotent $Q$ supported outside the support of $P$ and satisfying $PQ=QP=0$. This also guarantees its orthogonality to every old atom in both orders. Maximality is equivalent to the absence of candidates of either kind. Both necessity and sufficiency follow from the inclusion criterion in Theorem 1.
 
-直接枚举得到三阶特征 2 下代数总数 95，极大者 39。三阶特征 3 则恢复 75 和 31。下一步可以精确研究最早出现例外的一层 $n=p+1$，分别统计来自原子内部和跨原子抵消的扩张。这里没有给出该层的一般分类。
+Direct enumeration gives 95 algebras in order 3 and characteristic 2, of which 39 are maximal. In order 3 and characteristic 3, the counts revert to 75 and 31. A possible next step is to study precisely the first exceptional layer $n=p+1$, counting separately the extensions arising from cancellation within atoms and those arising from cancellation between atoms. No general classification of this layer is given here.

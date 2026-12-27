@@ -1,19 +1,19 @@
-# 从任一缺陷秩阈值恢复精确重合
+# Recovering exact coincidence from any defect rank threshold
 
-[研究目录](../README.md) · D033 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D033 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/rank-threshold.md)
 
-设 $F=\mathbb R$ 或 $\mathbb C$，$V=M_n(F)$，$n\ge3$，
+Let $F=\mathbb R$ or $\mathbb C$, let $V=M_n(F)$, and assume $n\ge3$. Set
 
 $$
 \Delta(A,B)=AB-A\circ B,\qquad
 \Gamma_k=\{(A,B):\operatorname{rank}\Delta(A,B)\le k\}.
 $$
 
-已知的是**全部有序对**是否属于 $\Gamma_k$。并未给出实际乘积、误差矩阵或误差的秩。以下是完整关系所确定的数学结构，不声称只问有限个问题就能还原它。
+For **all ordered pairs**, we are told only whether they belong to $\Gamma_k$. We are not given the actual products, the error matrix, or its rank. What follows describes the mathematical structure determined by the full relation. We make no claim that it can be recovered with finitely many queries.
 
-## 1　结论
+## 1 Results
 
-**定理 1（阈值恢复）。** 任取 $1\le k<n$。若另一个双线性映射 $E:V\times V\to V$ 满足
+**Theorem 1 (Threshold recovery).** Fix any $1\le k<n$. Suppose that another bilinear map $E:V\times V\to V$ satisfies
 
 $$
 \operatorname{rank}E(A,B)\le k
@@ -21,147 +21,147 @@ $$
 (A,B)\in\Gamma_k\qquad(\forall A,B),
 $$
 
-则存在一个与两个输入都无关的可逆线性变换 $T:V\to V$，保持所有矩阵的秩，且
+Then there exists an invertible linear transformation $T:V\to V$, independent of both inputs, that preserves the rank of every matrix and satisfies
 
 $$
 \boxed{E(A,B)=T\big(\Delta(A,B)\big).}
 $$
 
-所以一个阈值就唯一确定全部缺陷秩，特别确定精确重合关系。最弱的例子是 $k=n-1$，只需知道每一对的缺陷矩阵是否奇异。
+Thus a single threshold uniquely determines all defect ranks and, in particular, the exact coincidence relation. The weakest case is $k=n-1$, where one need know only whether the defect matrix is singular for each pair.
 
-**定理 2（单向加强）。** 将定理 1 的等价放宽为 $\operatorname{rank}\Delta\le k\Rightarrow\operatorname{rank}E\le k$，补充存在某个 $A_*$ 使 $B\mapsto E(A_*,B)$ 可逆，结论不变。
+**Theorem 2 (One-sided strengthening).** The conclusion of Theorem 1 remains valid if we weaken the equivalence to $\operatorname{rank}\Delta\le k\Rightarrow\operatorname{rank}E\le k$ and assume in addition that there exists some $A_*$ for which $B\mapsto E(A_*,B)$ is invertible.
 
-**推论。** 如果 $F_1,G_1$ 是 $V$ 上的可逆线性变换，只要求
+**Corollary.** Let $F_1,G_1$ be invertible linear transformations of $V$. Assume only that
 
 $$
 (A,B)\in\Gamma_k\Longrightarrow (F_1(A),G_1(B))\in\Gamma_k,
 $$
 
-则必有某个置换矩阵 $P$ 和可逆对角阵 $D_1,D_2$ 使
+Then there must exist a permutation matrix $P$ and invertible diagonal matrices $D_1,D_2$ such that
 
 $$
 F_1(A)=D_1PAP^T,\qquad G_1(B)=PBP^TD_2.
 $$
 
-事实上，将定理 2 用于 $E(A,B)=\Delta(F_1(A),G_1(B))$，精确重合也被保持，故可用[第 23 篇](symmetries.md)。反向由缺陷矩阵本身的变换式直接验证。
+Write $J$ for the all-ones matrix. Taking $A_*=F_1^{-1}(J)$ gives the invertible slice $B\mapsto(J-I)G_1(B)$. Applying Theorem 2 to $E(A,B)=\Delta(F_1(A),G_1(B))$ shows that exact coincidence is also preserved, so [Article 23](symmetries.md) applies. The converse follows directly from the transformation law for the defect matrix itself.
 
-若两输入共用同一坐标变换且固定 $I$，剩下的自由只有同时重编号。结合[第 22 篇](reconstruction.md)，在预先知道数据来自标准矩阵模型时，向量空间、指定的 $I$ 和 $\Gamma_k$ 就唯一确定普通乘法和逐项乘法。$k=0$ 是第 22 篇。$k=n$ 时全部有序对都入选，约束消失。
+If the same change of coordinates is used for both inputs and fixes $I$, the only remaining freedom is simultaneous relabeling. Together with [Article 22](reconstruction.md), this shows that, if the data are known a priori to come from the standard matrix model, the vector space, the distinguished element $I$, and $\Gamma_k$ uniquely determine both ordinary matrix multiplication and the Hadamard product. The case $k=0$ is treated in Article 22. When $k=n$, all ordered pairs qualify and the constraint disappears.
 
-这并不意味着给出任意两种未知双线性乘法就能把它们分别恢复。给两者加上同一个双线性映射连差都不变。也不能用某一对的一个判定结果推算其精确秩。
+This does not mean that two arbitrary unknown bilinear products can be recovered separately. Adding the same bilinear map to both leaves even their difference unchanged. In general one cannot infer the exact rank for a particular pair from the outcome of a single test on that pair.
 
-## 2　两个初等引理
+## 2 Two elementary lemmas
 
-### 引理 1　线性变换保持一个秩阈值就保持每个秩
+### Lemma 1 A linear transformation that preserves one rank threshold preserves every rank
 
-设 $S:V\to V$ 可逆线性，$\operatorname{rank}X\le k\Rightarrow\operatorname{rank}S(X)\le k$。则 $\operatorname{rank}S(X)=\operatorname{rank}X$。
+Assume $1\le k<n$. Let $S:V\to V$ be an invertible linear transformation satisfying $\operatorname{rank}X\le k\Rightarrow\operatorname{rank}S(X)\le k$. Then $\operatorname{rank}S(X)=\operatorname{rank}X$.
 
-**证明。** 先看所有在秩至多 $k$ 的矩阵上消失的 $k+1$ 次齐次多项式。它们组成有限维空间，沿 $S$ 拉回得到该空间到自身的单射，因而满射。沿 $S^{-1}$ 拉回也保持该空间。所有 $k+1$ 阶子式均在其中，故 $S^{-1}$ 同样保持秩阈值。
+**Proof.** First consider the matrices of rank at most $k$ and all homogeneous polynomials of degree $k+1$ that vanish on them. These polynomials form a finite-dimensional space. Pullback by $S$ induces an injection of this space into itself and is therefore surjective. Thus pullback by $S^{-1}$ also preserves the space. Since it contains all minors of order $k+1$, $S^{-1}$ also preserves the rank threshold.
 
-对秩一矩阵 $X$，设 $S(X)$ 的秩为 $s$。任取 $k+1$ 阶子式 $f$，考察
+For a rank-one matrix $X$, let the rank of $S(X)$ be $s$. Choose any minor of order $k+1$, denote it by $f$, and consider
 
 $$
 f(S(X+Z)).
 $$
 
-若 $Z$ 只在至多 $k-1$ 个位置非零，$X+Z$ 的秩至多 $k$，所以该多项式在这些坐标子空间上恒零。由此所有次数低于 $k$ 的项系数都为零，因为每个这样的单项式涉及至多 $k-1$ 个变量。将 $S(Z)$ 当新变量，结论仍成立。
+If $Z$ has at most $k-1$ nonzero entries, then $X+Z$ has rank at most $k$, so the polynomial vanishes identically on these coordinate subspaces. Hence the coefficients of all terms of degree less than $k$ vanish, since each such monomial involves at most $k-1$ variables. This remains true when we take the entries of $S(Z)$ as the new variables.
 
-若 $2\le s\le k$，将 $S(X)$ 的一个非零 $s$ 阶子式补到 $k+1$ 阶。仅在新增行列的匹配位置填入小参数 $t$，该子式的最低次项系数为原非零子式乘符号，次数 $k+1-s<k$，矛盾。若 $k=1$，保持秩一已由假设和可逆性给出。因此 $S$ 保持秩一。将任意矩阵分解成秩一矩阵之和，知秩不增加。再对逆应用同一结论即得等号。
+If $2\le s\le k$, extend a nonzero minor of $S(X)$ of order $s$ to one of order $k+1$. Perturb only the entries in matched positions of the added rows and columns, each by the same small parameter $t$. The lowest-degree term of the enlarged minor has the original nonzero minor as its coefficient, up to sign, and has degree $k+1-s<k$, a contradiction. If $k=1$, preservation of rank one already follows from the hypothesis and invertibility. Thus $S$ preserves rank one. Decomposing an arbitrary matrix into a sum of rank-one matrices shows that rank cannot increase. Applying the same result to the inverse gives equality.
 
-这一引理属于经典线性保持问题。复数域可对照 [Gesmundo、Han、Lovitz，命题 3.7](https://arxiv.org/pdf/2407.16767#page=9)。证明的下一步是把可能随 $A$ 变化的线性变换统一起来。
+This lemma belongs to the classical theory of linear preserver problems. Over the complex numbers, compare [Gesmundo, Han, and Lovitz, Proposition 3.7](https://arxiv.org/pdf/2407.16767#page=9). The next step in the proof is to show that the linear transformations, which might a priori depend on $A$, all coincide.
 
-### 引理 2　秩保持变换的简单极点受到限制
+### Lemma 2 Restrictions on simple poles of rank-preserving transformations
 
-设 $S(t)$ 是作用在复 $n$ 阶矩阵上的有理线性算子族，对一般 $t$ 可逆且将秩一矩阵映成秩一矩阵。若 $t=0$ 是简单极点，且
+Let $S(t)$ be a rational family of linear operators on complex matrices of order $n$. Suppose that for general $t$ the operator is invertible and maps rank-one matrices to rank-one matrices. If $t=0$ is a simple pole and
 
 $$
 S(t)=t^{-1}P+Q+O(t),\qquad
 \operatorname{rank}_{\rm op}P=1,
 $$
 
-则 $\det_{\rm op} S(t)$ 在零点可去奇性，且取值为零。下标 $\rm op$ 指把线性算子写成 $n^2\times n^2$ 矩阵后的秩和行列式。
+then $\det_{\rm op} S(t)$ has a removable singularity at zero and vanishes there after extension. The subscript $\rm op$ indicates that rank and determinant are computed using the $n^2\times n^2$ matrix representing the linear operator.
 
-**证明。** $P$ 的像是一个固定的矩阵直线。秩一矩阵张成全空间，可取秩一 $X$ 使 $P(X)\ne0$。由于 $tS(t)X$ 的二阶子式都为零，其极限 $P(X)$ 也是秩一矩阵。对输出作固定的可逆行列变换使这条直线由 $E_{11}$ 张成。
+**Proof.** The image of $P$ is a fixed line in the matrix space. Since rank-one matrices span the whole space, we can choose a rank-one matrix $X$ such that $P(X)\ne0$. All minors of order two of $tS(t)X$ vanish, so its nonzero limit $P(X)$ also has rank one. Apply fixed invertible row and column transformations to the output so that this line is spanned by $E_{11}$.
 
-对每个秩一且 $P(X)\ne0$ 的 $X$，有
+Whenever $P(X)\ne0$ for a rank-one matrix $X$, we have
 
 $$
 tS(t)X=c E_{11}+t Q(X)+O(t^2),\qquad c\ne0.
 $$
 
-取行 $1,i$ 和列 $1,j$ 的二阶子式，其中 $i,j>1$。一次项为 $c(Q(X))_{ij}$，必须为零。将 $X=uv^T$ 代入，$P(uv^T)\ne0$ 是非空开条件，所以这个多项式等式对所有 $u,v$ 成立。再用线性性，$Q$ 的像只在第一行或第一列上取值。$P$ 的像也在其中。
+Consider the minor of order two on rows $1,i$ and columns $1,j$, where $i,j>1$. Its linear coefficient is $c(Q(X))_{ij}$ and must vanish. Substitute $X=uv^T$. Since $P(uv^T)\ne0$ is a nonempty open condition, this polynomial identity holds for all $u,v$. By linearity, the image of $Q$ consists of matrices supported on the union of the first row and the first column. The image of $P$ lies in the same subspace.
 
-于是算子矩阵有 $(n-1)^2$ 个输出行全部为 $O(t)$，只有与位置 $(1,1)$ 对应的一行可能有 $t^{-1}$ 项。故
+Thus the operator matrix has $(n-1)^2$ rows corresponding to output coordinates whose entries are all $O(t)$. Only the row corresponding to position $(1,1)$ can have a term in $t^{-1}$. Hence
 
 $$
 \det_{\rm op} S(t)=O\left(t^{(n-1)^2-1}\right).
 $$
 
-$n\ge3$ 时指数为正，证毕。这里仅用到秩一矩阵的二阶子式，没有预设 $S(t)$ 的左右因子可以随 $t$ 一致选取。
+For $n\ge3$ the exponent is positive, which proves the lemma. The argument uses only the minors of order two of rank-one matrices. It does not assume that left and right factors for $S(t)$ can be chosen consistently as $t$ varies.
 
-## 3　证明两条定理
+## 3 Proof of the two theorems
 
-令 $J$ 为全一矩阵，记 $L_A(B)=\Delta(A,B)$，$N_A(B)=E(A,B)$。注意
+Let $J$ be the all-ones matrix and write $L_A(B)=\Delta(A,B)$ and $N_A(B)=E(A,B)$. Note that
 
 $$
 L_J(B)=(J-I)B
 $$
 
-是可逆算子。定理 1 的假设自动保证 $N_J$ 可逆。否则取 $0\ne B_0\in\ker N_J$，则秩至多 $k$ 的矩阵集合沿 $L_J(B_0)$ 平移后不变。但这个集合没有非零平移方向。事实上，若方向 $Z$ 的秩大于 $k$，从零矩阵平移即得矛盾。若 $1\le\operatorname{rank} Z=s\le k$，左右换基使 $Z=\operatorname{diag}(I_s,0)$，在其余坐标取 $k+1-s$ 个对角一，平移使秩从 $k+1-s$ 增至 $k+1$。故只需证明定理 2。
+is an invertible operator. The hypothesis of Theorem 1 automatically ensures that $N_J$ is invertible. Otherwise, choose $0\ne B_0\in\ker N_J$. The set of matrices of rank at most $k$ would then be invariant under translation by $L_J(B_0)$. But this set has no nonzero translation direction. Indeed, if the direction $Z$ has rank greater than $k$, translating the zero matrix gives a contradiction. If $1\le\operatorname{rank} Z=s\le k$, change bases on the left and right so that $Z=\operatorname{diag}(I_s,0)$. Take a matrix with $k+1-s$ diagonal ones in the remaining coordinates and zeros elsewhere. Translation raises its rank from $k+1-s$ to $k+1$. Thus it suffices to prove Theorem 2.
 
-### 3.1　一般直线上没有重根
+### 3.1 No repeated roots on a general line
 
-由逐列分解，
+Decomposing the operator column by column gives
 
 $$
 \det_{\rm op}L_A=\prod_{j=1}^n F_j(A),\qquad
 F_j(A)=\det(A-\operatorname{diag}(Ae_j)).
 $$
 
-这里要用到重合方程本身的结构。[搭档的判定](partners.md)已证，对 $n\ge3$，复系数多项式 $F_j$ 不可约且两两不成比例。每一个只差可逆线性换元就成为恰有一处固定为零的通用行列式。
+Here we need the structure of the coincidence equation itself. As proved in [A criterion for partners](partners.md), for $n\ge3$ the complex polynomials $F_j$ are irreducible and pairwise nonproportional. Up to an invertible linear change of variables, each is a generic determinant with exactly one entry fixed at zero.
 
-对一般 $A$，多项式
+For general $A$, the polynomial
 
 $$
 p_A(t)=\det_{\rm op}L_{A+tJ}
 $$
 
-在复数域上无重根。具体地，把 $A$ 的条目先当成独立变量。加上 $tJ$ 是 $\mathbb C[A,t]$ 的可逆换元，故 $F_j(A+tJ)$ 仍不可约且互异。作为 $t$ 的多项式，它们的首项系数同为非零常数 $\det(J-I)$，故在 $\mathbb C(A)[t]$ 中仍不可约且两两互素。特征零下各因子可分，乘积判别式不恒为零。特化到一般复矩阵或一般实矩阵仍然成立。
+has no repeated roots over the complex numbers. More precisely, first regard the entries of $A$ as independent variables. Adding $tJ$ is an invertible change of variables in $\mathbb C[A,t]$, so the polynomials $F_j(A+tJ)$ remain irreducible and distinct. As polynomials in $t$, they all have the same nonzero constant leading coefficient $\det(J-I)$, so they remain irreducible and pairwise coprime in $\mathbb C(A)[t]$. In characteristic zero each factor is separable, and the discriminant of the product is not identically zero. The conclusion persists upon specialization to a general complex matrix or a general real matrix.
 
-### 3.2　沿同一方向考察所有输入
+### 3.2 Varying all inputs along the same direction
 
-选 $A$ 满足上面的无重根条件并使 $L_A,N_A$ 都可逆。这样的 $A$ 构成非空稠密开集，因为各行列式都不恒为零。考虑
+Choose $A$ satisfying the preceding simple-root condition and such that $L_A,N_A$ are both invertible. Such $A$ form a nonempty dense open set, since none of the determinants vanishes identically. Consider
 
 $$
 S_A(t)=N_{A+tJ}\,L_{A+tJ}^{-1}.
 $$
 
-对一般 $t$，它可逆，且把秩至多 $k$ 的矩阵仍送入这个集合。由引理 1，它保持秩一。对实数域的情形，固定 $u,v$ 考察 $S_A(t)(uv^T)$ 的二阶子式，清分母后是 $t,u,v$ 的多项式恒等式。因此在考察非实极点时也可使用引理 2。
+For general $t$, this operator is invertible and maps the set of matrices of rank at most $k$ into itself. By Lemma 1, it preserves rank one. In the real case, fix $u,v$ and consider the minors of order two of $S_A(t)(uv^T)$. Clearing denominators gives polynomial identities in $t,u,v$. We may therefore apply Lemma 2 even when examining nonreal poles.
 
-有限极点只能来自 $p_A$ 的根。每个根都是单根，此时 $L_{A+tJ}$ 的余秩恰为一，否则所有余子式都为零，行列式导数也会为零。用伴随矩阵求逆，$L_{A+tJ}^{-1}$ 至多有简单极点，留数的算子秩为一。左乘 $N_{A+tJ}$ 后，极点若仍存在，留数算子秩仍恰为一。
+Finite poles can occur only at roots of $p_A$. Each root is simple, and at such a root $L_{A+tJ}$ has corank exactly one. Otherwise all cofactors would vanish, and so would the derivative of the determinant. The adjugate formula for the inverse shows that $L_{A+tJ}^{-1}$ has at most a simple pole, with residue of operator rank one. After left multiplication by $N_{A+tJ}$, the residue still has operator rank exactly one if the pole persists.
 
-所以引理 2 表明 $\det_{\rm op}S_A(t)$ 没有有限极点，且在 $S_A$ 的每个真极点上都要为零。另一方面，双线性给出
+Thus Lemma 2 shows that $\det_{\rm op}S_A(t)$ has no finite poles and must vanish at every genuine pole of $S_A$. On the other hand, bilinearity gives
 
 $$
 \lim_{t\to\infty}S_A(t)=N_J L_J^{-1}.
 $$
 
-行列式是无有限极点且在无穷远有界的有理函数，故为常数。由 $t=0$ 处可逆，该常数非零。于是 $S_A$ 根本没有真极点。再对每个矩阵条目应用相同的有界性，得到
+The determinant is a rational function with no finite poles and is bounded at infinity, so it is constant. Invertibility at $t=0$ shows that this constant is nonzero. Hence $S_A$ has no genuine poles at all. Applying the same boundedness argument to each matrix entry gives
 
 $$
 S_A(t)\equiv N_J L_J^{-1}=:T.
 $$
 
-所有直线共享同一个无穷远值。取 $t=0$ 得 $N_A=T L_A$，对稠密开集中的 $A$ 成立。等式两边均线性依赖于 $A$，故对所有 $A$ 都成立，包括退化点。由引理 1，$T$ 保全秩。证毕。
+All the lines share the same value at infinity. Setting $t=0$ gives $N_A=T L_A$ for all $A$ in a dense open set. Both sides depend linearly on $A$, so the identity holds for every $A$, including the degenerate points. By Lemma 1, $T$ preserves rank. This completes the proof.
 
-### 3.3　如何理解“恢复”
+### 3.3 What “recovery” means
 
-在只有向量空间和关系的情况下，考虑所有与这个阈值关系相容、取值于标准 $M_n(F)$ 的双线性映射。假设原数据来自标准模型，则这个集合非空。定理 1 说明任取其中一个映射计算输出秩，结果完全相同。特别地，把其零集合取出便恢复了 $\Gamma_0$。若已知存在标准模型，还可在两套标准坐标之间直接使用上述推论。
+Given only the vector space and the relation, consider all bilinear maps with values in the standard matrix space $M_n(F)$ that are compatible with this threshold relation. Assuming that the original data come from the standard model, this collection is nonempty. Theorem 1 shows that computing the output rank with any one of these maps gives exactly the same result. In particular, taking its zero set recovers $\Gamma_0$. If a standard model is known to exist, the preceding corollary can also be applied directly to two systems of standard coordinates.
 
-证明中，固定 $A$ 的保持问题是一般线性代数。统一所有 $A$ 的步骤依赖于算子行列式没有重复因子。此方法也适用于具有同样性质的其他双线性映射。对本项目，分支分析给出了无重因子的保证，两种乘法的恢复则还要用第 22、23 篇的特有结构。
+For fixed $A$, the preserver problem in the proof is a matter of general linear algebra. Passing to a single transformation for all $A$ relies on the absence of repeated factors in the operator determinant. This method also applies to other bilinear maps with the same property. In the present project, the analysis of irreducible components ensures squarefreeness, whereas recovering both products also requires the specific structure established in Articles 22 and 23.
 
-## 4　二阶例外与几何范围
+## 4 The exception in order two and the scope of the geometric result
 
-二阶时写 $A=\left(\begin{smallmatrix}a&u\\v&d\end{smallmatrix}\right)$，$B=\left(\begin{smallmatrix}h&c\\b&l\end{smallmatrix}\right)$，则
+In order two, write $A=\left(\begin{smallmatrix}a&u\\v&d\end{smallmatrix}\right)$ and $B=\left(\begin{smallmatrix}h&c\\b&l\end{smallmatrix}\right)$. Then
 
 $$
 \Delta(A,B)=
@@ -169,28 +169,28 @@ $$
 vh+(d-v)b&vc\end{pmatrix}.
 $$
 
-把对角项 $ub,vc$ 改为 $uc,vb$，其余不变，得到双线性映射 $E$。两者行列式恒等，因而秩至多一的关系完全相同。可是取 $A=E_{12},B=E_{12}+E_{22}$，就有 $\Delta=0$ 而 $E=E_{11}$。所以定理 1 的阶数限制确有必要。此处例子针对任意相容双线性映射，没有声称这个 $E$ 由两套输入分别换基得到。
+Replace the diagonal entries $ub,vc$ by $uc,vb$, leaving the other entries unchanged, to obtain a bilinear map $E$. The two determinants agree identically, so the relations defined by rank at most one coincide exactly. Yet for $A=E_{12},B=E_{12}+E_{22}$ we have $\Delta=0$ but $E=E_{11}$. Thus the restriction on the matrix order in Theorem 1 is essential. This example concerns arbitrary compatible bilinear maps. We do not claim that this particular $E$ arises from separate changes of basis in the two inputs.
 
-还有一项独立的几何观察。在复数域令 $\Omega=\{A:\det_{\rm op} L_A\ne0\}$，那么
+There is also an independent geometric observation. Over the complex numbers, let $\Omega=\{A:\det_{\rm op} L_A\ne0\}$. Then the map
 
 $$
 (A,B)\longmapsto(A,L_A B)
 $$
 
-把 $\Gamma_k$ 在 $\Omega$ 上的部分双正则地对应到 $\Omega$ 与秩至多 $k$ 的矩阵簇的直积。后者的矩阵因子可由 $n\times k$ 与 $k\times n$ 矩阵相乘参数化，因而不可约。在秩恰为 $k$ 的开集，按一个可逆 $k$ 阶块作 Schur 补可得维数 $2nk-k^2$。所以有唯一一个投影到第一输入稠密的不可约分支，维数为 $n^2+2nk-k^2$。
+identifies the part of $\Gamma_k$ over $\Omega$ biregularly with the direct product of $\Omega$ and the variety of matrices of rank at most $k$. The matrix factor in this product can be parametrized by multiplying $n\times k$ matrices by $k\times n$ matrices and is therefore irreducible. On the open locus of matrices of rank exactly $k$, taking the Schur complement of an invertible block of order $k$ gives dimension $2nk-k^2$. Thus there is a unique irreducible component whose projection onto the first input is dense, and it has dimension $n^2+2nk-k^2$.
 
-这一主分支在 $k=1$ 就有两张表均可逆、逐项非零的点。取
+Already for $k=1$, this principal component contains points at which both matrices are invertible and have no zero entries. Take
 
 $$
 A=2J-I,\qquad B=\frac{2J+I}{4(n-1)}.
 $$
 
-直接有 $\Delta(A,B)=J$。对任一 $j$，$M_j(A)x=0$ 的第 $j$ 行给出 $\sum_{i\ne j}x_i=0$，其余行给出 $3x_i=2x_j$，故 $x=0$。所以 $A\in\Omega$。对一般的 $A$，取 $B=L_A^{-1}(J)$ 也同时满足这两个非退化条件，因为相应的非零条件在上例成立。与一般 $A$ 没有非零精确搭档对照，可知若限制 $B$ 可逆且逐项非零，则一般 $A$ 可达到的最小缺陷秩恰为一。
+Direct calculation gives $\Delta(A,B)=J$. For any $j$, in the system $M_j(A)x=0$, row $j$ gives $\sum_{i\ne j}x_i=0$, and the other rows give $3x_i=2x_j$. Thus $x=0$, so $A\in\Omega$. For general $A$, taking $B=L_A^{-1}(J)$ likewise satisfies both nondegeneracy conditions, since the corresponding nonvanishing conditions hold in the preceding example. By contrast, a general $A$ has no nonzero exact partner. Thus if $B$ is required to be invertible and to have no zero entries, the minimum defect rank attainable for general $A$ is exactly one.
 
-这并不排除在 $\det_{\rm op}L_A=0$ 上方另有分支。第 4 条猜想中全部分支和对角修正计数仍需另行研究。阈值重构已经表明，按完整关系所能恢复的信息量衡量，从 $k=0$ 到 $k=n-1$ 均无损失。
+This does not rule out other irreducible components over $\det_{\rm op}L_A=0$. The questions in Conjecture 4 concerning all irreducible components and the count of diagonal corrections still require separate study. Threshold reconstruction has already shown that, measured by the information recoverable from the full relation, there is no loss from $k=0$ through $k=n-1$.
 
-## 行列式不可约性的另一个推导
+## Another proof of the irreducibility of the determinant
 
-在复数域上取 $n\ge3$。
+Work over the complex numbers and assume $n\ge3$.
 
-固定一般的 $A$，$B\mapsto\Delta(A,B)$ 是可逆线性换元，故 $\det\Delta(A,B)$ 在 $\mathbb C(A)[B]$ 中不可约。若在 $\mathbb C[A,B]$ 中可约，必有只含 $A$ 的非常数因子 $g(A)$。在 $g=0$ 的一般点上，对所有 $B$ 都有 $\det[M_1b_1,\ldots,M_nb_n]=0$。由独立代表定理，某组 $I$ 满足 $\dim\sum_{j\in I}\operatorname{im}M_j<|I|$。但各 $\det M_j$ 不可约且互不成比例，$g=0$ 的一般点上至多一个 $M_j$ 奇异，且余秩为 1，像的维数至少 $n-1$；$|I|\ge2$ 时另有一个满秩的像，$|I|=1$ 时 $n-1\ge1$，都矛盾。$\blacksquare$
+Fix a general $A$. Then $B\mapsto\Delta(A,B)$ is an invertible linear change of variables, so $\det\Delta(A,B)$ is irreducible in $\mathbb C(A)[B]$. If it were reducible in $\mathbb C[A,B]$, it would have a nonconstant factor depending only on $A$, say $g(A)$. At a general point of $g=0$, for every $B$ we would have $\det[M_1b_1,\ldots,M_nb_n]=0$. By [Rado’s theorem on independent representatives](https://doi.org/10.1093/qmath/os-13.1.83), there would be some index set $I$ such that $\dim\sum_{j\in I}\operatorname{im}M_j<|I|$. But the polynomials $\det M_j$ are irreducible and pairwise nonproportional. At a general point of $g=0$, at most one $M_j$ is singular, and if so, it has corank 1 and its image has dimension at least $n-1$. Indeed, higher corank would annihilate all cofactors and hence the differential of the determinant, contradicting generic smoothness of the reduced hypersurface. If $|I|\ge2$, at least one other image is the entire space. If $|I|=1$, then $n-1\ge1$. Both cases give a contradiction. $\blacksquare$

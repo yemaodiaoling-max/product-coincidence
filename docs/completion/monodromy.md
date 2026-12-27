@@ -1,202 +1,202 @@
-# 一般补全的全对称群与唯一主分支
+# Symmetric monodromy and the component dominating the data space
 
-[研究目录](../README.md) · D036 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D036 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/monodromy.md)
 
-在复数域上，固定 $n\ge3$。把 $A$ 的非对角元记为 $c$，对角线记为 $x$。给定 $c$，求
+Work over the complex numbers and fix $n\ge3$. Denote the off-diagonal entries of $A$ by $c$ and its diagonal by $x$. Given $c$, solve
 
 $$
 AB=A\circ B,\qquad B_{\bullet j}\ne0\quad(1\le j\le n).
 $$
 
-每列 $B_{\bullet j}$ 只计方向。记 $D_n$ 为错位排列数，$m_n=D_n-1$。
+Each column $B_{\bullet j}$ is counted only up to scaling. Let $D_n$ denote the number of derangements and set $m_n=D_n-1$.
 
-**定理。** 让 $c$ 在一般参数开集上变化，$m_n$ 个有限补全的几何单值群为
+**Theorem.** As $c$ varies over a generic open set of parameters, the geometric monodromy group of the $m_n$ finite completions is
 
 $$
 \boxed{G_n=S_{D_n-1}.}
 $$
 
-具体说，从一般参数出发，沿一条避开重根和逃逸情形的复参数闭路连续跟踪全部解，能实现任意指定的置换。特别地，可以只交换两支，其余每支都回到原解。
+More explicitly, starting from a general parameter value, one can realize any prescribed permutation by continuously tracking all solutions along a loop in complex parameter space that avoids multiple roots and escape to infinity. In particular, for $n\ge4$ one can interchange just two local branches while every other branch returns to its original solution.
 
-**对原方程的意义。** 在 $B$ 没有零列的解中，恰有一个不可约分支能覆盖一般的 $A$ 非对角数据。下文称其闭包为 $\mathcal P_n$。它有 $n^2$ 维，一般点两矩阵均可逆且逐项非零。这里没有断言每个特殊解都在 $\mathcal P_n$ 内。三阶的同时三角解已说明这种区别有必要。
+**Significance for the original equation.** Among the solutions for which $B$ has no zero column, exactly one irreducible component dominates the space of off-diagonal data for $A$. We denote its closure by $\mathcal P_n$ throughout. It has dimension $n^2$, and at a general point both matrices are invertible and have no zero entries. We do not assert that every special solution lies in $\mathcal P_n$. The simultaneously triangular solutions of order three already show why this distinction is necessary.
 
-**依赖。** 用 [错位排列定理与证明](derangements.md) 的计数、引理 K、S、分块退化，以及 [06](generic-pairs.md) 的非退化结论。本文证明的是从这些结果到全对称群的归纳，不用四、五阶群证书作前提。按通常的复代数几何处理一般参数、不可约性和有限覆盖。最后一节列出证明的检查点。
+**Dependencies.** We use the count, Lemmas K and S, and the block degeneration from [The Derangement Theorem and Its Proof](derangements.md), together with the nondegeneracy results of [06](generic-pairs.md). This paper establishes the induction from these results to the full symmetric group without assuming the group certificates for orders four and five. We use the standard framework of complex algebraic geometry for general parameters, irreducibility, and finite covers. The final section lists the points to check in the proof.
 
-## 1　把问题分成两类较小的解
+## 1 Splitting the problem into two smaller types of solutions
 
-令 $n=N+1$。三阶只有一个有限补全，结论成立。以下 $N\ge3$，假设 $G_N$ 已传递。令
+Set $n=N+1$. In order three there is only one finite completion, so the assertion holds. Henceforth let $N\ge3$ and assume that $G_N$ is transitive. Write
 
 $$
 A=\begin{pmatrix}A'&\varepsilon q\\ r&y\end{pmatrix},
 \qquad M_i'=A'-\operatorname{diag}(A'e_i),\qquad F_i'=\det M_i'.
 $$
 
-$A'$ 的非对角元是 $c'$，对角元为 $x'$。$r$ 是行，$q$ 是列，$s_i=r_iq_i$。设
+The off-diagonal entries of $A'$ are $c'$, and its diagonal entries are $x'$. Here $r$ is a row vector, $q$ is a column vector, and $s_i=r_iq_i$. Set
 
 $$
 P_{ik}=c'_{ik}c'_{ki}\ (i\ne k),\quad P_{ii}=0,\quad V=P^{-1}.
 $$
 
-一般时 $V$ 的每一项均非零，取 $P=J-I$ 即可验证，其中 $J$ 为全一矩阵。
+Generically, every entry of $V$ is nonzero, as one sees by taking $P=J-I$, where $J$ is the all-ones matrix.
 
-对 $\varepsilon\ne0$，原方程在对角变量上等价于
+For $\varepsilon\ne0$, the original equation is equivalent, in the diagonal variables, to
 
 $$
 (y-r_i)F_i'-\varepsilon r\,\operatorname{adj}(M_i')q=0\quad(1\le i\le N),
 \qquad G_\varepsilon=-r\,\operatorname{adj}(A'-\varepsilon\operatorname{diag}q)q=0. \tag{1}
 $$
 
-把每个 $x_i'$ 放进 $\mathbb P^1$，记全无穷点为 $p$，并令
+Compactify each $x_i'$ to $\mathbb P^1$, denote the point at which all coordinates are infinite by $p$, and set
 
 $$
 C_j=V(F_i':i\ne j)\subset(\mathbb P^1)^N.
 $$
 
-此处 $V(\cdot)$ 表示零集。沿用原稿第 6 节的编号。第一类是固定的全无穷点，不计入有限解。其余两类在一般参数下都是单解，见下表。
+Here $V(\cdot)$ denotes the zero locus. We retain the numbering of Section 6 of the original manuscript. Type I consists of the fixed point at which all coordinates are infinite and is not counted among the finite solutions. For general parameters, the solutions of the other two types are all simple, as shown in the following table.
 
-| 退化类型 | 极限方程 | 个数 |
+| Degeneration type | Limiting equations | Count |
 |---|---|---:|
-| $\mathrm{II}_j$，每个 $j$ 一组 | $y=r_j,\ x'\in C_j$ 有限，$G_0=0$ | $L=D_N+D_{N-1}-1$ |
+| $\mathrm{II}_j$, one group for each $j$ | $y=r_j,\ x'\in C_j$ in the affine chart, $G_0=0$ | $L=D_N+D_{N-1}-1$ |
 | $\mathrm{III}$ | $u_i=1/x_i'=\varepsilon w_i$，$w=-V(s_i/(y-r_i))_i$，$h(y)=0$ | $N-1$ |
 
-这里
+Here
 
 $$
 h(y)=\sum_i\frac{g_i}{y-r_i},\qquad g_i=s_i(Vs)_i.
 $$
 
-取 $r_i$ 互异且非零。第三类只取非极点的根。总数为
+Take the $r_i$ to be pairwise distinct and nonzero. For type III, retain only roots that are not poles. The total count is
 
 $$
 NL+N-1=m_n .
 $$
 
-**证明策略。** 先在极限参数上证明每组 $\mathrm{II}_j$ 与 $\mathrm{III}$ 的有序配对可任意连通。再构造一个只交换某个 $\mathrm{II}_j$ 解和某个 $\mathrm{III}$ 解的闭路。用前一类闭路作共轭，就能得到这两组之间的所有换位。
+**Proof strategy.** We first show that, at the limiting parameters, any ordered pair consisting of a solution from a given group $\mathrm{II}_j$ and a solution of type $\mathrm{III}$ can be joined by continuation to any other such pair. We then construct a loop that interchanges just one solution of type $\mathrm{II}_j$ and one solution of type $\mathrm{III}$. Conjugating by loops of the first kind gives all transpositions between the two groups.
 
-## 2　少一个方程时，曲线不可约
+## 2 Irreducibility of the curve obtained by omitting one equation
 
-这是归纳假设发挥作用的地方。对一般 $c'$，$C_j$ 是不可约曲线。更精确地说，先在 $K=\mathbb C(c')$ 的代数闭包上证明几何不可约。
+This is where the induction hypothesis enters. For general $c'$, the curve $C_j$ is irreducible. More precisely, we first prove geometric irreducibility over an algebraic closure of $K=\mathbb C(c')$.
 
-由原稿引理 S，$C_j$ 纯一维，每条分支都遇到全方程组 $Z'=V(F_1',\ldots,F_N')$，边界有限。全解皆为单点，在任何一个全解处，删去一个方程仍有独立的 $N-1$ 个微分，故该点只在一条曲线分支上。
+By Lemma S of the original manuscript, $C_j$ is of pure dimension one, every irreducible component meets the solution set $Z'=V(F_1',\ldots,F_N')$ of the full system, and the boundary is finite. Every solution of the full system is simple. At any such solution, omitting one equation still leaves $N-1$ independent differentials, so the point lies on only one irreducible component of the curve.
 
-还要排除某条分支只遇到 $p$。在 $u_i=1/x_i'$ 坐标中，齐次化后的方程满足
+We must also rule out an irreducible component that meets the full solution set only at $p$. In the coordinates $u_i=1/x_i'$, the homogenized equations satisfy
 
 $$
 f_i(u)=-(Pu)_i+O(\|u\|^2).
 $$
 
-过 $p$ 的分支切向为 $v=Ve_j$，各坐标非零。所以它到每条 $\mathbb P^1$ 的投影都非常数。在这条分支的正规化上，$F_j'$ 所在的线丛次数至少是 $N-1$，因为它在除 $j$ 外的每个坐标上都是一次。$F_j'$ 在 $p$ 只消失一次，且 $N-1>1$，故还有有限全解。
+The irreducible component through $p$ has tangent direction $v=Ve_j$, all of whose coordinates are nonzero. Its projection to each factor $\mathbb P^1$ is therefore nonconstant. On the normalization of this component, the line bundle of which $F_j'$ is a section has degree at least $N-1$, since the section has degree one in every coordinate except $j$. The section $F_j'$ vanishes to order only one at $p$, and $N-1>1$, so the component also contains a finite solution of the full system.
 
-现在每条几何分支上都有有限全解。归纳假设给出这些有限解上的传递作用，因而几何分支也被传递置换。另一方面 $p$ 是 $K$ 有理光滑点，过它的那条分支固定。于是只有一条。这里用到了复参数有限覆盖的单值作用与函数域几何伽罗瓦作用的一致性。也可只用传递单值作用蕴含函数域上的传递性。
+Every geometric irreducible component now contains a finite solution of the full system. The induction hypothesis gives a transitive action on these finite solutions, so the geometric irreducible components are also permuted transitively. On the other hand, $p$ is a smooth $K$-rational point, so the component through it is fixed. Hence there is only one component. Here we use the agreement between the monodromy action of a finite cover of complex parameter space and the geometric Galois action over the function field. It also suffices to use the implication from transitivity of monodromy to transitivity over the function field.
 
-## 3　极限上的配对传递
+## 3 Transitivity on pairs in the limit
 
-以下的参数允许 $c',r,q$ 一起变动。缩小一般开集以避开所有分母、重根和不希望的边界。有限个条件可以同时满足。一个有限无分歧覆盖的总空间不可约时，任意两点可在总空间内用路径相连，投影给出同一纤维上的传递作用。
+We now allow $c',r,q$ to vary together. Shrink the generic open set to avoid the zeros of all denominators, multiple roots, and unwanted boundary points. These finitely many conditions can be satisfied simultaneously. If the total space of a finite unramified cover is irreducible, any two points in the total space can be joined by a path. Projecting such paths between points of the same fiber gives a transitive action on that fiber.
 
-**单组。** $\mathrm{II}_j$ 在 $A'$ 可逆处由
+**Individual groups.** The solutions of type $\mathrm{II}_j$ for which $A'$ is invertible are given by
 
 $$
 x'\in C_j,\qquad r(A')^{-1}q=0
 $$
 
-给出。一般底上的全部 $\mathrm{II}_j$ 解都在这里，见 [06 第 2 节](generic-pairs.md) 和引理 S。对 $q\ne0$，可选的 $r$ 构成超平面，故总空间不可约。第三类在变量 $s_i,\ b_i=s_i/(y-r_i),\ y$ 下是
+All solutions of type $\mathrm{II}_j$ over a general base point lie in this locus, by [06, Section 2](generic-pairs.md) and Lemma S. For $q\ne0$, the admissible $r$ form a hyperplane, so the total space is irreducible. In the variables $s_i,\ b_i=s_i/(y-r_i),\ y$, type III is given by
 
 $$
 s^TVb=0 .
 $$
 
-由 $r_i=y-s_i/b_i$、$q_i=s_i/r_i$ 可逆换回。它也来自超平面族，故不可约。
+The inverse change of variables is given by $r_i=y-s_i/b_i$ and $q_i=s_i/r_i$. This locus also arises from a family of hyperplanes and is therefore irreducible.
 
-单组传递并不自动给出两组配对传递。以下证明固定 $j$ 时，$\mathrm{II}_j\times_{\rm base}\mathrm{III}$ 在一般底上不可约。
+Transitivity on each group separately does not automatically imply transitivity on pairs from the two groups. We now prove that, for fixed $j$, the fiber product $\mathrm{II}_j\times_{\rm base}\mathrm{III}$ is irreducible over a generic open subset of the base.
 
 ### $N\ge5$
 
-先取 $(c',x'\in C_j,r,y)$，其中 $A'$ 可逆、$r_i$ 非零互异、$y\ne r_i$。这个底在一般 $c'$ 上不可约。令 $D=\operatorname{diag}(1/(y-r_i))$。对剩下的变量 $s$，恰有
+First choose $(c',x'\in C_j,r,y)$ with $A'$ invertible, the $r_i$ nonzero and pairwise distinct, and $y\ne r_i$. This base is irreducible over the locus of general $c'$. Set $D=\operatorname{diag}(1/(y-r_i))$. The remaining variables $s$ satisfy precisely
 
 $$
 \ell s=0,\quad s^TVDs=0,\qquad
 \ell=r(A')^{-1}\operatorname{diag}(r_i^{-1}). \tag{2}
 $$
 
-$\ell\ne0$。二次型的对称矩阵乘以 2 后，经 $P$ 合同变换得到 $DP+PD$。它对角为零，非对角为 $P_{ab}(D_{aa}+D_{bb})$。因各 $D_{aa}$ 互异，缺失的边两两不共端点。在至少五个顶点中总能挑出三个两两相连的顶点，对应三阶主子式为三个边权之积的两倍，非零。故二次型秩至少为三，不能在任何超平面上恒为零。
+We have $\ell\ne0$. Applying the congruence transformation by $P$ to twice the symmetric matrix of the quadratic form gives $DP+PD$. This matrix has zero diagonal and off-diagonal entries $P_{ab}(D_{aa}+D_{bb})$. Since the $D_{aa}$ are pairwise distinct, no two missing edges share a vertex. Among at least five vertices, one can always choose three that are pairwise adjacent. The corresponding principal minor of order three is twice the product of the three edge weights and is therefore nonzero. Thus the quadratic form has rank at least three and cannot vanish identically on any hyperplane.
 
-一般 $y$ 下，二次型非退化，因乘上 $y$ 后在 $y\to\infty$ 时趋于 $V$。限制到超平面时秩至多下降二，一般限制秩至少 $N-2\ge3$，故对应二次式几何不可约。
+For general $y$, the quadratic form is nondegenerate, since its symmetric matrix, after multiplication by $y$, tends as $y\to\infty$ to $V$. Restriction to a hyperplane lowers the rank by at most two. The generic restriction therefore has rank at least $N-2\ge3$, so the corresponding quadratic polynomial is geometrically irreducible.
 
-各纤维维数均为 $N-2$。在超平面丛中再切一个方程，任何分支维数至少为底维数加 $N-2$，所以没有仅覆盖底的真闭子集的分支。一般纤维不可约遂给出总空间不可约。再取所需的开集即可。
+Every fiber has dimension $N-2$. Imposing one further equation in the hyperplane bundle gives every irreducible component dimension at least the dimension of the base plus $N-2$. Thus no component lies over a proper closed subset of the base. Irreducibility of the generic fiber now implies irreducibility of the total space. It remains only to pass to the required open subset.
 
 ### $N=4$
 
-两组各有 $10$ 个和 $3$ 个点。配对的任一轨道都满射到两组，每个投影的纤维等势，故轨道大小被 $10$ 和 $3$ 同时整除，只能是 $30$。
+The two groups have $10$ and $3$ points, respectively. Every orbit on pairs projects surjectively onto both groups, and the fibers of each projection have equal cardinality. Hence the orbit size is divisible by both $10$ and $3$ and can only be $30$.
 
 ### $N=3$
 
-两组都是二重覆盖。只需验证两个二次扩张不同。经重排取 $j=1$。$C_1$ 的有限部分由两个线性方程给出，一般可以 $x=x'_1$ 为参数。取 $c'_{ab}=1\ (a\ne b)$，则 $x'_2=x'_3=4-x$。再取 $r=(1,2,3)$，$q=(1,2,t)^T$。
+Both groups are double covers. It suffices to verify that the two quadratic extensions are distinct. After relabeling, take $j=1$. The affine part of $C_1$ is defined by two linear equations and can generically be parametrized by $x=x'_1$. Taking $c'_{ab}=1\ (a\ne b)$ gives $x'_2=x'_3=4-x$. Further take $r=(1,2,3)$ and $q=(1,2,t)^T$.
 
-$\mathrm{II}_1$ 用 $r\,\operatorname{adj}(A')q$ 关于 $x$ 的判别式，第三类用 $h(y)\prod_i(y-r_i)$ 关于 $y$ 的判别式。分别得到
+For $\mathrm{II}_1$, use the discriminant of $r\,\operatorname{adj}(A')q$ with respect to $x$, and for type III, use the discriminant of $h(y)\prod_i(y-r_i)$ with respect to $y$. We obtain, respectively,
 
 $$
 73t^2+102t+33,\qquad
 \tfrac94(t-1)(3t-1)(3t^2-20t+49).
 $$
 
-两者之积在 $t=1$ 有简单零点。一般参数处两个判别式之积不可能是有理函数平方。确切地说，先在解两个线性方程的分母非零、$P$ 可逆的参数开集上工作，上述特化点在此开集内。积在该点沿 $t$ 导数非零，因此有重数一的零因子。两组各自传递，故对应两个不同的二次扩张，配对传递。
+Their product has a simple zero at $t=1$. The product of the two discriminants cannot be the square of a rational function in the generic parameters. More precisely, first work on the parameter open set where the denominators arising from solving the two linear equations are nonzero and $P$ is invertible. The specialization above lies in this open set. At this point the derivative of the product with respect to $t$ is nonzero, so its zero divisor has a component of multiplicity one. Since the action on each group is transitive, the two groups correspond to distinct quadratic extensions, and the action on pairs is transitive.
 
-**回到小的非零 $\varepsilon$。** 以上作用可同时实现于原方程。取一般基点和实现所需有限多个置换的环路。环路像紧，各极限解在各自图中都是单解，由隐函数定理和有限覆盖，可以统一取足够小的非零 $\varepsilon$，使延拓沿路不发生碰撞，并实现相同的置换。
+**Returning to small nonzero $\varepsilon$.** All the preceding actions can be realized simultaneously for the original equation. Choose a general base point and loops realizing the finitely many permutations required. The images of the loops are compact, and every limiting solution is simple in its respective chart. By the implicit function theorem and a finite covering argument, we can choose a uniformly sufficiently small nonzero $\varepsilon$ so that continuation along the loops produces no collisions and realizes the same permutations.
 
-## 4　构造只交换两支的闭路
+## 4 Constructing a loop that interchanges just two local branches
 
-固定 $j$。记 $v=Ve_j$，$D_0=\operatorname{diag}v$。特殊化参数到光滑超曲面的一般点
+Fix $j$. Write $v=Ve_j$ and $D_0=\operatorname{diag}v$. On the open set of nonzero parameter entries, specialize to a general smooth point of the hypersurface
 
 $$
 \eta=(Vs)_j=rD_0 q=0 .
 $$
 
-始终取一般 $c'$，下文在 $r,q$ 中作选择。$D_0$ 可逆，该双线性式不可约。等价地，可取 $s$ 在 $(Vs)_j=0$ 上一般，再任取一般非零 $r_i$，令 $q_i=s_i/r_i$。
+Throughout, take $c'$ general and make the following choices of $r,q$. The matrix $D_0$ is invertible, and the bilinear form is irreducible. Equivalently, one may take $s$ general on $(Vs)_j=0$, then freely choose general nonzero $r_i$ and set $q_i=s_i/r_i$.
 
-### 4.1　排除旁支同时分歧
+### 4.1 Ruling out simultaneous ramification on other branches
 
-**第三类。** $g_j=0$，其余 $s_i$ 和 $(Vs)_i\ (i\ne j)$ 一般都非零，$s_j$ 也非零。$s^TVs\ne0$，因为非退化的秩 $N\ge3$ 二次型不在一个超平面上恒零。因此
+**Type III.** We have $g_j=0$. Generically, the remaining $s_i$ and $(Vs)_i\ (i\ne j)$ are all nonzero, as is $s_j$. Moreover, $s^TVs\ne0$ because a nondegenerate quadratic form of rank $N\ge3$ cannot vanish identically on a hyperplane. Thus
 
 $$
 h_*(y)=\sum_{i\ne j}\frac{g_i}{y-r_i}
 $$
 
-有 $N-2$ 个一般单根，并且 $h_*(r_j)\ne0$。单根性由根集上对 $r_i$ 的偏导 $g_i/(y-r_i)^2\ne0$ 与一般光滑性得到。固定 $s$ 后这些根不依赖 $r_j$，而每个 $w_i$ 都有一项 $-V_{ij}s_j/(y-r_j)$，故一般 $r_j$ 还使全部 $w_i$ 非零。第三类只少了一个根。
+generically has $N-2$ simple roots, and $h_*(r_j)\ne0$. Simplicity follows from generic smoothness and the fact that on the root locus the partial derivative with respect to $r_i$ is $g_i/(y-r_i)^2\ne0$. Once $s$ is fixed, these roots are independent of $r_j$, whereas each $w_i$ contains a term $-V_{ij}s_j/(y-r_j)$. Thus a general choice of $r_j$ also makes all the $w_i$ nonzero. Type III loses only one root.
 
-**第二类的有限点。** 对每条 $C_k$，先去掉 $p$。其余边界点、奇异点、全方程解和 $\det A'=0$ 的有限点合成有限集。由引理 K，齐次化后的 $G_0$ 在每个这样的点上都是非零双线性式。它的系数矩阵不可能与 $D_0$ 成比例。边界上有零行或零列，有限处的伴随矩阵或者奇异，或者与非对角矩阵 $(A')^{-1}$ 成比例。因此限制到 $\eta=0$ 后，一般 $r,q$ 仍能同时避开这些点。
+**Finite points of type II.** On each curve $C_k$, first remove $p$. The remaining boundary points, singular points, solutions of the full system, and finite points at which $\det A'=0$ together form a finite set. By Lemma K, the homogenization of $G_0$ is a nonzero bilinear form at each such point. Its coefficient matrix cannot be proportional to $D_0$. At a boundary point it has a zero row or a zero column, whereas at a finite point the adjugate is either singular or proportional to the nondiagonal matrix $(A')^{-1}$. Thus even after restriction to $\eta=0$, general $r,q$ can still avoid all these points simultaneously.
 
-其余点写 $L_x=(A')^{-1}$，看
+At the remaining points, write $L_x=(A')^{-1}$ and consider
 
 $$
 rD_0q=rL_xq=0.
 $$
 
-若 $D_0q,L_xq$ 独立，两个方程对 $r$ 的微分独立，入射空间光滑。投到 $\eta=0$ 后，由特征零的一般光滑性，一般纤维的零维交点是单点。若两向量相关，$q$ 属于 $D_0^{-1}L_x$ 的某个特征空间。其维数至多 $N-2$。否则某个非零 $\lambda$ 使 $L_x-\lambda D_0$ 的秩至多一，从而 $A'-\lambda^{-1}D_0^{-1}$ 的秩至多一，迫使
+If $D_0q,L_xq$ are linearly independent, the differentials of the two equations with respect to $r$ are independent, and the incidence variety is smooth. For the projection to $\eta=0$, generic smoothness in characteristic zero implies that the zero-dimensional intersections in a general fiber are simple. If the two vectors are dependent, $q$ belongs to an eigenspace of $D_0^{-1}L_x$. Its dimension is at most $N-2$. Otherwise, for some nonzero $\lambda$, the matrix $L_x-\lambda D_0$ would have rank at most one. Consequently, $A'-\lambda^{-1}D_0^{-1}$ would also have rank at most one, forcing
 
 $$
 c'_{12}c'_{23}c'_{31}=c'_{13}c'_{32}c'_{21},
 $$
 
-与一般性矛盾。坏参数的维数至多 $1+(N-2)+(N-1)=2N-2<2N-1$，第一项是曲线点，后两项分别是 $q,r$。这里已取 $q\ne0$。故所有剩余有限交点横截。
+contrary to genericity. The locus of bad parameters has dimension at most $1+(N-2)+(N-1)=2N-2<2N-1$, where the first term accounts for the point on the curve and the last two terms account for $q,r$, respectively. We have already imposed $q\ne0$. Hence all the remaining finite intersections are transverse.
 
-**第二类在 $p$。** 沿 $C_k$ 取局部参数 $t=f_k(u)$，则 $u=-Ve_k t+O(t^2)$，齐次化的 $G_0$ 线性项为 $-s^Tu$。因而 $k\ne j$ 时仍为单交。对 $C_j$ 写 $u=-vt+t^2b+O(t^3)$，其中 $b$ 只依赖 $c'$。令 $C'$ 表示 $A'$ 的零对角部分，$U=\operatorname{diag}u$。有
+**Type II at $p$.** On $C_k$, take the local parameter $t=f_k(u)$. Then $u=-Ve_k t+O(t^2)$, and the linear term of the homogenization of $G_0$ is $-s^Tu$. Thus the intersection remains simple for $k\ne j$. On $C_j$, write $u=-vt+t^2b+O(t^3)$, where $b$ depends only on $c'$. Let $C'$ denote the matrix obtained from $A'$ by setting its diagonal to zero, and put $U=\operatorname{diag}u$. We have
 
 $$
 \widehat G_0=-\det(I+UC')\,r(I+UC')^{-1}Uq
 =-s^Tu+rUC'Uq+O(\|u\|^3).
 $$
 
-所以二次项系数为
+The coefficient of the quadratic term is therefore
 
 $$
 \beta=-s^Tb+\sum_{a\ne b'} r_a q_{b'}c'_{ab'}v_av_{b'} .
 $$
 
-这个双线性式有非零非对角系数，不是 $\eta$ 的倍数。所以一般 $\eta=0$ 时 $\beta\ne0$，在 $p$ 恰为二重交。$G_0$ 在每条曲线上的总零数按重数恒为 $L+1$，故 $\mathrm{II}_j$ 少一个有限解，其他组不变。至此已有 $(NL-1)+(N-2)=m_n-2$ 个单解各自延拓。
+This bilinear form has nonzero off-diagonal coefficients and is not a multiple of $\eta$. Thus at a general point of $\eta=0$ we have $\beta\ne0$, and the intersection at $p$ has multiplicity exactly two. The total number of zeros of $G_0$ on each curve, counted with multiplicity, is constant and equal to $L+1$. Hence $\mathrm{II}_j$ loses one finite solution, while the other groups remain unchanged. We have now obtained $(NL-1)+(N-2)=m_n-2$ simple solutions, each of which continues individually.
 
-### 4.2　少掉的两个解怎样交换
+### 4.2 How the two missing solutions are interchanged
 
-记 $\delta=y-r_j$，$t=f_j(u)$。令 $R_i(u)$ 为 $r\operatorname{adj}(M_i')q$ 对所有 $x'_a\ (a\ne i)$ 齐次化后在 $p$ 附近的表达，$R_i(0)=s_i$。方程 (1) 的前 $N$ 条化为
+Write $\delta=y-r_j$ and $t=f_j(u)$. Let $R_i(u)$ denote the expression obtained by homogenizing $r\operatorname{adj}(M_i')q$ in all the variables $x'_a\ (a\ne i)$ and writing the result near $p$. We have $R_i(0)=s_i$. The first $N$ equations of (1) become
 
 $$
 \varepsilon=\frac{\delta t}{R_j(u)},\qquad
@@ -204,84 +204,84 @@ f_i(u)=\frac{\delta t R_i(u)}{R_j(u)(r_j+\delta-r_i)}
 \quad(i\ne j),\qquad f_j(u)=t.
 $$
 
-因 $df(0)=-P$ 可逆，可将 $u$ 唯一写成 $t,\delta$ 和参数的解析函数。$u(0,\delta)=0$，故 $u=t\,a(t,\delta)$，其中
+Since $df(0)=-P$ is invertible, we can express $u$ uniquely as an analytic function of $t,\delta$ and the parameters. We have $u(0,\delta)=0$, so $u=t\,a(t,\delta)$, where
 
 $$
 a(0,\delta)=-V\left(e_j+\frac{\delta}{s_j}
 \sum_{i\ne j}\frac{s_i e_i}{r_j+\delta-r_i}\right).
 $$
 
-特别地 $a(0,0)=-v$ 每项非零。将最后一式齐次化，代入 $u,\varepsilon$ 后除去固定因子 $t$，记为 $W=\widehat G_\varepsilon/t$。由直接展开得
+In particular, every entry of $a(0,0)=-v$ is nonzero. Homogenize the last equation, substitute $u,\varepsilon$, and divide out the fixed factor $t$. Denote the result by $W=\widehat G_\varepsilon/t$. Direct expansion gives
 
 $$
 W(0,\delta)=\eta+\frac{\delta}{s_j}h_*(r_j+\delta),\qquad
 W(t,0)=\eta+\beta t+O(t^2).
 $$
 
-在所选的 $\eta=0$ 处，$W_t=\beta\ne0$，$W_\delta=\gamma=h_*(r_j)/s_j\ne0$。沿 $W=0$ 得到
+At the chosen point of $\eta=0$, we have $W_t=\beta\ne0$ and $W_\delta=\gamma=h_*(r_j)/s_j\ne0$. Along $W=0$ we obtain
 
 $$
 \delta=-\frac{\beta}{\gamma}t+O(t^2),\qquad
 \varepsilon=-\frac{\beta}{\gamma s_j}t^2+O(t^3).
 $$
 
-故 $\varepsilon$ 在这里是一个二重分歧。绕 $\varepsilon=0$ 一周正好交换两支。因 $a(0,0)$ 逐项非零，穿孔邻域中这两支都是有限补全。其余 $m_n-2$ 支由上节在各自图中单值延拓。
+Thus the map to the $\varepsilon$-line has ramification index two here. A single circuit around $\varepsilon=0$ interchanges precisely two local branches. Since every entry of $a(0,0)$ is nonzero, both branches give finite completions in a punctured neighborhood. By the preceding subsection, the remaining $m_n-2$ branches admit single-valued continuation in their respective charts.
 
-可用一个三阶小矩阵复算偏导。取 $j=1$，
+One can check the partial derivatives using a small matrix of order three. Take $j=1$ and
 $$
 C'=\begin{pmatrix}0&1&2\\3&0&1\\1&4&0\end{pmatrix},\quad
 r=(1,2,3),\qquad q=(7,4,4/3)^T .
 $$
-此时 $Vs=(0,1,2)^T$，故 $\eta=0$。沿 $C_1$ 的参数 $t=f_1$ 展开，
-$b=(-55/36,5/18,7/24)^T$，得到 $\beta=44/9,\ \gamma=-12/7$。该算例只用于检查局部公式。
+Here $Vs=(0,1,2)^T$, so $\eta=0$. Expanding along $C_1$ in the parameter $t=f_1$ gives
+$b=(-55/36,5/18,7/24)^T$ and hence $\beta=44/9,\ \gamma=-12/7$. This example serves only to check the local formulas.
 
-**识别这两个标签。** 让 $\eta$ 从零变为充分小的一般非零值，取 $\varepsilon$ 更小。此时 $W=0$ 分别与两轴横截。
+**Identifying the two labels.** Move $\eta$ from zero to a sufficiently small general nonzero value and take $\varepsilon$ smaller still. Then $W=0$ intersects both coordinate axes transversely.
 
-- $\delta=0,\ t\ne0$ 对应 $y=r_j$、$x'$ 有限，正是 $\mathrm{II}_j$。
-- $t=0,\ \delta\ne0$ 时不能只看 $u=0$。取 $w=u/\varepsilon=aR_j/\delta$，得到 $w=-V(s_i/(y-r_i))_i$，而 $W(0,\delta)=\delta h(y)/s_j$，正是 $\mathrm{III}$。
+- $\delta=0,\ t\ne0$ corresponds to $y=r_j$ with $x'$ finite, precisely type $\mathrm{II}_j$.
+- When $t=0,\ \delta\ne0$, it does not suffice to consider only $u=0$. Setting $w=u/\varepsilon=aR_j/\delta$ gives $w=-V(s_i/(y-r_i))_i$, and $W(0,\delta)=\delta h(y)/s_j$. This is precisely type $\mathrm{III}$.
 
-这两个标签在同一个局部二重覆盖中。更明确地，消去 $\delta$ 后 $\varepsilon=\phi(t,\eta)$，$\phi_t(0,0)=0,\ \phi_{tt}(0,0)\ne0$。临界点随 $\eta$ 解析移动，在固定小的非零 $\eta$ 下绕相应临界值一圈，仍只交换局部这两支。临界值与零分开，因为 $\varepsilon=0$ 时两轴给出两个不同的单点。其余解在小邻域内继续单值。
+These two labels belong to the same local double cover. More explicitly, eliminating $\delta$ gives $\varepsilon=\phi(t,\eta)$, with $\phi_t(0,0)=0,\ \phi_{tt}(0,0)\ne0$. The critical point varies analytically with $\eta$. For fixed small nonzero $\eta$, a single circuit around the corresponding critical value still interchanges only these two local branches. The critical value is distinct from zero because at $\varepsilon=0$ the two axes give two distinct simple points. The remaining solutions continue single-valuedly in a small neighborhood.
 
-由一般极限参数开集的道路连通性，可把各 $j$ 的小邻域接到同一基点。沿连接路径先在极限上保持分组，再统一取很小的非零 $\varepsilon$。必要时在复参数空间中微扰路径，避开额外排除的代数闭集。沿紧路径有限多个隐函数图保证置换不变。$\varepsilon\ne0$ 时实际参数为 $(c',r,\varepsilon q)$，故这里的环路都给出原参数空间的环路。
+By path connectedness of the generic open set of limiting parameters, we can join the small neighborhoods for the various $j$ to a common base point. Along the connecting paths, first preserve the grouping in the limit and then choose a uniformly small nonzero $\varepsilon$. If necessary, perturb the paths slightly in complex parameter space to avoid any additional excluded algebraic closed sets. Finitely many implicit function charts along the compact paths ensure that the permutations remain unchanged. For $\varepsilon\ne0$, the actual parameters are $(c',r,\varepsilon q)$, so all the loops constructed here give loops in the original parameter space.
 
-## 5　群、分支和删方程的结论
+## 5 Consequences for the group, irreducible components, and omission of equations
 
-对每个 $j$ 已有一个只交换 $\mathrm{II}_j$ 与 $\mathrm{III}$ 中各一个解的换位。由第 3 节的配对传递性，取共轭得到这两组之间的全部换位。以各解为顶点，这些边构成连通图。沿路径共轭可实现任意两点的换位，故 $G_n=S_{m_n}$。归纳完成。
+For each $j$, we have a transposition interchanging just one solution of type $\mathrm{II}_j$ and one of type $\mathrm{III}$. By transitivity on pairs from Section 3, conjugation gives all transpositions between these two groups. Taking the solutions as vertices, these edges form a connected graph. Conjugating along paths realizes the transposition of any two vertices, so $G_n=S_{m_n}$. This completes the induction.
 
-读回原方程，在一般 $c$ 上，有限补全构成不可约的 $m_n$ 重覆盖，且各 $M_j(A)$ 的核恰为一维。给每条核线选一个非零向量只增加 $n$ 个独立缩放。总空间不可约，维数 $n(n-1)+n=n^2$。其闭包就是所述的 $\mathcal P_n$。有限覆盖上各解的雅可比可逆，使该族在这个开集上没有别的分支经过。
+Returning to the original equation, over the locus of general $c$ the finite completions form an irreducible cover of degree $m_n$, and each $M_j(A)$ has a kernel of dimension exactly one. Choosing a nonzero vector on each kernel line adds only $n$ independent scaling parameters. The total space is irreducible of dimension $n(n-1)+n=n^2$. Its closure is precisely the stated $\mathcal P_n$. The Jacobian at each solution of the finite cover is invertible, so no other irreducible component passes through this family over the given open set.
 
-归纳也给出一条中间结论。对任意阶 $n\ge3$ 和一般的非对角元，去掉任一条 $F_j=0$ 后，剩下的射影曲线几何不可约。第 2 节证明它时只用了该阶的传递性。
+The induction also gives an intermediate result. For every order $n\ge3$ and general off-diagonal entries, the projective curve remaining after any one equation $F_j=0$ is omitted is geometrically irreducible. The proof in Section 2 uses only transitivity in that order.
 
-**推论。** 对一般复非对角元，任取 $J\subsetneq[n]$，要求 $B$ 的第 $j\in J$ 列非零、其余列可取零。可用的有限对角线组成不可约的 $n-|J|$ 维代数集。
+**Corollary.** For general complex off-diagonal entries, take any $J\subsetneq[n]$. Require the columns of $B$ indexed by $j\in J$ to be nonzero and allow the remaining columns to be zero. The admissible finite diagonals form an irreducible algebraic set of dimension $n-|J|$.
 
-**证明。** 令 $Y_J=V(F_j:j\in J)\subset(\mathbb P^1)^n$，各式均作多重齐次化。由 [07 第 2 节](partial.md)，它纯维 $n-|J|$，且对任意 $a\notin J$，每条分支都包含 $Y_{J\cup\{a\}}$ 的一条分支。余维差一的每步都用这条性质。起点 $|J|=n-1$ 已证。若 $|J|\le n-2$，按归纳 $Y_{J\cup\{a\}}$ 不可约，所以 $Y_J$ 的所有分支都含它，特别是都含 $p$。而 $p$ 处任取 $|J|$ 行的微分都独立，故 $Y_J$ 在 $p$ 光滑，只能有一条分支。去掉边界后仍非空且不可约。这里说的是对角线取值集合，若还要保留高维核里的每个向量，不能直接套此结论。$\square$
+**Proof.** Set $Y_J=V(F_j:j\in J)\subset(\mathbb P^1)^n$, with all equations multihomogenized. By [07, Section 2](partial.md), this set has pure dimension $n-|J|$, and for any $a\notin J$, every irreducible component contains an irreducible component of $Y_{J\cup\{a\}}$. We use this property at each step of codimension one. The initial case $|J|=n-1$ has already been proved. If $|J|\le n-2$, then $Y_{J\cup\{a\}}$ is irreducible by induction, so every irreducible component of $Y_J$ contains it and in particular contains $p$. At $p$, however, the differentials corresponding to any $|J|$ rows are independent. Hence $Y_J$ is smooth at $p$ and can have only one irreducible component. Removing the boundary leaves a nonempty irreducible set. This assertion concerns the set of possible diagonals. It cannot be applied directly if one also wishes to retain every vector in a higher-dimensional kernel. $\square$
 
-## 6　一个数就能区分全部补全
+## 6 A single number distinguishes all completions
 
-设 $n\ge4$，固定一般 $c$。下列任意一个预先指定的观测量，在 $m_n$ 个补全上的值两两不同。
+Let $n\ge4$ and fix general $c$. Each of the following observables, specified in advance, takes pairwise distinct values on the $m_n$ completions.
 
-1. 任一对角元 $a_{ii}$。
-2. $B$ 同一列内的任一非对角比值 $b_{ij}/b_{kj}$，其中 $i,k,j$ 互异。
+1. Any diagonal entry $a_{ii}$.
+2. In any one column of $B$, any ratio $b_{ij}/b_{kj}$ of off-diagonal entries, where $i,k,j$ are pairwise distinct.
 
-**证明。** 全对称群对不同解的有序对传递。所以一个有理观测量若在一般纤维上有两支恒相等，就在全部解上相等。若某个对角元如此，同步置换指标可推出每个对角元都如此，与不同补全矛盾。
+**Proof.** The full symmetric group acts transitively on ordered pairs of distinct solutions. Thus if a rational observable agrees identically on two local branches over the generic fiber, it takes the same value on all solutions. If this holds for one diagonal entry, simultaneous permutations of the indices imply that it holds for every diagonal entry, contradicting the distinctness of the completions.
 
-若某个非对角比值如此，同步置换推出每列所有非对角比值都如此。于是可将两个解的 $B$ 逐列缩放到非对角部分相同。记 $X,Y$ 为两个矩阵的公共非对角部分，均填零对角，$d,e$ 是两组对角线的差，则
+If this holds for one ratio of off-diagonal entries, simultaneous permutations of the indices imply that it holds for all such ratios in every column. We can therefore rescale the columns of $B$ in the two solutions so that their off-diagonal parts agree. Let $X,Y$ denote the off-diagonal parts shared by the two solutions for the first and second matrices, respectively, with zeros on the diagonals. Let $d,e$ denote the corresponding differences between the diagonal vectors of the two solutions. Then
 
 $$
 y_{ij}d_i+x_{ij}e_j=0\quad(i\ne j),\qquad
 \sum_{i\ne j}x_{ji}y_{ij}=0 .
 $$
 
-这里 $x_{ij}=c_{ij}$。若 $d,e$ 不全零，由非对角项非零及二部图 $K_{n,n}$ 去掉同标匹配后连通，它们的每项均非零。代入即得 $(X\circ X^T)(1/d_i)_i=0$。一般 $X$ 满足 $X\circ X^T$ 可逆，矛盾。最后取有限多个一般开集的交，就能同时保证上述所有位置的区分性。$\square$
+Here $x_{ij}=c_{ij}$. If $d,e$ are not both zero, every entry of both vectors is nonzero because the off-diagonal entries are nonzero and the bipartite graph $K_{n,n}$ remains connected after removal of the matching between equally indexed vertices. Substitution gives $(X\circ X^T)(1/d_i)_i=0$. For general $X$, the matrix $X\circ X^T$ is invertible, a contradiction. Finally, intersecting finitely many generic open sets ensures that all the specified positions distinguish the completions simultaneously. $\square$
 
-因此一个标量可区分所有候选，但从一个数显式求回其余数据可能仍需很高次数的多项式。更实用的恢复法见 [一列与两列恢复](two-columns.md)。另一种只需求解二次方程的给数方式见 [两行两列补全](mixed.md)。
+Thus a single scalar distinguishes all candidates, although explicitly recovering the remaining data from one number may still require polynomials of very high degree. For a more practical recovery method, see [Recovery from One and Two Columns](two-columns.md). For another way of prescribing the data that requires solving only quadratic equations, see [Completion from Two Rows and Two Columns](mixed.md).
 
-## 7　核验范围
+## 7 Scope of verification
 
-- 本文的核心新推导是第 2 至 5 节。删一个方程时要补证有限全解存在，分别传递不能替代配对传递，一处二重交不能替代对其余所有根的单值检查。
-- [精确核验程序](../../checks/solutions.py) 核对低阶判别式、分组计数和局部展开样本。全阶结论依靠上面的证明。已有 [四阶](four-certificate.md) 和 [五阶](five-certificate.md) 证书另给低阶交叉验证。
-- 这是项目内的证明稿，未做发表优先权判断。结论针对复参数闭路。实参数空间的连通区域、实解个数，以及只出现在特殊数据上的其他分支，仍需分开研究。
+- The principal new arguments in this paper are in Sections 2 through 5. When one equation is omitted, the existence of finite solutions of the full system requires a separate proof. Transitivity on the two groups separately cannot replace transitivity on pairs, and a double intersection at one point cannot replace a check of single-valued continuation for every other root.
+- The [exact verification program](../../checks/solutions.py) checks the low-order discriminants, the group counts, and examples of the local expansions. The result in all orders rests on the proof above. The existing certificates for [order four](four-certificate.md) and [order five](five-certificate.md) provide independent cross-checks in low orders.
+- This is a working proof within the project. No assessment of publication priority has been made. The result concerns loops in complex parameter space. The connected regions of real parameter space, the number of real solutions, and other irreducible components occurring only for special data still require separate study.
 
-## 与一般稀疏系统的关系
+## Relation to general sparse systems
 
-[Esterov](https://arxiv.org/abs/1801.08260) 研究给定支撑、系数一般的系统。[Orzech 与 Rinard](https://arxiv.org/abs/2605.27257) 构造二策略博弈，在错排数 $D_n$ 次上实现全对称群。这里各式共用矩阵参数，且有指定的无穷远点。需要单独研究的是其余 $D_n-1$ 个解随这些参数变化的置换。
+[Esterov](https://arxiv.org/abs/1801.08260) studies systems with prescribed supports and general coefficients. [Orzech and Rinard](https://arxiv.org/abs/2605.27257) construct two-strategy games realizing the full symmetric group in degree $D_n$, the number of derangements. Here the equations share matrix parameters, and there is a prescribed point at infinity. What requires separate study is how the remaining $D_n-1$ solutions are permuted as these parameters vary.

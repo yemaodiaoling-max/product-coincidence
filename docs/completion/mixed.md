@@ -1,25 +1,25 @@
-# 两行两列补全与主分支的对称性
+# Mixed completion and symmetry of the principal component
 
-[研究目录](../README.md) · D039 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D039 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/mixed.md)
 
-从 $AB=A\circ B$ 中任取两个相同的指标，重标为 $1,2$。保留 $A$ 的第 $3,\ldots,n$ 行，保留 $B$ 的第 $3,\ldots,n$ 列。已知部分须满足它们之间的全部方程。问剩下两行、两列怎么补。
+In $AB=A\circ B$, choose any two indices, using the same pair for rows and columns, and relabel them $1,2$. Retain rows $3,\ldots,n$ of $A$ and columns $3,\ldots,n$ of $B$. The known parts must satisfy all equations involving only these parts. How can the remaining two rows and two columns be completed?
 
-**结论。** $n\ge3$。一般相容数据下，剩下四个向量各自非零、忽略其独立缩放时，恰有两个复补全。只需线性消元和一个二阶矩阵的特征方向。对实数据，判别式的正负直接区分两解和无解。两种情况在每一阶都有非空实开集。
+**Conclusion.** Assume $n\ge3$. For general compatible data, there are exactly two complex completions if each of the four remaining vectors is required to be nonzero and independent rescalings of these vectors are disregarded. Only linear elimination and the eigendirections of a matrix of order two are needed. For real data, the sign of the discriminant directly distinguishes the case of two solutions from that of no solutions. Both cases occur on nonempty real open sets in every order.
 
-这两个一般补全都在 [36](monodromy.md) 的同一个主分支 $\mathcal P_n$ 上。因此主分支在翻转 $(A,B)\mapsto(B^T,A^T)$ 下不变。任选两个指标，在一般解中固定其他行列，换到另一个解，得到主分支去掉行列缩放后的有理对合。
+Both general completions lie on the same principal irreducible component $\mathcal P_n$ of [36](monodromy.md). Consequently, the principal component is invariant under the flip $(A,B)\mapsto(B^T,A^T)$. For any pair of indices, fixing the other rows and columns of a general solution and switching to the other solution defines a rational involution on the principal component modulo row and column rescalings.
 
-这里的“一般相容数据”有明确的取法。先给 $A$ 的已知行，要求下述各列对应的 $n-2$ 条约束独立。再在各自的二维核中自由选 $B$ 的已知列。这个参数空间不可约。在它上面只排除有限多个代数退化条件。若已知数据本身位于别的特殊族，不预设一般结论。
+Here the term “general compatible data” has a precise meaning. First prescribe the known rows of $A$, requiring that the $n-2$ constraints associated with each column below be independent. Then choose the known columns of $B$ freely in their respective two-dimensional kernels. This parameter space is irreducible. We exclude only finitely many algebraic degeneracy conditions on it. If the known data themselves belong to some other special family, we do not assume that the general conclusion applies.
 
-## 1　四个二维空间
+## 1 Four two-dimensional spaces
 
-把 $A$ 的第 $i$ 行写成 $x_i^T$，$B$ 的第 $j$ 列写成 $y_j$。令
+Write row $i$ of $A$ as $x_i^T$ and column $j$ of $B$ as $y_j$. Set
 
 $$
 H_{ij}=I-e_je_i^T,\qquad
 (AB-A\circ B)_{ij}=x_i^T H_{ij} y_j.
 $$
 
-令 $K=\{3,\ldots,n\}$。先核对 $i,j\in K$ 的已知方程。再解
+Let $K=\{3,\ldots,n\}$. First check the known equations for $i,j\in K$. Then solve
 
 $$
 \begin{aligned}
@@ -28,54 +28,54 @@ V_j&=\{y:x_k^TH_{kj}y=0\ \forall k\in K\}\quad(j=1,2).
 \end{aligned}
 $$
 
-四个空间至少二维。假设都恰为二维，取基矩阵 $X_i,Y_j$，形状为 $n\times2$。剩下的四个方程是
+Each of the four spaces has dimension at least two. Suppose that all four have dimension exactly two and choose basis matrices $X_i,Y_j$ of size $n\times2$. The four remaining equations are
 
 $$
 x_i=X_i u_i,\quad y_j=Y_j v_j,\qquad
 u_i^T Q_{ij}v_j=0,\quad Q_{ij}=X_i^TH_{ij}Y_j\quad(i,j=1,2).
 $$
 
-取 $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，令 $L_{ij}=JQ_{ij}^T$。若四个 $Q_{ij}$ 都可逆，则对非零向量，方程恰为
+Take $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ and set $L_{ij}=JQ_{ij}^T$. If all four matrices $Q_{ij}$ are invertible, then for nonzero vectors the equations are equivalent to
 
 $$
 [v_j]=[L_{ij}u_i].
 $$
 
-中括号表示方向。故从 $u_1$ 出发，依次求 $v_1,u_2,v_2$，最后回到 $u_1$。只需取下式的特征方向
+Square brackets denote directions. Thus, starting from $u_1$, we determine $v_1,u_2,v_2$ in succession and finally return to $u_1$. It suffices to find the eigendirections of the following matrix
 
 $$
 \boxed{\quad T=\operatorname{adj}(L_{12})L_{22}\operatorname{adj}(L_{21})L_{11}.\quad}
 $$
 
-选定特征向量后可直接取 $v_1=L_{11}u_1$，$u_2=\operatorname{adj}(L_{21})v_1$，$v_2=L_{12}u_1$。换基只会对 $T$ 作相似变换和整体非零缩放。
+Once an eigenvector has been chosen, we may simply take $v_1=L_{11}u_1$, $u_2=\operatorname{adj}(L_{21})v_1$, and $v_2=L_{12}u_1$. A change of bases affects $T$ only by a similarity transformation and an overall nonzero scalar factor.
 
-| 条件 | 复方向解 | 实数据的实方向解 |
+| Condition | Complex solutions in directions | Real solutions in directions for real data |
 |---|---:|---:|
 | $\Delta=(\operatorname{tr}T)^2-4\det T>0$ | 2 | 2 |
 | $\Delta<0$ | 2 | 0 |
-| $\Delta=0$ 且 $T$ 不是标量 | 1 | 1 |
-| $T$ 为标量 | 一条射影直线 | 一条实射影直线 |
+| $\Delta=0$ and $T$ is not scalar | 1 | 1 |
+| $T$ is scalar | A projective line | A real projective line |
 
-复数数据只区分 $\Delta=0$ 与 $\Delta\ne0$。任一空间维数升高或 $Q_{ij}$ 奇异时，前面的双线性方程仍等价，此表不再完整。允许某条待补向量为零时还要另算零向量的情形。
+For complex data, the only distinction is between $\Delta=0$ and $\Delta\ne0$. If any of the spaces has higher dimension or any $Q_{ij}$ is singular, the preceding bilinear equations remain equivalent to the completion problem, but the table is no longer exhaustive. If any of the vectors to be completed is allowed to vanish, the cases involving zero vectors must also be considered separately.
 
-若已有一组有理数解，$T$ 有一个有理特征值 $\lambda$，另一个就是 $\operatorname{tr}T-\lambda$。$\Delta\ne0$ 时换到另一组解只需有理运算，不需要开方。
+If one rational solution is already known, $T$ has a rational eigenvalue $\lambda$, and the other eigenvalue is $\operatorname{tr}T-\lambda$. When $\Delta\ne0$, switching to the other solution requires only rational operations and no extraction of square roots.
 
-## 2　三阶的一组可手算数据
+## 2 An example in order three that can be worked out by hand
 
-只给 $A$ 的第三行和 $B$ 的第三列
+Prescribe only the third row of $A$ and the third column of $B$
 
 $$
 x_3^T=(1,2,1),\qquad y_3=(2,-1,t)^T.
 $$
 
-两者相容。取各未知向量的第二、三坐标为自由变量。直接消元得
+These are compatible. Take the second and third coordinates of each unknown vector as free variables. Direct elimination gives
 
 $$
 T=\begin{pmatrix}-1&3t/2\\ 1/2&-(t+3)/2\end{pmatrix},\qquad
 \Delta=\frac{t^2+14t+1}{4}.
 $$
 
-四个 $Q_{ij}$ 的行列式依次为 $1,(6-t)/2,-1/2,-1$。取 $t=-1$ 时没有实方向解。取 $t=-14$ 时有以下两组实解。
+The determinants of the four matrices $Q_{ij}$ are $1,(6-t)/2,-1/2,-1$, respectively. For $t=-1$, there are no real solutions in directions. For $t=-14$, there are the following two real solutions.
 
 $$
 A_1=\begin{pmatrix}9/2&-7&1\\ 3&25/2&-1/2\\ 1&2&1\end{pmatrix},
@@ -89,19 +89,19 @@ A_2=\begin{pmatrix}5&-6&1\\7/2&27/2&-1/2\\1&2&1\end{pmatrix},
 B_2=\begin{pmatrix}2&-4&2\\-1&-12&-1\\-6&-28&-14\end{pmatrix}.
 $$
 
-直接相乘即可核对。四张矩阵都逐项非零且可逆。三阶固定 $A$ 的全部非对角元只有一种一般补法，眼下固定的是另一组数据，出现两种补法相容。
+These can be checked by direct multiplication. All four matrices are invertible and have no zero entries. In order three, fixing all the off-diagonal entries of $A$ generically gives a unique completion. Here we fix a different set of data, so the existence of two completions is consistent with that result.
 
-## 3　任意阶的二重覆盖不可约
+## 3 Irreducibility of the double cover in arbitrary order
 
-记已知 $A$ 各行为矩阵 $R$，已知 $B$ 各列为矩阵 $S$。限制到 $R$ 对每个列号给出的 $n-2$ 个线性条件独立的开集。在这里每一已知列都可在二维核中自由选，故底空间是开集上的向量丛，光滑不可约，维数
+Let $R$ be the matrix of known rows of $A$ and $S$ the matrix of known columns of $B$. Restrict to the open set on which the $n-2$ linear conditions imposed by $R$ for each column index are independent. Each known column can then be chosen freely in a two-dimensional kernel. Hence the base space is a vector bundle over an open set and is smooth and irreducible of dimension
 
 $$
 n(n-2)+2(n-2)=n^2-4 .
 $$
 
-再要求 $U_i$ 恰为二维且四个 $Q_{ij}$ 可逆。先说明这个开集在每一阶都非空，而且判别式在底空间的函数域里不是平方。
+Require further that each $U_i$ have dimension exactly two and that all four matrices $Q_{ij}$ be invertible. We first show that this open set is nonempty in every order and that the discriminant is not a square in the function field of the base space.
 
-**升阶。** 从 $m$ 阶已知数据出发，假设 $R$ 行独立。对新指标 $m+1$，取
+**Increasing the order.** Start with known data of order $m$ and suppose that the rows of $R$ are independent. For the new index $m+1$, take
 
 $$
 R^+=\begin{pmatrix}R&0\\ r&d\end{pmatrix},\qquad
@@ -109,17 +109,17 @@ S^+=\begin{pmatrix}S&0\\ b&1\end{pmatrix},\qquad
 b_k=-\frac{r y_k}{d-r_k}\quad(k\in K).
 $$
 
-$r$ 是不在 $R$ 行空间中的一般行向量，$d\ne0$ 且 $d\ne r_i$。这些数据相容。旧列遇到新行时多一个系数为 $d-r_k$ 的方程，新列遇到所有已知行时系数为 $\binom{R}{r}$ 并在右边补一列零，故全部所需行秩成立。两个待补行的末坐标由新列强迫为零，两个待补列的末坐标同样由 $-r y_j/(d-r_j)$ 唯一确定。删去末坐标即可回到原来的四个二维空间，四个配对矩阵在相容的基下完全不变。
+Here $r$ is a general row vector outside the row space of $R$, with $d\ne0$ and $d\ne r_i$. These data are compatible. For each old column, the new row contributes one additional equation with coefficient $d-r_k$ on the new coordinate. For the new column, the coefficient matrix imposed by all known rows is $\binom{R}{r}$ with a zero column appended on the right. Thus all the required row-rank conditions hold. The new column forces the last coordinate of each of the two rows to be completed to vanish. The last coordinate of each of the two columns to be completed is likewise uniquely determined by $-r y_j/(d-r_j)$. Deleting the last coordinate recovers the original four two-dimensional spaces, and in compatible bases the four pairing matrices remain exactly the same.
 
-从第 2 节的三阶例子连续升阶，得到任意阶同样的 $\Delta$，特别是 $\Delta$ 的两个简单零点，且这两点处 $Q_{ij}$ 可逆。基可由固定的非零子式在邻域内正则选取。换基只使判别式乘以可逆函数的平方，故沿这条参数曲线的简单零点保证整个光滑底空间上也有重数一的零因子。函数域里 $\Delta$ 不可能为平方。
+Starting from the example of order three in Section 2 and repeatedly increasing the order gives the same $\Delta$ in every order. In particular, $\Delta$ has two simple zeros, and the matrices $Q_{ij}$ are invertible at both points. Bases can be chosen regularly in a neighborhood by using fixed nonvanishing minors. A change of bases multiplies the discriminant only by the square of a unit. Hence a simple zero along this parameter curve ensures that the discriminant also vanishes with multiplicity one along a divisor on the smooth ambient base space. Thus $\Delta$ cannot be a square in the function field.
 
-所以去掉 $\Delta=0$ 后，特征方向的二重覆盖不可约。具体地，一般纤维由一个不可约二次式给出，两根各为单根，局部处处能解析延拓，没有只出现在真闭子集的分支。加回四个非零缩放后仍不可约，维数 $n^2$。这给出原解集中的一个非空不可约开集，记为 $\mathcal U_{12}$。正、负判别式的实样本同样可由升阶得到，符号在实邻域内不变。
+It follows that after removing $\Delta=0$, the double cover parametrizing eigendirections is irreducible. More explicitly, the generic fiber is defined by an irreducible quadratic polynomial, both roots are simple, and local analytic continuation is possible everywhere. There is no component lying over a proper closed subset alone. Restoring the four nonzero rescaling factors preserves irreducibility and gives dimension $n^2$. This yields a nonempty irreducible open subset of the original solution set, which we denote by $\mathcal U_{12}$. Real examples with positive and negative discriminant can likewise be obtained by increasing the order, and the sign remains unchanged in a real neighborhood.
 
-## 4　证明这个开集在一般对角补全的主分支上
+## 4 Proof that this open set lies on the principal component of the general diagonal completion problem
 
-这里需要一点额外验证。仅凭两个族维数同为 $n^2$，还不能认定它们是同一分支。
+A further verification is needed here. The fact that both families have dimension $n^2$ does not suffice to identify them as the same component.
 
-我们证明每阶的 $\mathcal U_{12}$ 中都有一点，两矩阵可逆，且
+We prove that in every order there is a point of $\mathcal U_{12}$ at which both matrices are invertible and
 
 $$
 \det J_A\ne0,\qquad
@@ -127,37 +127,39 @@ J_A=\left(\frac{\partial F_j}{\partial a_{ii}}\right)_{j,i=1}^n,\quad
 F_j=\det(A-\operatorname{diag}(Ae_j)).
 $$
 
-这个条件能让 $A$ 的非对角元在邻域内任意变动。三阶用第 2 节 $t=-14$ 的第一对。三阶的雅可比行列式非零由 [37](../global/order-three.md) 中的三条一次式可见。
+This condition allows the off-diagonal entries of $A$ to vary freely in a neighborhood. In order three, use the first pair in Section 2 for $t=-14$. The nonvanishing of the Jacobian determinant in order three follows from the three linear polynomials in [37](../global/order-three.md).
 
-设 $m$ 阶已有这样一点 $(A_0,B_0)$，令 $A(x)$ 保留 $A_0$ 的非对角元，对角元改为 $x$，记原值 $x^0$，$J_0=J_{A_0}$。取一般 $r$、一般 $z\in\ker r$，并取
+Suppose that in order $m$ we already have such a point $(A_0,B_0)$. Let $A(x)$ retain the off-diagonal entries of $A_0$ but have diagonal entries $x$. Denote their original values by $x^0$ and set $J_0=J_{A_0}$. Choose a general $r$ and a general $z\in\ker r$, and take
 
 $$
 q_0=A_0z,\qquad r A_0^{-1}q_1\ne0,\qquad q=q_0+\tau q_1.
 $$
 
-研究
+Consider
 
 $$
 \widetilde A=\begin{pmatrix}A(x)&\varepsilon q\\r&y\end{pmatrix}.
 $$
 
-记 $M_j(x)=A(x)-\operatorname{diag}(A(x)e_j)$。在 $y\ne r_j$、$\det(A(x)-\varepsilon\operatorname{diag}q)\ne0$ 的邻域，把 [36 式 (1)](monodromy.md) 改写成
+Write $M_j(x)=A(x)-\operatorname{diag}(A(x)e_j)$. In a neighborhood where $y\ne r_j$ and $\det(A(x)-\varepsilon\operatorname{diag}q)\ne0$, for $\varepsilon\ne0$ rewrite [36, equation (1)](monodromy.md) as
 
 $$
 F_j(x)=\frac{\varepsilon r\operatorname{adj}(M_j(x))q}{y-r_j},\qquad
 H=r(A(x)-\varepsilon\operatorname{diag}q)^{-1}q=0.
 $$
 
-$\varepsilon=\tau=0$ 时 $x=x^0$ 解出前 $m$ 条，最后一式也是零。先用前 $m$ 条把 $x$ 解成 $x(\varepsilon,\tau,y)$。在 $\varepsilon=0$，它恒为 $x^0$。将它代入 $H$ 得 $\bar H$，有 $\bar H_\tau(0,0,y)=rA_0^{-1}q_1\ne0$。因此任取合适的固定 $y$，都能用 $\tau=\tau(\varepsilon)$ 保持最后一式。
+The original last determinant equals $-\varepsilon\det(A(x)-\varepsilon\operatorname{diag}q)\,H$. At $\varepsilon=0$ the implicit function theorem below is applied to the auxiliary extension after division.
 
-还需验证固定所有非对角元后，关于对角变量 $(x,y)$ 的雅可比可逆。消去前 $m$ 行后，只需 $\bar H_y\ne0$，此处求偏导时固定 $\tau$。记
+At $\varepsilon=\tau=0$, the choice $x=x^0$ solves the first $m$ equations, and the last expression also vanishes. First use the first $m$ equations to solve for $x$ as $x(\varepsilon,\tau,y)$. At $\varepsilon=0$, this function is identically $x^0$. Substitute it into $H$ to obtain $\bar H$. We have $\bar H_\tau(0,0,y)=rA_0^{-1}q_1\ne0$. Thus for any suitable fixed $y$, we can maintain the last equation by taking $\tau=\tau(\varepsilon)$.
+
+It remains to verify that once all off-diagonal entries are fixed, the Jacobian with respect to the diagonal variables $(x,y)$ is invertible. After elimination using the first $m$ rows, it suffices to have $\bar H_y\ne0$, where $\tau$ is held fixed when taking the partial derivative. Write
 
 $$
 d_j=r\operatorname{adj}(M_j(x^0))q_0,\qquad
 a_i=(rA_0^{-1})_i z_i,\qquad c^T=a^T J_0^{-1}.
 $$
 
-直接微分有
+Direct differentiation gives
 
 $$
 x_\varepsilon(0,0,y)=J_0^{-1}\left(\frac{d_j}{y-r_j}\right)_j,\qquad
@@ -165,32 +167,32 @@ x_\varepsilon(0,0,y)=J_0^{-1}\left(\frac{d_j}{y-r_j}\right)_j,\qquad
 =\varepsilon\sum_j\frac{c_j d_j}{(y-r_j)^2}+O(\varepsilon^2).
 $$
 
-第二式用到 $H_x(0,0,x^0)=-a^T$，且固定 $x$ 时 $H$ 本身不含 $y$。因为 $\bar H_y(0,\tau,y)$ 恒为零，代入 $\tau(\varepsilon)$ 不改变一阶系数。
+The second identity uses $H_x(0,0,x^0)=-a^T$ and the fact that for fixed $x$, $H$ itself does not involve $y$. Since $\bar H_y(0,\tau,y)$ vanishes identically, substituting $\tau(\varepsilon)$ does not change the first-order coefficient.
 
-一般 $r,z$ 可使所有 $d_j\ne0$。事实上 $J_0$ 可逆保证每个 $M_j$ 的秩正好为 $m-1$，故伴随矩阵是非零列乘非零行。一般 $r$ 不消去这些列，也不与这些行右乘 $A_0$ 后成比例。因此在 $\ker r$ 中的一般 $z$ 不消去任何一个所需的行。还可要求 $a\ne0$，于是 $c\ne0$。上式的极点 $r_j$ 互异，至少一个二阶极点的系数非零，故可取一般非零 $y$ 使首项非零。取充分小的非零 $\varepsilon$，原始行列式系统的对角雅可比可逆，因为这里只把方程乘除以非零因子，并作了可逆消元。
+For general $r,z$, we can arrange that $d_j\ne0$ for every index. Indeed, the invertibility of $J_0$ ensures that each $M_j$ has rank exactly $m-1$, so its adjugate is the product of a nonzero column and a nonzero row. A general $r$ annihilates none of these columns and is not proportional to any of these rows after right multiplication by $A_0$. Thus a general $z$ in $\ker r$ is annihilated by none of the requisite rows. We may also require $a\ne0$, whence $c\ne0$. The poles $r_j$ in the preceding expression are distinct, and at least one double pole has a nonzero coefficient. We can therefore choose a general nonzero $y$ for which the leading term is nonzero. For sufficiently small nonzero $\varepsilon$, the diagonal Jacobian of the original determinant system is invertible, since we have only multiplied or divided equations by nonzero factors and performed invertible elimination.
 
-最后核对搭档的极限。$\varepsilon=0$ 时，旧列由原核向量 $y_j$ 补上末坐标 $-r y_j/(y-r_j)$ 得到，新列取 $e_{m+1}$。各核均一维，故可以连续选择核向量。两张极限矩阵均可逆，已知部分正是第 3 节的升阶数据，$\mathcal U_{12}$ 所需开条件全保留。于是小的非零 $\varepsilon$ 给出所需的下一阶样本。
+Finally, check the limiting partner. At $\varepsilon=0$, the old columns are obtained by appending the last coordinate $-r y_j/(y-r_j)$ to the original kernel vectors $y_j$, and the new column is taken to be $e_{m+1}$. All kernels are one-dimensional, so the kernel vectors can be chosen continuously. Both limiting matrices are invertible, the known parts are precisely the data obtained by increasing the order in Section 3, and all the open conditions required for $\mathcal U_{12}$ are preserved. Thus sufficiently small nonzero $\varepsilon$ gives the desired example in the next order.
 
-由隐函数定理和 [36 的唯一性](monodromy.md)，$\mathcal U_{12}$ 的闭包就是 $\mathcal P_n$。特别地，符合第 3 节全部开条件、四个待补向量非零的解，必属于主分支。一般相容数据的两个补全也就都可逆且逐项非零，因为这是主分支上的稠密开条件，去缩放后投影一般有限。
+By the implicit function theorem and [the uniqueness result in 36](monodromy.md), the closure of $\mathcal U_{12}$ is precisely $\mathcal P_n$. In particular, every solution satisfying all the open conditions of Section 3 and having four nonzero vectors to be completed must lie on the principal component. Both completions of general compatible data are therefore invertible and have no zero entries, since these properties define a dense open subset of the principal component and the projection is generically finite modulo rescaling.
 
-## 5　左右两边确实看见同一分支
+## 5 The two sides indeed determine the same component
 
-翻转时，四个待补空间互换，四个双线性型转置并交换下标，故四个矩阵可逆及有两个不同方向解都保留。还要核对翻转后已知行对每列的约束独立，即每个 $i$ 对应的 $n-2$ 个向量 $H_{ik}y_k\ (k\in K)$ 独立。
+Under the flip, the four completion spaces are interchanged, and the four bilinear forms are transposed with their indices interchanged. Thus both the invertibility of the four matrices and the existence of two distinct solutions in directions are preserved. We must also verify that after the flip the constraints imposed by the known rows on each column are independent. Equivalently, for each $i$, the $n-2$ vectors $H_{ik}y_k\ (k\in K)$ must be independent.
 
-这是第 3 节不可约底空间上的非空开条件。取所有已知行全为 1，取每个已知列同为 $v$，其中 $v_k=1\ (k\in K)$，$v_1,v_2\ne0$ 且 $\sum v_i=1$。已知方程成立，已知行给出的约束向量为 $\mathbf1-e_k$，彼此独立。另一边 $H_{ik}y_k=v-v_i e_k$，考察前两个坐标再考察 $K$ 内坐标可知也独立。这一开条件遂与第 3 节的非空开集相交。
+This is a nonempty open condition on the irreducible base space of Section 3. Take all known rows to consist entirely of ones and all known columns to equal the same vector $v$, where $v_k=1\ (k\in K)$, $v_1,v_2\ne0$, and $\sum v_i=1$. The known equations hold, and the constraint vectors imposed by the known rows are $\mathbf1-e_k$, which are linearly independent. On the other side, $H_{ik}y_k=v-v_i e_k$. Examining first the initial two coordinates and then the coordinates in $K$ shows that these vectors are also linearly independent. This open condition therefore intersects the nonempty open set of Section 3.
 
-所以翻转把一般点送回 $\mathcal U_{12}$，从而
+Thus the flip sends a general point back into $\mathcal U_{12}$, and hence
 
 $$
 \boxed{(A,B)\in\mathcal P_n\iff (B^T,A^T)\in\mathcal P_n.}
 $$
 
-于是同一分支的一般点有三个性质。
+Consequently, a general point of this same component has three properties.
 
-- 从 $A$ 看，每列核是一条直线。从 $B$ 看，每行的左核也是一条直线。固定任一边，另一边只有独立缩放自由度。
-- 从两边各自的非对角数据看，两个投影都支配一般数据，计数和单值群相同。
-- 从两边各去掉同标两行、两列看，每对指标都有一个二次补全。一般点同时满足全部 $\binom n2$ 个检验，因为这是有限个稠密开集的交。
+- Viewed from $A$, each column kernel is a line. Viewed from $B$, the left kernel for each row is likewise a line. Fixing either matrix leaves only independent rescalings of the other.
+- For the respective off-diagonal data on the two sides, both projections are dominant, with the same counts and monodromy groups.
+- When two rows on one side and two columns with the same indices on the other are omitted, each pair of indices gives a quadratic completion problem. A general point passes all $\binom n2$ tests simultaneously because the intersection of finitely many dense open sets is dense and open.
 
-若主分支以外还有既无零行、又无零列的其他分支，它的一般点必须对每一对指标都至少违反一项开条件。这个必要条件给出了下一步查找遗漏分支的具体范围。它本身没有证明其他分支不存在。
+If there is any irreducible component other than the principal component with neither zero rows nor zero columns, its general point must violate at least one open condition for every pair of indices. This necessary condition specifies where to look next for components that may have been missed. It does not by itself prove that no other components exist.
 
-计算可用 [core.py](../../coincidence/core.py) 的 mixed 函数。
+Computations can be performed using the mixed function in [core.py](../../coincidence/core.py).

@@ -1,98 +1,98 @@
-# 分支的次数与两行两列的局部模型
+# Component degrees and a local model with two rows and two columns
 
-[研究目录](../README.md) · D060 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D060 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/global/degrees.md)
 
-[分支归属](membership.md) 给出了四阶复解集的全局分支和两两相交情况。下面从整体规模和特殊点的局部形状检查这份分类。第一部分数一般线性截面的交点，第二部分解释同一个全局分支怎样在一个点上展开成两片。
+[Component Membership](membership.md) describes the global irreducible components of the complex solution set in order four and their pairwise intersections. We now check this classification against the overall size of the solution set and its local geometry at special points. The first part counts the points in a general linear section, and the second explains how a single global component can split into two local branches at a point.
 
-## 1　每个分支各占多少次数
+## 1 The degree of each component
 
-将一对矩阵共 32 个坐标按同一比例射影化到 $\mathbb P^{31}$。这是齐次锥的通常射影化。分开除去八条行列尺度后所得的多重次数见第 2 节。
+We projectivize the 32 coordinates of a pair of matrices in $\mathbb P^{31}$ by taking them up to a common scalar. This is the usual projectivization of a homogeneous cone. Section 2 gives the multidegrees obtained by quotienting out the eight row and column scalings separately.
 
-**定理。** 令 $S$ 是真子集，$m=|S|$。有
+**Theorem.** Let $S$ be a proper subset and put $m=|S|$. Then
 $$
 \boxed{\deg X_S=\deg X_S^\vee=15^m,\qquad
 \deg\mathcal P_4=35714.}
 $$
 
-**证明。** 把 $B$ 限制到仅允许 $S$ 内的列非零，所得闭集由 $4m$ 个二次式给出，且是约化完全交，见 [方向空间的约化性](../core/directions.md)。它的次数是 $2^{4m}=16^m$。其分支恰为所有 $X_T$，$T\subseteq S$。于是
+**Proof.** Restrict $B$ by allowing only the columns indexed by $S$ to be nonzero. The resulting closed set is defined by $4m$ quadrics and is a reduced complete intersection, as shown in [Reducedness of the Direction Space](../core/directions.md). Its degree is $2^{4m}=16^m$. Its irreducible components are precisely the $X_T$ with $T\subseteq S$. Thus
 $$
 \sum_{T\subseteq S}\deg X_T=16^{|S|}.
 $$
-按子集作容斥得到 $(16-1)^{|S|}$。整个 $\Gamma_0$ 同样是约化完全交，次数为 $2^{16}=65536$。扣掉两侧真子集，
+Inclusion–exclusion on the subset lattice gives $(16-1)^{|S|}$. The full scheme $\Gamma_0$ is likewise a reduced complete intersection of degree $2^{16}=65536$. Subtracting the contributions of the proper subsets on both sides gives
 $$
 \deg\mathcal P_4
 =2^{16}-2\sum_{m=0}^3\binom4m15^m
 =2\cdot15^4-2^{16}=35714.
 $$
 
-| 一般点特征 | 分支数 | 单片次数 | 合计 |
+| Description at a general point | Number of components | Degree per component | Total |
 |---|---:|---:|---:|
-| 一边全零 | 2 | 1 | 2 |
-| 恰保留一行或一列 | 8 | 15 | 120 |
-| 恰保留两行或两列 | 12 | 225 | 2700 |
-| 恰保留三行或三列 | 8 | 3375 | 27000 |
-| 主分支 | 1 | 35714 | 35714 |
-| 全部 | 31 |  | 65536 |
+| One side identically zero | 2 | 1 | 2 |
+| Exactly one row or one column retained | 8 | 15 | 120 |
+| Exactly two rows or two columns retained | 12 | 225 | 2700 |
+| Exactly three rows or three columns retained | 8 | 3375 | 27000 |
+| Principal component | 1 | 35714 | 35714 |
+| Total | 31 |  | 65536 |
 
-次数表示用一般的互补维线性空间截取时的交点数，按重数计。一般对角补全只有八组，是另一种指定已知量的计数。两者使用的线性条件、射影化和边界均不同。
+The degree counts the intersection points with a general linear space of complementary dimension, with multiplicities. The count of just eight diagonal completions for general data arises from a different choice of what to prescribe. The two counts use different linear conditions, projectivizations, and boundaries.
 
-## 2　回到行列方向，连系数也能读出
+## 2 Recovering the individual coefficients from the row and column directions
 
-在 $W\subset(\mathbb P^3)^8$ 中，令 $h_i,k_j$ 分别表示第 $i$ 行和第 $j$ 列的超平面类。每条配对方程的类为 $h_i+k_j$，完全交给出
+On $W\subset(\mathbb P^3)^8$, let $h_i,k_j$ denote the hyperplane classes corresponding to row $i$ and column $j$, respectively. Each pairing equation has class $h_i+k_j$. The complete intersection formula gives
 $$
 [W]=\prod_{i,j=1}^4(h_i+k_j),\qquad h_i^4=k_j^4=0.
 $$
-每一项的选择可画成一张四乘四的表。每格选行或选列，一行不能全选行，一列不能全选列。保留项的系数和为
+Each choice of summands in the expansion can be represented by a four-by-four array. In each cell, choose either the row or the column. No row may consist entirely of row choices, and no column may consist entirely of column choices. The sum of the coefficients of the surviving terms is
 $$
 15^4+15^4-16^4=35714.
 $$
-因为某一行全选行和某一列全选列不可能同时发生。这个数与上一节吻合。也可独立解释两者的相等。把 $W$ 上八条方向的万有子线丛作直和 $E$，投影丛 $\mathbb P(E)$ 到通常射影化的主分支是双有理的。超平面类拉回为相对超平面类。对其十五次幂作射影丛积分，等于在 $W$ 上取 $\prod_i(1-h_i)^{-1}\prod_j(1-k_j)^{-1}$ 的八次部分，恰是上面每个未消失系数各数一次。
+Indeed, choosing the row in every cell of some row is incompatible with choosing the column in every cell of some column. This number agrees with that in the preceding section. There is also an independent explanation for the equality. On $W$, form the direct sum $E$ of the eight tautological line subbundles corresponding to the eight directions. The natural map from the projective bundle $\mathbb P(E)$ to the usual projectivization of the principal component is birational. The hyperplane class pulls back to the relative hyperplane class. By the projective bundle formula, integrating its fifteenth power amounts to integrating over $W$ the degree-eight part of $\prod_i(1-h_i)^{-1}\prod_j(1-k_j)^{-1}$. This counts each surviving coefficient above exactly once.
 
-**一个实际用途。** 给第 $i$ 行加 $a_i$ 个一般线性条件，给第 $j$ 列加 $b_j$ 个，$\sum_i a_i+\sum_j b_j=8$。以方向计数，答案是上述乘积中
+**An application.** On row $i$ impose $a_i$ general linear conditions and on column $j$ impose $b_j$, with $\sum_i a_i+\sum_j b_j=8$. Counting solutions in terms of directions, the answer is the coefficient of
 $$
 \prod_i h_i^{3-a_i}\prod_j k_j^{3-b_j}
 $$
-的系数。若为零，一般条件没有解。这里“固定一个方向”占三个条件。固定两行及两列而不事先要求它们彼此相容，会多给条件，不能直接用这个公式描述第 39 篇的题目。
+in the product above. Interpret a coefficient with a negative exponent as zero. If this coefficient vanishes, there are no solutions for general conditions. Here “fixing a direction” counts as three conditions. Fixing two rows and two columns without first requiring them to be mutually compatible imposes too many conditions, so this formula does not apply directly to the problem in Chapter 39.
 
-## 3　一般两行两列都为零的点
+## 3 A general point with two zero rows and two zero columns
 
-选定同一组指标 $1,2$。令 $A$ 的前两行与 $B$ 的前两列全零，留下两行、两列取一般相容数据。用的是 [39 第 1、3 节](../completion/mixed.md) 的非空开条件。所留两行对每个已知列给出两个独立方程，剩下的参数空间光滑，维数 $8+4=12$。未知行、列在分别满足与已知部分的配对后，落在四个二维空间中。局部可解析选择基，把各自的坐标写成 $u_1,u_2,v_1,v_2\in\mathbb C^2$。
+Choose the same index set $1,2$ on both sides. Set the first two rows of $A$ and the first two columns of $B$ equal to zero, and take general compatible data for the remaining two rows and two columns. We use the conditions defining the nonempty open set in [Chapter 39, Sections 1 and 3](../completion/mixed.md). The two retained rows impose two independent equations on each known column, so the parameter space of the retained data is smooth of dimension $8+4=12$. Once the unknown rows and columns satisfy their respective pairing equations with the known data, they lie in four two-dimensional spaces. Locally, we may choose bases analytically and write their coordinates as $u_1,u_2,v_1,v_2\in\mathbb C^2$.
 
-原解集在该点附近的剩余方程恰为
+Near this point, the remaining equations of the original solution set are precisely
 $$
 u_i^T Q_{ij}v_j=0,\qquad i,j\in\{1,2\}.
 $$
-四个 $Q_{ij}$ 都可逆，随已知数据解析变化。每个非零行方向决定相邻的非零列方向，反向同理。绕一周回到起点，得到一个射影变换，假定它有两个不同的不动方向。
+All four matrices $Q_{ij}$ are invertible and vary analytically with the known data. Each nonzero row direction determines the direction of each adjacent nonzero column, and conversely. Going once around the cycle and returning to the starting vertex gives a projective transformation, which we assume has exactly two fixed directions, excluding the identity projectivity.
 
-**把参数变化也消掉。** 沿这个四边形的三条树边依次选坐标，使“配对为零”变成两个向量平行。第四条边要求其中一个向量与另一个经可逆矩阵 $T$ 变换后的向量平行。$T$ 有两个不同特征值，局部可以同时在四个顶点作同一组解析换基，把 $T$ 对角化。对角元的比值可能随已知数据变化。以下计数只用两个特征方向互异，不需要假设整个方程族在解析坐标下为常值。
+**Eliminating the parameter dependence as well.** Choose coordinates successively along the three edges of a spanning tree of this quadrilateral so that the vanishing of each pairing becomes the condition that the two vectors be parallel. The fourth edge requires one vector to be parallel to the image of the other under an invertible matrix $T$. Since $T$ has two distinct eigenvalues, we may locally make the same analytic change of basis at all four vertices simultaneously to diagonalize $T$. The ratio of the diagonal entries may vary with the known data. The count below uses only the distinctness of the two eigenvalues. We need not assume that the entire family of equations becomes constant in analytic coordinates.
 
-### 3.1　八个局部解析分支
+### 3.1 Eight local analytic branches
 
-| 四个新增向量的一般状态 | 局部片数 | 每片除去已知数据后的维数 |
+| General configuration of the four new vectors | Number of local branches | Dimension of each branch with the known data fixed |
 |---|---:|---:|
-| 两行全零，或两列全零 | 2 | 4 |
-| 恰有一个向量为零，另外三个非零 | 4 | 4 |
-| 四个向量都非零，选择一个不动方向 | 2 | 4 |
+| Both rows zero or both columns zero | 2 | 4 |
+| Exactly one vector zero and the other three nonzero | 4 | 4 |
+| All four vectors nonzero, with one of the fixed directions chosen | 2 | 4 |
 
-第一行直接是线性空间。第二行删去一个顶点，剩下三点构成一棵树。以中间向量为基准，变换两个端点的坐标，树上三条向量平行，取闭包正是一个 $2\times3$ 矩阵秩至多一的锥。这个锥不可约，因为所有秩一矩阵均可分解为列向量乘行向量。其顶点的解析芽也不可约，例如用齐次坐标环是整环及其关联分次环相同来验证。这个换元对已知参数解析，故每片局部等于该锥乘一个光滑底。第三行每个非零向量的方向都确定，尺度自由，给出两片光滑的四维线性纤维。
+Each case in the first row immediately gives a linear space. In the second row, deleting one vertex leaves a tree on three vertices. Taking the middle vector as a reference, change coordinates at the two endpoints so that all three vectors on the tree are parallel. The closure is precisely the cone of $2\times3$ matrices of rank at most one. This cone is irreducible because every rank-one matrix factors as a column vector times a row vector. Its analytic germ at the vertex is also irreducible. For instance, this follows from the fact that its homogeneous coordinate ring is a domain and coincides with the associated graded ring at the vertex. The change of coordinates depends analytically on the known parameters, so each such branch is locally the product of this cone with a smooth base. In the third row, the direction of each nonzero vector is determined and its scale is free, giving two smooth branches with four-dimensional linear fibers.
 
-若非零向量只剩两个且各在一侧，它们必须沿一条边相容，可以沿树补上第三个再令其趋零，故已在第二行闭包内。其他遗漏情形在第一行内。上述八片都经过原点，且互不包含。加回已知参数，每片恰十六维。因此这里恰有八个局部解析分支。
+If only two nonzero vectors remain, one on each side, they must be compatible along an edge. We can extend them along a tree by a third vector and then let that vector tend to zero. Hence these configurations already lie in the closures from the second row. All other omitted cases fall under the first row. All eight branches pass through the origin, and none contains another. Restoring the known parameters gives each branch dimension exactly sixteen. Thus there are exactly eight local analytic branches here.
 
-按 [分支归属](membership.md)，该点只经过 $2^2+2^2-1=7$ 个全局分支。第一行给两片各自只启用后两个指标，第二行给四片各自缺一个指标，最后两种方向同属主分支。**第 39 篇一般相容数据的两种补法，在缩放趋零时给出同一全局分支的两张局部片。**
+By [Component Membership](membership.md), only $2^2+2^2-1=7$ global irreducible components pass through this point. The first row accounts for two components, each with only the last two indices active on its respective side. The second row accounts for four components, each missing one index. The two choices of direction in the last row both belong to the principal component. **As the scales tend to zero, the two completions of general compatible data in Chapter 39 give two local branches of the same global component.**
 
-### 3.2　重数核对
+### 3.2 A multiplicity check
 
-在四条双线性方程的局部环里，令已知数据的偏移量与新向量都为一次。最低项就是把已知数据冻结后所得的四条二次式。上面的分类证明冻结后的零集维数为四，四条最低式构成正则序列。因此局部重数为 $2^4=16$。
+In the local ring of the four bilinear equations, assign degree one both to the deviations of the known data from their base values and to the coordinates of the new vectors. The initial forms are precisely the four quadrics obtained by freezing the known data. The classification above shows that the zero locus of the frozen equations has dimension four, so the four initial forms constitute a regular sequence. Thus the local multiplicity is $2^4=16$.
 
-逐片看，第一、三行合共四片光滑。第二行的秩一锥是 Segre 簇 $\mathbb P^1\times\mathbb P^2$ 的仿射锥，次数为 $\binom31=3$。重数加法又给出
+Counting branch by branch, the first and third rows give four smooth branches in all. The rank-one cone in the second row is the affine cone over the Segre variety $\mathbb P^1\times\mathbb P^2$ and has degree $\binom31=3$. Additivity of multiplicities again gives
 $$
 4\cdot1+4\cdot3=16 .
 $$
 
-这组数与单位点对比很有用。两个点都在同一条全局主分支上，在整个 $\Gamma_0$ 中的重数也都为十六。单位点附近只有一个解析分支，此处却有八个。重数和局部分支数记录了不同信息。
+It is useful to compare these numbers with those at the identity point. Both points lie on the same global principal component, and both have multiplicity sixteen in the full scheme $\Gamma_0$. By [D046](../local/diagonal.md), there is only one analytic branch at the identity point, but there are eight here. Multiplicity and the number of local branches capture different information.
 
-## 4　与低阶和高阶的联系
+## 4 Connections with lower and higher orders
 
-三阶的两行两列缩放到零，会看到类似的两个方向解。但三阶单位点的八片来自三组反向位置乘积归零，恰有六种三角次序和两种三环。四阶上面这八片来自四条新向量之间的配对。两处的分支数相同，成因不同。
+In order three, scaling two rows and two columns to zero reveals a similar pair of solutions in directions. At the identity point in order three, however, the [eight branches](../local/velocities.md) arise from the vanishing of three products of entries in opposite positions. There are exactly six triangular orderings and two directed three-cycles. In order four, the eight branches above arise from the pairings among the four new vectors. The branch counts agree, but for different reasons.
 
-第 3 节的证明实际只需所留相容数据的约束满秩、四个配对可逆、绕行有两个不同不动方向。第 39 篇构造了每个 $n\ge3$ 的这种开集。于是对任意这样的 $n$，令同标两行两列为零，其余数据满足这些开条件且处在一般光滑底上，仍得到八个局部分支和重数十六。底空间维数改为 $n(n-2)+2(n-2)=n^2-4$。至于这八片在全局怎样并在一起，须另用该阶的全局结果。
+The proof in Section 3 in fact requires only that the constraints on the retained compatible data have full rank, that the four pairings be invertible, and that the return map have exactly two fixed directions. Chapter 39 constructs such an open set for every $n\ge3$. Thus, for any such $n$, setting two rows and the two columns with the same indices equal to zero, with the remaining data satisfying these open conditions and lying on a general smooth base, again gives eight local branches and multiplicity sixteen. The dimension of the base is now $n(n-2)+2(n-2)=n^2-4$. Determining how these eight branches fit together globally requires separate global results for the order in question.

@@ -1,3 +1,16 @@
+# Release and citation workflow
+
+[History](CHANGELOG.md) · [Citation guide](CITING.md) · [中文版本管理](#版本管理)
+
+Version the paper, software and certificates together. Increment the major version for a change that invalidates a main result, substantially restricts its scope or breaks a documented interface. Use a minor release for a new result, a language edition or a compatible feature. Use a patch for local corrections that leave the scope and conclusions intact.
+
+1. Synchronize the default branch. Update both manuscripts, both bibliographies, the change log, citation files and reading guides. State exactly which arguments change. Preserve historical releases and their DOIs.
+2. Run the [repository checks](CONTRIBUTING.md) and `python tools/check_release.py --tag vX.Y.Z --schema official` with the intended tag. Use UTC for the release date.
+3. Confirm that the remote commit passed its checks. Create an annotated tag on that commit. Verify the archive and both PDFs against the tagged source, including formulas, links and the version on the title pages. Attach them to the release with a checksum manifest.
+4. Use the existing [Zenodo series](https://doi.org/10.5281/zenodo.25673501) for subsequent deposits. Check for an automatic deposit before uploading. Use the versioned GitHub URL until a version DOI has been issued. Verify the record, file checksums and registered metadata before adding the version DOI to current citation files and release notes. Leave the published tag and source archive intact.
+
+---
+
 # 版本管理
 
 [更新流程](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [引用说明](CITING.md) · [版本列表](https://github.com/yemaodiaoling-max/product-coincidence/releases)
@@ -9,7 +22,7 @@
 | 变化 | 增加的位置 |
 |---|---|
 | 推翻已发布的主定理、实质缩小适用范围、改变核心记号含义或破坏可复现接口 | 第一位 |
-| 新定理、新证书、新演示或向后兼容的功能 | 第二位 |
+| 新语种版本、新定理、新证书、新演示或向后兼容的功能 | 第二位 |
 | 结论不变的证明补充、勘误、引用与排版修订 | 第三位 |
 
 增加某一位时，后续位归零。修正数学错误时，在更新记录最前面写明旧命题及影响范围，链接受影响的旧版。若只修改日常工作稿，在 `CHANGELOG.md` 的“待发布”下积累条目。
@@ -25,7 +38,7 @@ python -m pip install -r requirements-dev.txt
 python tools/check_docs.py
 python tools/check_references.py
 python -m checks --all
-python tools/check_release.py --tag v1.0.0
+python tools/check_release.py --tag vX.Y.Z
 ```
 
 正式发布前按 [CFF 1.2.0 官方规范](https://github.com/citation-file-format/citation-file-format/blob/1.2.0/schema.json) 核验。将该文件下载至仓库之外，使用 `python tools/check_release.py --schema ../schema.json`。自动检查会下载已固定版本和校验值的同一份规范。离线运行数学算例不依赖此下载。
@@ -38,11 +51,11 @@ python tools/check_release.py --tag v1.0.0
 ```sh
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
-git tag -a v1.0.0 -m "小代数 · 双积重合方程 v1.0.0"
-git push origin refs/tags/v1.0.0
+git tag -a vX.Y.Z -m "Ordinary–Hadamard product coincidence vX.Y.Z"
+git push origin refs/tags/vX.Y.Z
 ```
 
-3. 在 GitHub Releases 选择已有标签。说明学术状态、主要变化、核验范围、引用和授权。可用 `git archive --format=zip --prefix=product-coincidence-1.0.0/ -o ../product-coincidence-1.0.0.zip v1.0.0` 导出该标签，在仓库外计算 SHA-256，随版本附上校验值。不要打包上级目录。
+3. 在 GitHub Releases 选择已有标签。说明学术状态、主要变化、核验范围、引用和授权。可用 `git archive --format=zip --prefix=product-coincidence-X.Y.Z/ -o ../product-coincidence-X.Y.Z.zip vX.Y.Z` 导出该标签，在仓库外计算 SHA-256，随版本附上校验值。不要打包上级目录。
 4. 匿名检查标签所指提交、下载文件与校验值、引文和许可。对已公开版本的修正另发新版本，保留历史标签及归档。
 
 ## DOI 与长期存档

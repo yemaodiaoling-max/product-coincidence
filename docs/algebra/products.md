@@ -1,73 +1,73 @@
-# 搭档的乘法与连续重合
+# Products of partners and coincidence on consecutive segments
 
-[研究目录](../README.md) · D024 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D024 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/products.md)
 
-在实数或复数上记
+Over the real or complex numbers, write
 
 $$
 A\sim B\iff AB=A\circ B,\qquad
 R(A)=\{X:A\sim X\}.
 $$
 
-固定 $A$ 后，搭档能相加，能逐列乘常数。本文讨论它们能否相乘，以及在 $AB$ 后面还能接几张矩阵。
+For fixed $A$, partners can be added, and their columns can be scaled independently. We ask whether partners can be multiplied and how many more matrices can be appended to $AB$.
 
-## 1　乘法表
+## 1 The Multiplication Table
 
-假设 $B\in R(A)$ 可逆。对任意矩阵定义
+Suppose that $B\in R(A)$ is invertible. For arbitrary matrices, define
 
 $$
 X*_B Y=XB^{-1}Y.
 $$
 
-这个乘法满足结合律，单位元是 $B$。确实，令 $U=B^{-1}X,\ V=B^{-1}Y$，那么 $B^{-1}(X*_B Y)=UV$。以下先说最简单、也最常用的结论。
+This multiplication is associative and has identity $B$. Indeed, setting $U=B^{-1}X,\ V=B^{-1}Y$ gives $B^{-1}(X*_B Y)=UV$. We begin with the simplest and most frequently used result.
 
-**定理 1**　若 $A$ 的所有搭档都由 $B$ 逐列缩放得到，允许把列缩成零，则对任意 $X,Y\in R(A)$，
+**Theorem 1** If every partner of $A$ is obtained from $B$ by scaling its columns independently, allowing zero scale factors, then for any $X,Y\in R(A)$,
 
 $$
 \boxed{\quad X B^{-1}Y=Y B^{-1}X\in R(A),\qquad
 B\circ(X B^{-1}Y)=X\circ Y.\quad}
 $$
 
-若 $B$ 没有零元素，则
+If $B$ has no zero entries, then
 
 $$
 (XB^{-1}Y)_{ij}=\frac{x_{ij}y_{ij}}{b_{ij}}.
 $$
 
-**证明。** 把 $X,Y$ 写成 $BD,BE$，这里 $D,E$ 为对角阵。相乘得 $BDE=BED$。第 $j$ 列的系数从 $d_j,e_j$ 变成了 $d_je_j$。证毕。
+**Proof.** Write $X,Y$ as $BD,BE$, respectively, where $D,E$ are diagonal matrices. Multiplication gives $BDE=BED$. In column $j$, the two coefficients $d_j,e_j$ are replaced by their product $d_je_j$. This completes the proof.
 
-同样有
+Similarly, we have
 
 $$
 [X_1 B^{-1}X_2 B^{-1}\cdots B^{-1}X_m]_{ij}
 =\frac{\prod_{\ell=1}^m (X_\ell)_{ij}}{b_{ij}^{m-1}}.
 $$
 
-若 $X$ 可逆，取 $D^{-1}$ 就得到它在这个乘法下的逆
+If $X$ is invertible, taking $D^{-1}$ gives its inverse under this multiplication
 
 $$
 \boxed{\quad X^{-*}=BX^{-1}B,\qquad
 (BX^{-1}B)_{ij}=\frac{b_{ij}^2}{x_{ij}}.\quad}
 $$
 
-这里两条分式都要求 $B$ 没有零元素。$A$ 自身不要求可逆。假设的逐列判据为
+Both fractional expressions here require that $B$ have no zero entries. The matrix $A$ itself need not be invertible. The columnwise criterion for the hypothesis is
 
 $$
 \ker M_j(A)=\langle b_j\rangle,\qquad M_j(A)=A-\operatorname{diag}(Ae_j),\qquad b_j=Be_j.
 $$
 
-这正是原项目构造伴随算子时用的核线条件。[06 的一般补全](../completion/generic-pairs.md) 在其一般性范围内满足这些条件。
+This is precisely the kernel-line condition used in the original project to construct the adjoint operator. The [generic completions in 06](../completion/generic-pairs.md) satisfy these conditions under the genericity assumptions stated there.
 
-**一个更短的等价判据。** 只要 $B$ 是可逆搭档，以下两条等价，对 $A,B$ 的元素没有非零要求。
+**A shorter equivalent criterion.** Provided only that $B$ is an invertible partner, the following two conditions are equivalent, with no requirement that the entries of $A,B$ be nonzero.
 
-- 所有搭档只差列缩放。
-- 对任意两个搭档，$XB^{-1}Y=YB^{-1}X$。
+- All partners differ only by column scalings.
+- For any two partners, $XB^{-1}Y=YB^{-1}X$.
 
-必要性如上。充分性取 $Y=BE_{ii}$，便知 $B^{-1}X$ 和每个 $E_{ii}$ 交换，因此它是对角阵。只需对一张 $Y=B\operatorname{diag}(1,2,\ldots,n)$ 检验与所有 $X$ 交换也够。
+Necessity follows from the preceding argument. For sufficiency, take $Y=BE_{ii}$. It follows that $B^{-1}X$ commutes with every $E_{ii}$ and is therefore diagonal. It even suffices to check that the single matrix $Y=B\operatorname{diag}(1,2,\ldots,n)$ commutes with every $X$ under this multiplication.
 
-## 2　只看平方就能判定封闭性
+## 2 Squares Alone Determine Closure
 
-**定理 2**　只假设 $B\in R(A)$ 可逆。以下两条等价。
+**Theorem 2** Assume only that $B\in R(A)$ is invertible. The following two conditions are equivalent.
 
 $$
 \begin{array}{rl}
@@ -76,105 +76,105 @@ $$
 \end{array}
 $$
 
-若 $B$ 逐项非零且 $A$ 的各列两两不同，上述两条还等价于
+If $B$ is entrywise nonzero and the columns of $A$ are pairwise distinct, these two conditions are also equivalent to
 
 $$
-\boxed{R(A)=\{BD:D\text{ 为对角阵}\}.}
+\boxed{R(A)=\{BD:D\text{ is diagonal}\}.}
 $$
 
-也就是说，只要求新平方还是搭档，连平方的数值都不用指定，就能推出上一节整张乘法表。
+Under the stated nonvanishing and distinct-column hypotheses, merely requiring that the square under the new multiplication remain a partner, without even prescribing its value, yields the entire multiplication table of the preceding section.
 
-**证明。** 记 $S=B^{-1}R(A)$。$S$ 含有所有对角阵，而且 $U\in S$ 蕴含 $UE_{jj}\in S$，因为右乘 $E_{jj}$ 只保留一列。假设 $S$ 对平方封闭，便有
+**Proof.** Write $S=B^{-1}R(A)$. The space $S$ contains all diagonal matrices, and $U\in S$ implies $UE_{jj}\in S$ because right multiplication by $E_{jj}$ retains only one column. Assuming that $S$ is closed under squaring, we obtain
 
 $$
 E_{ii}U=(E_{ii}+U)^2-E_{ii}-U^2-UE_{ii}\in S.
 $$
 
-于是 $E_{ii}UE_{jj}=u_{ij}E_{ij}\in S$。每个允许非零的位置都能单独取出来。若 $E_{ij},E_{jk}\in S$ 且 $i,j,k$ 互异，则
+Consequently, $E_{ii}UE_{jj}=u_{ij}E_{ij}\in S$. Every position at which a nonzero entry is allowed can thus be isolated. If $E_{ij},E_{jk}\in S$ and $i,j,k$ are pairwise distinct, then
 
 $$
 (E_{ij}+E_{jk})^2=E_{ik}\in S .
 $$
 
-有指标重合时，由已包含的矩阵单位或对角阵直接得到同样的封闭性。所以 $S$ 对乘法封闭，(i) 推出 (ii)。反向取 $Y=X$ 即可。
+When some indices coincide, the same closure property follows directly from the matrix units or diagonal matrices already present. Thus $S$ is closed under multiplication, so (i) implies (ii). For the converse, simply take $Y=X$.
 
-哪些位置可以出现？写 $a_i=Ae_i$。由 $A b_i=a_i\circ b_i$ 得
+Which positions are allowed? Write $a_i=Ae_i$. Since $A b_i=a_i\circ b_i$, we obtain
 
 $$
 \boxed{E_{ij}\in S\iff BE_{ij}\in R(A)
 \iff (a_i-a_j)\circ b_i=0.}
 $$
 
-当 $B$ 逐项非零时，条件就是 $a_i=a_j$。故若 $S$ 对平方封闭，它恰由按 $A$ 的相同列分组后的全部分块对角阵组成。若列互异，就只剩对角阵。证毕。
+When $B$ is entrywise nonzero, the condition reduces to $a_i=a_j$. Hence, if $S$ is closed under squaring, it consists precisely of all block diagonal matrices obtained by grouping equal columns of $A$. If the columns are pairwise distinct, only diagonal matrices remain. This completes the proof.
 
-**无须删掉稀疏情形。** 对一般可逆 $B$，用上框的判据画出允许位置。平方封闭当且仅当 $S$ 由允许位置上的全部矩阵单位张成，且允许位置满足 $(i,j),(j,k)\Rightarrow(i,k)$。这也刻画了含零元素时的结果。
+**There is no need to exclude the sparse case.** For an arbitrary invertible $B$, use the boxed criterion above to mark the allowed positions. Closure under squaring holds if and only if $S$ is spanned by all the matrix units at the allowed positions and the allowed positions satisfy $(i,j),(j,k)\Rightarrow(i,k)$. This also characterizes the result when zero entries are present.
 
-## 3　能否再乘一张
+## 3 Can One More Matrix Be Appended?
 
-要求三条等式同时成立
+We require the following three equalities to hold simultaneously
 
 $$
 AB=A\circ B,\qquad BC=B\circ C,\qquad ABC=A\circ B\circ C.
 $$
 
-前两条只管相邻两张。加上第三条，原来的 $B$ 和新的 $BC$ 就同为 $A$ 的搭档。
+The first two concern only adjacent pairs. With the third equality imposed as well, both the original $B$ and the new $BC$ are partners of $A$.
 
-**定理 3**　若 $B$ 可逆、逐项非零、$n\ge2$，且 $R(A)=B\{\text{对角阵}\}$，则三条同时成立必有 $C=0$。
+**Theorem 3** If $B$ is invertible and entrywise nonzero, $n\ge2$, and $R(A)=B\{\text{diagonal matrix}\}$, then the three equalities can hold simultaneously only if $C=0$.
 
-**证明。** $BC\in R(A)$，所以 $BC=BD$。消掉 $B$ 得 $C=D$。此时 $B\circ C$ 是对角阵，而 $BC$ 把 $B$ 的第 $j$ 列乘 $c_{jj}$。由于每列都有非零的非对角元，只能有 $c_{jj}=0$。证毕。
+**Proof.** We have $BC\in R(A)$, so $BC=BD$. Cancelling $B$ gives $C=D$. Now $B\circ C$ is diagonal, whereas $BC$ is obtained from $B$ by multiplying column $j$ by $c_{jj}$. Since every column has a nonzero off-diagonal entry, we must have $c_{jj}=0$. This completes the proof.
 
-逐项非零在这里可削弱为每列都有非零的非对角元。若仅有第 $j$ 个核一维，同一证明只用这一列就能推出 $C$ 第 $j$ 列为零，前提是 $b_j$ 在对角线外有非零元。
+Here the entrywise nonvanishing assumption can be weakened to the requirement that every column have a nonzero off-diagonal entry. If only the kernel for column $j$ is one-dimensional, the same proof applied to that column alone shows that in $C$, column $j$ vanishes, provided that $b_j$ has a nonzero off-diagonal entry.
 
-**例子。** 取项目原有的三阶矩阵
+**Example.** Take the following matrices of order three from the original project
 
 $$
 A=\begin{pmatrix}15&4&8\\8&15&4\\4&8&15\end{pmatrix},\qquad
 B=\begin{pmatrix}5&4&-8\\-8&5&4\\4&-8&5\end{pmatrix}.
 $$
 
-有 $AB=BA=A\circ B$，第一行是 $(75,16,-64)$。因此 $A,B,A,B,\ldots$ 中每一对相邻矩阵都能逐格算对。然而
+We have $AB=BA=A\circ B$, with first row $(75,16,-64)$. Thus, for every adjacent pair in $A,B,A,B,\ldots$, the ordinary product can be computed correctly entrywise. Nevertheless,
 
 $$
 (ABA)_{11}=75\cdot15+16\cdot8-64\cdot4=997,\qquad
 (A\circ B\circ A)_{11}=15\cdot5\cdot15=1125 .
 $$
 
-此例 $B$ 可逆，三个 $M_j$ 都有秩二。定理 3 说明换任何非零 $C$ 也不可能把第三步补好。
+In this example, $B$ is invertible and all three matrices $M_j$ have rank two. Theorem 3 shows that no choice of a nonzero $C$ can make the third step work either.
 
-## 4　去掉搭档唯一性
+## 4 Dropping the Uniqueness Assumption on Partners
 
-设 $A_1,\ldots,A_m$ 均为可逆、逐项非零的 $n$ 阶矩阵，$n\ge2$。要求**每一段连续乘积**都可逐项计算，即对所有 $1\le s\le t\le m$，
+Let $A_1,\ldots,A_m$ be invertible, entrywise nonzero matrices of order $n$, where $n\ge2$. We require that **every contiguous product** be computable entrywise, that is, for all $1\le s\le t\le m$,
 
 $$
 A_sA_{s+1}\cdots A_t=A_s\circ A_{s+1}\circ\cdots\circ A_t.
 $$
 
-**定理 4**　对每个 $j$，向量
+**Theorem 4** For each $j$, the vectors
 
 $$
 A_2e_j,\quad A_2A_3e_j,\quad \ldots,\quad A_2\cdots A_m e_j
 $$
 
-线性无关且全在 $\ker M_j(A_1)$ 里。因此
+are linearly independent and all lie in $\ker M_j(A_1)$. Consequently,
 
 $$
 \boxed{m\le 1+\min_j\dim\ker M_j(A_1)\le n-1.}
 $$
 
-若 $n\ge4$，还能加强为 $m\le n-2$。特别是三阶、四阶都至多两张，且都能实现两张。加强部分见 [25](golden-ratio.md)。没有主张 $n\ge5$ 的界都能取到。
+For $n\ge4$, the bound can be strengthened to $m\le n-2$. In particular, for matrices of orders three and four, the maximum length is two, and this length is attained in both cases. See [25](golden-ratio.md) for the stronger bound and a real construction in order four. We make no claim that the bound is attained for every $n\ge5$.
 
-**证明。** 从任意位置开始，固定列 $j$，考察从该位置起逐张延长的列向量。记第一张为 $H$。若有线性关系，把第一项的系数记为 $c$，其余各项去掉 $H$ 后按原系数组合为 $z$。普通乘法和逐项乘法分别给出
+**Proof.** Starting at an arbitrary position, fix a column index $j$ and consider the column vectors obtained by extending the product from that position one matrix at a time. Denote the first matrix by $H$. Given a linear relation, let $c$ be the coefficient of the first term, and let $z$ be the linear combination obtained by removing $H$ from the remaining terms and retaining their original coefficients. Ordinary multiplication and Hadamard multiplication give, respectively,
 
 $$
 H(ce_j+z)=0,\qquad (He_j)\circ(c\mathbf1+z)=0.
 $$
 
-第一式给 $z=-ce_j$，第二式给 $z=-c\mathbf1$。由于 $n\ge2$，只能有 $c=0,z=0$。去掉第一张重复，至最后一个非零列，得到所有系数为零。
+The first equation gives $z=-ce_j$, and the second gives $z=-c\mathbf1$. Since $n\ge2$, we must have $c=0,z=0$. Remove the first matrix and repeat until the last nonzero column is reached. It follows that all coefficients vanish.
 
-现在从第二张开始。向量全在所述核里，因为给每个连续段左乘 $A_1$ 仍与逐项乘法相同。任取 $i\ne j$，$M_j(A_1)$ 的 $\{i,j\}$ 主子式为 $-a_{ij}a_{ji}\ne0$，故秩至少二，得到上界。证毕。
+Now start with the second matrix. All the vectors lie in the stated kernel because premultiplying each such contiguous product by $A_1$ still gives the same result as taking the Hadamard product. For any $i\ne j$, the principal minor of $M_j(A_1)$ indexed by $\{i,j\}$ is $-a_{ij}a_{ji}\ne0$, so the rank is at least two. This gives the upper bound and completes the proof.
 
-**更弱的条件。** 证明线性无关时，对每一张需要剥掉的 $H$，只用了 $He_j$ 逐项非零以及 $H(\mathbf1-e_j)\ne0$。最后一张只需第 $j$ 列非零。这给出单列版本，可用于部分奇异或含零的矩阵。若只要求所有相邻对能逐格算对，第 3 节的例子说明长度没有上界。
+**Weaker assumptions.** In proving linear independence, for each matrix $H$ that must be removed, we need only that $He_j$ be entrywise nonzero and that $H(\mathbf1-e_j)\ne0$. Use the second equation first to get $z=-c\mathbf1$ and then substitute in the first to obtain $c=0$. For the last matrix, only column $j$ need be nonzero. This gives a single-column version applicable to certain singular matrices or matrices with zero entries. If we require only that every adjacent pair have its product computed correctly entrywise, the example in Section 3 shows that there is no upper bound on the length.
 
-## 5　与前两条研究线的关系
+## 5 Relation to the Two Earlier Lines of Research
 
-[22](reconstruction.md) 从完整配对关系恢复两种乘法。这里只看固定 $A$ 的搭档空间。第 1 节的对角化是直接代入，第 2 节的逆向判据用到了每列可独立截取的特殊性。第 3、4 节把同一个核的维数解释成继续逐格计算时所需的自由度。这些推导不依赖 SVD 或概率模型，也没有作优先权断言。
+[22](reconstruction.md) recovers the two multiplications from the full partner relation. Here we consider only the partner space of a fixed $A$. The diagonalization in Section 1 follows by direct substitution. The converse criterion in Section 2 exploits the special property that each column can be isolated independently. Sections 3 and 4 interpret the dimension of the same kernel as the number of degrees of freedom needed to continue computing products entrywise. These arguments rely on neither the SVD nor a probabilistic model, and we make no claim of priority.

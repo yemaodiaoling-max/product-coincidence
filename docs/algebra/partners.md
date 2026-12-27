@@ -1,56 +1,56 @@
-# 可逆搭档的前提有多强
+# Existence of an invertible partner
 
-[研究目录](../README.md) · D026 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D026 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/partners.md)
 
-[24](products.md) 研究了固定一张可逆搭档以后发生什么。这里从任意 $A$ 出发，先判定它有哪些搭档。普通乘法的无条件封闭定理放在 [27](squares.md)。
+[24](products.md) studies what happens once an invertible partner has been fixed. Here we start with an arbitrary $A$ and first determine which partners it admits. The unconditional closure theorem for ordinary multiplication is given in [27](squares.md).
 
-记 $a_j=Ae_j$，$R(A)=\{X:AX=A\circ X\}$，
+Write $a_j=Ae_j$, $R(A)=\{X:AX=A\circ X\}$,
 
 $$
 M_j=A-\operatorname{diag}(a_j),\qquad K_j=\ker M_j .
 $$
 
-逐列写 $X=[x_1,\ldots,x_n]$，唯一的要求是 $x_j\in K_j$，各列可以独立选取。列核和最大秩判据适用于任意域。逐项非零和可逆同时实现的开集论证限于无限域。概率陈述用实数或复数，一般点和不可约性在复数域上讨论。
+Writing $X=[x_1,\ldots,x_n]$ columnwise, the sole requirement is $x_j\in K_j$, and the columns can be chosen independently. The column-kernel and maximum-rank criteria hold over arbitrary fields. The open-set argument for simultaneous entrywise nonvanishing and invertibility is restricted to infinite fields. Probabilistic statements are made over the real or complex numbers, while general points and irreducibility are discussed over the complex numbers.
 
-## 1　先说确定 $A$ 的方式
+## 1 How $A$ Is Chosen
 
-### 直接填写整张矩阵
+### Specifying the Entire Matrix Directly
 
-$n\ge2$。实数或复数条目具有联合密度时，几乎必然 $R(A)=\{0\}$。
+Assume $n\ge2$. If the real or complex entries have a joint density, then almost surely $R(A)=\{0\}$.
 
-的确，存在非零搭档当且仅当
+Indeed, a nonzero partner exists if and only if
 
 $$
 \prod_{j=1}^n F_j(A)=0,\qquad F_j(A)=\det M_j(A).
 $$
 
-在全一矩阵 $J$ 处，每个 $M_j=J-I$，行列式为 $(n-1)(-1)^{n-1}\ne0$。所以这个乘积是非零多项式，零集有零测度。此时“所有搭档都满足某个齐次等式”很可能只检验到了零矩阵。
+At the all-ones matrix $J$, each $M_j=J-I$ has determinant $(n-1)(-1)^{n-1}\ne0$. Hence the product is a nonzero polynomial, and its zero set has measure zero. In this setting, checking that “all partners satisfy a given homogeneous equation” may well amount to checking only the zero matrix.
 
-### 已经限定至少有一张非零搭档
+### Restricting to Matrices Admitting at Least One Nonzero Partner
 
-**命题。** 在复数域，$n\ge3$ 时，存在非零搭档的矩阵集合恰有 $n$ 个不可约分支。每个分支的一般点都只有一列允许非零，而且这一列只有一个方向。于是 $\dim R(A)=1$，非零搭档的秩均为一。
+**Proposition.** Over the complex numbers, for $n\ge3$, the set of matrices admitting a nonzero partner has exactly $n$ irreducible components. At a general point of each component, only one column of a partner can be nonzero, and that column has only one possible direction. Thus $\dim R(A)=1$, and every nonzero partner has rank one.
 
-这里“一般点”表示除去各分支内更低维的代数例外集。没有对零测事件直接计算条件概率。
+Here a “general point” means a point outside a lower-dimensional algebraic exceptional set in each component. We do not compute a conditional probability directly on an event of measure zero.
 
-**证明。** 对固定 $j$，把 $A$ 的坐标换成 $M_j$ 除 $(j,j)$ 处以外的全部坐标以及 $a_{jj}$。线性换元可逆，因为非对角元保留，$i\ne j$ 时可用 $(M_j)_{ii}+a_{ij}$ 恢复 $a_{ii}$。故 $F_j$ 是一张只有 $(j,j)$ 固定为零、其余位置完全自由的矩阵的行列式。
+**Proof.** For fixed $j$, replace the coordinates of $A$ by all the coordinates of $M_j$ except the one in position $(j,j)$, together with $a_{jj}$. This linear change of coordinates is invertible because the off-diagonal entries are preserved and, for $i\ne j$, we can use $(M_j)_{ii}+a_{ij}$ to recover $a_{ii}$. Thus $F_j$ is the determinant of a matrix in which only the entry in position $(j,j)$ is fixed at zero and all other entries are completely free.
 
-它不可约。若行列式分成两个非恒定因子，按任一行的变量计次，总次数为一，故这一行只能出现在一个因子里。按列也一样。对于每个允许位置，其变量实际出现在行列式中，因为指定该位置后，剩余的 $n-1$ 行列仍能选出一个避开禁位的排列。由此该行和该列必须属于同一个因子。行列之间只有一个位置缺失，其他位置把所有行列连在一起，矛盾。
+This determinant is irreducible. Suppose that it factors into two nonconstant polynomials. Its total degree in the variables of any given row is one, so that row can occur in only one factor. The same holds for each column. The variable at every allowed position actually occurs in the determinant because, once that position has been selected, one can still choose a permutation of the remaining $n-1$ rows and columns that avoids the forbidden position. The corresponding row and column must therefore belong to the same factor. Only one position is missing from the row-column incidence graph, and the remaining positions connect all the rows and columns, a contradiction.
 
-$F_j$ 不含 $a_{jj}$，其他 $F_i$ 都含 $a_{jj}$。因此它们两两不成比例，各自给出一个分支。第 $j$ 个分支上，排除与其他分支的交，再排除 $\operatorname{rank}M_j\le n-2$ 的点。后者是严格的例外集，因为 $A=I$ 时 $M_j=I-E_{jj}$ 秩为 $n-1$。余下恰有一个一维核。证毕。
+The polynomial $F_j$ does not involve $a_{jj}$, whereas every other $F_i$ involves $a_{jj}$. Thus the polynomials are pairwise nonproportional, and each defines an irreducible component. On component $j$, exclude its intersections with the other components and then exclude the points at which $\operatorname{rank}M_j\le n-2$. The latter form a proper exceptional set because, at $A=I$, the matrix $M_j=I-E_{jj}$ has rank $n-1$. At every remaining point, there is exactly one nonzero kernel, and it is one-dimensional. This completes the proof.
 
-二阶例外是 $F_1=F_2=-a_{12}a_{21}$。
+The exception in order two is $F_1=F_2=-a_{12}a_{21}$.
 
-### 固定非对角元，再专门补对角线
+### Fixing the Off-Diagonal Entries and Completing the Diagonal
 
-[06 的一般补全定理](../completion/generic-pairs.md) 对一般复非对角数据同时解 $F_1=\cdots=F_n=0$。其 $D_n-1$ 个有限补全均为单解，各列核一维，拼出的搭档逐项非零且可逆。这里可逆性有独立证明，不能只凭逐列唯一推出。
+The [generic completion theorem in 06](../completion/generic-pairs.md) solves $F_1=\cdots=F_n=0$ simultaneously for generic complex off-diagonal data. All $D_n-1$ finite completions are simple solutions, each column kernel is one-dimensional, and the partner assembled from the columns is entrywise nonzero and invertible. Invertibility has a separate proof here and cannot be inferred from columnwise uniqueness alone.
 
-在这些补全点，对角变量的雅可比可逆，故局部只有 $n(n-1)$ 个自由参数，相对全部 $n^2$ 个矩阵参数少 $n$ 个。这个局部计数不排除其他特殊分支，也不保证每一组实数据有实补全。
+At these completion points, the Jacobian with respect to the diagonal variables is invertible. Hence there are locally only $n(n-1)$ free parameters, which is $n$ fewer than the full set of $n^2$ matrix parameters. This local count neither rules out other special components nor guarantees a real completion for every set of real data.
 
-**结论。** 直接选 $A$、在非零搭档集合里选 $A$、在全部列都能解出的补全分支上选 $A$，分别对应三个不同问题。
+**Conclusion.** Choosing $A$ directly, choosing $A$ from the locus of matrices admitting a nonzero partner, and choosing $A$ from a completion component on which every column is solvable are three distinct problems.
 
-## 2　可逆与唯一可以分开判定
+## 2 Invertibility and Uniqueness Can Be Tested Separately
 
-记
+Write
 
 $$
 J_A=\{j:K_j\ne0\},\quad m=|J_A|,\quad
@@ -58,31 +58,31 @@ d=\dim R(A)=\sum_j\dim K_j,\quad
 r=\max_{X\in R(A)}\operatorname{rank} X .
 $$
 
-总有 $r\le m\le d$。$m$ 是一张搭档中最多有几列能非零，$d$ 是全部搭档的自由度，$r$ 是最多能拼出几条线性无关的列。
+We always have $r\le m\le d$. The number $m$ is the maximum number of columns that can be nonzero in a single partner, $d$ is the number of degrees of freedom in the full partner space, and $r$ is the maximum number of linearly independent columns that can be assembled.
 
-| 要求 | 充要条件 |
+| Requirement | Necessary and sufficient condition |
 |---|---|
-| 有非零搭档 | $m>0$ |
-| 能同时让所有列非零 | $m=n$ |
-| 每个允许非零的列都只有一个方向 | $d=m$ |
-| 有可逆搭档 | $r=n$ |
-| 有可逆搭档，且全部搭档只能由它逐列缩放 | $r=d=n$ |
+| A nonzero partner exists | $m>0$ |
+| All columns can be made nonzero simultaneously | $m=n$ |
+| Each column that can be nonzero has only one possible direction | $d=m$ |
+| An invertible partner exists | $r=n$ |
+| An invertible partner exists, and every partner is obtained from it by column scaling | $r=d=n$ |
 
-**没有零元素**又是一个不同的条件。在无限域上存在逐项非零的搭档，当且仅当对每个 $i,j$，$K_j$ 都含有第 $i$ 个分量不为零的向量。每一列只需避开有限个真子空间。若另有 $r=n$，则可以让同一张搭档同时满足可逆和逐项非零，因为行列式和各位置的坐标函数在 $R(A)$ 上均非零多项式，乘积也非零。
+**Having no zero entries** is yet another condition. Over an infinite field, an entrywise nonzero partner exists if and only if, for every $i,j$, the space $K_j$ contains a vector whose component in position $i$ is nonzero. Each column need only avoid finitely many proper subspaces. If, in addition, $r=n$, then the same partner can be made both invertible and entrywise nonzero because the determinant and all the coordinate functions are nonzero polynomials on $R(A)$, and their product is therefore nonzero.
 
-### 一个只需解线性方程的等价判据
+### An Equivalent Criterion Requiring Only the Solution of Linear Systems
 
-**定理 1。** 对任意 $A$，以下三条等价。
+**Theorem 1.** For any $A$, the following three conditions are equivalent.
 
-1. 有可逆搭档 $B$，且 $R(A)=\{BD:D\text{ 对角}\}$。
-2. 每一列都允许非零，并且满足 $AX=A\circ X,\ X\mathbf1=0$ 的矩阵只有零矩阵。
-3. 每一列都允许非零，并且对每个给定的行和向量 $w$，都恰好有一张搭档满足 $X\mathbf1=w$。
+1. There exists an invertible partner $B$ such that $R(A)=\{BD:D\text{ diagonal}\}$.
+2. Every column can be nonzero, and the only matrix satisfying $AX=A\circ X,\ X\mathbf1=0$ is the zero matrix.
+3. Every column can be nonzero, and for every prescribed row-sum vector $w$, there is exactly one partner satisfying $X\mathbf1=w$.
 
-**证明。** 第一条下 $X\mathbf1=B\operatorname{diagvec}(D)$，这里 $\operatorname{diagvec}(D)$ 是对角元组成的列向量。故推出第三条，第三条取 $w=0$ 推出第二条。第二条意味着求行和的线性映射在 $R(A)$ 上单射，故 $d\le n$。每列非零可行又给出 $d\ge n$，所以每个 $K_j$ 恰为一维。各取 $b_j\ne0$。若 $\sum_j c_j b_j=0$，搭档 $[c_1b_1,\ldots,c_n b_n]$ 的行和全零，只能全部为零，故 $B$ 可逆。证毕。
+**Proof.** Under the first condition, $X\mathbf1=B\operatorname{diagvec}(D)$, where $\operatorname{diagvec}(D)$ is the column vector of diagonal entries. This proves the third condition, which implies the second upon taking $w=0$. The second condition means that the linear map taking a matrix to its row-sum vector is injective on $R(A)$, so $d\le n$. The feasibility of a nonzero choice for every column also gives $d\ge n$, so each $K_j$ is exactly one-dimensional. Choose $b_j\ne0$ in each of these spaces. If $\sum_j c_j b_j=0$, then the partner $[c_1b_1,\ldots,c_n b_n]$ has all row sums zero and must therefore be the zero matrix. Hence $B$ is invertible. This completes the proof.
 
-**计算。** 先分别算出各个 $K_j$ 的一组基。各组基都非空，且横向拼起来的矩阵恰有 $n$ 列并可逆，正是本定理的条件。无需先猜 $B$，也无需枚举所有搭档。
+**Computation.** First compute a basis of each $K_j$ separately. The conditions of the theorem hold precisely when every basis is nonempty and the matrix obtained by concatenating the bases horizontally has exactly $n$ columns and is invertible. There is no need to guess $B$ in advance or to enumerate all partners.
 
-### 最大秩的精确公式
+### An Exact Formula for the Maximum Rank
 
 $$
 \boxed{\displaystyle
@@ -90,15 +90,15 @@ r=n-\max_{I\subseteq [n]}
 \left(|I|-\dim\sum_{j\in I}K_j\right).}
 $$
 
-空集贡献为零。特别地，有可逆搭档当且仅当任意 $k$ 个列空间合起来至少有 $k$ 维。这是 [Rado 的独立代表定理](https://doi.org/10.1093/qmath/os-13.1.83) 在这里的应用。以下给出线性空间版本的直接证明。
+The empty set contributes zero. In particular, an invertible partner exists if and only if the sum of any $k$ of the column spaces has dimension at least $k$. This is an application of [Rado’s theorem on independent representatives](https://doi.org/10.1093/qmath/os-13.1.83). We give a direct proof of the vector-space version.
 
-若 $I$ 中 $k$ 列合起来只有 $k-t$ 维，整张表的秩至多为 $n-t$。先证最大缺额为零时能取到 $n$ 个独立代表。对空间个数归纳，单个空间显然。若某个非空真子集 $I$ 恰好等号，先在该组内取独立代表。对其余空间在商空间中取代表，所需不等式由对 $I\cup S$ 的不等式减去 $|I|$ 得到。若所有非空真子集均严格，任选一列的非零向量，模去其生成的直线，其他每组空间的维数至多损失一，仍满足归纳要求。
+If, for an index set $I$, the spaces corresponding to its $k$ columns together span only $k-t$ dimensions, the rank of the entire matrix is at most $n-t$. We first prove that when the maximum deficiency is zero, one can choose $n$ independent representatives. We proceed by induction on the number of spaces, the case of a single space being immediate. If equality holds for some nonempty proper subset $I$, first choose independent representatives within that subfamily. For the remaining spaces, choose representatives in the quotient by the sum of the spaces in that subfamily. The required inequalities follow by subtracting $|I|$ from the inequality for $I\cup S$. If the inequalities are strict for all nonempty proper subsets, choose any nonzero vector from one of the column spaces and take the quotient by the line it spans. The dimension of the sum of any subfamily of the remaining spaces decreases by at most one, so the induction hypothesis still applies.
 
-一般地，设最大缺额为 $t$。在原空间外直和一个公共 $t$ 维空间 $W$，把每个 $K_j$ 改为 $K_j\oplus W$。所有不等式均成立，取出 $n$ 个独立代表后投回原空间，秩至多损失 $t$。证毕。
+In general, let the maximum deficiency be $t$. Enlarge the ambient space by taking its direct sum with a common $t$-dimensional space $W$, and replace each $K_j$ by $K_j\oplus W$. All the inequalities now hold. Choose $n$ independent representatives and project them back onto the original space. The rank decreases by at most $t$. This completes the proof.
 
-## 3　逐列唯一，仍可能永远不可逆
+## 3 Columnwise Uniqueness May Still Preclude Any Invertible Partner
 
-取
+Take
 
 $$
 A=\begin{pmatrix}6&1&4\\9&-5&7\\2&-5&-4\end{pmatrix},
@@ -106,22 +106,22 @@ A=\begin{pmatrix}6&1&4\\9&-5&7\\2&-5&-4\end{pmatrix},
 B=\begin{pmatrix}7&7&-5\\4&1&-2\\-1&-9&3\end{pmatrix}.
 $$
 
-直接相乘得
+Direct multiplication gives
 
 $$
 AB=A\circ B=
 \begin{pmatrix}42&7&-20\\36&-5&-14\\-2&45&-12\end{pmatrix}.
 $$
 
-$\det A=240$，两张表逐项非零。每个 $M_j$ 有非零核，又含非零的二阶主子式 $-a_{ij}a_{ji}$，故核恰一维。但
+We have $\det A=240$, and both matrices are entrywise nonzero. Each $M_j$ has a nonzero kernel and a nonzero principal minor of order two, namely $-a_{ij}a_{ji}$, so its kernel is exactly one-dimensional. However,
 
 $$
 3b_1+2b_2+7b_3=0.
 $$
 
-所有搭档都形如 $BD$，所以无一可逆。此处 $(m,d,r)=(3,3,2)$，任意两条列线独立，三条合起来才出现缺额。$B\operatorname{diag}(3,2,7)$ 就是定理 1 中阻碍可逆性的非零、行和全零的搭档。
+Every partner has the form $BD$, so none is invertible. Here $(m,d,r)=(3,3,2)$. Any two of the column lines are independent, and a deficiency arises only when all three are taken together. The matrix $B\operatorname{diag}(3,2,7)$ is precisely the nonzero partner with all row sums zero that obstructs invertibility in Theorem 1.
 
-**这个例子可以连续变动。** 取
+**This example admits a continuous deformation.** Take
 
 $$
 A(t)=\begin{pmatrix}
@@ -133,12 +133,12 @@ B(t)=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-$t\ne0$ 时恒有 $A(t)B(t)=A(t)\circ B(t)$，且
+For $t\ne0$, we have identically $A(t)B(t)=A(t)\circ B(t)$, and
 
 $$
 \det B(t)=\frac{14(t-4)(t-1)(7t+6)}{15t}.
 $$
 
-在 $1$ 的充分小邻域，$A(t)$ 可逆，两张表仍然逐项非零，各列仍只有一个方向。恰在 $t=1$ 丢掉可逆搭档。
+In a sufficiently small neighborhood of $1$, the matrix $A(t)$ is invertible, both matrices remain entrywise nonzero, and each column still has only one possible direction. An invertible partner ceases to exist precisely at $t=1$.
 
-**反向也不成立。** $A=\operatorname{diag}(1,0)$ 时，所有下三角矩阵都是搭档，且已穷尽。单位阵是可逆搭档，但第一列有两个自由度。
+**The converse also fails.** When $A=\operatorname{diag}(1,0)$, the partners are precisely all lower triangular matrices. The identity matrix is an invertible partner, but the first column has two degrees of freedom.

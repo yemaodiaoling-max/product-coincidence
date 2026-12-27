@@ -1,41 +1,43 @@
-# 规范搭档、转置对合与复不动点
+# The normalized partner involution and its fixed points
 
-[研究目录](../README.md) · D012 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D012 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/involution.md)
 
-设 $M_j(A)=A-\operatorname{diag}(Ae_j)$，$m_j(A)$ 为删掉第 $j$ 行、第 $j$ 列后的主子式。对角归一为一，若所有 $\det M_j=0,m_j\ne0$，取每个核中第 $j$ 坐标为一的唯一列向量，组成为 $\Phi(A)$。对合候选为 $\Psi(A)=\Phi(A)^T$。因为转置并交换两矩阵仍是解，若 $\Psi(A)$ 也落在这个定义域，唯一性给出 $\Psi(\Psi(A))=A$。
+Set $M_j(A)=A-\operatorname{diag}(Ae_j)$ and let $m_j(A)$ denote the principal minor obtained by deleting row $j$ and column $j$ from this matrix. Normalize the diagonal entries to one. If $\det M_j=0,m_j\ne0$ holds for every column index, take the unique column vector in each kernel whose coordinate in position $j$ is one and assemble these vectors into $\Phi(A)$. The candidate involution is $\Psi(A)=\Phi(A)^T$. Since transposing and interchanging the two matrices again yields a solution, uniqueness gives $\Psi(\Psi(A))=A$ whenever $\Psi(A)$ also lies in this domain.
 
-## 定义域与低阶反例
+## The domain and counterexamples in low orders
 
-设 $\mathcal M_1$ 为以上定义域，要求 $a_{ii}=1$、$\det M_j=0$、$m_j\ne0$。称它为规范解集更准确。
+Let $\mathcal M_1$ be the domain defined above by the conditions $a_{ii}=1$, $\det M_j=0$, and $m_j\ne0$. It is more accurately called the canonical solution set.
 
-**反例一**　$I\in\mathcal M_1$，$m_j=1$，$\Phi(I)=I$，所以 $I$ 确实是实、复两域的不动点。三阶准确的说法是只有单位阵这一个规范不动点，在逐项非零开集上没有不动点。实数时任意阶同样只有 $I$。
+**Counterexample 1** We have $I\in\mathcal M_1$, $m_j=1$, and $\Phi(I)=I$, so $I$ is indeed a fixed point over both the real and the complex numbers. The precise statement in order three is that the identity is the only canonical fixed point and that there are no fixed points on the open set where all entries are nonzero. Over the real numbers, $I$ is likewise the only fixed point in every order.
 
-$I$ 附近所有 $I+tE_{ik}$（$i\ne k$）都属于规范解集，取 $t$ 充分小即可。因此所有非对角坐标方向都是切方向。但任意接近 $I$ 的 $I+t(E_{12}+E_{21})$ 在 $t\ne0$ 时不满足第一列方程。若这里是光滑流形，满维切空间将迫使它包含邻域，矛盾。$m_j\ne0$ 保证核向量可归一化，不能保证参数空间光滑。
+For a direct proof in order three over the complex numbers, put $X=A-I$. By the diagonal equations of $AA^T=A\circ A^T$, each row has either two nonzero off-diagonal entries or none. A zero row of $X$ forces the corresponding column to vanish by the off-diagonal equations, hence $X=0$. Otherwise, for distinct $i,j,k$ write $x_{ik}=\mathrm i\,\epsilon_{ij}x_{ij}$ with $\epsilon_{ij}=\pm1$ and $\epsilon_{ik}=-\epsilon_{ij}$. The off-diagonal equations become $x_{ij}^{-1}+x_{ji}^{-1}=1+\epsilon_{ij}\epsilon_{ji}$. Multiplying the three edge signs gives $-1$. After relabeling we can assume $\epsilon_{12}\epsilon_{21}=-1$, so $x_{21}=-x_{12}$ and $x_{13}=x_{23}$. The two remaining edge signs agree. The reciprocal equations then give $x_{31}=x_{32}$, contradicting the vanishing sum of squares in the third row.
 
-三阶时一般上三角单位对角阵构成三维解族，行比坐标在此无定义。单位阵附近还含下三角族。故行比公式只能用于非零坐标、分母非零且对合两端有定义的开集。五阶的单值群传递性控制支配一般非对角数据的分支，不能单独排除全部特殊分支。
+Near $I$, all matrices $I+tE_{ik}$ with $i\ne k$ belong to the canonical solution set provided that $t$ is sufficiently small. Thus every off-diagonal coordinate direction is a tangent direction. Yet matrices $I+t(E_{12}+E_{21})$ arbitrarily close to $I$ fail to satisfy the first-column equation when $t\ne0$. If the solution set were a smooth manifold here, its full-dimensional tangent space would force it to contain a neighborhood, a contradiction. The condition $m_j\ne0$ ensures that the kernel vectors can be normalized but does not ensure that the parameter space is smooth.
 
-**反例二**　令 $\operatorname{circ}(u)_{ij}=u_{i-j\bmod4}$，取
+In order three, general upper triangular matrices with unit diagonal form a three-dimensional family of solutions on which the row-ratio coordinates are undefined. A neighborhood of the identity also contains a lower triangular family. The row-ratio formulas therefore apply only on the open set where the coordinates and denominators are nonzero and the involution is defined at both ends. In order five, transitivity of the monodromy group controls the irreducible components that dominate the space of general off-diagonal data. It cannot by itself rule out all special components.
+
+**Counterexample 2** Define $\operatorname{circ}(u)_{ij}=u_{i-j\bmod4}$ and take
 
 $$
 A=\operatorname{circ}(4,3,6,3),\qquad B=\operatorname{circ}(-4,3,-3,3).
 $$
 
-则 $AB=A\circ B=\operatorname{circ}(-16,9,-18,9)$，两者对称、逐项非零，行列式分别为 $256,13$，$m_j(A)=160,\ m_j(B)=32$。分别除以 $4,-4$ 即得到规范对。该例说明高阶确有对称伙伴，也说明三阶的反对称化现象没有高阶普遍性。它不反驳一般对称数据可能没有对称伙伴。
+Then $AB=A\circ B=\operatorname{circ}(-16,9,-18,9)$. Both matrices are symmetric and have no zero entries, their determinants are $256,13$, respectively, and $m_j(A)=160,\ m_j(B)=32$. Dividing them by $4,-4$, respectively, gives a canonical pair. This example shows that symmetric partners do exist in higher orders and that the antisymmetrization phenomenon in order three does not extend universally to higher orders. It does not contradict the possibility that general symmetric data admit no symmetric partner.
 
-**关于幺正性**　原命题成立且可加强。若 $A$ 幺正而 $B$ 每列非零，取范数得到 $\sum_i(1-|a_{ij}|^2)|b_{ij}|^2=0$。每列 $A$ 必有一个模为 $1$ 的元素，于是 $A$ 为单项阵，$B$ 具有相同的置换支撑。比较乘积得置换幂等，故两者为对角阵。不需要 $B$ 也幺正。
+**On unitarity** The original assertion holds and can be strengthened. If $A$ is unitary and every column of $B$ is nonzero, taking norms gives $\sum_i(1-|a_{ij}|^2)|b_{ij}|^2=0$. Each column of $A$ must contain an entry of modulus $1$. Thus $A$ is a monomial matrix, and $B$ has the same permutation support. Comparing the two products shows that the permutation is idempotent, so both matrices are diagonal. There is no need to assume that $B$ is also unitary.
 
-## 任意阶的复不动点定理
+## A theorem on complex fixed points in arbitrary order
 
-**定理**　对每个 $n\ge4$，任意接近单位阵的地方都有复矩阵 $A$ 满足
+**Theorem** For every $n\ge4$, there exist complex matrices $A$ arbitrarily close to the identity such that
 
 $$
 a_{ii}=1,\quad AA^T=A\circ A^T,\quad
 \det A\prod_j m_j(A)\prod_{i,k}a_{ik}\ne0 .
 $$
 
-在构造的这些点附近，$\Psi$ 的不动点集光滑，复维数恰为 $n(n-3)/2$。转置不取共轭。
+Near the points constructed here, the fixed-point set of $\Psi$ is smooth of complex dimension exactly $n(n-3)/2$. The transpose is taken without conjugation.
 
-**证明**　写 $A=I+tX$，$X$ 对角为零。对 $t\ne0$，将对角方程除以 $t^2$，非对角方程除以 $t$，得到
+**Proof** Write $A=I+tX$, where $X$ has zero diagonal. For $t\ne0$, divide the diagonal equations by $t^2$ and the off-diagonal equations by $t$ to obtain
 
 $$
 \begin{aligned}
@@ -45,26 +47,26 @@ G_{ij}(X,t)&=x_{ij}+x_{ji}
 \end{aligned}
 $$
 
-在 $t=0$，第二组方程恰为 $X=-X^T$。给完全图的边赋复权 $z_{ij}=z_{ji}$，要求
+At $t=0$, the second system of equations is precisely $X=-X^T$. Assign complex weights $z_{ij}=z_{ji}$ to the edges of the complete graph subject to the conditions
 
 $$
-\sum_{k\ne i}z_{ik}=0\quad\text{且每条边 } z_{ik}\ne0.
+\sum_{k\ne i}z_{ik}=0\quad\text{and for every edge } z_{ik}\ne0.
 $$
 
-这样的赋权存在。每条边都在某个四边形上，沿四边形交替赋 $1,-1,1,-1$，其余边赋零，得到一个在该边非零的解。线性解空间不可能被有限个真坐标超平面覆盖。四阶可直接取三对对边权 $1,1,-2$。
+Such a weighting exists. Every edge lies on a four-cycle. Assigning the alternating weights $1,-1,1,-1$ around that cycle and zero to all other edges gives a solution that is nonzero on the specified edge. The linear solution space cannot be covered by finitely many proper coordinate hyperplanes. In order four, one may simply assign the weights $1,1,-2$ to the three pairs of opposite edges.
 
-对 $i<j$ 选 $x_{ij}=\sqrt{z_{ij}}$，令 $x_{ji}=-x_{ij}$，得到 $X_0$。在 $(X_0,0)$，$dG$ 满秩，核是全部斜对称方向。限制在这个核上，$dD$ 的列为
+For $i<j$, choose $x_{ij}=\sqrt{z_{ij}}$ and set $x_{ji}=-x_{ij}$ to obtain $X_0$. At $(X_0,0)$, $d_XG$ has full rank, and its kernel consists of all skew-symmetric directions. Restricted to this kernel, $d_XD$ has columns
 
 $$
 2x_{ij}(e_i+e_j),\qquad i<j.
 $$
 
-这些向量张成 $\mathbb C^n$，因为 $2e_i=(e_i+e_j)+(e_i+e_k)-(e_j+e_k)$。故联合雅可比秩为 $\binom n2+n$。由隐函数定理，小的非零 $t$ 有 $X(t)$ 延拓，联合雅可比仍满秩，非对角元仍非零。$\det A,m_j(A)$ 均趋于 $1$。因 $A^T$ 为唯一规范伙伴，确有 $\Psi(A)=A$。固定这样的 $t$，维数为
+These vectors span $\mathbb C^n$ because $2e_i=(e_i+e_j)+(e_i+e_k)-(e_j+e_k)$. Hence the combined Jacobian in $X$ has rank $\binom n2+n$. By the implicit function theorem, a continuation $X(t)$ exists for small nonzero $t$, the combined Jacobian retains full rank, and the off-diagonal entries remain nonzero. The quantities $\det A,m_j(A)$ all tend to $1$. Since $A^T$ is the unique canonical partner, we indeed have $\Psi(A)=A$. For any such fixed $t$, the dimension is
 
 $$
 n(n-1)-\binom n2-n=\frac{n(n-3)}2.
 $$
 
-证毕。
+This completes the proof.
 
-**范围**　此证明给出光滑的局部分支，没有证明整个复不动点集等维或不可约。这里也不要求 $A$ 的非对角元在全部复参数中一般。四阶曲面的存在性由此不再依赖浮点求根。
+**Scope** This proof gives smooth local branches. It does not establish that the entire complex fixed-point set is equidimensional or irreducible. Nor do we require the off-diagonal entries of $A$ to be generic among all complex parameters. The existence of the surface in order four therefore no longer depends on floating-point root finding.

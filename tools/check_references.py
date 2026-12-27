@@ -3,8 +3,7 @@ from pathlib import Path
 from collections import defaultdict
 import re
 
-DOCS = Path(__file__).resolve().parents[1] / "docs"
-BOOK = DOCS / "bibliography.md"
+ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r'\]\((https?://[^)\s]+)\)')
 LOCAL = re.compile(r'\]\((?!https?:)([^)\s]+\.md)\)')
 
@@ -17,25 +16,26 @@ def key(url):
     return url.replace("arxiv.org/pdf/", "arxiv.org/abs/")
 
 
-def locations():
+def locations(docs, book):
     result = defaultdict(set)
-    for page in DOCS.rglob("*.md"):
-        if page == BOOK:
+    for page in docs.rglob("*.md"):
+        if page == book:
             continue
         urls = LINK.findall(page.read_text(encoding="utf-8"))
         for url in urls:
-            result[key(url)].add(page.relative_to(DOCS).as_posix())
+            result[key(url)].add(page.relative_to(docs).as_posix())
     return result
 
 
-def main():
-    cites = locations()
+def check(docs):
+    book = docs / 'bibliography.md'
+    cites = locations(docs, book)
     errors, indexed = [], set()
     count = 0
-    for n, row in enumerate(BOOK.read_text(encoding="utf-8").splitlines(), 1):
+    for n, row in enumerate(book.read_text(encoding="utf-8").splitlines(), 1):
         if not row.startswith("| "):
             continue
-        if row.startswith("| 资料 "):
+        if row.startswith(("| 资料 ", "| Source ")):
             continue
         count += 1
         fields = row.strip("|").split("|")
@@ -56,9 +56,10 @@ def main():
         errors.append(f"source not cited: {url}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"PASS {count} bibliography entries, {len(indexed)} source links, "
+    print(f"PASS {docs.name}: {count} bibliography entries, {len(indexed)} source links, "
           f"{sum(map(len, cites.values()))} source/chapter pairs")
 
 
 if __name__ == "__main__":
-    main()
+    for directory in ("docs", "docs-zh"):
+        check(ROOT / directory)

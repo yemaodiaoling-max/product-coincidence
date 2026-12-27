@@ -1,53 +1,53 @@
-# 速度障碍与最小弯曲量
+# Obstructions to prescribed velocities and minimal bending
 
-[研究目录](../README.md) · D045 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D045 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/obstruction.md)
 
-在实数或复数域上取
+Over the real or complex field, set
 $$
 \Delta(A,B)=AB-A\circ B,\qquad
 \Gamma_0=\{(A,B):\Delta(A,B)=0\},\qquad p=(I,I).
 $$
-两张矩阵放在一起，用 $\|(X,Y)\|^2=\|X\|_F^2+\|Y\|_F^2$。复数域的 Frobenius 范数使用模平方，方程里的乘积不取共轭。下文 $t$ 为实参数，可取正负两侧。
+For a pair of matrices, use the norm given by $\|(X,Y)\|^2=\|X\|_F^2+\|Y\|_F^2$. Over the complex field, the Frobenius norm uses squared moduli, whereas the products in the equations involve no conjugation. Throughout, $t$ is a real parameter that may approach zero from either side.
 
-这里量化 [41 的速度判据](velocities.md)。给定直线 $p+t(U,V)$，允许同时修改两张矩阵，问到**全部精确解**的最近距离
+We quantify [the velocity criterion in 41](velocities.md). Given the line $p+t(U,V)$, we allow both matrices to vary and ask for the minimum distance to **the set of all exact solutions**
 $$
 d(t)=\min_{(A,B)\in\Gamma_0}\|(A,B)-p-t(U,V)\|.
 $$
-闭集非空，有限维中最小值存在。最近点无须唯一，也不预设它们随 $t$ 光滑变化。
+The set is nonempty and closed, so the minimum exists in finite dimensions. Nearest points need not be unique, nor do we assume that they vary smoothly with $t$.
 
-## 1　结论
+## 1 Results
 
-用 $\operatorname{off}$ 表示把对角线置零。下文考虑满足
+Write $\operatorname{off}$ for the operation of setting the diagonal entries to zero. We consider directions satisfying
 $$
 \operatorname{off}U=-\operatorname{off}V=Z,\qquad
 q_i(Z)=\sum_{j\ne i}z_{ij}z_{ji}=0\quad(\forall i)
 \tag{1}
 $$
-的方向。正是这些方向允许一条连续可微解弧从 $p$ 以此速度出发。两张矩阵的对角速度任意。
+These are precisely the directions that occur as initial velocities of continuously differentiable solution arcs issuing from $p$. The diagonal velocities of both matrices are arbitrary.
 
-在 $n$ 个顶点上，若 $z_{ij},z_{ji}$ 至少一个非零，就画无向边 $\{i,j\}$。对每个可二染色的连通分量 $C$，把两种颜色记为 $+1,-1$，其他分量记为零，得符号列向量 $\sigma_C$。定义
+On a graph with $n$ vertices, whenever at least one of the entries $z_{ij},z_{ji}$ is nonzero, draw the undirected edge $\{i,j\}$. For each bipartite connected component $C$, label its two color classes by $+1,-1$ and assign zero to the vertices of all other components to obtain the column vector $\sigma_C$ of signs. Define
 $$
 \begin{aligned}
 T_i(Z)&=(Z^3)_{ii}-\sum_{j\ne i}z_{ij}z_{ji}^2,\\
 L_C(Z)&=\sigma_C^TT(Z)
 =\sum_{\substack{i,j\in C\\ \sigma_i=1,\ \sigma_j=-1}}
  z_{ij}z_{ji}(z_{ij}-z_{ji}),\\
-\Lambda(Z)&=\sum_{C\ {\rm 二分}} |L_C(Z)|.
+\Lambda(Z)&=\sum_{C\ {\rm bipartite}} |L_C(Z)|.
 \end{aligned}
 $$
-二分分量没有三步闭路，故第二式可按每条边合并。颜色互换只改变 $L_C$ 的符号。孤立点的贡献为零。
+A bipartite component has no closed walk of length three, so the second identity follows by grouping the terms edge by edge. Interchanging the colors merely reverses the sign of $L_C$. Isolated vertices contribute zero.
 
-**定理 1。** 对满足 (1) 的任意方向，
+**Theorem 1.** For every direction satisfying (1),
 $$
 \boxed{\lim_{t\to0}\frac{d(t)^2}{|t|^3}=2\Lambda(Z).} \tag{2}
 $$
-当 $\Lambda>0$，最近距离以 $\sqrt{2\Lambda}\,|t|^{3/2}$ 为首项。存在一条 $C^{1,1/2}$ 解弧达到这个首项，而任何 $\alpha>1/2$ 的 $C^{1,\alpha}$ 解弧都不可能具有这个初速度。这里 $C^{1,\alpha}$ 指一阶导数局部满足 $\alpha$ 阶 Hölder 条件。
+When $\Lambda>0$, the leading term of the minimum distance is $\sqrt{2\Lambda}\,|t|^{3/2}$. There exists a $C^{1,1/2}$ solution arc that attains this leading term, whereas for any $\alpha>1/2$ no $C^{1,\alpha}$ solution arc can have this initial velocity. Here $C^{1,\alpha}$ means that the first derivative is locally Hölder continuous with exponent $\alpha$.
 
-当 $\Lambda=0$，存在具有给定速度的解析解弧，因而 $d(t)=O(t^2)$。这是关于**存在某个二阶补偿**的结论。它不声称任意满足三次相容方程的补偿都可延拓。第 5 节给出非退化情形的进一步公式。
+When $\Lambda=0$, there exists an analytic solution arc with the prescribed velocity, and hence $d(t)=O(t^2)$. This is a statement about **the existence of some second-order correction**. It does not assert that every correction satisfying the cubic compatibility equation extends to a solution arc. Section 5 gives a further formula in the nondegenerate case.
 
-若只在归一化后的 $A$ 非对角坐标里量距离，直线为 $tZ$，目标集合为下文 $F(X)=0$，则 (2) 的系数为 $\Lambda(Z)$。系数依赖所选度量。
+If distance is measured only in the normalized off-diagonal coordinates of $A$, with the line $tZ$ and the target set defined by $F(X)=0$ below, then the coefficient in (2) is $\Lambda(Z)$. The coefficient depends on the chosen metric.
 
-**四阶例子。** 取
+**An example in size four.** Take
 $$
 Z=\begin{pmatrix}
 0&1&0&-1\\
@@ -56,125 +56,125 @@ Z=\begin{pmatrix}
 1&0&1&0
 \end{pmatrix}.
 $$
-沿四环边值为 $1,-1,1,-1$，故 $q=0$。交替符号为 $(1,-1,1,-1)$，$T=(0,-2,0,-2)^T$，$\Lambda=4$。于是
+The edge values around the four-cycle are $1,-1,1,-1$, so $q=0$. The alternating sign vector is $(1,-1,1,-1)$, and we have $T=(0,-2,0,-2)^T$ and $\Lambda=4$. Thus
 $$
 \operatorname{dist}\big((I+tZ,I-tZ),\Gamma_0\big)
 =2\sqrt2\,|t|^{3/2}+o(|t|^{3/2}).
 $$
-补偿这一首项的一种取法是改动原先缺失的两个反向位置 $(1,3),(3,1)$，正侧在 $A$ 各加 $\sqrt2\,t^{3/2}$，在 $B$ 各减同样的量。其余精确修正从 $t^2$ 起。负侧需反转其中一对修正的符号。高阶例子将 $Z$ 补零即可。
+One way to realize this leading correction is to modify the two previously zero entries in opposite positions $(1,3),(3,1)$. On the positive side, add $\sqrt2\,t^{3/2}$ to each of these entries in $A$ and subtract the same amount from each in $B$. The remaining corrections needed for an exact solution begin at order $t^2$. On the negative side, the signs of the two corrections at one of the positions must be reversed. Examples in larger sizes are obtained simply by padding $Z$ with zeros.
 
-## 2　先把二次误差和三次误差分开
+## 2 Separating the Quadratic and Cubic Errors
 
-靠近 $p$ 的矩阵唯一写成
+Near $p$, the matrices admit unique representations
 $$
 A=D_A(I+X),\qquad B=(I+Y)D_B,\qquad
 X_{ii}=Y_{ii}=0,
 $$
-其中 $D_A,D_B$ 是各自的对角部分。因为 $\Delta(D_AP,QD_B)=D_A\Delta(P,Q)D_B$，可先在归一化坐标工作。
+where $D_A,D_B$ are their respective diagonal parts. Since $\Delta(D_AP,QD_B)=D_A\Delta(P,Q)D_B$, we may first work in normalized coordinates.
 
-非对角条件为
+The off-diagonal condition is
 $$
 X+Y+\operatorname{off}(XY)-X\circ Y=0.
 $$
-在原点对 $Y$ 的微分是恒等，故有唯一的小解析解
+At the origin, the derivative with respect to $Y$ is the identity, so there is a unique small analytic solution
 $$
 Y(X)=-X+H(X)+O(\|X\|^3),\qquad
 H(X)=\operatorname{off}(X^2)-X\circ X.
 $$
-剩余的对角方程是
+The remaining diagonal equations are
 $$
 F_i(X)=(XY(X))_{ii}=-q_i(X)+T_i(X)+O(\|X\|^4).
 \tag{3}
 $$
-若有可微解弧，归一化后 $X=tZ+o(t)$，$Y=-tZ+o(t)$，代入得 (1)。反过来，构造任意这样的 $X(t)$ 后，用 $Y(X(t))$ 和 $D_A=I+t\operatorname{diag}(U)$、$D_B=I+t\operatorname{diag}(V)$ 即可恢复给定速度。这里 $\operatorname{diag}$ 取矩阵的对角部分。
+If a differentiable solution arc exists, then after normalization we have $X=tZ+o(t)$ and $Y=-tZ+o(t)$. Substitution gives (1). Conversely, once we have constructed any such $X(t)$, we recover the prescribed velocity by using $Y(X(t))$ together with $D_A=I+t\operatorname{diag}(U)$ and $D_B=I+t\operatorname{diag}(V)$. Here $\operatorname{diag}$ denotes the diagonal part of a matrix.
 
-记
+Write
 $$
 P_Z W=dq_Z(W)=\sum_{i<j}(z_{ij}w_{ji}+z_{ji}w_{ij})(e_i+e_j).
 $$
-其像空间由图上各边的 $e_i+e_j$ 张成。因为每条边至少有一个非零方向，可以单独调节该边的一个反向位置。左核要求沿每条边符号相反，所以恰由各二分分量的 $\sigma_C$ 张成。含奇环的连通分量上左核为零。
+Its image is spanned by the vectors $e_i+e_j$ associated with the edges of the graph. Since at least one orientation of each edge has a nonzero entry, the entry in the opposite position can be varied independently for that edge. Membership in the left kernel requires opposite values at the endpoints of every edge, so the left kernel is spanned precisely by the vectors $\sigma_C$ of the bipartite components. On a connected component containing an odd cycle, the left kernel is zero.
 
-## 3　下界对任意附近的真解都成立
+## 3 The Lower Bound Holds for Every Nearby Exact Solution
 
-先在归一化坐标中考虑任意趋近序列 $X=tZ+R$，其中 $F(X)=0$ 且 $R=o(|t|)$。对每个二分分量，利用 $q(Z)=0$ 和 $\sigma_C^TP_Z=0$，**精确地**有
+First consider an arbitrary sequence in normalized coordinates of the form $X=tZ+R$, where $F(X)=0$ and $R=o(|t|)$. For each bipartite component, using $q(Z)=0$ and $\sigma_C^TP_Z=0$, we have **exactly**
 $$
 \sigma_C^T q(tZ+R)=\sigma_C^T q(R).
 $$
-由 (3) 可得
+By (3),
 $$
 \sigma_C^T q(R)=t^3 L_C(Z)+o(|t|^3).
 \tag{4}
 $$
-同一条边 $\{i,j\}$ 对这些符号向量的总权重满足
-$\sum_C|\sigma_{C,i}+\sigma_{C,j}|\le2$，包括 $i,j$ 分属不同分量的情况。由此
+For a fixed edge $\{i,j\}$, the total weight contributed by these sign vectors satisfies
+$\sum_C|\sigma_{C,i}+\sigma_{C,j}|\le2$, even when $i,j$ belong to different components. Hence
 $$
 \sum_C|\sigma_C^T q(R)|
 \le 2\sum_{i<j}|r_{ij}r_{ji}|
 \le \|R\|_F^2 .
 \tag{5}
 $$
-这一步也允许跨分量补偿，因而没有遗漏可能更短的路径。
+This step also allows corrections across components, so it does not exclude any potentially shorter path.
 
-下面把下界转回原始的矩阵对。只需考察使 $d(t)^2/|t|^3$ 有界的序列，否则下界自动成立。任取其上达到最小距离的解对，必有
+We now transfer the lower bound back to the original matrix pair. If the lower limit of $d(t)^2/|t|^3$ is infinite, the bound follows. Otherwise choose a subsequence approaching this finite lower limit. The quotient is bounded along it. Along any such sequence, choose arbitrary solution pairs attaining the minimum distance. Necessarily,
 $$
 D_A=I+t\operatorname{diag}U+O(|t|^{3/2}),\qquad
 D_B=I+t\operatorname{diag}V+O(|t|^{3/2}).
 $$
-因此 $R=X-tZ=O(|t|^{3/2})$，且两张矩阵误差的非对角部分分别为
+It follows that $R=X-tZ=O(|t|^{3/2})$, and the off-diagonal parts of the errors in the two matrices are respectively
 $$
 R+O(t^2),\qquad -R+O(t^2).
 $$
-对角误差的范数平方非负，故
+The squared norms of the diagonal errors are nonnegative, so
 $$
 d(t)^2\ge 2\|R\|_F^2+o(|t|^3)
 \ge 2\Lambda(Z)|t|^3+o(|t|^3).
 $$
-这里没有假定最优解保持给定对角线、保留原来的零模式，或属于指定的局部分支。
+We have not assumed that an optimal solution preserves the prescribed diagonals, retains the original zero pattern, or belongs to a specified local branch.
 
-## 4　用两项修正达到这个下界
+## 4 Attaining the Lower Bound with a Two-Term Correction
 
-沿 $Z$ 的连通分量作块对角构造。每一块独立满足等式，块外位置保持零。孤立点取常值。二顶点分量由 (1) 只能有一个方向非零，取 $X=tZ$，用 $y_{ij}=-x_{ij}/(1-x_{ij})$ 即得解析解。其余设分量有 $m\ge3$ 个顶点，以下先取 $t>0$。
+Construct block diagonal matrices according to the connected components of the graph of $Z$. Each block satisfies the equation independently, and all entries outside the blocks remain zero. Take constant solutions at isolated vertices. On a two-vertex component, (1) allows only one orientation to have a nonzero entry. Set $X=tZ$ and use $y_{ij}=-x_{ij}/(1-x_{ij})$ to obtain an analytic solution. For the remaining components, suppose that the component has $m\ge3$ vertices and first take $t>0$.
 
-**含奇环的分量。** 此时 $P_Z$ 满射。选 $m$ 个独立的变量置入 $W$。代入 $X=tZ+t^2W$，则 $F(X)/t^3$ 在零点按 (3) 解析延拓，值为 $T(Z)-P_ZW$。对这批变量微分可逆，由隐函数定理取得解析解。这块的修正为 $O(t^2)$。
+**Components containing an odd cycle.** In this case, $P_Z$ is surjective. Choose $m$ independent variables as entries of $W$. Substituting $X=tZ+t^2W$, we see from (3) that $F(X)/t^3$ extends analytically to zero, where its value is $T(Z)-P_ZW$. The derivative with respect to the chosen variables is invertible, so the implicit function theorem gives an analytic solution. The correction on this block is $O(t^2)$.
 
-**二分分量。** 记符号为 $\sigma$，$L=\sigma^TT(Z)$。取一棵生成树，在每条树边选一个变量使其在 $P_Z$ 中的系数非零。用 $W_0$ 表示仅在这些位置可变的矩阵。树边对应的 $m-1$ 个 $e_i+e_j$ 线性独立，可从叶顶点逐个验证。因此 $P_Z$ 把这批变量同构地映到 $\sigma^\perp$。选两个同色顶点 $a,b$，它们之间两个位置均为零。
+**Bipartite components.** Write $\sigma$ for the sign vector and set $L=\sigma^TT(Z)$. Choose a spanning tree and, on each tree edge, select a variable whose coefficient in $P_Z$ is nonzero. Let $W_0$ denote a matrix whose only variable entries are in these positions. The $m-1$ vectors $e_i+e_j$ associated with the tree edges are linearly independent, as one verifies by successively removing leaves. Thus $P_Z$ maps these variables isomorphically onto $\sigma^\perp$. Choose two vertices $a,b$ of the same color. Both entries between them are zero.
 
-当 $L\ne0$，令 $t=s^2$，取
+When $L\ne0$, set $t=s^2$ and take
 $$
 X=s^2\big[ Z+s(\alpha E_{ab}+\beta E_{ba})+s^2W_0\big].
 $$
-因 $E_{ab},E_{ba}$ 都在 $P_Z$ 的核中，$F(X)/s^6$ 在 $s=0$ 解析，其值为
+Since $E_{ab},E_{ba}$ both lie in the kernel of $P_Z$, the expression $F(X)/s^6$ is analytic at $s=0$, where its value is
 $$
 T(Z)-\alpha\beta(e_a+e_b)-P_Z W_0.
 $$
-先固定正实数 $\alpha=\sqrt{|L|/2}$，取 $\beta(0)=L/(2\sigma_a\alpha)$。则 $|\beta(0)|=\alpha$，且余下向量在 $\sigma^\perp$ 中。由树边唯一确定 $W_0(0)$。因为 $\sigma^T(e_a+e_b)=2\sigma_a\ne0$，关于 $\beta,W_0$ 的微分可逆。隐函数定理解出关于 $s$ 的解析函数，得到精确解。于是本分量
+First fix the positive real number $\alpha=\sqrt{|L|/2}$ and take $\beta(0)=L/(2\sigma_a\alpha)$. Then $|\beta(0)|=\alpha$, and the remaining vector lies in $\sigma^\perp$. The tree edges uniquely determine $W_0(0)$. Since $\sigma^T(e_a+e_b)=2\sigma_a\ne0$, the derivative with respect to $\beta,W_0$ is invertible. The implicit function theorem gives analytic functions of $s$ and hence an exact solution. Thus on this component,
 $$
 \|X-tZ\|_F^2=(|\alpha|^2+|\beta(0)|^2)t^3+o(t^3)
 =|L|t^3+o(t^3).
 $$
 
-当 $L=0$，可取解析的 $X=tZ+t^2W$，其中 $W=W_0+\alpha E_{ab}+\beta E_{ba}$。详述这一点可以排除更高阶障碍。记 $F$ 的四次齐次项为 $F_4$，则
+When $L=0$, we may take an analytic arc of the form $X=tZ+t^2W$, where $W=W_0+\alpha E_{ab}+\beta E_{ba}$. We give the details to rule out higher-order obstructions. Denote the homogeneous term of degree four in $F$ by $F_4$. Then
 $$
 F(X)/t^3=T(Z)-P_ZW_0+
 t[-q(W)+dT_Z(W)+F_4(Z)]+O(t^2).
 $$
-取 $\sigma^\perp$ 上的投影作为 $m-1$ 条方程，对剩下的 $\sigma^T F(X)/t^3$ 再除以 $t$，因为它的常数项对所有变量均为零。$t=0$ 时先解出 $W_0$，最后一式为
+Project onto $\sigma^\perp$ to obtain $m-1$ equations. Divide the remaining expression $\sigma^T F(X)/t^3$ by a further factor of $t$, since its constant term vanishes for every choice of the variables. At $t=0$, first solve for $W_0$. The last equation then becomes
 $$
 -2\sigma_a\alpha\beta+c_1\alpha+c_2\beta+c_3=0 .
 $$
-选定 $\alpha$ 避开使 $\beta$ 系数为零的一个值即可。整个系统关于 $W_0,\beta$ 的微分为可逆的分块下三角矩阵。再用隐函数定理，得所需的解析弧。
+It suffices to choose $\alpha$ to avoid the single value at which the coefficient of $\beta$ vanishes. The derivative of the entire system with respect to $W_0,\beta$ is an invertible block lower triangular matrix. Another application of the implicit function theorem gives the desired analytic arc.
 
-**拼合。** 当 $t<0$，用 $-Z$ 和 $s=\sqrt{-t}$ 重做有障碍的各块。$L_C(-Z)=-L_C(Z)$，模长不变。其余块直接使用解析弧的负侧。取两条对角线与目标直线完全相同，按第 2 节还原 $(A,B)$，误差的非对角部分仍为 $R+O(t^2),-R+O(t^2)$。因此达到第 3 节下界，证明 (2)。同样也证明归一化的单矩阵距离公式。
+**Assembling the blocks.** When $t<0$, repeat the construction on each obstructed block using $-Z$ and $s=\sqrt{-t}$. We have $L_C(-Z)=-L_C(Z)$, so the modulus is unchanged. On the remaining blocks, simply use the negative side of the analytic arc. Take both diagonals to agree exactly with the target line and recover $(A,B)$ as in Section 2. The off-diagonal parts of the errors are still $R+O(t^2),-R+O(t^2)$. This attains the lower bound of Section 3 and proves (2). The same argument also proves the distance formula for a single normalized matrix.
 
-两侧的一阶项相同，余项为 $|t|^{3/2}$ 乘以 $\sqrt{|t|}$ 的局部解析函数，每侧可取不同的函数。因此一阶导数关于 $t$ 是 $1/2$ 阶 Hölder 连续的，跨零点也成立。若另有 $C^{1,\alpha}$ 解弧且 $\alpha>1/2$，其与目标直线的差为 $O(|t|^{1+\alpha})=o(|t|^{3/2})$，与 $\Lambda>0$ 时的下界矛盾。$\square$
+The first-order terms agree on the two sides, and the remainder is $|t|^{3/2}$ times a locally analytic function of $\sqrt{|t|}$, with possibly different functions on the two sides. Consequently, the first derivative is Hölder continuous in $t$ with exponent $1/2$, even across zero. If there were another solution arc of class $C^{1,\alpha}$ with $\alpha>1/2$, its difference from the target line would be $O(|t|^{1+\alpha})=o(|t|^{3/2})$, contradicting the lower bound when $\Lambda>0$. $\square$
 
-## 5　非退化方向的二阶最小补偿
+## 5 Minimal Second-Order Corrections for Nondegenerate Directions
 
-只在 $P_Z$ 满射时给出以下进一步结论。等价地，图的每个连通分量都含奇环。取一般形式的给定速度，记两张矩阵的对角速度为 $D=\operatorname{diag}U,\ E=\operatorname{diag}V$。令
+We give the following further result only when $P_Z$ is surjective. Equivalently, every connected component of the graph contains an odd cycle. For a prescribed velocity in its general form, write $D=\operatorname{diag}U,\ E=\operatorname{diag}V$ for the diagonal velocities of the two matrices. Set
 $$
 W_*=\tfrac12\big(H(Z)-DZ-ZE\big).
 $$
-则
+Then
 $$
 \boxed{
 \lim_{t\to0}\frac{d(t)^2}{t^4}
@@ -182,42 +182,42 @@ $$
 2\left\|P_Z^+\big(T(Z)-P_ZW_*\big)\right\|_F^2 .
 } \tag{6}
 $$
-$P_Z^+$ 表示相对于 Frobenius 内积和向量欧氏内积的 Moore–Penrose 伪逆。
+Here $P_Z^+$ denotes the Moore–Penrose pseudoinverse with respect to the Frobenius inner product and the Euclidean inner product on vectors.
 
-**证明。** 记归一化的 $X=tZ+t^2W+o(t^2)$。由 (3) 必有 $P_ZW=T(Z)$。因为 $P_Z$ 满射，任意满足此式的 $W$ 都能延拓。具体地，把 $X=tZ+t^2(W+R)$ 代入 $F/t^3$，限制 $R$ 到 $P_Z$ 的一个可逆补空间，由隐函数定理求出 $R(t)$，$R(0)=0$。
+**Proof.** Write the normalized expansion as $X=tZ+t^2W+o(t^2)$. By (3), we necessarily have $P_ZW=T(Z)$. Since $P_Z$ is surjective, every $W$ satisfying this equation extends to a solution arc. Specifically, substitute $X=tZ+t^2(W+R)$ into $F/t^3$, restrict $R$ to a complement of the kernel of $P_Z$ on which the map is invertible, and apply the implicit function theorem to obtain $R(t)$ with $R(0)=0$.
 
-两张矩阵相对目标直线的二阶非对角修正分别为
+The second-order off-diagonal corrections to the two matrices relative to the target line are respectively
 $$
 W+DZ,\qquad H(Z)-W-ZE.
 $$
-因而两者范数平方之和为
+The sum of their squared norms is therefore
 $$
 \tfrac12\|H(Z)+DZ-ZE\|_F^2+2\|W-W_*\|_F^2 .
 $$
-在 $P_Z W=T(Z)$ 上取最小值就得到 (6)，达到它的 $W$ 可以按上段延拓，并让对角线与目标完全相同。反过来，任取最近点序列，已经有上界 $d(t)=O(t^2)$，故 $(X-tZ)/t^2$ 有界。取收敛子列，其极限仍满足 $P_ZW=T(Z)$。对角误差只会增加距离，因此所得最小值也是下界。$\square$
+Minimizing subject to $P_Z W=T(Z)$ gives (6). A minimizing $W$ extends to a solution arc as in the preceding paragraph, with the diagonals chosen to agree exactly with the target. Conversely, take any sequence of nearest points. We already have the upper bound $d(t)=O(t^2)$, so $(X-tZ)/t^2$ is bounded. Pass to a convergent subsequence. Its limit still satisfies $P_ZW=T(Z)$. Since diagonal errors can only increase the distance, the minimum obtained is also a lower bound. $\square$
 
-若 $D=E=0$，式 (6) 第二项中的右端可逐项写成
+If $D=E=0$, the right-hand side in the second term of (6) can be written componentwise as
 $$
 \big(T(Z)-\tfrac12 P_ZH(Z)\big)_i
 =\tfrac12\sum_{j\ne i}z_{ij}z_{ji}(z_{ij}-z_{ji}).
 $$
-$P_ZP_Z^*$ 是边权 $|z_{ij}|^2+|z_{ji}|^2$ 的无符号图拉普拉斯矩阵，因每条边对它贡献该权重乘以 $(e_i+e_j)(e_i+e_j)^T$。因此这个最小补偿可以通过一个 $n$ 阶线性方程组计算。
+The matrix $P_ZP_Z^*$ is the signless graph Laplacian with edge weights $|z_{ij}|^2+|z_{ji}|^2$, since each edge contributes its weight times $(e_i+e_j)(e_i+e_j)^T$. Thus the minimal correction can be computed by solving a linear system of size $n$.
 
-## 6　一个几何分界和一个不能省略的限定
+## 6 A Geometric Threshold and an Essential Qualification
 
-**解析拉直的分界。** 一至三阶在 $p$ 附近可以通过解析可逆换元把解集化成自身切锥。一阶恒成立，二阶和三阶见 [41 第 4 节](velocities.md)。那里先把唯一解出的非对角部分 $Y$ 减去 $Y(X)$，再作微分为恒等的换元。若要落到原坐标中的切锥，最后复合初始线性换元的逆。
+**The threshold for analytic straightening.** In sizes one through three, an invertible analytic change of variables near $p$ takes the solution set to its own tangent cone. In size one, the equation holds identically. For sizes two and three, see [Section 4 of 41](velocities.md). The construction there first replaces the uniquely determined off-diagonal part $Y$ by its difference from $Y(X)$ and then makes a change of variables whose derivative is the identity. To obtain the tangent cone in the original coordinates, compose at the end with the inverse of the initial linear change of variables.
 
-四阶起，甚至不存在任何 $C^{1,\alpha}$ 的环境局部微分同胚（$\alpha>1/2$）把本解集在该点的芽变为一个以原点为顶点的锥。若有，从锥到解集的映射的导数会把锥满射到实际切锥，这由割线极限与可逆性直接得到。于是第 1 节的四阶速度（高阶补零）来自锥中的一条直线，映射后应为 $C^{1,\alpha}$ 解弧，与定理 1 矛盾。这没有断言在临界正则性 $\alpha=1/2$ 下存在这样的微分同胚。
+From size four onward, there is not even a local $C^{1,\alpha}$ diffeomorphism of the ambient space ($\alpha>1/2$) taking the germ of this solution set at the point in question to a cone with vertex at the origin. If there were, the derivative of the map from the cone to the solution set would map the cone onto the actual tangent cone. This follows directly from secant limits and invertibility. Thus the velocity in the size-four example of Section 1, padded with zeros in larger sizes, would come from a line in the cone. Its image would be a $C^{1,\alpha}$ solution arc, contradicting Theorem 1. This does not assert the existence of such a diffeomorphism at the critical regularity $\alpha=1/2$.
 
-**二阶系数的限制。** “某速度能实现”与“给定二阶系数也能实现”是两件事。例如三阶取 $Z=E_{12}$，指定 $W=E_{13}+E_{31}$。有 $q(Z)=0$、$T(Z)=0$、$P_ZW=0$。但若 $X=tZ+t^2W+o(t^2)$，则 $x_{31}=x_{13}=t^2+o(t^2)$、$x_{32}=x_{23}=o(t^2)$，且 $H(Z)=-E_{12}$。所以
+**A restriction on second-order coefficients.** The assertions “a velocity can be realized” and “it can be realized with a prescribed second-order coefficient” are distinct. For example, in size three, take $Z=E_{12}$ and prescribe $W=E_{13}+E_{31}$. We have $q(Z)=0$, $T(Z)=0$, and $P_ZW=0$. But if $X=tZ+t^2W+o(t^2)$, then $x_{31}=x_{13}=t^2+o(t^2)$ and $x_{32}=x_{23}=o(t^2)$, and we have $H(Z)=-E_{12}$. Hence
 $$
 F_3(X)=x_{31}Y_{13}(X)+x_{32}Y_{23}(X)=-t^4+o(t^4),
 $$
-矛盾。故在退化方向上，不能把 (6) 中可延拓的论证直接照搬。
+This is a contradiction. Thus the extension argument used in (6) cannot be carried over directly to degenerate directions.
 
-## 7　哪些工具已有，哪一步需要原方程
+## 7 Which Tools Are Established and Which Step Requires the Original Equation
 
-- 二阶方向与可行修正的区分，见 Bonnans、Cominetti、Shapiro 的 [Second Order Optimality Conditions Based on Parabolic Second Order Tangent Sets](https://epubs.siam.org/doi/10.1137/S1052623496306760)。对于解析完全交，初项梯度满秩时用隐函数定理实现指定二阶系数的论证，见 Le Cong Trinh 的[预印本命题 4.6](https://arxiv.org/pdf/2601.09991#page=15)。第 5 节满秩延拓属于这类方法。
-- 精确相等的矩阵乘积问题已有直接研究，见 [Copenhaver、Hiller、Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/)。本文不把原方程的提出或双线性展开列作创新。
-- $3/2$ 这个分数本身并不特殊，平面尖点 $y^2=x^3$ 已经有类似的单侧距离阶。此处有辨识度的是本方程的**全部方向判定和精确首项系数**。下界用到二分分量消去 $P_Z$，上界用到同色缺边提供两个新变量，并且矩阵方程允许各连通块独立拼接。这些步骤无法仅从双线性推出。
-- 上述证明只针对这里给定的方程和度量。未在所列文献中找到同一距离公式，不据此主张首创。
+- For the distinction between second-order directions and feasible corrections, see Bonnans, Cominetti, and Shapiro, [Second Order Optimality Conditions Based on Parabolic Second Order Tangent Sets](https://epubs.siam.org/doi/10.1137/S1052623496306760). For the argument using the implicit function theorem to realize a prescribed second-order coefficient for an analytic complete intersection when the gradients of the initial forms have full rank, see Le Cong Trinh’s [Proposition 4.6 in the preprint](https://arxiv.org/pdf/2601.09991#page=15). The full-rank extension in Section 5 is an instance of this method.
+- The problem of exact equality of the two matrix products has already been studied directly. See [Copenhaver, Hiller, and Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/). We do not claim either the formulation of the original equation or its bilinear expansion as a contribution.
+- The fraction $3/2$ is not special in itself. Even the plane cusp $y^2=x^3$ exhibits a similar one-sided order of vanishing of the distance. What distinguishes the present result is the **classification of all directions and the exact leading coefficient** for this equation. The lower bound uses the bipartite components to eliminate $P_Z$. The upper bound uses a missing edge between vertices of the same color to supply two new variables, together with the fact that the matrix equation permits independent assembly of the connected blocks. These steps do not follow from bilinearity alone.
+- The proof above applies only to the equation and metric specified here. No identical distance formula was found in the cited literature, but no claim of priority is made on that basis.

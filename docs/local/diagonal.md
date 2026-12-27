@@ -1,146 +1,146 @@
-# 对角点的局部代数与分支交集
+# Local algebra at diagonal points and intersections of branches
 
-[研究目录](../README.md) · D046 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D046 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/diagonal.md)
 
-研究原方程 $\Delta(A,B)=AB-A\circ B=0$，记复解集为 $\Gamma_0$。取
+Consider the original equation $\Delta(A,B)=AB-A\circ B=0$ and denote its complex solution set by $\Gamma_0$. Let
 
 $$
 p=(I,D),\qquad D=\operatorname{diag}b^0,\qquad
 T=\{i:b_i^0\ne0\},\quad Z=[n]\setminus T,\quad z=|Z|.
 $$
 
-[41](velocities.md) 数出了经过这里的局部分支。接下来的问题有两个。它们在整个解集中对应哪些分支？当两个或更多分支相交时，交集内的函数怎样相乘？
+[41](velocities.md) counted the local branches through this point. Two questions remain. Which irreducible components of the entire solution set correspond to these branches? When two or more branches intersect, how are functions on their intersection multiplied?
 
-## 1　结论与四阶例子
+## 1 Results and an example of order four
 
-$n\ge4$ 时，每个局部分支有一个标签 $T\subseteq S\subseteq[n]$。$S$ 记录的是**这片上一般解的 $B$ 非零列号**。在交点本身，一些列可以退化为零。记分支为 $W_S$。
+For $n\ge4$, each local branch has a label $T\subseteq S\subseteq[n]$. The label $S$ records **the indices of the nonzero columns of $B$ in a general solution on this branch**. At the intersection point itself, some columns may degenerate to zero. Denote the branch by $W_S$.
 
-1. $S\ne[n]$ 时，$W_S$ 正是原有的零列分支 $\mathcal X_S$ 在 $p$ 附近的部分。$S=[n]$ 时是覆盖一般非对角数据的那片解。
-2. 每片都有 $n^2$ 维。两片的交满足
+1. If $S\ne[n]$, then $W_S$ is precisely the part of the previously identified zero-column component $\mathcal X_S$ near $p$. If $S=[n]$, the branch is the one that covers general off-diagonal data.
+2. Each branch has dimension $n^2$. The intersection of two branches satisfies
    $$
    \boxed{\dim_p(W_S\cap W_{S'})=n^2-|S\triangle S'|.}
    $$
-   其中对称差计数两个标签中恰好只有一个选中的列号。标签恰差一列，就沿余维一的部分相接。这样得到的邻接图是 $z$ 维立方体。
-3. 可以从每片上的函数恢复整个局部的函数。对于形式幂级数，只需检验每对相邻片上的函数在公共部分是否相等。完整的环结构在第 5 节给出。
-4. 经过这个点的局部分支有 $2^z$ 个。局部重数是另一个量，为
+   Here the symmetric difference counts the column indices selected by exactly one of the two labels. Branches whose labels differ by exactly one column meet in codimension one. The resulting adjacency graph is a cube of dimension $z$.
+3. Functions on the entire local solution set can be recovered from functions on the individual branches. For formal power series, it suffices to check that the functions on each pair of adjacent branches agree on their intersection. Section 5 gives the full ring structure.
+4. The number of local branches through this point is $2^z$. The local multiplicity is a different quantity, given by
    $$
    \boxed{e_p(\Gamma_0)=2^{n-z}3^z.}
    $$
-   重数衡量解集在一点的代数复杂度。光滑点的重数为一，一片不可约的奇异解也可有较高重数。
+   Multiplicity measures the algebraic complexity of a solution set at a point. A smooth point has multiplicity one, whereas even a single irreducible singular branch may have higher multiplicity.
 
-例如四阶取 $D=\operatorname{diag}(1,1,0,0)$。$B$ 的第三、四列各有一次选择。
+For example, in order four, take $D=\operatorname{diag}(1,1,0,0)$. The third and fourth columns of $B$ each admit a choice.
 
-| 标签 $S$ | 一般解额外允许的非零列 | 本片维数 | 本片局部重数 |
+| Label $S$ | Additional columns allowed to be nonzero in a general solution | Dimension of the branch | Local multiplicity of the branch |
 |---|---|---:|---:|
-| $\{1,2\}$ | 无 | 16 | 4 |
-| $\{1,2,3\}$ | 第三列 | 16 | 8 |
-| $\{1,2,4\}$ | 第四列 | 16 | 8 |
-| $\{1,2,3,4\}$ | 第三、四列 | 16 | 16 |
+| $\{1,2\}$ | None | 16 | 4 |
+| $\{1,2,3\}$ | Third column | 16 | 8 |
+| $\{1,2,4\}$ | Fourth column | 16 | 8 |
+| $\{1,2,3,4\}$ | Third and fourth columns | 16 | 16 |
 
-四片排成一个正方形。相邻片交在 15 维，沿对角的两片交在 14 维，四片的公共部分也是 14 维。整个点的重数为 $4+8+8+16=36$。
+The four branches form a square. Adjacent branches intersect in dimension 15, diagonally opposite branches intersect in dimension 14, and the common intersection of all four branches also has dimension 14. The total multiplicity at the point is $4+8+8+16=36$.
 
-## 2　同一列的两种选择
+## 2 Two choices for a single column
 
-在 $p$ 附近，按 [41 第 8 节](velocities.md) 写成
+Near $p$, write, as in [41, Section 8](velocities.md),
 
 $$
 A=\operatorname{diag}(1+\alpha_i)(I+X),\qquad
 B=(I+Y(X))\operatorname{diag}(b^0+\beta).
 $$
 
-$X,Y$ 的对角线都为零。把 $B$ 每一列对应的非对角方程先解掉，$Y$ 是已知的解析函数，且 $Y(X)=-X+O(\|X\|^2)$。定义
+Both $X,Y$ have zero diagonal. Solving the off-diagonal equations for each column of $B$ first gives $Y$ as a known analytic function satisfying $Y(X)=-X+O(\|X\|^2)$. Define
 
 $$
 f_i(X)=-(XY(X))_{ii}=q_i(X)+O(\|X\|^3),\qquad
 q_i(X)=\sum_{j\ne i}x_{ij}x_{ji}.
 $$
 
-这里取了与第 41 篇的 $F_i$ 相反的符号。剩下的方程恰为
+Here we have chosen the sign opposite to that of $F_i$ in Article 41. The remaining equations are precisely
 
 $$
 f_i=0\quad(i\in T),\qquad
 \beta_j f_j=0\quad(j\in Z). \tag{1}
 $$
 
-对 $S\supseteq T$，令
+For $S\supseteq T$, set
 
 $$
 J_S=(f_i:i\in S)+(\beta_j:j\notin S),\qquad W_S=V(J_S).
 $$
 
-标签内的列选择满足 $f_i=0$，从而允许这一列非零。标签外的列直接设为零。在 $n\ge4$ 时，第 41 篇已证明每个 $W_S$ 都只有一个局部解析分支。三阶真子集相同，三阶全标签需另分八片。下面的代数计算也会独立给出这些真子集及高阶各片的不可约性。
+For a column whose index belongs to the label, we impose $f_i=0$, thereby allowing the column to be nonzero. Columns whose indices lie outside the label are set to zero outright. For $n\ge4$, Article 41 has already shown that each $W_S$ has only one local analytic branch. The same holds for proper subsets in order three, whereas the full label in order three must be further decomposed into eight branches. The algebraic calculations below will also establish independently the irreducibility of the branches corresponding to these proper subsets and of all the branches in higher orders.
 
-## 3　局部与全局的标签为何一致
+## 3 Why the local and global labels agree
 
-先取 $n\ge3,\ S\subsetneq[n]$。记 $H_{ij}=I-e_je_i^T$，$B$ 的第 $j$ 列为 $b_j^{\rm col}$。原方程对 $A$ 的第 $i$ 行 $a_i^T$ 要求
+First suppose that $n\ge3,\ S\subsetneq[n]$. Write $H_{ij}=I-e_je_i^T$. For $B$, denote column $j$ by $b_j^{\rm col}$. The original equation requires row $i$ of $A$, denoted by $a_i^T$, to satisfy
 
 $$
 a_i^T H_{ij} b_j^{\rm col}=0\qquad(j\in S).
 $$
 
-设 $\mathcal X_S$ 是下列解对的闭包。$B$ 在 $S$ 外的列为零，$S$ 内的列非零，且每个 $i$ 的 $|S|$ 个约束向量 $H_{ij} b_j^{\rm col}$ 线性独立。先选这些列，再选每个 $a_i$。底空间是 $n|S|$ 维仿射空间的开集，纤维是 $n(n-|S|)$ 维线性空间。只要非空，该族就不可约，维数为 $n^2$。
+Let $\mathcal X_S$ be the closure of the following family of solution pairs. The columns of $B$ outside $S$ are zero, those indexed by $S$ are nonzero, and for each $i$ the $|S|$ constraint vectors $H_{ij} b_j^{\rm col}$ are linearly independent. First choose these columns and then choose each $a_i$. The base is an open subset of an affine space of dimension $n|S|$, and the fibers are linear spaces of dimension $n(n-|S|)$. Whenever nonempty, this family is irreducible of dimension $n^2$.
 
-**核对它确实进入 $W_S$ 的一般部分。** 取零对角矩阵 $R$，要求每个非对角元都非零且 $q_i(R)=0\ (i\in S)$。四阶起可沿各个四环交替赋权，再取一般线性组合，使每条边的权 $r_{ij}r_{ji}$ 都非零且每个顶点的边权和为零。三阶时可将 $S$ 放进 $\{1,2\}$，在边 $12,13,23$ 上依次取 $1,-1,-1$。空集也允许。
+**Verification that the family meets the general locus of $W_S$.** Choose a zero-diagonal matrix $R$ whose off-diagonal entries are all nonzero and which satisfies $q_i(R)=0\ (i\in S)$. In order four and higher, one can assign alternating weights around each four-cycle and then take a general linear combination so that every edge weight $r_{ij}r_{ji}$ is nonzero and the sum of the incident edge weights at each vertex is zero. In order three, we may arrange that $S$ is contained in $\{1,2\}$ and assign the weights $1,-1,-1$ to the edges $12,13,23$, respectively. The empty set is also allowed.
 
-映射 $R\mapsto(q_i(R))_{i\in S}$ 在该点的微分满射。每条边的两个位置中任选一个变化，能产生非零倍的 $(e_i+e_j)|_S$。这些列张满目标空间，因为完全图有三角形，无符号关联矩阵的各行独立。将 $f_i(tR')/t^2$ 在 $t=0$ 解析延拓，隐函数定理给出 $X(t)=tR+O(t^2)$，使 $f_i(X(t))=0$ 对 $i\in S$ 成立。
+The differential of the map $R\mapsto(q_i(R))_{i\in S}$ at this point is surjective. Varying either of the two entries associated with an edge produces a nonzero multiple of $(e_i+e_j)|_S$. These columns span the target space because the complete graph contains a triangle and the rows of its unsigned incidence matrix are linearly independent. Extending $f_i(tR')/t^2$ analytically to $t=0$ and applying the implicit function theorem gives $X(t)=tR+O(t^2)$ such that $f_i(X(t))=0$ holds for $i\in S$.
 
-在 $S$ 中给每列选一个靠近基点的非零对角元，独立除去这组列缩放。只需看 $I+Y(X(t))=I-tR+O(t^2)$ 的列。
+For each column indexed by $S$, choose a nonzero diagonal entry close to its value at the base point and factor out these independent column scalings. It suffices to examine the columns of $I+Y(X(t))=I-tR+O(t^2)$.
 
-- 若 $i\notin S$，各约束向量在极限为不同的 $e_j$。
-- 若 $i\in S$，其余 $j\ne i$ 的向量在极限为 $e_j$。第 $i$ 个向量除以 $t$ 后趋于 $-R_{\bullet i}$，在任一 $k\notin S$ 处非零，因而与前面那些向量独立。
+- If $i\notin S$, the constraint vectors tend to distinct vectors $e_j$.
+- If $i\in S$, the vectors for the remaining indices $j\ne i$ tend to $e_j$. After division by $t$, the vector indexed by $i$ tends to $-R_{\bullet i}$, which is nonzero in every position $k\notin S$ and is therefore independent of the preceding vectors.
 
-因此 $W_S$ 上含有上述满秩族的非空相对开集。由局部不可约性，$\mathcal X_S$ 包含整个 $W_S$ 的芽，特别地包含 $p$。经过 $p$ 的解集局部维数为 $n^2$，故这个 $n^2$ 维的不可约闭族已是全局分支。
+Thus $W_S$ contains a nonempty relatively open subset of the full-rank family described above. By local irreducibility, $\mathcal X_S$ contains the entire germ of $W_S$ and, in particular, contains $p$. The solution set has local dimension $n^2$ at $p$, so this irreducible closed family of dimension $n^2$ is already a global irreducible component.
 
-**它不会在 $p$ 附近再多出别的片。** 在全局闭包 $\mathcal X_S$ 内，$S$ 外的列恒为零，$S$ 内每一列还必有 $\det M_i(A)=0$，其中 $M_i(A)=A-\operatorname{diag}(Ae_i)$。在 $p$ 附近删去对应行列的主子阵可逆，行缩放与消元表明 $\det M_i(A)$ 等于 $f_i$ 乘以一个处处非零的解析函数。故 $(\mathcal X_S,p)=(W_S,p)$。
+**No additional branches arise near $p$.** In the global closure $\mathcal X_S$, the columns outside $S$ vanish identically, and for every column indexed by $S$ we must also have $\det M_i(A)=0$, where $M_i(A)=A-\operatorname{diag}(Ae_i)$. Near $p$, the principal submatrix obtained by deleting the corresponding row and column is invertible. Row scaling and elimination show that $\det M_i(A)$ equals $f_i$ times a nowhere-vanishing analytic function. Hence $(\mathcal X_S,p)=(W_S,p)$.
 
-**全标签。** $n\ge4$ 时，[41 第 7 节](velocities.md) 证明 $W_{[n]}$ 可覆盖一般的 $A$ 非对角数据。此证明原本在 $(I,I)$ 做，换到 $(I,D)$ 后，满足全部 $f_i=0$ 的 $X$ 完全相同，只需把各列缩放选为靠近 $D$ 的非零数。结合 [36](../completion/monodromy.md) 的唯一性，得到它就是 $\mathcal P_n$ 的芽。反向包含仍来自全部 $\det M_i(A)=0$。本篇只有把这个全标签和第 36 篇的唯一主分支相认时，才需要第 36 篇的结论。三阶全标签由 [37](../global/order-three.md) 及第 41 篇直接分类。
+**The full label.** For $n\ge4$, [41, Section 7](velocities.md) shows that $W_{[n]}$ projects onto a set containing a nonempty Euclidean open subset of the off-diagonal data space for $A$. The global component containing this branch therefore dominates that space. The proof was originally given at $(I,I)$. On passing to $(I,D)$, the set of $X$ satisfying all the equations $f_i=0$ remains exactly the same, and one need only choose nonzero column scalings close to the corresponding entries of $D$. Together with the uniqueness result of [36](../completion/monodromy.md), this identifies the branch with the germ of $\mathcal P_n$. The reverse inclusion again follows from all the equations $\det M_i(A)=0$. The only use of the results of Article 36 in the present article is to identify the full label with the unique principal component of Article 36. The full label in order three is classified directly by [37](../global/order-three.md) and Article 41.
 
-**一个全局限制。** 四阶起，经过 $(I,0)$ 的全部全局分支是 $2^n-1$ 个 $\mathcal X_S$ 和一个主分支。经过 $(0,I)$ 的全部分支由翻转得到。两列清单只共享主分支。若 $A$ 是任意可逆对角阵，则 $B$ 必为对角阵，将 $A$ 的行独立缩放即可回到 $(I,D)$。这些缩放保留上述标签，翻转亦然。因此若还有未发现的分支，它不能包含任一边为可逆对角阵的解。这没有排除完全避开这些点的额外分支。
+**A global restriction.** In order four and higher, the global irreducible components through $(I,0)$ consist of the $2^n-1$ components $\mathcal X_S$ and one principal component. All the components through $(0,I)$ are obtained by applying the flip. The two lists have only the principal component in common. If $A$ is any invertible diagonal matrix, then $B$ must be diagonal, and independent scaling of the rows of $A$ brings us back to $(I,D)$. These scalings preserve the column labels. The flip transports each column label to the dual row label. Thus any as yet undiscovered component cannot contain a solution in which either matrix is invertible and diagonal. This does not rule out additional components that avoid all such points.
 
-## 4　一个能同时处理全部标签的局部代数
+## 4 A local algebra for all labels
 
-以下先设 $n\ge3$。把坐标看成基点附近的形式幂级数，记
+For now, assume that $n\ge3$. Regard the coordinates as formal power series centered at the base point and write
 
 $$
 R=\mathbb C[[\alpha,\beta,(x_{ij})_{i\ne j}]],\qquad
 \mathcal A=R/(f_i\ (i\in T),\ \beta_j f_j\ (j\in Z)).
 $$
 
-$\mathcal A$ 是原解集在 $p$ 的完备局部环，乘法就是函数相乘再用方程约去为零的项。用形式幂级数可同时记录任意有限阶的变化。这里会把方程的理想也核清，避免只看零点时遗漏重数。
+The ring $\mathcal A$ is the completed local ring of the original solution set at $p$. Multiplication amounts to multiplying functions and then using the equations to eliminate terms that vanish. Formal power series encode variations of every finite order simultaneously. We will also determine the ideal of the equations precisely, so as not to lose multiplicity information by considering only the zero set.
 
-### 4.1　按最低次数分组
+### 4.1 Grouping terms by lowest degree
 
-令 $E=\binom n2$。每条无向边 $e=\{i,j\}$ 取 $i<j$，令 $p_e=x_{ij}x_{ji}$。先看多项式。任何单项式都能唯一地写成
+Let $E=\binom n2$. For each undirected edge $e=\{i,j\}$, take $i<j$ and set $p_e=x_{ij}x_{ji}$. Consider polynomials first. Every monomial can be written uniquely as
 
 $$
 m\prod_e p_e^{a_e},
 $$
 
-其中 $m$ 在每一对 $x_{ij},x_{ji}$ 中至多用一个方向。只需把两个指数中较小的那个提取为 $p_e$ 的幂。
+where $m$ uses at most one direction from each pair $x_{ij},x_{ji}$. It suffices to factor out the smaller of the two exponents as a power of $p_e$.
 
-$q_1,\ldots,q_n$ 是 $p_e$ 的独立线性组合。把它们补成 $E$ 个线性坐标 $(q_1,\ldots,q_n,w_1,\ldots,w_{E-n})$。于是全体多项式在系数环 $\mathbb C[\alpha,\beta,q,w]$ 上有自由基 $m$。
+The forms $q_1,\ldots,q_n$ are linearly independent linear combinations of the $p_e$. Complete them to a system of $E$ linear coordinates $(q_1,\ldots,q_n,w_1,\ldots,w_{E-n})$. Thus the polynomial ring is free over the coefficient ring $\mathbb C[\alpha,\beta,q,w]$ with basis consisting of the monomials $m$.
 
-把 $q_i$ 换成 $f_i$ 以后，形式幂级数仍有这样的唯一展开
+After replacing $q_i$ by $f_i$, formal power series still admit a unique expansion of this form,
 
 $$
 \boxed{h=\sum_m m\,h_m(\alpha,\beta,f,w).} \tag{2}
 $$
 
-确切说，$\alpha,\beta$ 权一，$f,w$ 权二，$m$ 按原次数计。每一总权有有限多项。取 $h$ 的最低次齐次项，先按 $q,w$ 展开，把 $q$ 换成 $f=q+O(3)$ 后减去，余项的最低次数严格上升。逐级重复得到 (2)。若有非零关系，取最低权就违反多项式基的独立性。故展开唯一。
+More precisely, assign weight one to $\alpha,\beta$, weight two to $f,w$, and the original degree to $m$. There are only finitely many terms of each total weight. Take the homogeneous part of lowest degree of $h$ and first expand it in terms of $q,w$. Replace $q$ by $f=q+O(3)$ and subtract the result. The lowest degree of the remainder strictly increases. Repeating this procedure degree by degree gives (2). Any nonzero relation would, in its lowest weight, contradict the linear independence of the polynomial basis. The expansion is therefore unique.
 
-这是模上的自由展开，$m$ 的乘法仍由原变量决定。特别地，两个方向相乘时要按 $x_{ij}x_{ji}=p_e$ 处理，再把 $p_e$ 用 $q,w$ 表示，并用 (2) 逐阶换回 $f,w$。不能把 $m$ 视为新的相互独立变量。
+This expansion is topologically free for the weighted filtration. Infinitely many basis monomials may occur, with only finitely many contributions below each weight bound. Multiplication of the monomials $m$ is still determined by the original variables. In particular, when opposite directions are multiplied, one must use $x_{ij}x_{ji}=p_e$, express $p_e$ in terms of $q,w$, and then use (2) to rewrite the result in terms of $f,w$ degree by degree. The monomials $m$ must not be regarded as new, mutually independent variables.
 
-### 4.2　方程与初始理想
+### 4.2 The equations and the initial ideal
 
-(2) 中的 $f_i$、$\beta_j$ 只作用在系数上。某个级数属于由它们的有限多个单项式生成的理想，当且仅当每个系数的各项都被其中至少一个单项式整除。反向只要把可整除项按第一个可用的生成元归组即可。因此
+In (2), the variables $f_i$ and $\beta_j$ act only on the coefficients. A series belongs to an ideal generated by finitely many monomials in these variables if and only if every term of every coefficient is divisible by at least one of the generating monomials. For the converse, simply group the divisible terms according to the first generator that divides them. Thus
 
 $$
 (f_i\ (i\in T),\ \beta_j f_j\ (j\in Z))=\bigcap_{S\supseteq T}J_S. \tag{3}
 $$
 
-例如一个系数单项式既不含 $T$ 中的 $f_i$，也不含任何 $\beta_j f_j$。把所有出现在它里面的 $\beta_j$ 的指标加入 $T$ 得 $S$，它便不属于 $J_S$。另一向直接由整除性成立。
+For example, suppose that a coefficient monomial contains neither an $f_i$ with index in $T$ nor any factor $\beta_j f_j$. Adjoin to $T$ the indices of all the $\beta_j$ occurring in the monomial to obtain $S$. The monomial then does not belong to $J_S$. The other inclusion follows directly from divisibility.
 
-令 $\mathfrak m$ 为 $\mathcal A$ 的极大理想，$\operatorname{gr}_{\mathfrak m}\mathcal A=\bigoplus_{d\ge0}\mathfrak m^d/\mathfrak m^{d+1}$。这就是按最低次数分组后保留乘法的环。由 (2) 在最低次的唯一性，
+Let $\mathfrak m$ be the maximal ideal of $\mathcal A$ and set $\operatorname{gr}_{\mathfrak m}\mathcal A=\bigoplus_{d\ge0}\mathfrak m^d/\mathfrak m^{d+1}$. This is the ring obtained by grouping terms by lowest degree while retaining multiplication. By the uniqueness of (2) in the lowest degree,
 
 $$
 \boxed{
@@ -150,47 +150,47 @@ $$
 } \tag{4}
 $$
 
-这一步有实质要求。随意把生成元分别截到最低次，可能在相消之后漏掉额外初始方程。这里的展开证明不会有遗漏。也可用 [Valabrega 与 Valla，Form rings and regular sequences，推论 2.7](https://doi.org/10.1017/S0027763000018225)，因为初始式在系数环中用的是互不重叠的变量组，自由扩张后仍为正则序列。
+This step requires a substantive justification. Simply truncating each generator to its lowest-degree part may miss additional initial equations arising from cancellation. The expansion above proves that none are missed here. Alternatively, one may apply [Valabrega and Valla, Form rings and regular sequences, Corollary 2.7](https://doi.org/10.1017/S0027763000018225), since the initial forms involve disjoint sets of variables in the coefficient ring and remain a regular sequence after the free extension.
 
-### 4.3　约化与单支
+### 4.3 Reducedness and the unibranch property
 
-对任意 $S$，只用 $J_S$ 代替 (1)，同一展开给出初始理想 $(q_i:i\in S,\ \beta_j:j\notin S)$。若 $n\ge4$ 或者 $n=3$ 且 $S$ 为真子集，它给出整环。证明如下。
+For any $S$, replacing (1) by $J_S$ alone gives, by the same expansion, the initial ideal $(q_i:i\in S,\ \beta_j:j\notin S)$. If $n\ge4$, or if $n=3$ and $S$ is a proper subset, the resulting quotient is an integral domain. We prove this as follows.
 
-对边权的系数环先除掉 $q_i\ (i\in S)$ 与相应 $\beta_j$，剩下多项式环。在这个环中，所有 $p_e$ 都非零，因为第 3 节已构造使它们同时非零的边权。原分次商环在剩下的系数环上仍以 $m$ 为自由基。因此乘 $\prod_e p_e$ 是单射，可以嵌入将其求逆后的环。在那里每对变量只需保留 $x_{ij}^{\pm1}$，另一个由 $x_{ji}=p_e/x_{ij}$ 给出。该局部化是剩余系数环先把边权求逆，再添 Laurent 变量，故为整环。原分次商环也为整环。
+First quotient the coefficient ring of the edge weights by $q_i\ (i\in S)$ and the corresponding $\beta_j$. The resulting ring is a polynomial ring. All the $p_e$ are nonzero in this ring because Section 3 constructed edge weights for which they are simultaneously nonzero. The original graded quotient remains free over the resulting coefficient ring with basis $m$. Thus multiplication by $\prod_e p_e$ is injective, and the ring embeds into its localization obtained by inverting this product. In the localization, we need retain only $x_{ij}^{\pm1}$ from each pair of variables, since the other variable is given by $x_{ji}=p_e/x_{ij}$. This localization is obtained from the remaining coefficient ring by inverting the edge weights and then adjoining Laurent variables. It is therefore an integral domain. The original graded quotient is consequently an integral domain as well.
 
-若 $n=3$ 且 $S=[3]$，三个初始方程等价于全部 $p_e=0$，是三个互不重叠的平方自由单项式，给出约化环。由 (3) 的同样单项式论证，(4) 是这些标签理想的交所给出的商环，也约化。
+If $n=3$ and $S=[3]$, the three initial equations are equivalent to all the equations $p_e=0$. They are three squarefree monomials in disjoint sets of variables and define a reduced ring. By the same monomial argument as in (3), the ring in (4) is the quotient by the intersection of these label ideals and is also reduced.
 
-若分次环为整环，两个非零级数的最低次之积不会消失，原完备局部环也为整环。约化性同理可由一个非零元素的幂检验。因此所有标签理想在完备局部环中都约化，除三阶全标签外分别为素理想。这里亦可独立核对 [41 第 6、8 节](velocities.md) 的单支结论。解析局部环嵌入其完备化，故完备局部环是整环时，解析芽也不可约。
+If the graded ring is an integral domain, the product of the lowest-degree parts of two nonzero series cannot vanish, so the original completed local ring is also an integral domain. Reducedness follows similarly by considering powers of a nonzero element. Thus all the label ideals in the completed local ring are radical, and each is prime except for the full label in order three. This also gives an independent verification of the unibranch results of [41, Sections 6 and 8](velocities.md). The analytic local ring embeds into its completion, so the analytic germ is irreducible whenever the completed local ring is an integral domain.
 
-### 4.4　希尔伯特级数与重数
+### 4.4 Hilbert series and multiplicities
 
-令 $H(t)$ 的第 $d$ 项系数为 $\dim_\mathbb C(\mathfrak m^d/\mathfrak m^{d+1})$。初始式中的 $n-z$ 个二次式和 $z$ 个三次式依次都是非零因子，原因仍是每组使用互不重叠的系数变量。除去一个次数为 $d$ 的齐次非零因子使级数乘以 $1-t^d$。总变量数为 $2n+n(n-1)=n^2+n$，故
+Let $H(t)$ be the series whose coefficient of degree $d$ is $\dim_\mathbb C(\mathfrak m^d/\mathfrak m^{d+1})$. The $n-z$ quadrics and $z$ cubics among the initial forms are successive nonzerodivisors, again because they involve disjoint sets of coefficient variables. Quotienting by a homogeneous nonzerodivisor of degree $d$ multiplies the series by $1-t^d$. The total number of variables is $2n+n(n-1)=n^2+n$, so
 
 $$
 H(t)=\frac{(1-t^2)^{n-z}(1-t^3)^z}{(1-t)^{n^2+n}}
 =\boxed{\frac{(1+t)^{n-z}(1+t+t^2)^z}{(1-t)^{n^2}}}.
 $$
 
-分母指数给出局部维数，分子在 $t=1$ 的值是希尔伯特–塞缪尔重数。也可由 $\dim_\mathbb C\mathcal A/\mathfrak m^{d+1}$ 的最高次项 $e_p d^{n^2}/(n^2)!$ 读出。对单个标签 $W_S$，分子换成 $(1+t)^{|S|}$，因此
+The exponent in the denominator gives the local dimension, and the value of the numerator at $t=1$ is the Hilbert–Samuel multiplicity. The latter can also be read off from the leading term $e_p d^{n^2}/(n^2)!$ of $\dim_\mathbb C\mathcal A/\mathfrak m^{d+1}$. For a single label $W_S$, the numerator becomes $(1+t)^{|S|}$. Hence
 
 $$
 e_p(W_S)=2^{|S|},\qquad
 e_p(\Gamma_0)=\sum_{S\supseteq T}2^{|S|}=2^{n-z}3^z.
 $$
 
-三阶全标签 $W_{[3]}$ 在这里按八片的并计，其重数为八。
+Here the full label $W_{[3]}$ in order three is counted as the union of eight branches and has multiplicity eight.
 
-## 5　重叠部分与函数的拼接
+## 5 Intersections and gluing of functions
 
-### 5.1　交集
+### 5.1 Intersections
 
-给非空标签族 $\mathscr S$，令 $U=\bigcup_{S\in\mathscr S}S,\ L=\bigcap_{S\in\mathscr S}S$。定义交集的理想为各支理想的和，故
+Given a nonempty family of labels $\mathscr S$, set $U=\bigcup_{S\in\mathscr S}S,\ L=\bigcap_{S\in\mathscr S}S$. By definition, the ideal of the intersection is the sum of the branch ideals, so
 
 $$
 \sum_{S\in\mathscr S}J_S=(f_i:i\in U)+(\beta_j:j\notin L).
 $$
 
-$|U|$ 个二次初始方程，$n-|L|$ 个一次方程，仍对应互不重复的系数变量。因此
+The $|U|$ quadratic initial equations and $n-|L|$ linear equations again correspond to distinct coefficient variables. Therefore
 
 $$
 \boxed{
@@ -199,11 +199,11 @@ $$
 }
 $$
 
-交集的分次环与第 4.3 节相同，只改动了自由的对角变量，因此也约化。四阶起交集局部不可约。两片时 $U\setminus L=S\triangle S'$。这给出第 1 节的正方形及其高维版本。
+The graded ring of the intersection is the same as in Section 4.3, with only the free diagonal variables changed, and is therefore also reduced. In order four and higher, the intersection is locally irreducible. For two branches, $U\setminus L=S\triangle S'$. This gives the square in Section 1 and its higher-dimensional analogues.
 
-### 5.2　只需比较相邻标签
+### 5.2 It suffices to compare adjacent labels
 
-把每个 $W_S$ 上的形式函数视为 $R/J_S$ 的元素。对相邻的 $S,S'$，把两侧的函数分别限制到 $R/(J_S+J_{S'})$，比较是否相等。则有环同构
+Regard a formal function on each $W_S$ as an element of $R/J_S$. For adjacent labels $S,S'$, restrict the two functions to $R/(J_S+J_{S'})$ and compare them for equality. We then have an isomorphism of rings
 
 $$
 \boxed{
@@ -211,69 +211,69 @@ $$
 \left\{
 (h_S)_S\in\prod_{S\supseteq T}R/J_S:
 h_S=h_{S'}\ \bmod(J_S+J_{S'})
-\ \text{当 } |S\triangle S'|=1
+\ \text{when } |S\triangle S'|=1
 \right\}.
 }
 $$
 
-乘法在右边逐片进行。这一结论包含两点。各片上的取值能唯一确定原函数，且只检验相邻片已足够保证整体存在。
+Multiplication on the right is performed branch by branch. This result has two parts. The restrictions to the individual branches uniquely determine the original function, and checking only adjacent branches suffices to guarantee the existence of a function on the entire local solution set.
 
-**证明。** 由 (3) 限制映射是单射。再看 (2) 中一个确定的基单项式 $m$ 乘上一个确定的系数单项式。它在某些标签中可能成为零。只要仍有一个标签使它存活，就可按下列规则列出全部使它存活的标签。
+**Proof.** The restriction map is injective by (3). Now consider a fixed basis monomial $m$ in (2) multiplied by a fixed coefficient monomial. This term may vanish for some labels. Provided that it survives for at least one label, all the labels for which it survives can be listed according to the following rules.
 
-- 含有 $\beta_j$ 因子，则标签必须包含 $j$。
-- 含有 $f_i$ 因子，则标签必须排除 $i$。
-- 其余指标除必须包含 $T$ 外，可以自由选择。
+- If the term contains a factor $\beta_j$, the label must contain $j$.
+- If the term contains a factor $f_i$, the label must exclude $i$.
+- The remaining indices may be chosen freely, subject only to the requirement that the label contain $T$.
 
-所以它存活的标签构成一个子立方体，沿边连通。在相邻的两个存活标签之间，该项在交集上仍存活，系数就必须相同。现在给它指定这个唯一的系数，对所有项逐一操作，不在任何一片上存活的项取零。按总权逐次求和便得到一个形式函数，限制后恰给出所需各项。$\square$
+Thus the labels on which the term survives form a subcube connected by its edges. For any two adjacent labels on which the term survives, it also survives on their intersection, so its coefficients must agree. Assign this unique coefficient to the term and proceed in the same way for every term, assigning zero to terms that survive on no branch. Summing in order of total weight gives a formal function whose restrictions have precisely the prescribed terms. $\square$
 
-这个证明依赖方程具体的系数展开，对任意一组相交闭集不能自动使用同样的拼接规则。结论陈述在完备局部环中，未要求拼出的无穷级数收敛。
+This proof relies on the specific coefficient expansion for the equations. The same gluing rule does not automatically apply to an arbitrary collection of intersecting closed sets. The result is stated in the completed local ring and does not require the resulting infinite series to converge.
 
-### 5.3　正规化与导子怎样记录各片的相接
+### 5.3 How normalization and the conductor record the incidence of branches
 
-本节假设 $n\ge4$，始终讨论在 $p$ **完备化以后**的环。令 $\mathcal A_S=R/J_S$。把各片完全分开，允许每片独立给函数，得到直积环。要从中找回原环，必须恢复相邻交集上的相等条件。还有一个可以从环运算中直接读出的量，即哪些函数乘上任意逐片函数以后仍可拼接。
+Throughout this section, assume that $n\ge4$ and consider only rings at $p$ **after completion**. Set $\mathcal A_S=R/J_S$. Separating the branches completely and allowing functions to be specified independently on each branch gives the direct product ring. To recover the original ring from this product, one must restore the equality conditions on adjacent intersections. There is a further piece of information that can be read directly from the ring operations, namely which functions can still be glued after multiplication by an arbitrary collection of functions on the individual branches.
 
-**定理。** 在总分式环内，$\mathcal A$ 的正规化及其导子分别为
+**Theorem.** In the total ring of fractions, the normalization of $\mathcal A$ and its conductor are given respectively by
 $$
 \overline{\mathcal A}=\prod_{S\supseteq T}\mathcal A_S,\qquad
 \mathfrak c=\{h\in\overline{\mathcal A}:h\overline{\mathcal A}\subseteq\mathcal A\}
 =\prod_{S\supseteq T} (d_S)\subseteq \prod_{S\supseteq T}\mathcal A_S,
 $$
-其中右边是各理想的直积。在每个 $\mathcal A_S$ 内，
+where the right-hand side is the direct product of the ideals. In each $\mathcal A_S$, we have
 $$
 \boxed{d_S=\prod_{i\in S\setminus T}\beta_i\ \prod_{j\notin S}f_j .}
 $$
-空乘积为一。单片时原环已正规，导子为全环。
+An empty product is one. When there is only one branch, the original ring is already normal and the conductor is the entire ring.
 
-**第一步，每片的完备局部环正规。** 在第 4.3 节，$\operatorname{gr}\mathcal A_S$ 的非对角部分恰是第 7 节所述的环面动量映射零纤维的坐标环。它不可约，故由 [Bulois 定理 2.2(iv)](https://arxiv.org/pdf/1706.05456#page=7) 正规。再添自由的对角变量仍为正规整环。
+**Step 1. The completed local ring of each branch is normal.** In Section 4.3, the off-diagonal part of $\operatorname{gr}\mathcal A_S$ is precisely the coordinate ring of the zero fiber of the torus moment map described in Section 7. This fiber is irreducible and is therefore normal by [Bulois, Theorem 2.2(iv)](https://arxiv.org/pdf/1706.05456#page=7). Adjoining the free diagonal variables again gives a normal integral domain.
 
-这里给出从分次环到完备环的论证，避免把两者直接等同。记 $A=\mathcal A_S,\ G=\operatorname{gr}A$。因 $G$ 是整环，非零元素的最低次数在相乘时相加，故最低次数与首项都可用商的方式延拓到分式域。若 $u\in\operatorname{Frac}(A)$ 在 $A$ 上整，$A[u]$ 是有限 $A$ 模。取共同非零分母 $d\in A$，使 $du^m\in A$ 对一切 $m\ge0$ 成立。对于非零 $u$，取首项得
+We give the argument passing from the graded ring to the completed ring to avoid identifying the two directly. Write $A=\mathcal A_S,\ G=\operatorname{gr}A$. Since $G$ is an integral domain, the lowest degrees of nonzero elements add under multiplication. Thus both the lowest degree and the initial form extend to the field of fractions by taking quotients. If $u\in\operatorname{Frac}(A)$ is integral over $A$, then $A[u]$ is a finite $A$-module. Choose a common nonzero denominator $d\in A$ such that $du^m\in A$ for every $m\ge0$. For nonzero $u$, taking initial forms gives
 $$
 \operatorname{in}(d)\operatorname{in}(u)^m\in G\qquad(m\ge0).
 $$
-因此 $G[\operatorname{in}(u)]$ 作为 $G$ 模包含于 $\operatorname{in}(d)^{-1}G$。$G$ 是 Noether 环，故该子模有限，$\operatorname{in}(u)$ 在 $G$ 上整，从而属于 $G$。取 $a\in A$ 提升这个齐次首项，则 $u-a$ 仍整，且若非零则最低次数严格升高。逐次重复，所有提升项之和由完备性收敛为 $A$ 的元素。乘回 $u$ 的一个固定分母即可验证其和恰为 $u$。故 $A$ 正规。
+Consequently, $G[\operatorname{in}(u)]$ is contained as a $G$-module in $\operatorname{in}(d)^{-1}G$. Since $G$ is Noetherian, this submodule is finitely generated. Thus $\operatorname{in}(u)$ is integral over $G$ and hence belongs to $G$. Choose $a\in A$ lifting this homogeneous initial form. Then $u-a$ is still integral and, if nonzero, has strictly higher lowest degree. Repeating the procedure, we obtain a sum of lifts that converges by completeness to an element of $A$. Multiplying by a fixed denominator of $u$ verifies that the sum is exactly $u$. Hence $A$ is normal.
 
-**第二步，分开所有片。** 由 (3)，$\mathcal A$ 是约化环，最小素理想恰为各片对应的理想。约化 Noether 环的总分式环是这些分支的分式域的直积。这里还可直接看见每个分支的特征幂等元。把 $d_S$ 用同一表达式写回原环，它在别的每一片上都为零，在本片上非零，后者由展开 (2) 得知。于是 $\sum_S d_S$ 在每片上都非零，是非零因子，其分式
+**Step 2. Separating all the branches.** By (3), $\mathcal A$ is reduced, and its minimal prime ideals are precisely the ideals corresponding to the individual branches. The total ring of fractions of a reduced Noetherian ring is the direct product of the fields of fractions of its irreducible components. Here we can also exhibit the characteristic idempotent of each branch directly. Interpret $d_S$ as an element of the original ring using the same expression. It vanishes on every other branch and is nonzero on its own branch, the latter assertion following from expansion (2). Thus $\sum_S d_S$ is nonzero on every branch and is a nonzerodivisor. The fraction
 $$
 \epsilon_S=\frac{d_S}{\sum_{S'}d_{S'}}
 $$
-在第 $S$ 片取一，在其他片取零。每个 $\epsilon_S$ 满足 $\epsilon_S^2=\epsilon_S$，故在原环上整。原环到每个 $\mathcal A_S$ 满射，添入这些幂等元即得全部直积。反过来，任何整元素限制到每片时，都因该片正规而属于相应的 $\mathcal A_S$。这证明了正规化公式。
+takes the value one on the branch indexed by $S$ and zero on all other branches. Each $\epsilon_S$ satisfies $\epsilon_S^2=\epsilon_S$ and is therefore integral over the original ring. The original ring maps surjectively onto each $\mathcal A_S$, so adjoining these idempotents gives the entire direct product. Conversely, the restriction of any integral element to each branch belongs to the corresponding $\mathcal A_S$ by normality of that branch. This proves the normalization formula.
 
-**第三步，求导子。** 一个逐片函数 $h$ 属于导子，当且仅当每个 $h\epsilon_S$ 都能拼接。必要性来自定义。充分性只需注意原环向每片满射，可将任意逐片乘数分别提升再求和。由第 5.2 节，$h\epsilon_S$ 可拼接等价于 $h_S$ 在每个相邻交集上消失。若从 $S$ 删去 $i\in S\setminus T$，交集在本片的理想为 $(\beta_i)$。若给 $S$ 添入 $j\notin S$，交集的理想为 $(f_j)$。于是
+**Step 3. Computing the conductor.** A collection of functions $h$ on the individual branches belongs to the conductor if and only if each $h\epsilon_S$ can be glued. Necessity follows from the definition. For sufficiency, it is enough to observe that the original ring maps surjectively onto each branch ring, so the components of an arbitrary multiplier can be lifted separately and the resulting products summed. By Section 5.2, the condition that $h\epsilon_S$ can be glued is equivalent to the vanishing of $h_S$ on every adjacent intersection. If we remove $i\in S\setminus T$ from $S$, the ideal of the intersection on this branch is $(\beta_i)$. If we enlarge $S$ by adjoining $j\notin S$, the ideal of the intersection is $(f_j)$. Thus
 $$
 \mathfrak c_S=\bigcap_{i\in S\setminus T}(\beta_i)\ \cap\
 \bigcap_{j\notin S}(f_j)=(d_S).
 $$
-最后一步由 (2) 的逐项整除性成立，各因子用的是互不相同的系数变量。$\square$
+The last equality follows from termwise divisibility in (2), since the factors involve distinct coefficient variables. $\square$
 
-**读回相邻关系。** 每个因子给出一个不可约交集，见第 5.1 节。不同因子之间没有包含关系。因而在第 $S$ 片上，导子的零集恰是全部相邻交集的并，它的各不可约分量逐一对应这片的邻居。在原环里把两片上的对应交集相认，便读回立方体的边。也可直接把各片对应的最小素理想两两求和，商环维数为 $n^2-1$ 的恰好是邻接对。只知道分开的各环或各导子理想，还需保留公共部分的识别方式，才能由第 5.2 节重建原环。
+**Recovering adjacency.** Each factor defines an irreducible intersection, as shown in Section 5.1. No two distinct factors give intersections one of which contains the other. Thus on the branch indexed by $S$, the zero set of the conductor is precisely the union of all adjacent intersections, and its irreducible components correspond bijectively to the neighbors of this branch. Identifying the corresponding intersections on the two branches in the original ring recovers the edges of the cube. Alternatively, one may directly take pairwise sums of the minimal prime ideals corresponding to the branches. The adjacent pairs are precisely those for which the quotient ring has dimension $n^2-1$. Knowledge of the separate rings or of their conductor ideals alone is insufficient to reconstruct the original ring by Section 5.2. One must also retain the identifications of the common loci.
 
-## 6　低阶与分块的读法
+## 6 Low orders and the block decomposition
 
-**三阶。** $2^z$ 个标签中，$W_{[3]}$ 由八片光滑解析分支组成，故真正的局部解析分支数为 $2^z+7$。其中两片同属一个全局主分支，其余六片属于六种三角次序，故经过 $p$ 的全局分支数为 $2^z+6$。$D$ 的某些对角元为零时，这一归属仍成立，因为全标签中的 $X$ 方程不变，列缩放可以选取任意靠近基点的非零值。
+**Order three.** Among the $2^z$ labels, $W_{[3]}$ consists of eight smooth analytic branches, so the actual number of local analytic branches is $2^z+7$. Two of these eight branches belong to the same global principal component, while the other six correspond to the six triangular orderings. Thus the number of global irreducible components through $p$ is $2^z+6$. This assignment remains valid when some diagonal entries of $D$ vanish, since the equations for $X$ under the full label are unchanged and the column scalings may be chosen to be arbitrary nonzero values close to their values at the base point.
 
-若按标签整体计算，第 4 节及第 5.1、5.2 节中相应的展开、交集与拼接公式仍成立。第 5.3 节的正规化与导子公式只在四阶起使用。三阶全标签本身包含八片，不能当作一片正规分支。若要逐片计算，只需用第 41 篇的三对新变量 $\widehat u_i,\widehat v_i$。交集中只要包含至少一片全标签中的光滑分支，就已满足三个 $f_i=0$。设所选各光滑片有 $k$ 对变量做了相同的置零选择，其余真子集标签的交为 $L$，无真子集时取 $L=[3]$。则公共部分是光滑的，维数为 $3+k+|L|$。三个加数分别来自 $A$ 的对角参数、共同保留的非对角参数、$B$ 的对角参数。若所有标签都是真子集，但并集等于 $[3]$，则公共部分仍分为八片，应先使用第 5.1 节的整体结果。
+If each label is treated as a whole, the corresponding expansion, intersection, and gluing formulas in Section 4 and Sections 5.1 and 5.2 remain valid. The normalization and conductor formulas in Section 5.3 are used only in order four and higher. The full label in order three itself contains eight branches and cannot be treated as a single normal branch. For calculations branch by branch, it suffices to use the three pairs of new variables $\widehat u_i,\widehat v_i$ from Article 41. Whenever at least one of the branches being intersected is a smooth branch of the full label, all three equations $f_i=0$ are already satisfied. Suppose that the selected smooth branches make the same choice of variable to set to zero in $k$ pairs, and let $L$ be the intersection of the remaining proper-subset labels, with $L=[3]$ if there are no proper subsets. Then the common intersection is smooth of dimension $3+k+|L|$. The three summands come respectively from the diagonal parameters of $A$, the off-diagonal parameters retained in common, and the diagonal parameters of $B$. If all the labels are proper subsets but their union is $[3]$, the common intersection still decomposes into eight branches, and one should first use the result of Section 5.1 for the intersection as a whole.
 
-**二阶。** 令 $x=x_{12},y=x_{21}$。方程等价于 $b_1xy=b_2xy=0$，两个 $q_i$ 已不独立。若 $D\ne0$，局部只剩 $xy=0$，两片均五维，公共部分四维。若 $D=0$，还多一片 $b_1=b_2=0$，维数四，与两片五维族各交在三维，三片共交在二维。两个情形的级数为
+**Order two.** Set $x=x_{12},y=x_{21}$. The equations are equivalent to $b_1xy=b_2xy=0$, and the two $q_i$ are no longer independent. If $D\ne0$, only $xy=0$ remains locally. Both branches have dimension five, and their intersection has dimension four. If $D=0$, there is an additional branch $b_1=b_2=0$ of dimension four. It meets each of the two five-dimensional families in dimension three, and the common intersection of all three branches has dimension two. The series in the two cases are
 
 $$
 H(t)=
@@ -283,36 +283,36 @@ H(t)=
 \end{cases}
 $$
 
-第二行由两个三次单项式 $b_1xy,b_2xy$ 的倍数容斥得到。两种重数均为二，低维分支不改变最高次项。
+The second line follows by inclusion–exclusion on the multiples of the two cubic monomials $b_1xy,b_2xy$. The multiplicity is two in both cases, since the lower-dimensional branch does not affect the leading term.
 
-**一阶。** 原方程恒成立，局部环是两个变量的幂级数环，级数为 $(1-t)^{-2}$，重数为一。
+**Order one.** The original equation holds identically. The local ring is a power series ring in two variables, the series is $(1-t)^{-2}$, and the multiplicity is one.
 
-**与结构矩阵的联系。** 在指标预序允许的矩阵空间内，若按互相可达关系分块，两个不同块之间至多允许一个方向。于是对角块的乘法只用该块本身。基点 $(I,D)$ 附近，严格跨块的允许位置上，残差对相应 $B$ 位置的微分是恒等映射。由隐函数定理可解掉这些 $B$ 位置，保留对应 $A$ 位置作自由参数。设跨块允许位置总数为 $c$，每个对角块的局部级数为 $H_a(t)$，则限制到该结构矩阵空间后的级数与重数为
+**Connection with structural matrices.** In the matrix space allowed by a preorder on the indices, decompose the indices into blocks according to mutual reachability. Between any two distinct blocks, at most one direction is allowed. Consequently, multiplication within a diagonal block involves only that block itself. Near the base point $(I,D)$, the differential of the residual in the allowed strictly off-block positions with respect to the corresponding entries of $B$ is the identity map. The implicit function theorem allows us to eliminate these entries of $B$ while retaining the corresponding entries of $A$ as free parameters. Let $c$ be the total number of allowed off-block positions and $H_a(t)$ the local series of each diagonal block. The series and multiplicity after restriction to this structural matrix space are then
 
 $$
 H_{\rm restricted}(t)=(1-t)^{-c}\prod_a H_a(t),\qquad
 e_{\rm restricted}=\prod_a e_a .
 $$
 
-这里允许某些位置恰为零。若另行要求解的可达关系恰好等于指定预序，就须先检验该条件是否能在相应分支的一般点实现。
+Here some entries are allowed to be zero. If one additionally requires the reachability relation of the solution to coincide exactly with the prescribed preorder, one must first check whether this condition can be realized at a general point of the corresponding component.
 
-## 7　已有理论与本题的界线
+## 7 The scope of existing theory and the present problem
 
-把每条边看成环面 $(\mathbb C^\times)^n$ 的一个权 $\chi_e=e_i+e_j$，令 $x_{ij}$ 为该权的坐标，$x_{ji}$ 为对偶坐标。余切表示的动量映射为
+Associate to each edge a weight $\chi_e=e_i+e_j$ of the torus $(\mathbb C^\times)^n$. Let $x_{ij}$ be the coordinate of that weight and $x_{ji}$ the dual coordinate. The moment map of the cotangent representation is
 $$
 \mu(x)=\sum_{i<j}(e_i+e_j)x_{ij}x_{ji}=(q_1,\ldots,q_n)^T.
 $$
-保留 $S$ 中的方程，恰好等于限制到相应坐标子环面。Michael Bulois 的 [定理 2.2](https://arxiv.org/pdf/1706.05456#page=7) 已给出这类零纤维的约化完全交性质、维数和分支判据。删去任意一个权都不降秩时零纤维不可约，并且正规。因而二次锥的这些性质已有更一般的理论覆盖。
+Retaining the equations indexed by $S$ amounts precisely to restricting the action to the corresponding coordinate subtorus. Michael Bulois's [Theorem 2.2](https://arxiv.org/pdf/1706.05456#page=7) already establishes that zero fibers of this type are reduced complete intersections and gives their dimensions and a criterion for their irreducible components. If deleting any single weight leaves the rank unchanged, the zero fiber is irreducible and normal. Thus these properties of the quadratic cone are already covered by a more general theory.
 
-从最低次正则序列得到关联分次环亦是已有的交换代数工具，见 [Valabrega 与 Valla](https://doi.org/10.1017/S0027763000018225)。这里的额外工作是从原方程推出含零列的实际局部方程，把每个标签和全局分支对应起来，算出交集、级数与重数，给出直接的逐片函数拼接。后几项的单项式计算也能用于有类似局部方程的其他模型。本文未据此主张首创。
+Obtaining the associated graded ring from a regular sequence of lowest-degree forms is also a standard tool of commutative algebra, as in [Valabrega and Valla](https://doi.org/10.1017/S0027763000018225). The additional work here consists in deriving the actual local equations allowing zero columns from the original equation, matching each label with a global irreducible component, computing intersections, series, and multiplicities, and giving a direct procedure for gluing functions on the individual branches. The monomial calculations underlying the latter results also apply to other models with similar local equations. We make no claim of priority on this basis.
 
-这里只把**二次初始方程**识别为动量映射零纤维。没有把原方程的解析芽等同于这个锥。第 41 篇的四阶速度反例已展示保留高次项的重要性。
+Only the **quadratic initial equations** are identified here with the zero fiber of a moment map. We do not identify the analytic germ of the original equations with this cone. The counterexample concerning velocities in order four in Article 41 has already demonstrated the importance of retaining higher-order terms.
 
-## 附录　单位点附近奇异集的精确余维
+## Appendix The exact codimension of the singular locus near the identity point
 
-这里固定 $p=(I,I)$，$n\ge4$，在复数域讨论。去掉两条自由对角线，解集的芽记为 $\mathcal V$。它由 $n$ 条方程 $f_i(X)=0$ 给出。令 $Q=\{X:q_i(X)=0\ \forall i\}$ 为它的切锥。两者维数都是 $d=n(n-2)$。把 $2n$ 个对角变量乘回来不改变下列余维。
+Fix $p=(I,I)$ and $n\ge4$, and work over the complex numbers. After removing the two freely varying diagonals, denote the germ of the solution set by $\mathcal V$. It is defined by the $n$ equations $f_i(X)=0$. Let $Q=\{X:q_i(X)=0\ \forall i\}$ be its tangent cone. Both have dimension $d=n(n-2)$. Taking the product with the space of the $2n$ diagonal variables does not change the codimensions below.
 
-**定理。** 记 $\operatorname{Sing}$ 为奇异集。则
+**Theorem.** Write $\operatorname{Sing}$ for the singular locus. Then
 
 $$
 \boxed{\operatorname{codim}_{\mathcal V,0}\operatorname{Sing}\mathcal V=2n-3,\qquad
@@ -320,146 +320,146 @@ $$
 \begin{cases}3,&n=4,\\2n-3,&n\ge5.\end{cases}}
 $$
 
-$n\ge5$ 时，$\operatorname{Sing}\mathcal V$ 在原点恰有 $n$ 个**达到最大维数的局部解析分支**。每个分支对应一个指标 $i$，要求 $X$ 的第 $i$ 行、列同时为零，其余 $(n-1)$ 阶部分是任意靠近单位阵的归一化解。$Y$ 的相同行列自动为零。这里未排除更低维的奇异分支。
+For $n\ge5$, the germ of $\operatorname{Sing}\mathcal V$ at the origin has exactly $n$ **local analytic branches of maximal dimension**. Each branch corresponds to an index $i$ and requires both row and column $i$ of $X$ to vanish, while the remaining block of order $(n-1)$ gives an arbitrary normalized solution near the identity. The same row and column of $Y$ vanish automatically. We do not rule out lower-dimensional branches of the singular locus.
 
-特别地，四阶时，归一化解集和切锥都是八维。切锥有五维的奇异集，原解集的奇异集却只有三维。抛掉三次及以上项会改变奇异集本身。
+In particular, in order four, both the normalized solution set and its tangent cone have dimension eight. The tangent cone has a five-dimensional singular locus, whereas the singular locus of the original solution set has dimension only three. Discarding the terms of degree three and higher changes the singular locus itself.
 
-### A　先对二次锥按支撑分层
+### A Stratifying the quadratic cone by support
 
-记 $E=\binom n2$。取 $R=(r_{ij})\in Q$，对 $r_{ij},r_{ji}$ 至少一个非零的指标对画边，得到支撑图 $H$。边数为 $E-s$。令 $D_H$ 的列为各条现有边的 $e_i+e_j$，置
+Write $E=\binom n2$. Take $R=(r_{ij})\in Q$ and draw an edge for each pair of indices for which at least one of $r_{ij},r_{ji}$ is nonzero. This gives the support graph $H$, with $E-s$ edges. Let $D_H$ be the matrix whose columns are the vectors $e_i+e_j$ for the edges present, and set
 
 $$
 b=n-\operatorname{rank}D_H .
 $$
 
-$b$ 就是二分连通分量数，孤立点也算一个。因为左核要求每条边上两端的值互为相反数，每个二分分量可选一个自由值，含奇环的分量只能全零。由 $dq_R$ 的列向量公式，$\operatorname{rank}dq_R=n-b$。本篇第 4 节已证明 $Q$ 是约化完全交，所以奇异层恰有 $b\ge1$。
+The number $b$ is precisely the number of bipartite connected components, with each isolated vertex counted as one component. Indeed, the left kernel requires the values at the endpoints of each edge to be negatives of one another. Each bipartite component admits one free value, whereas all values on a component containing an odd cycle must be zero. The formula for the columns of $dq_R$ gives $\operatorname{rank}dq_R=n-b$. Section 4 of this article established that $Q$ is a reduced complete intersection, so the singular strata are precisely those with $b\ge1$.
 
-固定 $H$。每条现有边任选一个非零方向为 $u_e$，再取 $p_e=r_{ij}r_{ji}$，反向值为 $p_e/u_e$。这个坐标图中的该层恰为 $(\mathbb C^\times)^{E-s}\times\ker D_H$。所有方向选择给出有限覆盖。因此
+Fix $H$. For each edge present, choose either nonzero direction as $u_e$ and take $p_e=r_{ij}r_{ji}$ as the other coordinate. The entry in the reverse direction is $p_e/u_e$. In this coordinate chart, the stratum is precisely $(\mathbb C^\times)^{E-s}\times\ker D_H$. All choices of directions give a finite cover. Therefore
 
 $$
 \dim Q_H=2(E-s)-(n-b),\qquad
 \operatorname{codim}_Q Q_H=2s-b . \tag{A1}
 $$
 
-记 $\ell$ 为从完全图至少删多少条边才能使关联矩阵降秩。要使图不连通，至少要删 $n-1$ 条边，因为任意非平凡分割需要割掉 $k(n-k)$ 条边。若保持连通而降秩，图就必须二分，最多保留 $\lfloor n^2/4\rfloor$ 条边。这两个界分别可用孤立一个顶点、保留尽量均分的完全二分图达到。故
+Let $\ell$ be the minimum number of edges that must be deleted from the complete graph to lower the rank of its incidence matrix. Disconnecting the graph requires deleting at least $n-1$ edges, since any nontrivial partition requires cutting $k(n-k)$ edges. If the graph remains connected but its rank drops, it must be bipartite and can retain at most $\lfloor n^2/4\rfloor$ edges. These two bounds are attained respectively by isolating one vertex and by retaining a complete bipartite graph with parts as nearly equal in size as possible. Hence
 
 $$
 \ell=\min\{n-1,E-\lfloor n^2/4\rfloor\}
 =\begin{cases}2,&n=4,\\ n-1,&n\ge5.\end{cases}
 $$
 
-若一层亏秩 $b\ge1$，可以逐条加回使秩上升的边，直至只亏一。完全图满秩保证总有这样的边。于是 $s-b+1\ge\ell$，从而
+If a stratum has rank deficiency $b\ge1$, we can add back edges that increase the rank, one at a time, until the deficiency is one. The full rank of the complete graph guarantees that such an edge is always available. Thus $s-b+1\ge\ell$, whence
 
 $$
 2s-b\ge2\ell+b-2\ge 2\ell-1 .
 $$
 
-恰删 $\ell$ 条而降秩时只能亏一，所以 $\operatorname{Sing}Q$ 的余维恰是 $2\ell-1$。取等的图如下。
+If deleting exactly $\ell$ edges lowers the rank, the deficiency can only be one. The codimension of $\operatorname{Sing}Q$ is therefore exactly $2\ell-1$. The graphs attaining equality are as follows.
 
-| 阶数 | 最大维奇异层的支撑图 |
+| Order | Support graphs of singular strata of maximal dimension |
 |---|---|
 | 4 | $K_{2,2}$ |
-| 5 | 孤立一点加 $K_4$，或 $K_{2,3}$ |
-| $\ge6$ | 孤立一点加 $K_{n-1}$ |
+| 5 | An isolated vertex together with $K_4$, or $K_{2,3}$ |
+| $\ge6$ | An isolated vertex together with $K_{n-1}$ |
 
-### B　从锥回到原方程
+### B From the cone back to the original equations
 
-由第 4 节及 [41 式 (2)](velocities.md)，$\mathcal V$ 是约化完全交，且
+By Section 4 and [41, equation (2)](velocities.md), $\mathcal V$ is a reduced complete intersection, and
 
 $$
 f(X)=q(X)-T(X)+O(\|X\|^4),\qquad
 T_i(X)=(X^3)_{ii}-\sum_{j\ne i}x_{ij}x_{ji}^2 .
 $$
 
-这里 $T(X)$ 表示三次项，与正文的指标集合记号区分。取趋向原点的奇异点 $X_\nu=t_\nu R_\nu$，$t_\nu\ne0,\ t_\nu\to0,\ R_\nu\to R$。由 $f(X_\nu)=0$ 及 $\operatorname{rank}df_{X_\nu}<n$，除去相应的 $t_\nu^2$ 与 $t_\nu$ 后取极限，得 $q(R)=0$ 且 $\operatorname{rank}dq_R<n$。因此
+Here $T(X)$ denotes the cubic term, in distinction to the index set denoted by the same letter in the main text. Take a sequence of singular points $X_\nu=t_\nu R_\nu$ tending to the origin, with $t_\nu\ne0,\ t_\nu\to0,\ R_\nu\to R$. Using $f(X_\nu)=0$ and $\operatorname{rank}df_{X_\nu}<n$, divide by $t_\nu^2$ and $t_\nu$, respectively, and pass to the limit to obtain $q(R)=0$ and $\operatorname{rank}dq_R<n$. Thus
 
 $$
 C_0(\operatorname{Sing}\mathcal V)\subseteq\operatorname{Sing}Q.
 $$
 
-解析集与其切锥等维，故 $n\ge5$ 时已有奇异集余维的下界 $2n-3$。
+An analytic set and its tangent cone have the same dimension. Hence for $n\ge5$ we already have the lower bound $2n-3$ on the codimension of the singular locus.
 
-所有 $n\ge4$ 都有达到该余维的例子。取某一指标 $i$，令 $X$ 的第 $i$ 行和列全零，其余主块取任意 $(n-1)$ 阶归一化解。由解 $Y(X)$ 的唯一性，$Y$ 也相应分块。此时 $f_i=-(XY)_{ii}$ 的微分为零，雅可比必降秩。此族维数为 $(n-1)(n-3)=d-(2n-3)$，三阶块的维数亦由第 41 篇给出。故 $n\ge5$ 的余维结论成立。四阶还需排除过大的 $K_{2,2}$ 层。
+For every $n\ge4$, there are examples attaining this codimension. Choose an index $i$, set row and column $i$ of $X$ identically equal to zero, and take an arbitrary normalized solution of order $(n-1)$ for the remaining principal block. By uniqueness of the solution $Y(X)$, the matrix $Y$ has the corresponding block decomposition. The differential of $f_i=-(XY)_{ii}$ then vanishes, so the Jacobian necessarily drops rank. This family has dimension $(n-1)(n-3)=d-(2n-3)$, with the dimension of the order-three block also given by Article 41. This proves the codimension assertion for $n\ge5$. In order four, we must still rule out an excessively large contribution from the $K_{2,2}$ stratum.
 
-### C　实际奇异方向必满足三次临界条件
+### C Singular directions of the original equations must satisfy a cubic criticality condition
 
-设 $R$ 是上述奇异点序列的极限方向，且 $H$ 为连通二分图。取两色记号 $\sigma_i=\pm1$，则 $dq_R$ 的左核仅由 $\sigma$ 张成。选 $df_{X_\nu}$ 的非零左核向量 $\sigma_\nu$，归一化并取子列，使 $\sigma_\nu\to\sigma$。由三次展开，
+Suppose that $R$ is a limiting direction of the sequence of singular points above and that $H$ is a connected bipartite graph. Choose signs $\sigma_i=\pm1$ for the two colors. The left kernel of $dq_R$ is then spanned by $\sigma$ alone. Choose a nonzero vector $\sigma_\nu$ in the left kernel of $df_{X_\nu}$, normalize these vectors, and pass to a subsequence so that $\sigma_\nu\to\sigma$. The cubic expansion gives
 
 $$
 \sigma_\nu^T\big(dq_{R_\nu}-t_\nu dT_{R_\nu}+O(|t_\nu|^2)\big)=0 . \tag{A2}
 $$
 
-对 $Q_H$ 上任意切向 $W$，可以取 $W_\nu\to W$，使 $dq_{R_\nu}W_\nu=0$。为看清这一步，只改动 $H$ 中的边，其他坐标增量全取零。沿用 A 节的坐标 $u_e,p_e$，在 $R$ 处写出 $W$ 的增量 $(\delta u,\delta p)$，满足 $D_H\delta p=0$。相应的 $u_e$ 在大 $\nu$ 时仍非零，故在 $R_\nu$ 处重复使用同一组增量，反向坐标按 $p_e/u_e$ 求微分即可。即使 $R_\nu$ 在图外有额外的非零项，这些项的增量也为零，不影响结论。
+For any tangent vector $W$ to $Q_H$, one can choose $W_\nu\to W$ such that $dq_{R_\nu}W_\nu=0$. To see this, vary only the entries associated with edges of $H$ and set all other coordinate increments to zero. Using the coordinates $u_e,p_e$ from Section A, express the increments of $W$ at $R$ as $(\delta u,\delta p)$, where $D_H\delta p=0$. The corresponding $u_e$ remain nonzero for sufficiently large $\nu$. Thus at $R_\nu$ we may use the same increments and obtain the increments of the reverse coordinates by differentiating $p_e/u_e$. Even if $R_\nu$ has additional nonzero entries outside the graph, their increments are zero and do not affect the conclusion.
 
-将 (A2) 作用于 $W_\nu$，除以 $t_\nu$ 并取极限得
+Applying (A2) to $W_\nu$, dividing by $t_\nu$, and passing to the limit gives
 
 $$
 \boxed{d(\sigma^T T)|_{Q_H,R}=0.} \tag{A3}
 $$
 
-这是对整个支撑层的切向求导。仅要求 $\sigma^TT(R)=0$ 还不够。第 41 篇的曲线速度问题只要求弧上的点在解集内，此处要求这些点始终是奇异点，故多出临界条件。
+Here the derivative is taken in all tangent directions to the support stratum. Merely requiring $\sigma^TT(R)=0$ is not sufficient. The curve velocity problem in Article 41 requires only that the points of the arc lie in the solution set. Here the points must remain singular throughout the arc, which gives the additional criticality condition.
 
-把每条现有边从正色端指向负色端的矩阵元记作 $x_e$，反向记为 $y_e$。二分图上没有三步闭路，故在这一层上
+For each edge present, denote the matrix entry directed from the positive color class to the negative color class by $x_e$ and the reverse entry by $y_e$. A bipartite graph has no closed walk of length three, so on this stratum
 
 $$
 \sigma^TT=\sum_e p_e(x_e-y_e).
 $$
 
-对每条边任选非零方向 $u_e$，取 $u_e=x_e$ 时记 $\tau_e=1$，取 $u_e=y_e$ 时记 $\tau_e=-1$。于是
+For each edge, choose a nonzero direction $u_e$. Set $\tau_e=1$ when $u_e=x_e$ and $\tau_e=-1$ when $u_e=y_e$. Then
 $$
 \sigma^TT=\sum_e\tau_e p_e(u_e-p_e/u_e). \tag{A4}
 $$
 
-### D　四阶 $K_{2,2}$ 的逐层检验
+### D The order-four $K_{2,2}$ case, stratum by stratum
 
-四阶时 $E=6,\ d=8$。若删零条或一条边，图仍连通且含三角形。删两条相邻边时仍然如此。删两条不相邻边才得到 $K_{2,2}$。若删三条边，保留的三条边或者构成树，或者构成三角形加孤立点，两者均有 $b=1$，由 (A1) 得余维五。保留两条、一条、零条边时，分别有 $b=2,3,4$，余维为六、七、八。故只需把 $K_{2,2}$ 在实际奇异集切锥中的贡献压到三维以下或等于三维。
+In order four, $E=6,\ d=8$. If zero or one edge is deleted, the graph remains connected and contains a triangle. The same holds if two adjacent edges are deleted. Only the deletion of two nonadjacent edges gives $K_{2,2}$. If three edges are deleted, the three remaining edges form either a tree or a triangle together with an isolated vertex. In both cases $b=1$, giving codimension five by (A1). If two, one, or zero edges remain, we have $b=2,3,4$, respectively, and the codimensions are six, seven, and eight. Thus it remains only to bound the contribution of $K_{2,2}$ to the tangent cone of the actual singular locus by dimension three.
 
-重标指标使两色为 $\{1,2\}$ 与 $\{3,4\}$，按 $13,14,23,24$ 排序。配平方程为
+Relabel the indices so that the color classes are $\{1,2\}$ and $\{3,4\}$, and order the edges as $13,14,23,24$. The balance equations are
 $$
 p_{13}+p_{14}=p_{23}+p_{24}=p_{13}+p_{23}=p_{14}+p_{24}=0.
 $$
-因此
+It follows that
 $$
 (p_{13},p_{14},p_{23},p_{24})=\lambda(1,-1,-1,1)=\lambda\,\varepsilon .
 $$
-固定方向选择后，$u_{13},u_{14},u_{23},u_{24}\ne0$ 和 $\lambda$ 构成五个自由坐标。(A4) 化为
+Once the directions have been chosen, $u_{13},u_{14},u_{23},u_{24}\ne0$ and $\lambda$ give five free coordinates. Equation (A4) becomes
 $$
 G=\lambda\sum_e\tau_e\varepsilon_e u_e-\lambda^2\sum_e\tau_e/u_e.
 $$
 
-- $\lambda\ne0$ 时，$\partial G/\partial u_e=0$ 要求 $u_e^2=-\lambda\varepsilon_e$ 对每条边成立。固定 $\lambda$ 只剩有限种可能，故即使忽略 $\lambda$ 方向的导数，维数也至多一。
-- $\lambda=0$ 时，每条边恰有一个方向非零，$u_e$ 就取这个方向。仍须让 $\partial G/\partial\lambda$ 为零，因为 $\lambda$ 是整个支撑层的合法局部坐标，改变它可以让反向坐标从零变成非零。因此还要求 $\sum_e\tau_e\varepsilon_e u_e=0$。这是四个非零坐标上的一个非平凡线性约束，故维数至多三。
+- If $\lambda\ne0$, the equations $\partial G/\partial u_e=0$ require $u_e^2=-\lambda\varepsilon_e$ for every edge. For fixed $\lambda$, only finitely many possibilities remain, so the dimension is at most one even if we disregard the derivative in the $\lambda$ direction.
+- If $\lambda=0$, exactly one direction on each edge is nonzero, and we take $u_e$ to be that direction. We must still require $\partial G/\partial\lambda$ to vanish because $\lambda$ is a valid local coordinate on the entire support stratum, and varying it can make the reverse coordinates nonzero. Thus we must also have $\sum_e\tau_e\varepsilon_e u_e=0$. This is a nontrivial linear constraint on four nonzero coordinates, so the dimension is at most three.
 
-方向选择和指标重标都仅有有限多种。所有可能的实际奇异方向组成的集合维数至多三，B 节的孤立指标构造又达到三。故四阶实际奇异集的余维恰为 $8-3=5$。
+There are only finitely many choices of directions and relabelings of the indices. The set of all possible singular directions of the original equations has dimension at most three, and the isolated-index construction in Section B attains dimension three. Thus the codimension of the actual singular locus in order four is exactly $8-3=5$.
 
-### E　五阶起最高维的奇异分支
+### E Singular branches of maximal dimension in order five and higher
 
-先看五阶同样达到锥上最大维数的 $K_{2,3}$。两色大小为二和三时，六个边值可写成
+First consider $K_{2,3}$, which also attains the maximal dimension on the cone in order five. When the two color classes have sizes two and three, the six edge values can be written as
 $$
 \begin{pmatrix}a&b&-a-b\\-a&-b&a+b\end{pmatrix}.
 $$
-在每种方向坐标图中，$Q_H$ 是六个非零 $u_e$ 与两个自由参数 $a,b$ 的直积，维数八。选一个边值为 $a$ 的位置。(A4) 关于该 $u_e$ 的导数为 $\tau_e a(1+a/u_e^2)$，它在此图上不恒为零。由 (A3)，实际奇异方向在这个图上的维数至多七。故五阶的 $K_{2,3}$ 不再贡献最大维数。六阶起则由 A 节的组合界直接排除所有非孤立点型的同维候选。
+In each coordinate chart determined by a choice of directions, $Q_H$ is the product of the space of six nonzero coordinates $u_e$ and the space of two free parameters $a,b$, and has dimension eight. Choose a position whose edge value is $a$. The derivative of (A4) with respect to the corresponding $u_e$ is $\tau_e a(1+a/u_e^2)$, which does not vanish identically on this chart. By (A3), the singular directions of the original equations have dimension at most seven in this chart. Thus $K_{2,3}$ no longer contributes to the maximal dimension in order five. In order six and higher, the combinatorial bound in Section A directly rules out all candidates of the same dimension other than those of isolated-vertex type.
 
-现取 $n\ge5$，设 $W$ 是一个达到最大维数 $(n-1)(n-3)$ 的局部奇异分支。其切锥等维，由以上各层的界，必有一个方向 $R$ 的图为单个孤立指标 $i$ 加其余指标的完全图。以下排除另一分支仅在一阶上与这种分块解相切的可能。
+Now take $n\ge5$ and let $W$ be a local branch of the singular locus attaining the maximal dimension $(n-1)(n-3)$. Its tangent cone has the same dimension. By the bounds for the strata above, there must be a direction $R$ whose graph consists of a single isolated index $i$ together with the complete graph on the remaining indices. We next rule out the possibility that another branch is merely tangent to such a family of block solutions to first order.
 
-在 $(t,R')=(0,R)$ 附近考察解析方程
+Near $(t,R')=(0,R)$, consider the analytic equations
 $$
 \Phi(t,R')=f(tR')/t^2,\qquad \Phi(0,R')=q(R').
 $$
-把 $R'$ 中经过 $i$ 的 $2(n-1)$ 个有向位置记为 $\xi$。其余主块的完全图含奇环，故对应的 $n-1$ 个方程对主块变量的微分满秩。解出主块中 $n-1$ 个位置，剩余主块参数记为 $w$。只剩第 $i$ 条方程
+Denote by $\xi$ the $2(n-1)$ directed positions in $R'$ incident with $i$. The complete graph of the remaining principal block contains an odd cycle, so the differential of the corresponding $n-1$ equations with respect to the principal-block variables has full rank. Solve for $n-1$ entries in the principal block and denote the remaining principal-block parameters by $w$. Only equation $i$ remains,
 $$
 g(t,w,\xi)=0,\qquad g(0,w,\xi)=\sum_{j\ne i}r'_{ij}r'_{ji}.
 $$
-当 $\xi=0$ 时，分块性使 $g=0$，而且 $d_\xi g=0$。的确，第 $i$ 条原方程是若干个经过 $i$ 的 $X,Y$ 位置之乘积的和，这两组位置在 $\xi=0$ 时同时消失。对 $t\ne0$ 这给出微分为零，对 $t=0$ 直接看二次式即可。
+When $\xi=0$, the block decomposition gives $g=0$ and also $d_\xi g=0$. Indeed, the original equation indexed by $i$ is a sum of products of entries of $X,Y$ in positions incident with $i$, and both sets of entries vanish simultaneously when $\xi=0$. For $t\ne0$ this gives the vanishing of the differential, while for $t=0$ it follows directly from the quadratic form.
 
-在基点，$g$ 对 $\xi$ 的 Hessian 是 $n-1$ 个 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ 的直和，故可逆。由隐函数定理，$d_\xi g=0$ 在这个邻域内只有 $\xi=0$ 这一组解。固定小的非零 $t$，任何奇异点都必须满足 $d_\xi g=0$，所以都恰有该孤立指标。
+At the base point, the Hessian of $g$ with respect to $\xi$ is the direct sum of $n-1$ copies of $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and is therefore invertible. By the implicit function theorem, the only solution of $d_\xi g=0$ in this neighborhood is $\xi=0$. For fixed sufficiently small nonzero $t$, every singular point must satisfy $d_\xi g=0$ and hence has precisely this isolated index.
 
-因为 $R\in C_0W$，有来自 $W$ 的非零点在上述放大图中任意接近 $(0,R)$。固定其中一个充分小的非零 $t$，得到 $W$ 的非空相对开片，其上经过 $i$ 的坐标全为零。由不可约解析芽的恒等原理，整个 $W$ 落在该分块族内。反过来，分块族是 $(n-1)$ 阶归一化解集的芽，$n-1\ge4$，由第 41 篇不可约，且维数恰达上界，故二者相等。每种孤立指标都能实现，且可由其余块所有非对角元非零的一般点区分。定理得证。
+Since $R\in C_0W$, there are nonzero points of $W$ arbitrarily close to $(0,R)$ in the rescaled chart above. Choose a sufficiently small irreducible representative of the germ. For one such sufficiently small nonzero value of $t$, rescaling is a local isomorphism. This gives a nonempty relatively open subset of $W$ on which all coordinates incident with $i$ vanish. By the identity principle for irreducible analytic germs, the entire germ $W$ lies in this block family. Conversely, the block family is the germ of the normalized solution set of order $(n-1)$. Since $n-1\ge4$, it is irreducible by Article 41, and its dimension attains the upper bound. The two germs are therefore equal. Every choice of isolated index is realized, and the resulting branches can be distinguished by general points at which all off-diagonal entries of the remaining block are nonzero. This proves the theorem.
 
-### F　与动量映射文献的区别
+### F Distinction from the literature on moment maps
 
-[Bulois 的命题 1.6 及推论 1.7](https://arxiv.org/pdf/1706.05456#page=5) 给出动量映射零纤维的光滑点判据。这里的稳定子李代数正是每条支撑边上满足 $\sigma_i+\sigma_j=0$ 的向量空间，故 A 节的亏秩判据属于其具体化。使用 [该文定理 2.2](https://arxiv.org/pdf/1706.05456#page=7) 还可对删边后的权系统直接计维。
+[Bulois, Proposition 1.6 and Corollary 1.7](https://arxiv.org/pdf/1706.05456#page=5) give a smoothness criterion for points of the zero fiber of a moment map. Here the stabilizer Lie algebra is precisely the vector space of vectors satisfying $\sigma_i+\sigma_j=0$ on every support edge, so the rank-deficiency criterion in Section A is a specialization of their criterion. One can also use [Theorem 2.2 of the same paper](https://arxiv.org/pdf/1706.05456#page=7) to compute dimensions directly for the weight system remaining after edge deletion.
 
-Herbig、Schwarz 与 Seaton 的 [Isomorphisms of Symplectic Torus Quotients，命题 4.8、推论 4.9](https://arxiv.org/pdf/2306.17349#page=8) 研究准环面作用的动量映射零纤维。命题 4.8 中的界针对奇异集与零锥的交，推论 4.9 给出整个零纤维的奇异集余维至少四的等价条件。使用其忠实表示假设时，须先除去本题环面表示的有限核 $\{\pm\mathbf1\}$。四阶起删除任一权仍张满，故删去 $s$ 个权若亏秩 $b>0$ 就有 $s\ge b+1$，这也给出了所需的 1-modular 条件。
+Herbig, Schwarz, and Seaton's [Isomorphisms of Symplectic Torus Quotients, Proposition 4.8 and Corollary 4.9](https://arxiv.org/pdf/2306.17349#page=8) studies the zero fiber of the moment map for a quasi-torus action. The bound in Proposition 4.8 concerns the intersection of the singular locus with the null cone, whereas Corollary 4.9 gives equivalent conditions for the singular locus of the entire zero fiber to have codimension at least four. To apply their faithful-representation hypothesis, one must first quotient out the finite kernel $\{\pm\mathbf1\}$ of the torus representation in the present problem. In order four and higher, the weights still span after any one weight is deleted. Thus if deleting $s$ weights produces a rank deficiency $b>0$, then $s\ge b+1$. This also gives the required 1-modular condition.
 
-这些工作说明二次锥的奇异性有既存理论。本文对该锥的数值计算由权系与图的组合直接给出。原解集的三次临界条件、四阶余维从三变五，以及五阶起最大维奇异分支的识别，还用到了本方程的高次展开和精确分块性。以上结论是局部结论，未确定远离可逆对角点时整个解集的奇异分支，也未据此作首创性断言。
+These works show that there is an existing theory of the singularities of the quadratic cone. The numerical calculations for this cone in the present article follow directly from the weight system and the combinatorics of the graph. The cubic criticality condition for the original solution set, the change in codimension from three to five in order four, and the identification of the singular branches of maximal dimension in order five and higher additionally use the higher-order expansion and the exact block decomposition of the present equation. These are local results. They do not determine the singular branches of the entire solution set away from invertible diagonal points, nor do we make any claim of priority on this basis.

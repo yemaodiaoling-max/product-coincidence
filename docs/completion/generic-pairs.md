@@ -1,87 +1,87 @@
-# 错位排列定理的加强
+# Nondegeneracy of the generic completions
 
-[研究目录](../README.md) · D006 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D006 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/generic-pairs.md)
 
-设 $n\ge3$。预先给定 $A$ 的非对角元 $c=(a_{ij})_{i\ne j}$，只允许改变 $x_i=a_{ii}$。要求
+Let $n\ge3$. Fix the off-diagonal entries of $A$ in advance, writing $c=(a_{ij})_{i\ne j}$, and allow only $x_i=a_{ii}$ to vary. We require
 
 $$
 AB=A\circ B,\qquad B=[\beta_1,\ldots,\beta_n],\qquad \beta_j\ne0.
 $$
 
-$B$ 的各列可独立乘非零常数。下文的解按这个等价关系计数。一般指在非空 Zariski 开集上，基域为 $\mathbb C$。
+The columns of $B$ may be scaled independently by nonzero constants. We count solutions modulo this equivalence. Throughout, “general” means on a nonempty Zariski open set, and the ground field is $\mathbb C$.
 
-**定理 1**　对一般的 $c$，恰有 $D_n-1$ 组解，$D_n$ 是错位排列数。每一组解都满足
+**Theorem 1** For general $c$, there are exactly $D_n-1$ solutions, where $D_n$ is the number of derangements. Every solution satisfies
 
 $$
 \boxed{\quad \det A\,\det B\ne0,\qquad
              \prod_{i,j}a_{ij}b_{ij}\ne0.\quad}
 $$
 
-所以即使预先要求两个矩阵都可逆、所有元素都非零，计数仍是
+Thus, even if we require in advance that both matrices be invertible and that all their entries be nonzero, the counts remain
 
 $$
 1,\quad 8,\quad 43,\quad 264,\quad 1853,\ \ldots.
 $$
 
-[错位排列定理](derangements.md)证明了解数和列缩放唯一性。这里沿用它的退化，证明两个矩阵的可逆性和逐项非零性。最费事的是 $\det B$。退化时确有两列趋于同一个向量，要把它们的差多算一阶。
+The [derangement theorem](derangements.md) establishes the solution count and uniqueness up to column scaling. Here we use the same degeneration to prove that both matrices are invertible and have no zero entries. The most delicate part is the treatment of $\det B$. Two columns do indeed approach the same vector in the degeneration, so we must compute their difference to one higher order.
 
-配套的 [部分补全定理](partial.md) 与 [四阶的实解与伽罗瓦群](order-four.md) 可独立阅读。最后一篇的四阶结论有单独的精确计算证书。
+The companion papers [The partial completion theorem](partial.md) and [Real solutions and the Galois group in order four](order-four.md) can be read independently. The latter provides a separate exact computational certificate for its results in order four.
 
-## 1　计数证明中的几何事实
+## 1 Geometric facts from the counting proof
 
-记
+Write
 
 $$
 M_j=A-\operatorname{diag}(Ae_j),\qquad F_j=\det M_j.
 $$
 
-条件逐列化为 $M_j\beta_j=0$。第 $j$ 个对角元在 $M_j$ 中抵消。把 $F_j$ 按每个 $i\ne j$ 一次、按 $j$ 零次齐次化，得到 $X=(\mathbb P^1)^n$ 上的截面。令 $p=(\infty,\ldots,\infty)$，$Z=V(F_1,\ldots,F_n)$。若 $u_i=1/x_i$，则在 $p$ 附近
+The condition reduces column by column to $M_j\beta_j=0$. Diagonal entry $j$ cancels in $M_j$. Homogenizing $F_j$ to degree one in each coordinate $i\ne j$ and degree zero in coordinate $j$ gives a section on $X=(\mathbb P^1)^n$. Let $p=(\infty,\ldots,\infty)$ and $Z=V(F_1,\ldots,F_n)$. Setting $u_i=1/x_i$, we obtain near $p$
 
 $$
 \widehat F_j=-\sum_{i\ne j}a_{ij}a_{ji}u_i+O(u^2),\qquad
 P_{ji}=\begin{cases}a_{ij}a_{ji}&i\ne j,\\0&i=j.\end{cases}
 $$
 
-一般的 $P$ 可逆。原稿第 2–6 节证明一般的 $Z$ 由 $D_n$ 个单点组成，边界上只有 $p$。相交数的来源是
+For general parameters, $P$ is invertible. Sections 2–6 of the original paper prove that for general parameters, $Z$ consists of $D_n$ simple points, of which only $p$ lies on the boundary. The intersection number comes from
 
 $$
 \prod_{j=1}^n\left(\sum_{i\ne j} h_i\right)=D_n h_1\cdots h_n,\qquad h_i^2=0.
 $$
 
-有限单点处每一行 $\nabla F_j$ 非零，故 $\operatorname{rank}M_j=n-1$。于是 $\ker M_j$ 是一条直线。以下引用原稿的计数及引理 K、S。为便于检验，列出用到的具体性质。
+At a finite simple point, every row $\nabla F_j$ is nonzero, so $\operatorname{rank}M_j=n-1$. Thus $\ker M_j$ is a line. In what follows, we invoke the count and Lemmas K and S from the original paper. For ease of verification, we list the precise properties used.
 
-把阶数改为 $N=n-1\ge3$，用撇号表示小矩阵对应的量。删去第 $j$ 个方程得到
+Pass to order $N=n-1\ge3$ and use primes to denote the corresponding quantities for the smaller matrix. Omitting equation $j$ gives
 
 $$
 C_j=V(F'_\ell:\ell\ne j)\subset(\mathbb P^1)^N.
 $$
 
-1. $C_j$ 是纯一维的，每个不可约分支都含 $Z'$ 的点，边界有限。原稿引理 S(a,b) 证明了这件事。这里不要求 $C_j$ 不可约。
-2. 对一般行 $r$、列 $q$，用 $G=-r\operatorname{adj}(A')q$ 切 $C_j$，恰有 $D_N+D_{N-1}-1$ 个有限交点，均横截，且 $F'_j\ne0$。
-3. 还可让这些交点避开 $C_j$ 上任意预先指定的有限个仿射点。事实上，原稿引理 K 给出这些点处 $\operatorname{adj}(A')\ne0$，每一点只排除参数空间中一个真闭子集。
+1. $C_j$ has pure dimension one, every irreducible component contains a point of $Z'$, and the boundary is finite. This is proved in Lemma S(a,b) of the original paper. We do not require $C_j$ to be irreducible.
+2. For a general row vector $r$ and column vector $q$, the section $G=-r\operatorname{adj}(A')q$ cuts $C_j$ in exactly $D_N+D_{N-1}-1$ finite points. All these intersections are transverse, and $F'_j\ne0$ at every such point.
+3. We may also arrange that these intersection points avoid any prescribed finite set of affine points on $C_j$. Indeed, Lemma K of the original paper gives $\operatorname{adj}(A')\ne0$ at these points, and each point excludes only a proper closed subset of the parameter space.
 
-第 3 条中“预先指定”很重要。涉及 $q$ 本身的条件将在第 3 节单独处理。
+The word “prescribed” in item 3 is important. Conditions involving $q$ itself will be treated separately in Section 3.
 
-## 2　删去一列后的独立性
+## 2 Independence after deleting one column
 
-对 $N$ 阶假定定理 1 成立。则在 $C_j$ 每个分支的一般仿射点 $z$ 处，
+Assume that Theorem 1 holds in order $N$. Then at a general affine point $z$ of each irreducible component of $C_j$, we have
 
 $$
 \det A'\ne0,\quad \prod_i x_i\ne0,\quad F'_j\ne0,\quad
 \dim\ker M'_\ell=1\quad(\ell\ne j).
 $$
 
-而且各取 $0\ne b_\ell\in\ker M'_\ell$，有
+Moreover, for arbitrary choices of $0\ne b_\ell\in\ker M'_\ell$, we have
 
 $$
 H(z)=\langle b_\ell:\ell\ne j\rangle,\qquad \dim H(z)=N-1.
 $$
 
-**证明**　$F'_j$ 在 $C_j$ 上只有有限个零点。其余条件都是开条件。若分支经过有限的全解，在该点由归纳假设成立。
+**Proof** The section $F'_j$ has only finitely many zeros on $C_j$. The remaining conditions are open. If an irreducible component passes through a finite solution of the full system, these conditions hold there by the induction hypothesis.
 
-若分支经过 $p'$，将 $A'$ 的每行乘 $u_i$，在 $p'$ 得到单位阵。对 $M'_\ell$ 只将 $i\ne\ell$ 的行乘 $u_i$。在 $p'$ 处，这些行是 $e_i^T$，第 $\ell$ 行的第 $\ell$ 个元素为零，故核恰是 $\langle e_\ell\rangle$。这些核线独立。又因边界有限，附近的仿射点上所有 $x_i$ 都非零。证毕。
+If an irreducible component passes through $p'$, multiply each row of $A'$ by the corresponding $u_i$ to obtain the identity matrix at $p'$. For $M'_\ell$, multiply only the rows indexed by $i\ne\ell$ by the corresponding $u_i$. At $p'$, these rows are $e_i^T$, and the entry in row $\ell$ and column $\ell$ is zero, so the kernel is precisely $\langle e_\ell\rangle$. These kernel lines are independent. Moreover, since the boundary is finite, all $x_i$ are nonzero at nearby affine points. This completes the proof.
 
-基例 $N=3$ 可用一个有理数样本验证。取
+The base case $N=3$ can be verified using a single rational example. Take
 
 $$
 A=\begin{pmatrix}47/16&1&2\\3&147/20&4\\5&6&55/6\end{pmatrix},
@@ -89,54 +89,54 @@ A=\begin{pmatrix}47/16&1&2\\3&147/20&4\\5&6&55/6\end{pmatrix},
 B=\begin{pmatrix}47/30&-4/3&-96/5\\-2&7/12&16\\1&1&1\end{pmatrix}.
 $$
 
-直接代入即可，$\det A=10549/128$，$\det B=521/360$。三阶方程为非退化线性方程组，唯一解随参数有理变化，故一个样本即足够。
+Direct substitution suffices, with $\det A=10549/128$ and $\det B=521/360$. The equations in order three form a nonsingular linear system whose unique solution depends rationally on the parameters, so a single example suffices.
 
-## 3　切曲线时同时避开坏方向
+## 3 Avoiding bad directions while intersecting the curve
 
-在第 2 节的开集上写
+On the open set of Section 2, write
 
 $$
 L=A'^{-1},\quad K=M_j'^{-1},\quad
 T=L-K=-A'^{-1}\operatorname{diag}(A'e_j)M_j'^{-1}.
 $$
 
-$T$ 可逆，因为第 $j$ 列的元素全部非零。交点条件 $G=0$ 等价于
+The matrix $T$ is invertible because every entry in column $j$ is nonzero. The intersection condition $G=0$ is equivalent to
 
 $$
 rLq=0.
 $$
 
-**引理**　对一般的 $(r,q)$，所有有限交点同时满足
+**Lemma** For general $(r,q)$, all finite intersection points simultaneously satisfy
 
 $$
 (Lq)_i\ne0\quad (1\le i\le N),\qquad Tq\notin H(z).
 $$
 
-**证明**　先按第 1 节第 3 条避开第 2 节的有限例外集。固定余下的 $z$。每一种坏条件都令 $q$ 落在一个真超平面内，因 $L,T$ 可逆。取 $q\ne0$，则 $rLq=0$ 又给 $r$ 一个独立的线性条件。坏三元组 $(z,q,r)$ 的维数至多
+**Proof** First use item 3 of Section 1 to avoid the finite exceptional set of Section 2. Fix one of the remaining points $z$. Each bad condition forces $q$ to lie in a proper hyperplane because $L,T$ are invertible. Taking $q\ne0$, we see that $rLq=0$ imposes a further independent linear condition on $r$. The locus of bad triples $(z,q,r)$ has dimension at most
 
 $$
 1+(N-1)+(N-1)=2N-1<2N.
 $$
 
-投影的闭包不可能充满参数空间。分支及条件只有有限多个。证毕。
+The closure of its projection therefore cannot fill the parameter space. There are only finitely many irreducible components and conditions. This completes the proof.
 
-## 4　两列重合时的一阶差
+## 4 The first-order difference between two coincident columns
 
-沿原稿第 6 节的族取
+Following the family in Section 6 of the original paper, take
 
 $$
 A_\varepsilon=\begin{pmatrix}A'&\varepsilon q\\r&y\end{pmatrix}.
 $$
 
-先看原稿的第二类解。令 $\varepsilon\to0$，此时 $y\to r_j\ne0$，$x'\to z$ 是上述交点。因而 $\det A_\varepsilon\to r_j\det A'(z)\ne0$，所有对角元非零。
+Consider first the solutions of the second type in the original paper. As $\varepsilon\to0$, we have $y\to r_j\ne0$, and $x'\to z$, where the limit is one of the intersection points above. Consequently, $\det A_\varepsilon\to r_j\det A'(z)\ne0$, and all diagonal entries are nonzero.
 
-对 $\ell\ne j,n$，第 $\ell$ 列的极限在适当缩放后是
+For $\ell\ne j,n$, the limit of column $\ell$ after suitable scaling is
 
 $$
 \binom{b_\ell}{-rb_\ell/(r_j-r_\ell)}.
 $$
 
-这是由最后一行直接解出的。对第 $j,n$ 列把末坐标都归一为 $1$。由上方 $N$ 行精确得到
+This follows directly by solving the last row. For columns $j,n$, normalize both last coordinates to $1$. The top $N$ rows give the exact formulas
 
 $$
 \beta_j=\binom{-\varepsilon M'_j(x')^{-1}q}{1},
@@ -144,18 +144,18 @@ $$
 \beta_n=\binom{-\varepsilon (A'(x')-\varepsilon\operatorname{diag}q)^{-1}q}{1}.
 $$
 
-两列都趋于 $e_n$，但
+Both columns tend to $e_n$, but
 
 $$
 \lim_{\varepsilon\to0}\frac{\beta_j-\beta_n}{\varepsilon}
 =\binom{Tq}{0}.
 $$
 
-把 $B$ 的第 $j$ 列换成这个差商，再沿极限的第 $n$ 列展开。余下的 $N$ 列由 $N-1$ 个独立的 $b_\ell$ 和 $Tq\notin H$ 组成。因此 $\det B/\varepsilon$ 的极限非零。又因 $(Lq)_i\ne0$，第 $n$ 列没有零元素。
+In $B$, replace column $j$ by this difference quotient and then expand the limiting determinant along column $n$. Of the remaining $N$ columns, $N-1$ are the independent vectors $b_\ell$, and the other lies outside their span since $Tq\notin H$. Thus $\det B/\varepsilon$ has a nonzero limit. Moreover, since $(Lq)_i\ne0$, column $n$ has no zero entries.
 
-## 5　从无穷远移入的解
+## 5 Solutions coming in from infinity
 
-原稿第三类解满足
+The solutions of the third type in the original paper satisfy
 
 $$
 u_i=1/x_i=\varepsilon w_i+O(\varepsilon^2),\qquad y\to y_0,\qquad
@@ -164,51 +164,51 @@ v_i=\frac{s_i}{y_0-r_i},\qquad
 w=-P'^{-1}v,\quad s^Tw=0.
 $$
 
-原稿已证一般有 $N-1$ 个单根 $y_0$，都不等于 $r_i$。这里补足两个非消失条件。
+The original paper proves that for general parameters there are $N-1$ simple roots $y_0$, none equal to any $r_i$. Here we establish two additional nonvanishing conditions.
 
-固定一般的 $s$，让 $r$ 变动，取 $q_i=s_i/r_i$。在各分母非零的开集上 $(r,y_0)$ 与 $(v,y_0)$ 由 $r_i=y_0-s_i/v_i$ 互换。令 $y_0=0$ 再加 $s^TP'^{-1}v=0$，坏集维数至多 $N-1$。若某个 $w_i=0$，则
+Fix a general $s$, vary $r$, and set $q_i=s_i/r_i$. On the open set where all denominators are nonzero, we can pass between $(r,y_0)$ and $(v,y_0)$ using $r_i=y_0-s_i/v_i$. Imposing $y_0=0$ together with $s^TP'^{-1}v=0$ gives a bad locus of dimension at most $N-1$. If $w_i=0$ for some index, then
 
 $$
 s^TP'^{-1}v=e_i^TP'^{-1}v=0.
 $$
 
-两条线性约束独立，连同自由的 $y_0$，维数仍至多 $N-1$。故对一般的 $r$，所有根都满足 $y_0\prod_i w_i\ne0$。
+The two linear constraints are independent. Even allowing $y_0$ to vary freely, the dimension is still at most $N-1$. Thus for general $r$, every root satisfies $y_0\prod_i w_i\ne0$.
 
-将 $A_\varepsilon$ 前 $N$ 行各乘 $u_i$，极限为
-$\left(\begin{smallmatrix}I&0\\r&y_0\end{smallmatrix}\right)$，故 $A_\varepsilon$ 可逆，所有对角元非零。第 $n$ 列的公式同上，且
+In $A_\varepsilon$, multiply each of the first $N$ rows by the corresponding $u_i$. The limit is
+$\left(\begin{smallmatrix}I&0\\r&y_0\end{smallmatrix}\right)$, so $A_\varepsilon$ is invertible and all diagonal entries are nonzero. The formula for column $n$ is the same as before, and
 
 $$
 (\beta_n)_i=-\varepsilon^2w_iq_i+O(\varepsilon^3)\quad (i\le N),
 \qquad(\beta_n)_n=1.
 $$
 
-对于 $\ell\le N$，在 $M_\ell$ 前 $N$ 行中只缩放 $i\ne\ell$ 的行。极限条件给出核向量
+For $\ell\le N$, consider $M_\ell$ and scale only those of its first $N$ rows indexed by $i\ne\ell$. The limiting conditions give the kernel vector
 
 $$
 \beta_\ell\longrightarrow
 \binom{e_\ell}{-r_\ell/(y_0-r_\ell)}.
 $$
 
-于是 $B$ 的极限为单位下三角阵，行列式非零。
+Thus $B$ tends to a unit lower triangular matrix, whose determinant is nonzero.
 
-## 6　从一列推广到所有列
+## 6 From one column to all columns
 
-上面两类有限解合计
+The two types of finite solutions above account for a total of
 
 $$
 N(D_N+D_{N-1}-1)+(N-1)=D_n-1.
 $$
 
-另有固定的单点 $p$。原稿的隐函数论证可同时延拓所有这些点。也可在延拓的欧氏邻域内再选一般参数，用总数排除多余解。
+There is also the fixed simple point $p$. The implicit function argument in the original paper allows all these points to be continued simultaneously. Alternatively, one may choose general parameters within the Euclidean neighborhood on which the continuations exist and use the total count to rule out further solutions.
 
-在全系统只有单点且边界只有 $p$ 的参数开集上，去掉固定截面 $p$ 后，有限解族是有限 étale 覆盖。具体地，射影投影是固有的，纤维有限，局部由可逆雅可比给出互不相交的解支，固定截面既开又闭。核线随解正则变化，坏条件是闭条件，有限投影仍闭。因此刚才验证的性质在非空 Zariski 开集成立。
+On the open set of parameters for which the full system has only simple points and $p$ is its only boundary point, removing the fixed section $p$ leaves a finite étale cover parametrizing the finite solutions. More explicitly, the projective projection is proper, its fibers are finite, the invertible Jacobian locally gives disjoint branches of solutions, and the fixed section is both open and closed. The kernel lines vary regularly with the solutions, the bad conditions are closed, and the finite projection is a closed map. Thus the properties just verified hold on a nonempty Zariski open set.
 
-目前已证所有解的 $A,B$ 可逆，全部对角元非零，且 $\beta_n$ 逐项非零。同时重排行列指标，可将任意一列放到末位。交这 $n$ 个非空开集，再排除 $c$ 中的零元，即得定理 1。$\square$
+We have now proved that for every solution both $A,B$ are invertible, all diagonal entries are nonzero, and every entry of $\beta_n$ is nonzero. By simultaneously permuting the row and column indices, we can move any column to the last position. Intersecting these $n$ nonempty open sets and then excluding zero entries in $c$ proves Theorem 1. $\square$
 
-## 7　原稿的三个核查点
+## 7 Three points to check in the original paper
 
-- **引理 K**　四种极限情形覆盖了所有可能。全无穷点附近还可把一致孤立性写成代数证明。取 $r=q=e_i$ 得到 $N$ 个方程，关于 $u$ 的线性部是 $-I$。把方程写成 $H(c',u)u=0$，在 $\det H\ne0$ 的邻域里只能有 $u=0$。删去这个固定截面后，余下坏集仍闭，可用射影投影。
-- **引理 S(a)**　可用 Segre 嵌入简化。若缺失方程处处非零，忘掉第 $j$ 个坐标后的射影像落在一个超平面的补集里。射影且仿射的不可约簇只能是点。原稿证明的是各分支在一般点约化，不能据此断言不可约。
-- **第三类解**　原稿的首项和根数相符。若只计射影单点，直接在 $u$ 图延拓即可。若逐坐标声称 $x_i$ 都按 $1/\varepsilon$ 发散，则需要 $w_i\ne0$，第 5 节给出了这一补充。
+- **Lemma K** The four limiting cases exhaust all possibilities. Near the point with all coordinates infinite, one can also give an algebraic proof of uniform isolation. Taking $r=q=e_i$ gives $N$ equations whose linear part in $u$ is $-I$. Write the equations as $H(c',u)u=0$. In the neighborhood where $\det H\ne0$, the only possibility is $u=0$. After removing this fixed section, the remaining bad locus is still closed, so one can use the projective projection.
+- **Lemma S(a)** The argument can be simplified using the Segre embedding. If the omitted equation is nowhere zero, the projective image obtained by forgetting coordinate $j$ lies in the complement of a hyperplane. An irreducible variety that is both projective and affine must be a point. The original paper proves that each irreducible component is generically reduced. This does not imply irreducibility.
+- **Solutions of the third type** The leading terms in the original paper are consistent with the root count. If one is merely counting simple projective points, it suffices to continue them directly in the $u$ chart. If one claims that every coordinate $x_i$ diverges like $1/\varepsilon$, however, one needs $w_i\ne0$. Section 5 supplies this additional condition.
 
-结论限定在一般参数上。这里的加强依赖原稿的计数证明及其引理，尚未经过独立同行审阅。
+The conclusion is restricted to general parameters. This strengthening depends on the counting proof and lemmas of the original paper and has not yet undergone independent peer review.

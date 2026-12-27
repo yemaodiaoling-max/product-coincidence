@@ -1,96 +1,96 @@
-# 四个格子分开一般配对和双积重合
+# Distinguishing coincidence from general pairings with four equations
 
-[研究目录](../README.md) · D112 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D112 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/core/cycles.md)
 
-从 [111](directions.md) 中取出最小的非对角回路。只保留参与这些边的方向，忽略不参与的行、列。四阶保留 $(1,3),(1,4),(2,3),(2,4)$ 四格。
+Extract the smallest off-diagonal cycle from [111](directions.md). Retain only the directions incident to its edges, disregarding the other rows and columns. In order four, retain the four cells $(1,3),(1,4),(2,3),(2,4)$.
 
-| 四个方向组成的射影解空间 | 独立一般配对 | 双积重合 |
+| Projective solution space for the four directions | Independent general pairings | Two-product coincidence |
 | --- | ---: | ---: |
-| 不可约分支数 | 1 | 1 |
-| 复维数 | 8 | 8 |
-| 多重次数 | 相同 | 相同 |
-| 光滑性 | 光滑 | 有奇点 |
-| 拓扑欧拉示性数 | **84** | **83** |
+| Number of irreducible components | 1 | 1 |
+| Complex dimension | 8 | 8 |
+| Multidegree | Same | Same |
+| Smoothness | Smooth | Singular |
+| Topological Euler characteristic | **84** | **83** |
 
-两个数都是整个四方向空间的拓扑不变量，不是截面上的解数或分支数。若将另外四个未使用的方向也保留，两个数均须乘 $4^4$。本篇独立于原方程全阶分类。
+Both numbers are topological invariants of the entire space of four directions, not counts of solutions on a section or of irreducible components. If the other four unused directions are also retained, both numbers must be multiplied by $4^4$. This paper is independent of the classification of the original equations in all orders.
 
-## 1　差别从一个环开始
+## 1 The distinction first appears on a cycle
 
-固定 $n\ge4$，所有边配对矩阵可逆。对树，沿根向叶逐点换基，可把所有配对同时化为单位矩阵。任一新增方向只受一个非零线性条件，故树的解空间是迭代射影丛。**在只有非对角边的限制下，最多三个格子还看不到配对系数的区别。**
+Fix $n\ge4$ and suppose that all edge pairing matrices are invertible. On a tree, successive changes of basis at the vertices, proceeding from the root toward the leaves, simultaneously reduce all pairing matrices to the identity. Each new direction is subject to just one nonzero linear condition, so the solution space of a tree is an iterated projective bundle. **With only off-diagonal edges allowed, no configuration of three or fewer cells can distinguish the pairing coefficients.**
 
-对长度 $2k$ 的简单二部环，写列方向 $y_1,\ldots,y_k$，第 $i$ 个行方向 $x_i$ 配对相邻两列。沿环去掉一条边后可全部换基，剩最后一条的矩阵为 $M$。也可直接定义
+For a simple bipartite cycle of length $2k$, denote the column directions by $y_1,\ldots,y_k$, with the $i$th row direction $x_i$ paired with the two adjacent columns. After removing one edge of the cycle, changes of basis reduce all the remaining pairings to the identity, leaving $M$ as the matrix on the omitted edge. Alternatively, define directly
 $$
 T_i=H_{r_i c_{i+1}}^{-1}H_{r_i c_i},\qquad
 M=T_k\cdots T_1,\quad c_{k+1}=c_1.
 $$
-换起点只改变共轭，反向变为逆矩阵。两列给第 $i$ 行的条件相同，等价于 $[y_{i+1}]=[T_i y_i]$。全圈都相同的起点恰为 $M$ 的特征方向。
+Changing the starting point changes the matrix only by conjugation, and reversing the orientation replaces it by its inverse. The two columns impose identical conditions on row $i$ if and only if $[y_{i+1}]=[T_i y_i]$. The starting directions for which the conditions coincide all the way around the cycle are precisely the eigendirections of $M$.
 
-记 $\mathcal E(M)$ 为所有特征直线组成的约化射影集，定义
+Let $\mathcal E(M)$ denote the reduced projective set of all eigenlines, and define
 $$
 g(M)=\chi(\mathcal E(M))=\sum_{\lambda}\dim\ker(M-\lambda I).
 $$
-最后这个数就是 Jordan 块总数。
+The last quantity is precisely the total number of Jordan blocks.
 
-## 2　环的计算公式
+## 2 A formula for cycles
 
-**定理。** 整个环的方向簇 $Y$ 满足
+**Theorem.** The direction variety $Y$ of the entire cycle satisfies
 $$
 \boxed{\chi(Y)=(n-1)^{2k}+g(M)-1.}
 $$
-更强地，令 $\mathbb L=[\mathbb A^1]$，$P_d=1+\mathbb L+\cdots+\mathbb L^d$，在复代数簇的 Grothendieck 环中有
+More strongly, let $\mathbb L=[\mathbb A^1]$ and $P_d=1+\mathbb L+\cdots+\mathbb L^d$. In the Grothendieck ring of complex algebraic varieties, we have
 $$
 [Y]=P_{n-2}^{2k}+\mathbb L^{k(n-2)}\big([\mathcal E(M)]-1\big).
 $$
 
-**证明。** 给定列方向，每行通常在 $\mathbb P^{n-3}$ 内取值。恰在 $D_i=\{[y_{i+1}]=[T_i y_i]\}$ 上，升为 $\mathbb P^{n-2}$。按这些条件是否成立分层后，核是向量丛，射影丛类可直接相乘。将每行的贡献写成 $P_{n-3}+\mathbb L^{n-2}\mathbf 1_{D_i}$ 展开。指定 $s<k$ 个等同条件时，相应边构成森林，交集是 $(\mathbb P^{n-1})^{k-s}$。指定全部 $k$ 个条件时，交集为 $\mathcal E(M)$，于是
+**Proof.** Given the column directions, each row direction generally ranges over $\mathbb P^{n-3}$. The space of choices jumps to $\mathbb P^{n-2}$ precisely on $D_i=\{[y_{i+1}]=[T_i y_i]\}$. After stratifying according to which of these conditions hold, the kernels form vector bundles, so the classes of the projective bundles can be multiplied directly. Write the contribution of each row as $P_{n-3}+\mathbb L^{n-2}\mathbf 1_{D_i}$ and expand. When $s<k$ coincidence conditions are specified, the corresponding edges form a forest, and the intersection is $(\mathbb P^{n-1})^{k-s}$. In the Grothendieck ring of varieties we take each intersection with its reduced structure. When all $k$ conditions are specified, the reduced intersection is $\mathcal E(M)$. Thus
 $$
 [Y]=(P_{n-3}P_{n-1}+\mathbb L^{n-2})^k+
 \mathbb L^{k(n-2)}([\mathcal E(M)]-1).
 $$
-括号内为 $P_{n-2}^2$。取紧支欧拉示性数，$\mathbb L$ 变为 1。由于 $Y$ 射影，得到通常的欧拉示性数。$\square$
+The expression in parentheses is $P_{n-2}^2$. Taking the compactly supported Euler characteristic sends $\mathbb L$ to 1. Since $Y$ is projective, this gives the ordinary Euler characteristic. $\square$
 
-还可直接检查不可约性。所有相邻条件均不重合的开层是不可约底上的射影丛乘积，维数 $2k(n-2)$。恰有 $s$ 个重合且 $0<s<k$ 时，底损失 $s(n-1)$ 维，纤维只增加 $s$ 维。全重合层相对维数亏损至少 $k(n-2)-(n-1)>0$。每片的余维至多为方程数，因而没有边界分支。开层光滑、全体预期维完全交又给出约化。多重次数只取决于图。
+Irreducibility can also be checked directly. The open stratum on which no pair of adjacent conditions coincides is a fiber product of projective bundles over an irreducible base and has dimension $2k(n-2)$. When exactly $s$ coincidences occur and $0<s<k$, the base loses $s(n-1)$ dimensions, whereas the fiber gains only $s$ dimensions. The dimension deficit of the stratum on which all conditions coincide is at least $k(n-2)-(n-1)>0$. Each irreducible component has codimension at most the number of equations, so no irreducible component lies in the boundary. Smoothness of the open stratum and the fact that the entire variety is a complete intersection of the expected dimension also imply reducedness. The multidegree depends only on the graph.
 
-## 3　同一个矩阵还能判别奇点
+## 3 The same matrix also detects singularities
 
-**命题。** $Y$ 光滑当且仅当 $M$ 没有重特征值。
+**Proposition.** $Y$ is smooth if and only if $M$ has no repeated eigenvalues.
 
-令 $S_1=I,\ S_{i+1}=T_iS_i$（$i<k$），代入 $y_i=S_i z_i$ 并把行换成 $x_i H_{r_ic_i} S_i$，得到相邻两式的标准配对，最后一项配对矩阵为 $M^{-1}$。取逆不改变重根、特征方向及对应的左右配对。下段把末项矩阵暂记为 $M$，方向仍记为 $x_i,y_i$，于是方程为 $x_i y_i=x_i y_{i+1}=0$，末项改为 $x_k M y_1=0$。若微分线性相关，相关系数有一项为零，就由相邻顶点的微分和矩阵可逆性依次迫使全部为零。因此非平凡相关的所有系数非零。对行变量求导，得到所有列方向相同，代表 $y$ 是 $M$ 的右特征向量。对列变量求导，所有行方向也相同，代表 $x$ 是左特征向量。取公共代表后，记左式系数为 $\alpha_i$，右式为 $\beta_i$。若 $My=\lambda y,\ xM=\mu x$，则
+Let $S_1=I,\ S_{i+1}=T_iS_i$ for $i<k$. Substituting $y_i=S_i z_i$ and replacing the row variables by $x_i H_{r_ic_i} S_i$ puts the two adjacent equations at each row in standard pairing form, except that the last pairing has matrix $M^{-1}$. Inversion preserves eigenvalue multiplicities, eigendirections, and the pairings between corresponding left and right eigenvectors. In the following argument, temporarily denote the last pairing matrix by $M$ and continue to denote the directions by $x_i,y_i$. The equations are then $x_i y_i=x_i y_{i+1}=0$, with the last equation replaced by $x_k M y_1=0$. If the differentials are linearly dependent and one coefficient in a dependence relation vanishes, the differentials at adjacent vertices and the invertibility of the matrices successively force all coefficients to vanish. Thus every coefficient in a nontrivial relation is nonzero. Differentiating with respect to the row variables shows that all column directions coincide and that their representative $y$ is a right eigenvector of $M$. Differentiating with respect to the column variables shows that all row directions likewise coincide and that their representative $x$ is a left eigenvector. After choosing common representatives, denote the coefficients of the left-hand equations by $\alpha_i$ and those of the right-hand equations by $\beta_i$. If $My=\lambda y,\ xM=\mu x$, then
 $$
 \alpha_i+\beta_i=0\ (i<k),\quad
 \alpha_k+\lambda\beta_k=0,\quad
 \alpha_i+\beta_{i-1}=0\ (i>1),\quad
 \alpha_1+\mu\beta_k=0.
 $$
-这恰要求 $\lambda=\mu$。还须有 $xy=0$。反过来，满足这些条件即可构造相关系数。这里可以在向量代表上验算，因为在零点各微分已经消灭尺度方向。
+This requires precisely that $\lambda=\mu$. We must also have $xy=0$. Conversely, these conditions suffice to construct the coefficients of a dependence relation. The calculation can be performed on vector representatives because, at a zero, the differentials already annihilate the scaling directions.
 
-单特征值的同标左右特征向量配对非零。若特征空间至少二维，可取被左特征向量消灭的非零右特征向量；若有非平凡 Jordan 链，链首向量属于 $M-\lambda I$ 的像，自动被同标左特征向量消灭。证毕。
+For a simple eigenvalue, the corresponding left and right eigenvectors pair nontrivially. If the eigenspace has dimension at least two, one can choose a nonzero right eigenvector annihilated by a left eigenvector. If there is a nontrivial Jordan chain, its initial vector belongs to the image of $M-\lambda I$ and is automatically annihilated by every left eigenvector for the same eigenvalue. This completes the proof.
 
-这说明一个细节。重特征值可以制造奇点，但若矩阵仍可对角化，$g(M)=n$，欧拉示性数不变。欧拉数的损失恰是各 Jordan 块长度减一之和。
+This reveals a subtlety. Repeated eigenvalues can produce singularities, but if the matrix remains diagonalizable, then $g(M)=n$ and the Euler characteristic is unchanged. The decrease in the Euler characteristic is precisely the sum, over all Jordan blocks, of the block length minus one.
 
-## 4　代入原方程，算出差值
+## 4 Substitution into the original equations and computation of the difference
 
-若行编号集与列编号集不交，$2k\le n$，则
+If the sets of row and column indices are disjoint, then $2k\le n$ and
 $$
 H_{rc}=I-e_ce_r^T,\qquad
 T_i=I+(e_{c_{i+1}}-e_{c_i})e_{r_i}^T.
 $$
-这些秩一增量两两乘积均为零。因此
+All pairwise products of these rank-one increments vanish. Hence
 $$
 M=I+Q,\qquad Q=\sum_i(e_{c_{i+1}}-e_{c_i})e_{r_i}^T,
 \quad Q^2=0,\quad \operatorname{rank}Q=k-1.
 $$
-秩来自 $k$ 个首尾相接的差向量，只有总和为零这一条关系。独立一般配对的 $M$ 可以取一般可逆矩阵，有 $n$ 个单特征值。双积重合的 $M$ 则只有特征值 1，特征空间维数 $n-k+1$。故
+The rank follows from the $k$ successive difference vectors around the cycle, whose only relation is that their sum vanishes. For independent general pairings, $M$ can be a general invertible matrix with $n$ simple eigenvalues. For two-product coincidence, however, $M$ has only the eigenvalue 1, with eigenspace of dimension $n-k+1$. Consequently,
 $$
-\boxed{\chi_{\mathrm{一般}}=(n-1)^{2k}+n-1,\qquad
-\chi_{\mathrm{重合}}=(n-1)^{2k}+n-k.}
+\boxed{\chi_{\mathrm{gen}}=(n-1)^{2k}+n-1,\qquad
+\chi_{\mathrm{coinc}}=(n-1)^{2k}+n-k.}
 $$
-四阶四格时 $Q=(e_4-e_3)(e_1-e_2)^T$，得 $81+3=84$ 对 $81+2=83$。行、列编号有交叠时不能照搬差 $k-1$，应重算矩阵积。若涉及对角格，矩阵不可逆，本篇的环公式不适用。
+For the four cells in order four, $Q=(e_4-e_3)(e_1-e_2)^T$, giving $81+3=84$ versus $81+2=83$. When the row and column index sets overlap, the difference $k-1$ cannot be carried over unchanged. The matrix product must be recomputed. If diagonal cells are involved, the corresponding matrices are not invertible, and the cycle formula in this paper does not apply.
 
-**和通信问题的直接关系。** 干扰对齐一文的全交叉图从四阶起含上述四环。四环奇点可逐顶点扩充为全交叉解，因为每次至多有 $n-1$ 个约束，且选出的四个顶点之间没有剩余边要补。原来四行雅可比的相关性在全系统仍在。由方向空间定理预期维结论，全交叉方向簇也有奇点。这个推论涉及未要求直达增益的环境簇，不能自动断言扩充点都可用于通信，也不能推断一般切割所得的九个解病态。
+**Direct connection with the communications problem.** Starting in order four, the full cross-link graph in the paper on interference alignment contains the four-cycle above. A singular point of the four-cycle can be extended one vertex at a time to a solution on the full cross-link graph, because at most $n-1$ constraints arise at each step and no edges remain to be added among the four chosen vertices. The original dependence among the four Jacobian rows persists in the full system. By the expected-dimension assertion of the direction space theorem, the direction variety of the full cross-link graph is also singular. This corollary concerns the ambient variety on which no direct-link gain condition is imposed. It does not automatically follow that all the extended points are usable for communication, nor can one infer that the nine solutions obtained by a general section are ill-conditioned.
 
-## 5　复核与前人工作
+## 5 Verification and prior work
 
-[cycles.py](../../checks/cycles.py) 用切丛陈类积分独立复算光滑四环在 $n=3,\ldots,7$ 的欧拉数，并在小有限域按列方向枚举核大小。四阶、五元域，原四环为 942271 个方向点，取末边为 $\operatorname{diag}(1,2,3,4)$ 且其余边为单位矩阵的对照为 925396。有限域点数比较中原系统更多，因为它有整张射影特征平面，而对照只有四个特征点。有限域计数不能当成复拓扑欧拉数。
+[cycles.py](../../checks/cycles.py) independently recomputes the Euler characteristics of smooth four-cycles for $n=3,\ldots,7$ by integrating Chern classes of the tangent bundle. It also enumerates the column directions and computes the kernel sizes over small finite fields. In order four over the field of five elements, the original four-cycle has 942271 direction points, whereas the comparison system with $\operatorname{diag}(1,2,3,4)$ on the last edge and identity matrices on all other edges has 925396. The original system has more points in the finite-field comparison because it has an entire projective plane of eigenlines, whereas the comparison system has only four eigenpoints. Finite-field point counts must not be interpreted as complex topological Euler characteristics.
 
-箭图格拉斯曼簇的欧拉示性数有现成研究，尤其是 [Poettering 关于树模与带模的论文](https://arxiv.org/abs/1002.3040)、[Caldero 与 Chapoton 命题 3.6 的直和公式](https://arxiv.org/pdf/math/0410187#page=9)（亦见 [Caldero 与 Reineke 命题 1](https://arxiv.org/pdf/math/0611074)） 及 [Lorscheid、Weist 关于奇异性的工作](https://arxiv.org/abs/1706.00860)。这里把一个简单环直接化成特征向量的计算，未声称一般环公式首创。针对本项目值得保留的是固定配对的显式秩 $k-1$、最小四格差异和与删格不可约定理的并置。
+There is an established literature on Euler characteristics of quiver Grassmannians, notably [Poettering's paper on tree and band modules](https://arxiv.org/abs/1002.3040), [the direct-sum formula in Proposition 3.6 of Caldero and Chapoton](https://arxiv.org/pdf/math/0410187#page=9) (see also [Proposition 1 of Caldero and Reineke](https://arxiv.org/pdf/math/0611074))  and [the work of Lorscheid and Weist on singularities](https://arxiv.org/abs/1706.00860). Here we reduce a simple cycle directly to an eigenvector calculation and make no claim of priority for the general cycle formula. What merits retention for this project is the explicit rank $k-1$ for the fixed pairings, the distinction in the minimal four-cell configuration, and its juxtaposition with the irreducibility theorem for cell deletions.

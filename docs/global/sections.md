@@ -1,91 +1,91 @@
-# 固定配对的线性截面，九十个解的任意置换
+# Linear sections of fixed pairings and the monodromy of ninety solutions
 
-[研究目录](../README.md) · D094 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D094 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/global/sections.md)
 
-这里只允许改变附加的线性条件。所有行列间的双线性关系事先固定，在整个过程中保持不变。这给全局分类一个直接用途。
+Only the additional linear conditions may vary here. All bilinear relations between rows and columns are fixed in advance and remain unchanged throughout. This gives a direct application of the global classification.
 
-## 1　定理与例子
+## 1 The theorem and an example
 
-设 $n\ge4$，在复数域上固定一组双线性方程
+Let $n\ge4$ and fix a system of bilinear equations over the complex numbers
 $$
 a_i H_{ij} b_j=0\qquad(1\le i,j\le n).
 $$
-各行列分别非零、只计方向。假设由这组方程给出的
+Each row and each column is nonzero, and only its direction matters. Suppose that the locus defined by this system
 $$
 W\subset(\mathbb P^{n-1})^{2n}
 $$
-是约化不可约的预期维数完全交，$\dim W=m=n(n-2)$。允许 $W$ 有奇点。
+is a reduced, irreducible complete intersection of the expected dimension, $\dim W=m=n(n-2)$. We allow $W$ to be singular.
 
-任取 $2\le k\le n-2$。对每个行方向加 $n-1-k$ 个一般齐次线性条件，对每个列方向加 $k-1$ 个一般齐次线性条件。称各因子所加的条数为 $d_v$，其和为 $m$。令
+Choose any $2\le k\le n-2$. Impose $n-1-k$ general homogeneous linear conditions on each row direction and $k-1$ general homogeneous linear conditions on each column direction. Denote the number of additional conditions on each factor by $d_v$ and their sum by $m$. Let
 $$
-D(n,k)=\#\{\text{每行、每列恰有 }k\text{ 个一的 }n\times n\text{ 零一表}\}.
+D(n,k)=\#\{\text{binary }n\times n\text{ matrices with }k\text{ ones per row and column}\}.
 $$
 
-**定理。** 一般条件下恰得 $D(n,k)$ 个互异方向解。事先指定任一道附加条件为最后一道，固定其余所有条件为一般值。单独改变最后一道超平面，使其在复参数空间里绕开坏值再回到原位，便可实现全部 $S_{D(n,k)}$ 置换。
+**Theorem.** For general choices of the conditions, there are exactly $D(n,k)$ distinct tuples of directions satisfying the system. Designate any one of the additional conditions in advance as the last and fix all the others at general values. By varying the last hyperplane alone along loops in the complex parameter space that avoid the bad values, one can realize every permutation in $S_{D(n,k)}$.
 
-特别对四阶 $AB=A\circ B$，每行每列各给一条一般线性关系，得到 $D(4,2)=90$ 组解。固定其中七条，改变第八条，单值群是 $S_{90}$。上一期的八组解来自固定非对角元，是另一项数据补全题。
+In particular, for the order-four equation $AB=A\circ B$, imposing one general linear relation on each row and each column gives $D(4,2)=90$ tuples of solutions. With seven of these relations fixed and the eighth varying, the monodromy group is $S_{90}$. The eight solutions in the previous installment arose from fixing the off-diagonal entries, which is a different data completion problem.
 
-对所有 $n\ge4$，所需假设由 [加权分类](../core/classification.md) 与 [方向空间定理](../core/directions.md) 给出。
+For the original equations and their weighted versions with diagonal weights one and nonzero off-diagonal weights, when $n\ge4$, the required hypotheses follow from the [weighted classification](../core/classification.md) and the [direction space theorem](../core/directions.md).
 
-## 2　次数与投影维数
+## 2 Degree and dimensions of projections
 
-记各因子超平面类为 $h_i,l_j$。在射影空间乘积的 Chow 环中
+Denote the hyperplane classes of the respective factors by $h_i,l_j$. In the Chow ring of the product of projective spaces, we have
 $$
 [W]=\prod_{i,j}(h_i+l_j),\qquad h_i^n=l_j^n=0.
 $$
-再乘入附加条件，取最高次单项式的系数。每格选择 $h_i$ 记一，选择 $l_j$ 记零。每行必须选 $k$ 个一，每列必须选 $n-k$ 个零，即得 $D(n,k)$。一般超平面避开奇点和其他低维坏集的共同贡献，交点互异。具体地，固定一点，超平面入射恰好独立限制每个超平面一个参数。故低维真闭集在最后的截点中一般不出现。在光滑开集上对入射簇到参数空间使用一般光滑性即可。
+Multiply by the classes of the additional conditions and extract the coefficient of the top-degree monomial. In each cell, record a one if $h_i$ is chosen and a zero if $l_j$ is chosen. Each row must contain $k$ ones and each column must contain $n-k$ zeros, giving $D(n,k)$. For general hyperplanes, neither the singular locus nor any other lower-dimensional bad locus contributes to the final intersection, and the intersection points are distinct. More precisely, for a fixed point, the incidence conditions independently impose exactly one condition on the parameters of each hyperplane. Thus a lower-dimensional proper closed subset generally contains none of the final intersection points. On the smooth open locus, it suffices to apply generic smoothness to the map from the incidence variety to the parameter space.
 
-对任意非空真因子集 $S$，记 $d(S)=\sum_{v\in S}d_v$，$p(S)=\dim\pi_S(W)$。有
+For any nonempty proper subset $S$ of the set of factors, write $d(S)=\sum_{v\in S}d_v$ and $p(S)=\dim\pi_S(W)$. Then
 $$
 p(S)\ge d(S)+1,\qquad
-p(S)\ge d(S)+2\quad\text{若 }|S^c|\ge2. \tag{1}
+p(S)\ge d(S)+2\quad\text{if }|S^c|\ge2. \tag{1}
 $$
 
-证明用同一个乘积。只要把某个非零顶次系数对应的附加条件在 $S$ 中增加 $r$ 条，在补集减少 $r$ 条，仍有正的交数，就有 $p(S)\ge d(S)+r$。否则一般条件在投影上已经无解。
+We prove these inequalities using the same product. Start with additional conditions corresponding to a nonzero top-degree coefficient. If the intersection number remains positive after increasing the number of additional conditions on $S$ by $r$ and decreasing the number on its complement by $r$, then $p(S)\ge d(S)+r$. Otherwise, general conditions would already have no solution on the image of the projection.
 
-把各格看成行顶点与列顶点间的边，所选超平面类属于哪一端，就称该端取得此边。选跨越 $S,S^c$ 的一条边，使它先归 $S$ 一端，再改归另一端。为保持各因子最终次数不变，$S$ 端必须增加一个附加条件，另一端减少一个。这就实现了 $r=1$。若补集至少两点，可选两条补集端点互异的跨边。若 $S$ 只含一侧，则另一侧全部顶点都可作补集端点。若 $S$ 横跨两侧，则每个补集顶点均有跨边。
+Regard each cell as an edge between a row vertex and a column vertex, and assign the edge to the endpoint whose hyperplane class is chosen. Choose an edge crossing between $S,S^c$, assign it first to its endpoint in $S$, and then reassign it to the other endpoint. To keep the final degree on each factor unchanged, we must add one condition at the endpoint in $S$ and remove one at the other endpoint. This realizes $r=1$. If the complement contains at least two vertices, we can choose two crossing edges with distinct endpoints in the complement. If $S$ contains vertices on only one side, every vertex on the opposite side is available as an endpoint in the complement. If $S$ meets both sides, every vertex in the complement is incident to a crossing edge.
 
-须核对确实能让两条指定边同时先归 $S$。初始零一表可取每行循环平移一位的连续 $k$ 个一，再任意重排行和列。两格共一端点时在同一行或同一列指定两个一或两个零均可，因 $k,n-k\ge2$。两格不共端点时，先选满足第一格的条目，再从另一行中选择满足第二格且列不同的条目，同样可行。两次调整即使在 $S$ 中同一端点发生，那里原有的取边数至少二，故附加条件不会超过 $n-1$。补集端点各有至少一个附加条件可减。式 (1) 得证。
+We must check that both prescribed edges can indeed be assigned initially to their endpoints in $S$. For the initial zero-one matrix, take a block of $k$ consecutive ones in each row, shifting the block cyclically by one position from one row to the next, and then permute the rows and columns arbitrarily. If the two cells share an endpoint, we can prescribe either two ones or two zeros in the same row or column because $k,n-k\ge2$. If the cells share no endpoint, first choose an entry of the required type for the first cell, then choose an entry of the required type for the second cell in another row and a different column. This too is possible. Even if both adjustments occur at the same endpoint in $S$, at least two edges were originally assigned to that endpoint, so the number of additional conditions there will not exceed $n-1$. Each of the two endpoints in the complement has at least one additional condition available for removal. This proves (1).
 
-## 3　只差最后一道条件时得到不可约曲线
+## 3 All but the last condition cut out an irreducible curve
 
-指定最后一道条件所在因子为 $v_0$。令 $d'_v=d_v-\mathbf1_{v=v_0}$，前 $m-1$ 个超平面组成的有序参数空间记为 $P$。记
+Let $v_0$ be the factor on which the last condition is imposed. Set $d'_v=d_v-\mathbf1_{v=v_0}$ and denote the ordered parameter space of the first $m-1$ hyperplanes by $P$. Write
 $$
-\mathcal C=\{(x,H):x\in W,\ H\in P,\ x\text{ 满足这些超平面}\}.
+\mathcal C=\{(x,H):x\in W,\ H\in P,\ x\text{ lies on these hyperplanes}\}.
 $$
-固定 $x$，每个超平面独立经过指定的一点，故 $\mathcal C$ 是不可约的射影空间丛的纤维积，维数为 $\dim P+1$。第 2 节给出的交点数大于零，保证它支配 $P$，一般纤维是一维。
+For fixed $x$, each hyperplane independently passes through a prescribed point. Thus $\mathcal C$ is an irreducible fiber product of projective space bundles and has dimension $\dim P+1$. The positive intersection number obtained in Section 2 ensures that it dominates $P$, and its general fiber is one-dimensional.
 
-下面检查几何不可约性。对每个 $S$，在投影的像中选一般纤维维数为 $m-p(S)$ 的非空开集。把这些开集的逆像与 $W$ 的光滑部分取交，得一个共同稠密开集 $W^\circ$。在
+We next check geometric irreducibility. For each $S$, choose a nonempty open subset of the image of the projection over which the fibers have their generic dimension $m-p(S)$. Intersect the inverse images of these open subsets with the smooth locus of $W$ to obtain a common dense open subset $W^\circ$. In the fiber product
 $$
 \mathcal C\times_P\mathcal C
 $$
-里只要求第一点 $x\in W^\circ$。设另一点 $y$ 与 $x$ 的因子方向恰好在 $S$ 内相同。则选 $x,y$ 至多用 $2m-p(S)$ 个参数。每道超平面通过两个不同方向要两条条件，通过同一方向只要一条，故该层维数至多
+we impose the restriction $x\in W^\circ$ on the first point alone. Suppose that the factor directions of the other point $y$ agree with those of $x$ precisely on $S$. Choosing $x,y$ then requires at most $2m-p(S)$ parameters. Passing through two distinct directions imposes two conditions on a hyperplane, whereas passing through a single direction imposes only one. Hence the dimension of this stratum is at most
 $$
 \dim P+2-p(S)+d'(S). \tag{2}
 $$
 
-- $S=\varnothing$ 时，所得层是 $W^\circ\times W$ 的非空开集上的射影空间丛的纤维积，不可约，维数为 $\dim P+2$。各方向投影均非常值，故开集非空。
-- $\varnothing\ne S\ne[2n]$ 时，由 (1) 维数至多 $\dim P+1$。
-- 两点相同时亦只有 $\dim P+1$ 维。
+- For $S=\varnothing$, the resulting stratum is a fiber product of projective space bundles over a nonempty open subset of $W^\circ\times W$. It is irreducible of dimension $\dim P+2$. The open subset is nonempty because every projection onto an individual direction factor is nonconstant.
+- For $\varnothing\ne S\ne[2n]$, inequality (1) bounds the dimension by $\dim P+1$.
+- When the two points coincide, the dimension is again only $\dim P+1$.
 
-这个开集内纤维积的每一片维数至少 $\dim P+2$，因为在 $W^\circ\times W\times P$ 中只用了 $2(m-1)$ 个方程。故该开集内的纤维积不可约。
+Every irreducible component of the fiber product on this open set has dimension at least $\dim P+2$, since only $2(m-1)$ equations are imposed in $W^\circ\times W\times P$. Thus the fiber product on this open set is irreducible.
 
-为什么限制第一点没有丢掉一般曲线的某个分支？$\mathcal C$ 在参数函数域上的泛纤维不可约，且限制 $x\in W^\circ$ 后仍含其稠密开集。扩张到代数闭包后稠密性保持。若几何泛纤维有多片，则第一点与第二点落在同一片、不同片的两组分量分别在伽罗瓦作用下稳定，都会与保留的开集相遇，和上述纤维积不可约矛盾。由[几何不可约性向开集传递](https://stacks.math.columbia.edu/tag/0559)，一般的 $m-1$ 刀留下不可约曲线 $C$。下文取其约化结构。
+Why does restricting the first point not discard an irreducible component of the general curve? The generic fiber of $\mathcal C$ over the function field of the parameter space is irreducible, and the restriction $x\in W^\circ$ retains a dense open subset of that fiber. Density is preserved upon extension to an algebraic closure. If the geometric generic fiber had several irreducible components, the components of the product would fall into two Galois-stable classes according as the first and second points lie on the same component or on different components. Both classes would meet the retained open set, contradicting the irreducibility of the fiber product proved above. By [the spreading out of geometric irreducibility to an open subset](https://stacks.math.columbia.edu/tag/0559), the first $m-1$ general cuts leave an irreducible curve $C$. We equip it with its reduced structure in what follows.
 
-## 4　投到最后一道超平面所在因子
+## 4 Projection onto the factor carrying the last hyperplane
 
-在 (2) 中若 $v_0\in S$ 且 $|S^c|\ge2$，则 $d'(S)=d(S)-1$，故上界只有 $\dim P$。于是对一般参数，第一点在 $W^\circ$ 内、第二点不同但第 $v_0$ 个方向相同的这类点对至多零维。
+In (2), when $v_0\in S$ and $|S^c|\ge2$, we have $d'(S)=d(S)-1$. By (1) the upper bound is at most $\dim P-1$. For general parameters no such pair has its first point in $W^\circ$.
 
-若 $|S^c|=1$，记唯一缺失因子为 $w$。第 2 节的边分配还能给出 $p(S)=m$。在任何初始零一表中，$w$ 相邻的边恰有 $d_w+1$ 条由另一端取得。任选其中 $d_w$ 条改归 $w$，把该因子的附加条件数降为零，其他因子的条件总数就达到 $m$，且仍有正的交数。故忘掉 $w$ 的投影一般有限。固定其他因子后，$W$ 在 $w$ 上的纤维由一组线性方程给出，在 $W^\circ$ 上是零维射影线性空间，只能是单点。
+If $|S^c|=1$, denote the unique missing factor by $w$. The edge assignment of Section 2 also gives $p(S)=m$. In any initial zero-one matrix, exactly $d_w+1$ of the edges incident to $w$ are assigned to the opposite endpoint. Reassign any $d_w$ of these edges to $w$. This reduces the number of additional conditions on that factor to zero and brings the total number of conditions on the other factors to $m$, while preserving a positive intersection number. Hence the projection that forgets $w$ is generically finite. Once the other factors are fixed, the fiber of $W$ in factor $w$ is defined by a system of linear equations. For points of $W^\circ$, it is a zero-dimensional projective linear space and must therefore consist of a single point.
 
-故 $C$ 到第 $v_0$ 个射影空间的投影一般一对一。它非常值，因为再切一刀有正的有限交数。在特征零下它到像曲线双有理，像的次数为 $D(n,k)$。即使像落在更小的线性空间内，环境超平面仍然给出其线性包中的全体超平面。
+Consequently, the projection of $C$ onto the projective space corresponding to factor $v_0$ is generically one-to-one. It is nonconstant because one further cut gives a positive finite intersection number. In characteristic zero, the projection is birational onto its image curve, whose degree is $D(n,k)$. Even if the image lies in a smaller linear subspace, the ambient hyperplanes still induce all hyperplanes in its linear span.
 
-最后用复射影不可约曲线的经典截面单值定理，参见 [Kadets，Sectional monodromy groups of projective curves，命题 1.1](https://arxiv.org/abs/1809.07293)。一般超平面截点的单值群是全对称群。双有理映射在稠密开集上同构，避开有限多个坏点的超平面即可将这些置换带回 $W$。进一步删去坏超平面真闭集不会降低几何泛点的置换群，此处等价地可在复参数空间中轻微扰动回路避开额外坏集。故结论成立。
+Finally, we invoke the classical theorem on sectional monodromy for irreducible complex projective curves. See [Kadets, Sectional monodromy groups of projective curves, Proposition 1.1](https://arxiv.org/abs/1809.07293). The monodromy group of the points of a general hyperplane section is the full symmetric group. A birational map is an isomorphism on dense open subsets, so hyperplanes avoiding finitely many bad points suffice to transfer these permutations back to $W$. Removing a further proper closed subset of bad hyperplanes does not reduce the permutation group at the geometric generic point. Equivalently, in the present setting, one can perturb the loops slightly in the complex parameter space to avoid the additional bad locus. This proves the assertion.
 
-## 5　这个结论提供的价值
+## 5 What the result adds
 
-[零一表本身的计数](https://oeis.org/A058527)已有长期研究。例如 $D(4,2)=90$、$D(6,3)=297200$。四阶的 90 也可直接数。第一行六种，第二行与第一行相同、互补、恰重合一格时，后两行分别有 $1,6,2$ 种填法。总数为 $6(1+6+4\cdot2)=90$。
+[The enumeration of the zero-one matrices themselves](https://oeis.org/A058527) has a long history. For example, $D(4,2)=90$ and $D(6,3)=297200$. The count of 90 in order four can also be obtained directly. There are six choices for the first row. According as the second row is identical to the first, is complementary to it, or has a one in exactly one common position, the respective numbers of ways to complete the last two rows are $1,6,2$. The total is $6(1+6+4\cdot2)=90$.
 
-这里新增的联系是，求一套固定双线性关系的方向解，在只改变最后一条线性观测时，全部答案已经可以任意置换。各组解在复数范围内没有由这些数据自然给出的全局编号。表的计数给出解的数量，没有给出表与各解间的天然配对。
+The new connection is that, when solving a fixed system of bilinear relations for the directions, varying just the last linear measurement already allows the solutions to be permuted arbitrarily. Over the complex numbers, these data provide no natural global labeling of the solutions. Counting the matrices gives the number of solutions but provides no natural pairing between the matrices and the individual solutions.
 
-[Esterov 关于一般多项式系统的结果](https://arxiv.org/abs/1801.08260)处理一般系数系统的对称群。这里双线性系数全程固定，动的是附加线性条件。上述证明将困难集中到固定对应的几何不可约性和投影维数上。计数公式、经典曲线定理各有来历，本篇没有就这条组合起来的定理作首创性声明。
+[Esterov's result on general polynomial systems](https://arxiv.org/abs/1801.08260) concerns symmetric groups for systems with general coefficients. Here the bilinear coefficients remain fixed throughout, and only the additional linear conditions vary. The proof above concentrates the difficulty on the geometric irreducibility of the fixed correspondence and the dimensions of its projections. Both the counting formula and the classical curve theorem have their own antecedents. This paper makes no claim of priority for the theorem obtained by combining them.

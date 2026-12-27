@@ -1,37 +1,37 @@
-# 独立随机变量的配对问题
+# Partners for independent random variables
 
-[研究目录](../README.md) · D016 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D016 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/applications/dice.md)
 
-独立变量在相等条件下的共同取值分布，见 [Hill 的 conflation](https://arxiv.org/abs/0808.1808)。本文附加的约束是它恰好等于模和的分布。另可比较 [Benoist](https://arxiv.org/abs/2205.08749) 的单函数方程，后者在 $2x$ 处计算卷积，在 $x$ 处计算平方。
+For the distribution of the common value of independent random variables conditional on their being equal, see [Hill's conflation](https://arxiv.org/abs/0808.1808). The additional constraint imposed here is that this distribution coincide exactly with that of the modular sum. Compare also the single-function equation of [Benoist](https://arxiv.org/abs/2205.08749), in which the convolution is evaluated at $2x$ and the square at $x$.
 
-## 1　问题和答案
+## 1 The Problem and Its Answer
 
-一枚骰子有 $n$ 个标签 $0,1,\ldots,n-1$，各面概率为 $p_i>0$。第二枚骰子的概率为 $q_i>0$。两枚独立，每轮分布相同。比较两种抽样规则。
+A die has $n$ labels $0,1,\ldots,n-1$, with face probabilities $p_i>0$. The face probabilities of a second die are $q_i>0$. The dice are independent, and the pairs of rolls in successive rounds are independent and identically distributed. Consider two sampling rules.
 
-- 同时掷一次，记下点数之和模 $n$。
-- 反复同时掷，直到两枚点数相同，记下相同的点数。
+- Roll both dice once and record the sum of their values modulo $n$.
+- Roll both dice repeatedly until their values agree and record the common value.
 
-**结论**　任给第一枚骰子，恰有一枚伙伴骰子使两种输出分布相同。这里唯一指概率表唯一。交换两枚骰子仍满足要求。若第一枚不均匀，则第二种规则平均所需轮数严格大于 $n$，且两种规则都不能输出均匀分布。
+**Conclusion** For every first die, there is exactly one partner die for which the two output distributions coincide. Uniqueness here means uniqueness of the probability table. Interchanging the dice preserves the required property. If the first die is nonuniform, the expected number of rounds under the second rule is strictly greater than $n$, and neither rule can yield a uniform distribution.
 
-这一问题采用加法模 $n$。若面标为 $1,\ldots,n$，把 $n$ 记为 $0$。若用普通整数加法而不取模，两个输出的支撑通常都不同。
+The problem uses addition modulo $n$. If the faces are labeled $1,\ldots,n$, identify $n$ with $0$. Under ordinary integer addition without modular reduction, even the supports of the two outputs generally differ.
 
-## 2　存在、唯一、计算
+## 2 Existence, Uniqueness, and Computation
 
-设 $X,Y$ 是一轮的两个点数，$\alpha=\Pr(X=Y)=\sum_i p_iq_i$。两条规则的输出分布分别是
+Let $X,Y$ be the two values obtained in one round, and let $\alpha=\Pr(X=Y)=\sum_i p_iq_i$. The output distributions of the two rules are, respectively,
 
 $$
 r_k=\sum_j p_{k-j}q_j,\qquad
 s_k=\frac{p_kq_k}{\alpha}.
 $$
 
-令 $C_p=(p_{k-j})_{k,j}$。相等条件为
+Let $C_p=(p_{k-j})_{k,j}$. The condition for equality is
 
 $$
 C_p q=\lambda\,\operatorname{diag}(p)q,\qquad
 \lambda=1/\alpha.
 $$
 
-因此，定义
+Accordingly, define
 
 $$
 T(p)_{kj}=\frac{p_{k-j}}{p_k},\qquad
@@ -39,22 +39,22 @@ q=\frac{v}{\sum_jv_j},\qquad
 T(p)v=\rho(T(p))v,\quad v>0 .
 $$
 
-$T(p)$ 严格正。Perron 定理保证存在唯一的规范正特征向量。反过来，对特征方程乘回 $\operatorname{diag}(p)$ 并把所有式子相加，即得 $\rho(T)=1/\alpha$。这一步保证由特征值算出的归一化与实际同点概率相符。
+$T(p)$ is strictly positive. Perron's theorem guarantees a unique normalized positive eigenvector. Conversely, multiplying the eigenvalue equation by $\operatorname{diag}(p)$ and summing all the component equations gives $\rho(T)=1/\alpha$. This step ensures that the normalization obtained from the eigenvalue agrees with the actual match probability.
 
-所以 $p\mapsto q$ 是概率单纯形内部的实解析对合。正谱值 $\lambda$ 在这里直接等于第二种抽样的期望轮数。无需计算特征多项式，可从任意正分布开始重复 $v\leftarrow T(p)v/\|T(p)v\|_1$。
+Thus $p\mapsto q$ is a real analytic involution on the interior of the probability simplex. The positive eigenvalue $\lambda$ is precisely the expected number of rounds under the second sampling rule. There is no need to compute the characteristic polynomial. Starting from any positive distribution, one may iterate $v\leftarrow T(p)v/\|T(p)v\|_1$.
 
-**与矩阵方程的对应**　取 $A=C_p,B=C_q$，则 $AB=C_{p*q}$，$A\circ B=C_{p\cdot q}$。所有列问题由同一个向量问题平移得到。归一化列伙伴即 $C_q$。由于循环卷积可交换，这里交换伙伴本身已经是对合。按原稿另取转置会把下标变为 $-j$。
+**Correspondence with the matrix equation** Taking $A=C_p,B=C_q$ gives $AB=C_{p*q}$ and $A\circ B=C_{p\cdot q}$. All the column problems are translates of the same vector problem. The normalized column partner is precisely $C_q$. Since cyclic convolution is commutative, interchanging the partners already defines an involution here. Taking an additional transpose as in the original manuscript would change the index to $-j$.
 
-## 3　同点概率、效率与均匀性
+## 3 Match Probability, Efficiency, and Uniformity
 
-$C_p$ 是严格正的双随机矩阵。对每一行用加权算术几何平均不等式，然后对所有行相乘，
+$C_p$ is a strictly positive doubly stochastic matrix. Applying the weighted arithmetic–geometric mean inequality to each row and then multiplying over all rows gives
 
 $$
 \prod_i(\lambda p_iq_i)=\prod_i(C_pq)_i
 \ \ge\ \prod_j q_j^{\sum_i(C_p)_{ij}}=\prod_jq_j .
 $$
 
-交换 $p,q$ 仍成立。因此
+The same holds with $p,q$ interchanged. Therefore
 
 $$
 \boxed{
@@ -64,22 +64,22 @@ $$
 \right\}\le\frac1n .}
 $$
 
-只要有一枚不均匀，就有 $\alpha<1/n$。若 $p=q$，则 $\alpha=\sum_i p_i^2\ge1/n$，故同分布的两枚只能都均匀。两枚非均匀伙伴还满足
-$\sum_i(p_i-1/n)(q_i-1/n)<0$。这是总体负相关的精确含义，没有要求每一对标签的概率排序完全相反。
+If either die is nonuniform, then $\alpha<1/n$. If $p=q$, then $\alpha=\sum_i p_i^2\ge1/n$, so two identically distributed dice must both be uniform. Two nonuniform partners also satisfy
+$\sum_i(p_i-1/n)(q_i-1/n)<0$. This is the precise meaning of negative correlation overall. It does not require the two dice to rank every pair of labels in exactly opposite orders of probability.
 
-**无法同时得到均匀输出**　假设 $p*q$ 均匀。其余频率有 $\widehat p(k)\widehat q(k)=0$。所以 $\widehat p(k)\overline{\widehat q(k)}=0$。由 Parseval 公式，
+**A common uniform output is impossible for nonuniform partners** Suppose that $p*q$ is uniform. At every nonzero frequency, $\widehat p(k)\widehat q(k)=0$. Hence $\widehat p(k)\overline{\widehat q(k)}=0$. By Parseval's identity,
 
 $$
 \sum_i p_iq_i=\frac1n\sum_k\widehat p(k)\overline{\widehat q(k)}=\frac1n.
 $$
 
-前面的界迫使 $p,q$ 同时均匀。故用一枚有偏骰子，不能让两条规则都成为均匀抽样。
+The preceding bound forces both $p,q$ to be uniform. Thus, with a biased die, one cannot make both rules yield uniform samples.
 
-**直接抽样的节省**　若只要求得到第二条规则的输出分布，且已知并能制备伙伴骰子，改用第一条规则只需一轮。原规则的等待轮数服从成功概率 $\alpha$ 的几何分布。这样节省的是抽样轮数，没有生成真实的等待时间或实现某次实际同点事件。
+**Savings from direct sampling** If only the output distribution of the second rule is required and the partner die is known and can be constructed, switching to the first rule requires only one round. Under the original rule, the number of rounds until a match has a geometric distribution with success probability $\alpha$. The saving is in the number of sampling rounds. This procedure neither generates the actual waiting time nor realizes any particular match.
 
-## 4　一个六面例子
+## 4 A Six-Sided Example
 
-设第一枚的相对权重为 $(2,1,1,1,1,1)$。试取第二枚为 $(s,1,1,1,1,1)$。因等式允许将两边分别缩放，可以直接用权重代入。标签 $0$ 的卷积值为 $2s+5$，其余标签均为 $s+6$。故
+Suppose that the first die has relative weights $(2,1,1,1,1,1)$. Try $(s,1,1,1,1,1)$ for the second die. Since scaling each input separately multiplies both sides by the same factor, the weights can be substituted directly. The convolution has value $2s+5$ at label $0$ and value $s+6$ at every other label. Hence
 
 $$
 \frac{2s+5}{2s}=s+6,\qquad
@@ -87,25 +87,25 @@ s=\frac{\sqrt{35}-5}{2},\qquad
 \lambda=\frac{7+\sqrt{35}}{2}.
 $$
 
-它给出一组正解，由唯一性已穷尽，无需假设所有解都有这类对称性。两枚骰子的概率和共同输出为
+This gives a positive solution, which is exhaustive by uniqueness. There is no need to assume that all solutions have this symmetry. The probabilities of the two dice and their common output distribution are
 
-| 标签 | 第一枚 | 伙伴 | 两规则的输出 |
+| Label | First die | Partner | Output under both rules |
 |---|---:|---:|---:|
 | 0 | $2/7$ | $s/(s+5)$ | $2s/(2s+5)$ |
-| 每个其余标签 | $1/7$ | $1/(s+5)$ | $1/(2s+5)$ |
+| Each other label | $1/7$ | $1/(s+5)$ | $1/(2s+5)$ |
 
-平均约需 $6.45804$ 轮才同点。给定第一枚，第二枚可由列谱计算，输出分布和等待时间都有明确含义。
+A match takes approximately $6.45804$ rounds on average. Given the first die, the second can be computed from the column spectral problem, and both the output distribution and the waiting time have explicit interpretations.
 
-## 5　一个面未确定时的逆问题
+## 5 The Inverse Problem with One Unspecified Face
 
-设第一枚除零面外的相对权重 $a_1,\ldots,a_{n-1}>0$ 已知，零面权重为 $e^t$。每次调整后都重新归一化，并用唯一伙伴。给定期望轮数 $L$，可行零面权重有多少个？
+Assume $n\ge2$. Suppose that the relative weights $a_1,\ldots,a_{n-1}>0$ of all faces of the first die except the face labeled zero are known, and that the weight of the zero face is $e^t$. After each adjustment, renormalize and use the unique partner. Given an expected number of rounds $L$, how many weights of the zero face are feasible?
 
-**定理**　存在唯一的最优权重，令最低期望轮数为 $L_*$。低于 $L_*$ 无解，等于时恰有一解，高于时恰有两解。
+**Theorem** There is a unique optimal weight. Let $L_*$ denote the minimum expected number of rounds. There is no solution below $L_*$, exactly one solution at the minimum, and exactly two solutions above it.
 
-**证明**　令 $a_0=e^t$，$T_{ij}=a_{i-j}/a_i$，$f(t)=\log\rho(T(t))$。其元素的对数斜率为
-$v_{ij}=\mathbf1_{i=j}-\mathbf1_{i=0}$。沿用 [14 第 3 节](positive.md) 的导数公式，$f''\ge0$，等号要求所有对角斜率相同。但 $v_{00}=0$，$v_{11}=1$，故 $f''>0$。当 $t\to+\infty$，$T_{11}=e^t/a_1$ 趋于无穷。当 $t\to-\infty$，$T_{01}T_{10}=a_{-1}/e^t$ 趋于无穷。由严格凸性得证。$\square$
+**Proof** Let $a_0=e^t$, $T_{ij}=a_{i-j}/a_i$, and $f(t)=\log\rho(T(t))$. The logarithmic slopes of the matrix entries are
+$v_{ij}=\mathbf1_{i=j}-\mathbf1_{i=0}$. By the derivative formula in [14, Section 3](positive.md), $f''\ge0$, with equality requiring all diagonal slopes to be equal. But $v_{00}=0$ and $v_{11}=1$, so $f''>0$. As $t\to+\infty$, the entry $T_{11}=e^t/a_1$ tends to infinity. As $t\to-\infty$, the product $T_{01}T_{10}=a_{-1}/e^t$ tends to infinity. Now use $\rho(T)\ge\max\{T_{11},\sqrt{T_{01}T_{10}}\}$ and strict convexity. $\square$
 
-例如六面中其余五面等权，要求平均 $7$ 轮同点。记两枚零面的相对权重为 $r,s$，则
+For example, suppose that the other five faces of a six-sided die have equal weights and that a match is required to take $7$ rounds on average. Denote the relative weights of the zero faces of the two dice by $r,s$. Then
 
 $$
 r+s+4=7,\qquad 1+\frac5{rs}=7,
@@ -113,20 +113,20 @@ r+s+4=7,\qquad 1+\frac5{rs}=7,
 \{r,s\}=\left\{\frac{3+\sqrt{17/3}}2,\frac{3-\sqrt{17/3}}2\right\}.
 $$
 
-这两种指定第一枚的方法正好互为伙伴。
+The two choices for the first die are precisely partners of each other.
 
-## 6　允许某些面永不出现
+## 6 Allowing Some Faces Never to Appear
 
-更一般地，在有限群上以乘积 $XY$ 代替点数之和，保持同点事件 $X=Y$。要求 $\alpha>0$。设两个支撑为 $S,T$，则
+More generally, on a finite group, replace the sum of the values by the product $XY$ while retaining the match event $X=Y$. Require $\alpha>0$. If the two supports are $S,T$, then
 
 $$
 ST=S\cap T.
 $$
 
-有限群中 $|ST|\ge\max(|S|,|T|)$，故 $S=T=ST$，必为一个子群 $H$。反之，第一枚的支撑若为子群，在 $H$ 内用正矩阵构造得到唯一伙伴，延拓到群外取零即可。如果支撑不是子群，根本没有伙伴。
+In a finite group, $|ST|\ge\max(|S|,|T|)$, so $S=T=ST$, which must be a subgroup $H$. Conversely, if the support of the first die is a subgroup, the positive-matrix construction within $H$ gives a unique partner, which one then extends by zero outside that group. If the support is not a subgroup, there is no partner at all.
 
-因此模六的例子中，允许的支撑恰为 $\{0\},\{0,3\},\{0,2,4\},\mathbb Z_6$。同点概率上界改为 $1/|H|$。非交换群要区分左卷积和右卷积，恢复第一枚时使用反向的乘法顺序。交换群才可直接重复相同的伙伴映射。
+Thus, in the example modulo six, the admissible supports are precisely $\{0\},\{0,3\},\{0,2,4\},\mathbb Z_6$. The upper bound on the match probability becomes $1/|H|$. On a nonabelian group, one must distinguish left and right convolution and reverse the order of multiplication when recovering the first die. On an abelian group one can apply the same partner map again.
 
-## 7　只知道输出时的可识别性
+## 7 Identifiability from the Output Alone
 
-若事先知道第一枚的整张概率表，则第二枚唯一。若观测到的是共同输出分布，唯一性一般失效。例如五面骰子输出 $(1/10,9/40,9/40,9/40,9/40)$，恰有两对无序解，且平均等待轮数均为 $10$。证明和一般阶近均匀输出的分类见 [17](inverse.md)。
+If the entire probability table of the first die is known in advance, the second die is unique. If the common output distribution is observed instead, uniqueness generally fails. For example, the five-sided output $(1/10,9/40,9/40,9/40,9/40)$ admits exactly two unordered solutions, both with expected waiting time $10$. For the proof and the classification of nearly uniform outputs in arbitrary order, see [17](inverse.md).

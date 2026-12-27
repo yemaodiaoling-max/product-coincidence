@@ -1,191 +1,191 @@
-# 从重合关系恢复两种乘法
+# Recovering both products from the coincidence relation
 
-[研究目录](../README.md) · D022 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D022 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/reconstruction.md)
 
-只保留一个向量空间、一个指定向量 $I$，以及有序二元关系
+Retain only a vector space, a distinguished vector $I$, and the binary relation on ordered pairs
 
 $$
 A\sim B\quad\Longleftrightarrow\quad AB=A\circ B.
 $$
 
-每次只能知道等式是否成立，即使成立也看不到乘积。假定存在一组线性坐标，使这套数据来自标准矩阵模型 $(M_n(F),I,\sim)$。下文不给出坐标，直接从数据恢复两种乘法。对模型的假设不可删。任意一个双线性映射同时加在两个乘法上，都不会改变重合关系。
+For each pair, we can determine only whether the equality holds. Even when it does, we cannot see the product. Assume that in some system of linear coordinates these data arise from the standard matrix model $(M_n(F),I,\sim)$. Without specifying such coordinates, we recover both products directly from the data. The assumption on the model is indispensable. Adding an arbitrary bilinear map to both products leaves the coincidence relation unchanged.
 
-## 1　重构定理
+## 1 Reconstruction theorem
 
-**定理 1**　$n\ge3$，$F$ 为任意域。上述数据唯一决定普通矩阵乘法和逐项乘法。所有矩阵单位 $E_{ij}$ 也可恢复，唯一的选择是同时重编号行和列。
+**Theorem 1** Suppose $n\ge3$ and let $F$ be an arbitrary field. The data above uniquely determine ordinary matrix multiplication and the Hadamard product. All the matrix units $E_{ij}$ can also be recovered, with the only freedom being a simultaneous relabeling of the rows and columns.
 
-这里说的是给定完整关系时的代数刻画。在无限域上没有假定通过有限次随机的“是或否”提问就能找到这些子空间。
+This is an algebraic characterization given the complete relation. Over an infinite field, we do not assume that these subspaces can be found by asking finitely many random yes-or-no questions.
 
-### 第一步　找到对角线
+### Step 1 Identifying the diagonal
 
-记 $R(X)=\{Y:X\sim Y\}$，$L(X)=\{Y:Y\sim X\}$。两者都是由关系给出的线性子空间。逐列有
+Write $R(X)=\{Y:X\sim Y\}$ and $L(X)=\{Y:Y\sim X\}$. Both are linear subspaces determined by the relation. Considering one column at a time gives
 
 $$
 \operatorname{codim} R(X)=\sum_j \operatorname{rank}(X-\operatorname{diag}(Xe_j)).
 $$
 
-若 $X$ 至少有两条非零行，每个求和项都至少为一。因为对每个 $j$ 都有一条非零的第 $i$ 行满足 $i\ne j$，减去第 $j$ 列形成的对角阵不可能消掉这一行。若 $X$ 只有第 $i$ 行非零，$j\ne i$ 的项全为一，$j=i$ 的项恰在这一行只含对角元时为零。
+If $X$ has at least two nonzero rows, every summand is at least one. Indeed, for each $j$ there is a nonzero row $i$ with $i\ne j$, and subtracting the diagonal matrix formed from column $j$ cannot annihilate this row. If the only nonzero row of $X$ is row $i$, all the terms with $j\ne i$ are one, and the term with $j=i$ is zero precisely when the diagonal entry is the only nonzero entry in that row.
 
-故非零输入中，右伙伴空间维数最大者恰为
+Thus the nonzero inputs for which the right partner space has maximal dimension form precisely the following set.
 
 $$
 \boxed{\ \bigcup_i (F E_{ii}\setminus\{0\}),\qquad \max_{X\ne0}\dim R(X)=n^2-n+1.\ }
 $$
 
-得到 $n$ 条直线后，任意编号。把 $I$ 按直和分解，得到每一条线上的指定向量 $e_i=E_{ii}$。记 $D=\bigoplus_i F e_i$。
+Once the $n$ lines have been identified, label them arbitrarily. Decomposing $I$ with respect to their direct sum singles out a vector $e_i=E_{ii}$ on each line. Write $D=\bigoplus_i F e_i$.
 
-### 第二步　找到每个非对角位置
+### Step 2 Identifying each off-diagonal position
 
-$R(e_i)$ 要求第 $i$ 行的非对角元全为零，$L(e_j)$ 要求第 $j$ 列的非对角元全为零。因此对 $i\ne j$，关系给出
+Membership in $R(e_i)$ requires all off-diagonal entries in row $i$ to vanish, and membership in $L(e_j)$ requires all off-diagonal entries in column $j$ to vanish. Thus for $i\ne j$ the relation determines
 
 $$
 H_{ij}:=\bigcap_{a\ne i} R(e_a)\cap\bigcap_{b\ne j}L(e_b)
 =D\oplus F E_{ij}.
 $$
 
-接下来要在 $H_{ij}$ 中去掉对角部分，这时才需要第三个指标。
+We next need to remove the diagonal part from $H_{ij}$. Only at this point do we need a third index.
 
-对 $X\in H_{ij}\setminus D$，下面两个条件合起来恰好选出 $F E_{ij}\setminus\{0\}$。
+Among the elements $X\in H_{ij}\setminus D$, the following two conditions together single out precisely the elements of $F E_{ij}\setminus\{0\}$.
 
-1. 对每个 $k\ne j$，存在 $\ell\ne k$，$(k,\ell)\ne(i,j)$，使 $R(X)$ 含有 $H_{k\ell}\setminus D$ 中的元素。
-2. 存在 $k\notin\{i,j\}$，使 $L(X)$ 含有 $H_{kj}\setminus D$ 中的元素。
+1. For every $k\ne j$ there exists $\ell\ne k$ with $(k,\ell)\ne(i,j)$ such that $R(X)$ contains an element of $H_{k\ell}\setminus D$.
+2. There exists $k\notin\{i,j\}$ such that $L(X)$ contains an element of $H_{kj}\setminus D$.
 
-**验证。** 写 $X=\operatorname{diag}(d)+t E_{ij}$，$t\ne0$。条件 1 中写 $Y=\operatorname{diag}(d')+s E_{k\ell}$，$s\ne0$。因 $k\ne j$ 且两个位置不同，
+**Verification.** Write $X=\operatorname{diag}(d)+t E_{ij}$ with $t\ne0$. In condition 1, write $Y=\operatorname{diag}(d')+s E_{k\ell}$ with $s\ne0$. Since $k\ne j$ and the two positions are distinct, we have
 
 $$
 (XY-X\circ Y)_{k\ell}=s d_k.
 $$
 
-因此所有 $k\ne j$ 都有 $d_k=0$。同理，条件 2 中 $Z=\operatorname{diag}(d'')+s E_{kj}$ 满足
+Thus for every $k\ne j$ we have $d_k=0$. Similarly, in condition 2, $Z=\operatorname{diag}(d'')+s E_{kj}$ satisfies
 
 $$
 (ZX-Z\circ X)_{kj}=s d_j.
 $$
 
-故 $d_j=0$。反过来，若 $X=t E_{ij}$，直接取 $Y=E_{k\ell}, Z=E_{kj}$ 即可。$n\ge3$ 保证在 $k=i$ 时仍可找到 $\ell\notin\{i,j\}$。
+Hence $d_j=0$. Conversely, if $X=t E_{ij}$, simply take $Y=E_{k\ell}, Z=E_{kj}$. The assumption $n\ge3$ ensures that even when $k=i$ we can find $\ell\notin\{i,j\}$.
 
-### 第三步　给每根坐标轴定标
+### Step 3 Fixing the scale on each coordinate axis
 
-在刚找到的直线上，寻找唯一的非零 $X$ 使
+On the line just identified, find the unique nonzero $X$ such that
 
 $$
 e_i+X\sim e_i+X.
 $$
 
-写 $X=tE_{ij}$ 后，等式就是 $t=t^2$，故 $t=1$。这一步只用关系中的自配对。
+Writing $X=tE_{ij}$ reduces the equation to $t=t^2$, so $t=1$. This step uses only self-pairings in the relation.
 
-由此得到全部 $E_{ij}$，恢复
+We have thus obtained all the $E_{ij}$ and recovered the multiplication rules
 
 $$
 E_{ij}E_{kl}=\delta_{jk}E_{il},\qquad
 E_{ij}\circ E_{kl}=\delta_{ik}\delta_{jl} E_{ij}.
 $$
 
-两张乘法表都与最初的编号无关。证毕。
+Both multiplication tables are independent of the initial labeling. This proves the theorem.
 
-**推论。** 在实数或复数上还唯一确定使上述矩阵单位成为标准正交基的 Frobenius 内积、转置、共轭转置及每个矩阵的奇异值。SVD 在重奇异值处的基选择仍然不唯一。
+**Corollary.** Over the real or complex numbers, the data also uniquely determine the Frobenius inner product for which these matrix units form an orthonormal basis, the transpose, the conjugate transpose, and the singular values of every matrix. The choice of bases in the SVD remains nonunique at repeated singular values.
 
-**线性对称性。** 若同一个可逆线性变换 $T$ 保持重合关系且 $T(I)=I$，则 $T(A)=PAP^T$。去掉 $T(I)=I$ 后恰好多一个公共非零倍数。事实上前两步只需要各条对角线，无须定标。于是重编号后 $T(E_{ii})=a_i E_{ii}$，$T(E_{ij})=b_{ij}E_{ij}$。用 $E_{ii}+E_{ij}$ 和 $E_{jj}+E_{ij}$ 的自配对分别得到 $b_{ij}=a_i=a_j$。允许对两个输入分别变换时，见 [23](symmetries.md)。
+**Linear symmetries.** If the same invertible linear transformation $T$ acting on both inputs preserves the coincidence relation and satisfies $T(I)=I$, then $T(A)=PAP^T$. Dropping $T(I)=I$ introduces precisely one additional degree of freedom, a common nonzero scalar factor. Indeed, the first two steps require only the individual diagonal lines, not a choice of scale on them. Thus, after relabeling, $T(E_{ii})=a_i E_{ii}$ and $T(E_{ij})=b_{ij}E_{ij}$. The self-pairings of $E_{ii}+E_{ij}$ and $E_{jj}+E_{ij}$ give the respective equalities in $b_{ij}=a_i=a_j$. For transformations acting separately on the two inputs, see [23](symmetries.md).
 
-### 二阶为何例外
+### Why order two is exceptional
 
-对任意非零 $t$ 定义
+For any nonzero $t$, define
 
 $$
 T(X)=X+t x_{12}(E_{11}-E_{22}).
 $$
 
-$T$ 可逆且固定 $I$。令 $C=AB-A\circ B$，则
+$T$ is invertible and fixes $I$. Let $C=AB-A\circ B$. Then
 
 $$
 T(A)T(B)-T(A)\circ T(B)=C+t(C_{22}-C_{11})E_{21}.
 $$
 
-故零关系完全不变，但 $T(E_{12})\circ T(E_{11})=tE_{11}$，原来这两者逐项相乘为零。于是通过 $T$ 拉回标准的两种乘法，可在同一向量空间、同一 $I$ 和同一关系上得到不同的乘法表。
+Thus the zero relation is entirely unchanged, yet $T(E_{12})\circ T(E_{11})=tE_{11}$, whereas the Hadamard product of the two original matrix units was zero. Pulling back both standard products along $T$ therefore gives different multiplication tables on the same vector space with the same $I$ and the same relation.
 
-## 2　指定任意两组单奇异值，仍能实现重合
+## 2 Coincidence with two arbitrary prescribed lists of simple singular values
 
-**定理 2**　$n\ge3$。给定任意两组正数，各组内互异，两组之间可以有重复。存在实矩阵 $A,B$，各自可逆且逐项非零，奇异值恰为这两组数，并且 $AB=A\circ B$。可以令它们任意接近以这两组数为对角元的指定对角阵。
+**Theorem 2** Suppose $n\ge3$. Prescribe any two lists of $n$ positive numbers, with distinct entries within each list but possibly common entries between the lists. There exist real matrices $A,B$, both invertible and entrywise nonzero, whose singular values are exactly the two prescribed lists, respectively, and for which $AB=A\circ B$. The matrices can be chosen arbitrarily close to the prescribed diagonal matrices with these two lists as their respective diagonals.
 
-### 引理　单位阵附近的稠密实解
+### Lemma Dense real solutions near the identity
 
-下文的“稠密”仅指每个位置都非零。取 $P$ 为 $n$ 循环置换矩阵，令
+Here and below, “dense” means only that every entry is nonzero. Let $P$ be the permutation matrix of an $n$-cycle and set
 
 $$
 X=P+P^2+\cdots+P^{n-2}+uP^{n-1},\qquad
 Y=\sum_{k=1}^{n-1}y_kP^k.
 $$
 
-置 $A_0=I+tX,\ B_0=I+tY$。去掉两侧相同的 $I$ 后，$t\ne0$ 时原方程等价于
+Put $A_0=I+tX,\ B_0=I+tY$. After canceling the common term $I$ on both sides, the original equation for $t\ne0$ is equivalent to
 
 $$
 \operatorname{off}\big[X+Y+t(XY-X\circ Y)\big]=0,\qquad
 (XY)_{11}=0.
 $$
 
-这里 $\operatorname{off}$ 把对角元清零。各矩阵都是循环矩阵，故所有对角条件相同。非对角方程组对 $Y$ 线性，$t=0$ 时系数为单位阵，解为 $Y=-X$。在所需基点附近它给出解析函数 $Y(t,u)$。代入最后一个方程得
+Here $\operatorname{off}$ sets the diagonal entries to zero. All the matrices are circulant, so the diagonal conditions are identical. The off-diagonal system is linear in $Y$. At $t=0$ its coefficient matrix is the identity and its solution is $Y=-X$. It defines an analytic function $Y(t,u)$ near the base point of interest. Substitution into the last equation gives
 
 $$
 g(0,u)=-(X^2)_{11}=-(2u+n-3).
 $$
 
-由于 $\partial_u g=-2$ 在基点非零，可取实解析的 $u(t)$，$u(0)=-(n-3)/2$。当 $n\ge4$，$X(0),Y(0)$ 所有非对角位置均非零，因此充分小的 $t\ne0$ 给出所需解。可逆性由连续性保证。
+Since $\partial_u g=-2$ is nonzero at the base point, we may choose a real analytic function $u(t)$ with $u(0)=-(n-3)/2$. When $n\ge4$, all off-diagonal entries of $X(0),Y(0)$ are nonzero, so every sufficiently small $t\ne0$ yields the desired solution. Invertibility follows by continuity.
 
-三阶时 $u(0)=0$。直接取 $0<x<1$ 以及
+In order three, $u(0)=0$. Simply take $0<x<1$ and set
 
 $$
 t=\frac{2x}{(1+x)(1+x^2)},\qquad y=-\frac{1+x}{1-x},\qquad
 X=P+xP^2,\quad Y=yP-xyP^2.
 $$
 
-此时 $XY$ 的对角为零，两个非对角系数条件为 $1+y-t(1+x^2)y=0$、$x-xy+t(1+x^2)y=0$，代入均成立。令 $x\to0^+$ 即得。引理证毕。
+Then $XY$ has zero diagonal, and the two conditions on the off-diagonal coefficients are $1+y-t(1+x^2)y=0$ and $x-xy+t(1+x^2)y=0$. Direct substitution verifies both. Letting $x\to0^+$ gives the desired result. This proves the lemma.
 
-### 证明定理 2
+### Proof of Theorem 2
 
-对任意可逆对角阵 $D,E$，
+For arbitrary invertible diagonal matrices $D,E$, we have
 
 $$
 (DA_0)(B_0E)-(DA_0)\circ(B_0E)=D(A_0B_0-A_0\circ B_0)E.
 $$
 
-故可分别调整第一张表的行与第二张表的列。对 $D=\operatorname{diag}(d)$，在 $A_0=I$ 且 $d=s$ 处，按各自目标 $s_i$ 在邻域内给奇异值编号。由于 $s_i>0$ 且互异，$DA_0(DA_0)^T$ 的特征值都是单根，故对应的正平方根光滑。此时
+We may therefore scale the rows of the first matrix and the columns of the second independently. For $D=\operatorname{diag}(d)$, in a neighborhood of the point where $A_0=I$ and $d=s$, label the singular values according to their respective targets $s_i$. Since $s_i>0$ and the target values are pairwise distinct, the eigenvalues of $DA_0(DA_0)^T$ are all simple at this point, so their positive square roots are smooth nearby. At this point we have
 
 $$
 \frac{\partial\,\sigma_i(DA_0)}{\partial d_j}=\delta_{ij}.
 $$
 
-隐函数定理保证对一切足够接近 $I$ 的 $A_0$，都可选择接近 $\operatorname{diag}(s)$ 的正对角阵 $D$ 使奇异值精确等于 $s$。转置后对 $B_0E$ 同理。应用引理，两个缩放彼此独立，结论成立。循环性只在构造起点时使用，最终矩阵没有循环假设。证毕。
+The implicit function theorem gives a neighborhood of $I$ such that for every $A_0$ in this neighborhood we can choose, near $\operatorname{diag}(s)$, a positive diagonal matrix $D$ that makes the singular values exactly equal to $s$. The same argument applies to $B_0E$ after transposition. Applying the lemma and using the independence of the two scalings gives the result. The circulant structure is used only to construct the starting point. No circulant assumption is imposed on the final matrices. This proves the theorem.
 
-**范围。** 允许任意重数会遇到真实障碍。若 $A$ 的全部奇异值相同且为正，写 $A=cQ$，$Q$ 正交或幺正。对逐项非零的 $B$，
+**Scope.** Allowing arbitrary multiplicities presents a genuine obstruction. If all the singular values of $A$ are equal and positive, write $A=cQ$, where $Q$ is orthogonal or unitary. For entrywise nonzero $B$, we have
 
 $$
 \|QB\|_F^2=\|B\|_F^2>\sum_{ij}|q_{ij}|^2|b_{ij}|^2.
 $$
 
-故不能重合。部分重复的情形本文没有分类。定理 2 也意味着只依赖两组奇异值且连续的必要不等式，若对全部逐项非零可逆重合对成立，就对任意两组正奇异值成立。
+Hence coincidence is impossible. We do not classify the cases in which only some singular values are repeated. Theorem 2 also implies that any continuous necessary inequality depending only on the two lists of singular values that holds for all entrywise nonzero invertible coincidence pairs must hold for any two lists of positive singular values.
 
-## 3　连普通乘积本身也可以保持不变
+## 3 Even the ordinary product itself can be kept fixed
 
-取任意一对逐项非零的重合解，记 $C=AB=A\circ B$。任取对角符号阵 $S=\operatorname{diag}(\pm1)$，
+Take any entrywise nonzero coincidence pair and write $C=AB=A\circ B$. For any diagonal sign matrix $S=\operatorname{diag}(\pm1)$, we have
 
 $$
 A'=AS,\qquad B'=SB,\qquad
 A'B'=C,\qquad A'\circ B'=SCS .
 $$
 
-$A',B'$ 的奇异值、各位置绝对值完全不变，两种乘积各自的奇异值也完全不变。但只要 $S\ne\pm I$，就有 $SCS\ne C$。
+The singular values and entrywise absolute values of $A',B'$ are exactly the same as those of the respective original matrices. The singular values of each of the two products are also entirely unchanged. Yet whenever $S\ne\pm I$, we have $SCS\ne C$.
 
-更一般地，任意实或复矩阵对只要原先重合，就有
+More generally, for any pair of real or complex matrices whose two products initially coincide, we have
 
 $$
 \|(AS)(SB)-(AS)\circ(SB)\|_F^2
 =4\sum_{i,j:\ s_i\ne s_j}|c_{ij}|^2 .
 $$
 
-把 $c_{ij}\ne0$ 或 $c_{ji}\ne0$ 的不同顶点相连，恰好是每个连通分量上符号恒定时才保持重合。这给出不要求可逆、不要求逐项非零的精确判据。
+Join distinct vertices whenever $c_{ij}\ne0$ or $c_{ji}\ne0$. Coincidence is preserved precisely when the signs are constant on each connected component. This gives an exact criterion requiring neither invertibility nor entrywise nonvanishing.
 
-## 4　核验与定位
+## 4 Verification and context
 
-配套程序 checks/reconstruction.py 在三阶二元域上建立完整的 $512\times512$ 关系表，按第一节恢复九个矩阵单位。另在有理数上逐项核验 48 组三阶例子，并在三至十二阶做指定奇异值的浮点检查。一般阶结论由证明给出。
+The companion program checks/reconstruction.py constructs the complete $512\times512$ relation table for matrices of order three over the field with two elements and recovers the nine matrix units as in Section 1. It also verifies 48 examples of order three entry by entry over the rational numbers and performs floating-point checks with prescribed singular values for orders three through twelve. The proofs establish the results for general orders.
 
-[Copenhaver、Hiller、Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) 研究了哪些矩阵对能使两种乘法相等。这里把所有这样的有序对作为数据，考察能恢复哪些结构。现有检索不足以断言优先权。
+[Copenhaver, Hiller, and Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) studied which pairs of matrices make the two products coincide. Here we take all such ordered pairs as data and ask what structures can be recovered. The literature search to date is insufficient to establish priority.

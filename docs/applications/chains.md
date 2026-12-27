@@ -1,105 +1,105 @@
-# 三连重合与有限群上的均匀输出
+# Three-term coincidence chains and uniform output on finite groups
 
-[研究目录](../README.md) · [精确核验](../../checks/chains.py)
+[Research contents](../README.md) · [Exact verification](../../checks/chains.py) · [中文对照](../../docs-zh/applications/chains.md)
 
-## 1　连续重合链可以走三步（复数域）
+## 1 Coincidence chains can extend to three steps over the complex numbers
 
-**定理 1。** 存在两张可逆、逐项非零的 4 阶复矩阵 $A,B$，使
+**Theorem 1.** There exist two invertible complex matrices $A,B$ of order 4 with no zero entries such that
 
 $$
 AB=BA=A\circ B,\qquad ABA=-\,A\circ B\circ A .
 $$
 
-于是 16 阶矩阵 $\mathcal A=A\otimes A,\ \mathcal B=B\otimes B$ 满足
+The matrices $\mathcal A=A\otimes A,\ \mathcal B=B\otimes B$ of order 16 then satisfy
 
 $$
 \mathcal A\mathcal B=\mathcal A\circ\mathcal B,\quad \mathcal B\mathcal A=\mathcal B\circ\mathcal A,\quad \mathcal A\mathcal B\mathcal A=\mathcal A\circ\mathcal B\circ\mathcal A,
 $$
 
-即 $m_{\max}(16)\ge3$。**猜想 2a（对一切 $n\ge3$ 恒有 $m_{\max}(n)=2$）在复数域上不成立。** 再取张量幂，$n=16^d$ 时都有三连链。
+Thus $m_{\max}(16)\ge3$. **Conjecture 2a (for every $n\ge3$, one has $m_{\max}(n)=2$) is false over the complex numbers.** Taking further tensor powers yields three-step chains for every $n=16^d$.
 
-一句话：4 阶时前两步全对，第三步每一格都恰好差一个负号；和自己配一次对，负负得正。
+In short, at order 4 the first two identities hold exactly, and in the third every entry differs by precisely a minus sign. Taking the tensor product of the pair with itself cancels the two minus signs.
 
-### 构造
+### Construction
 
-令 $a,b,c$ 为 $3t^3-3t-2=0$ 的三个根，即
+Let $a,b,c$ be the three roots of $3t^3-3t-2=0$, so that
 
 $$
 a+b+c=0,\qquad ab+bc+ca=-1,\qquad abc=\tfrac23 .
 $$
 
-令 $x=-\dfrac a{1+a},\ y=-\dfrac b{1+b},\ z=-\dfrac c{1+c}$，并取
+Set $x=-\dfrac a{1+a},\ y=-\dfrac b{1+b},\ z=-\dfrac c{1+c}$ and take
 
 $$A=\begin{pmatrix}1&a&b&c\\a&1&c&b\\b&c&1&a\\c&b&a&1\end{pmatrix},\qquad
 B=\begin{pmatrix}1&x&y&z\\x&1&z&y\\y&z&1&x\\z&y&x&1\end{pmatrix}.$$
 
-数值上 $a\approx1.24001$，$b,c\approx-0.62001\pm0.39144\,i$，$x\approx-0.55357$，$y,z\approx0.27679\mp1.31523\,i$。
+Numerically, $a\approx1.24001$, $b,c\approx-0.62001\pm0.39144\,i$, $x\approx-0.55357$, and $y,z\approx0.27679\mp1.31523\,i$.
 
-### 证明
+### Proof
 
-这种形状的矩阵由第一行决定，彼此相乘仍是这种形状，所以只需比较第一行；又因为构造对 $(a,x),(b,y),(c,z)$ 对称，只需比较前两格。
+Matrices of this form are determined by their first row, and their products again have this form, so it suffices to compare the first rows. Moreover, since the construction is symmetric in $(a,x),(b,y),(c,z)$, it suffices to compare the first two entries.
 
-**准备三个等式。**
+**Three preliminary identities.**
 
-1. 由 $x$ 的定义，$a+x+ax=0$。
+1. By the definition of $x$, we have $a+x+ax=0$.
 2. $bc=(ab+bc+ca)-a(b+c)=a^2-1$。
-3. $\prod(1+a)=1+0-1+\frac23=\frac23$，所以各 $1+a\ne0$。由 2，$\dfrac1{1+a}=\dfrac{a-1}{bc}=\dfrac32(a^2-a)$，故 $x=\frac32(a^2-a)-1$。用 $\sum a^2=2$ 得 $x+y+z=0$。再由 1，$ax+by+cz=-\sum a-\sum x=0$。
+3. We have $\prod(1+a)=1+0-1+\frac23=\frac23$, so $1+a\ne0$ for each root. By 2, $\dfrac1{1+a}=\dfrac{a-1}{bc}=\dfrac32(a^2-a)$, whence $x=\frac32(a^2-a)-1$. Using $\sum a^2=2$ gives $x+y+z=0$. Finally, 1 gives $ax+by+cz=-\sum a-\sum x=0$.
 
-**第一步 $AB=A\circ B$。**
+**Step 1. $AB=A\circ B$.**
 
-- 第 1 格：$1+(ax+by+cz)=1$。
-- 第 2 格：$a+x+(bz+cy)$。因 $(b+c)(y+z)=ax$，且 $by+cz=-ax$，得 $bz+cy=2ax$。总和为 $(a+x+ax)+ax=ax$。
+- Entry 1 is $1+(ax+by+cz)=1$.
+- Entry 2 is $a+x+(bz+cy)$. Since $(b+c)(y+z)=ax$ and $by+cz=-ax$, we obtain $bz+cy=2ax$. The sum is therefore $(a+x+ax)+ax=ax$.
 
-**第二步。** 两者可交换，故 $BA=B\circ A$ 自动成立。
+**Step 2.** The two matrices commute, so $BA=B\circ A$ follows automatically.
 
-**第三步 $ABA=-A\circ B\circ A$。** $AB$ 的第一行为 $(1,ax,by,cz)$，再乘 $A$。
+**Step 3. $ABA=-A\circ B\circ A$.** The first row of $AB$ is $(1,ax,by,cz)$. Multiply once more on the right by $A$.
 
-- 第 1 格：$1+\sum a\cdot ax=1-\sum(a^2+ax)=1-2-0=-1$。
-- 第 2 格：$a+ax+b\,(cz)+c\,(by)=a+ax+bc(y+z)=a+ax-(a^2-1)x=(a+x+ax)-a^2x=-a^2x$。
+- Entry 1 is $1+\sum a\cdot ax=1-\sum(a^2+ax)=1-2-0=-1$.
+- Entry 2 is $a+ax+b\,(cz)+c\,(by)=a+ax+bc(y+z)=a+ax-(a^2-1)x=(a+x+ax)-a^2x=-a^2x$.
 
-右边 $-A\circ B\circ A$ 的对应项正是 $-1$ 与 $-a^2x$。
+The corresponding entries of the right-hand side $-A\circ B\circ A$ are precisely $-1$ and $-a^2x$.
 
-**非退化。** $abc\ne0$，故 $a,b,c,x,y,z$ 均非零。$A$ 的特征值为 $1+a+b+c=1$ 与 $1+2a,1+2b,1+2c$，
+**Nondegeneracy.** Since $abc\ne0$, all of $a,b,c,x,y,z$ are nonzero. The eigenvalues of $A$ are $1+a+b+c=1$ and $1+2a,1+2b,1+2c$, so
 
 $$
 \det A=1+2\cdot0+4\cdot(-1)+8\cdot\tfrac23=\tfrac73 .
 $$
 
-$B$ 的特征值为 $1$ 与 $1+2x=\frac{1-a}{1+a}$ 等，$\det B=\dfrac{\prod(1-a)}{\prod(1+a)}=\dfrac{1-1-\frac23}{\frac23}=-1$。
+The eigenvalues of $B$ are $1$ and $1+2x=\frac{1-a}{1+a}$ together with its two cyclic analogues. Thus $\det B=\dfrac{\prod(1-a)}{\prod(1+a)}=\dfrac{1-1-\frac23}{\frac23}=-1$.
 
-张量积对两种乘法都相容，$(-1)\cdot(-1)=1$，定理得证。$\blacksquare$
+The tensor product is compatible with both multiplications, and $(-1)\cdot(-1)=1$. This proves the theorem. $\blacksquare$
 
-### 整族与背后的办法
+### The full family and the underlying method
 
-把条件放宽为 $AB=\lambda A\circ B$、$ABA=-\lambda^2A\circ B\circ A$，对一般的 $\lambda$ 都有同形解：$a,b,c$ 满足
+If we relax the conditions to $AB=\lambda A\circ B$ and $ABA=-\lambda^2A\circ B\circ A$, solutions of the same form exist for generic $\lambda$. The parameters $a,b,c$ satisfy
 
 $$
 a+b+c=\lambda-1,\quad ab+bc+ca=-1,\quad abc=\frac{\lambda^2-\lambda+2}{\lambda+2},\qquad x=\frac\lambda{1+a}-1 .
 $$
 
-所以 $\lambda$ 与 $1/\lambda$ 两个成员的张量积也是 16 阶精确三连链，它们不止一个，而是连成一族。
+Write $S=\lambda-1$ and define $y,z$ by cyclic permutation. Clearing denominators gives $\sum x=S$. We also have $ax=S-a-x$, $\sum ax=S$ and $bc=a^2-Sa-1$. Substitution gives the first product identity. The corresponding off-diagonal entry of $(A\circ B)A$ is $(1+bc)(S-x)=-\lambda a^2x$, and the diagonal entry is $1+\sum a^2x=-\lambda$. Require the matrices at both $\lambda$ and $1/\lambda$ to be defined, invertible and entrywise nonzero. These open conditions hold at $\lambda=1$. Taking the tensor product gives a family of exact three-step chains of order 16. Fixing a diagonal position of the second factor recovers the first factor, so the family is nonconstant.
 
-**可复用的办法：比例常数在张量积下相乘。** 与其直接求解常数全为 1 的超定方程，不如先在小群上求带常数的链，再拼到常数抵消。
+**A reusable method. Proportionality constants multiply under tensor products.** Rather than solving the overdetermined system in which all constants are 1 directly, first seek chains with proportionality constants on small groups and then combine them so that the constants cancel.
 
-### 没有解决的
+### Open questions
 
-- **实数域仍然开放。** 上面这族三次方程的判别式为 $-4\lambda^2(\lambda+2)^2(\lambda^4-2\lambda^3+11\lambda^2-8\lambda+16)$，其中四次式等于 $(\lambda^2-\lambda+4)^2+2\lambda^2>0$，所以对非退化的实 $\lambda$ 没有三个实根。带常数的实三连链在 $C_3,C_4,C_5$ 上数值存在，常数还没能拼成 1。
-- **四连链。** 在 $C_2,C_3,C_4,C_2^2,C_5,S_3$ 上各随机搜索约 2500 至 3000 次，带常数的非退化四连链一条也没找到。这不是不存在的证明。
-- 最小能有三连链的阶数未知，只知在 5 与 16 之间（$n\le4$ 由 [24](../algebra/products.md)、[25](../algebra/golden-ratio.md) 排除）。
+- **The real case remains open.** After multiplying the monic cubic by $\lambda+2$, its discriminant is $-4\lambda^2(\lambda+2)^2(\lambda^4-2\lambda^3+11\lambda^2-8\lambda+16)$, where the quartic factor is $(\lambda^2-\lambda+4)^2+2\lambda^2>0$. Thus the cubic does not have three real roots for any nondegenerate real $\lambda$. Numerical solutions for real three-step chains with proportionality constants have been found on $C_3,C_4,C_5$, but we have not yet succeeded in combining the constants to obtain 1.
+- **Four-step chains.** Roughly 2500 to 3000 randomized searches on each of $C_2,C_3,C_4,C_2^2,C_5,S_3$ failed to produce a single nondegenerate four-step chain with proportionality constants. This is not a proof of nonexistence.
+- The smallest order admitting a three-step chain is unknown. All that is known is that it lies between 5 and 16 ($n\le4$ is ruled out by [24](../algebra/products.md) and [25](../algebra/golden-ratio.md)).
 
 ---
 
-## 2　均匀输出的完整分界
+## 2 A complete classification of uniform output
 
-记 $u\equiv1/|G|$，$\cdot$ 为逐点乘积。
+Write $u\equiv1/|G|$ and denote the pointwise product by $\cdot$.
 
-**定理 2。** 设 $G$ 为有限群。存在严格正的**非均匀**分布 $p,q$ 使 $p*q=\lambda(p\cdot q)=u$，当且仅当 $G$ **既不是阿贝尔群，也不是 $Q_8\times C_2^a$（$a\ge0$）**。
+**Theorem 2.** Let $G$ be a finite group. There exist strictly positive **nonuniform** distributions $p,q$ such that $p*q=\lambda(p\cdot q)=u$ if and only if $G$ **is neither abelian nor isomorphic to $Q_8\times C_2^a$ ($a\ge0$)**.
 
-原有结果覆盖了「不能」的全部与「有非正规子群就能」。**中间漏掉的正是 $Q_8\times C_2^a\times O$，$O$ 为非平凡奇数阶阿贝尔群**：它的子群全部正规，却不满足「共轭元只落在 $\{g,g^{-1}\}$」。最小的是 24 阶的 $Q_8\times C_3$，答案是能。
+The earlier results settled all the cases of nonexistence and established existence whenever the group has a nonnormal subgroup. **The groups left untreated were precisely $Q_8\times C_2^a\times O$, where $O$ is a nontrivial abelian group of odd order**. All their subgroups are normal, yet they fail the condition that every conjugate of an element belong to $\{g,g^{-1}\}$. The smallest such group is $Q_8\times C_3$, of order 24, and it does admit a solution.
 
-### 24 面骰子的显式解
+### An explicit solution for 24-sided dice
 
-任取 $0<|r|<1$。在 $Q_8\times C_3$ 上令 $p=1+f$，$f(\pm1,\cdot)=0$，其余取值为（负元素取相反数）
+Choose any $0<|r|<1$. On $Q_8\times C_3$, set $p=1+f$, with $f(\pm1,\cdot)=0$. The remaining values are given in the following table (negating the quaternionic argument negates the value).
 
 | | $t^0$ | $t^1$ | $t^2$ |
 |---|---:|---:|---:|
@@ -107,42 +107,42 @@ $$
 | $j$ | $-r/2$ | $-r/2$ | $r$ |
 | $k$ | $-r/2$ | $r$ | $-r/2$ |
 
-令 $q=1/p$，各自归一化。则 $p*q$ 与 $p\cdot q$ 都恒定。取 $r=1/2$，全部概率为有理数，$\lambda=134/5>24$。
+Put $q=1/p$. We calculate with unnormalized weights and normalize the two functions separately at the end. Then both $p*q$ and $p\cdot q$ are constant. Taking $r=1/2$ gives rational probabilities throughout and $\lambda=134/5>24$.
 
-**证明。** 记 $\omega=e^{2\pi i/3}$。在 $f$ 所在的分量（对 $-1$ 为奇、$C_3$ 频率 $\pm1$）上，群代数同构于 $\mathbb H\otimes\mathbb C\cong M_2(\mathbb C)$，$f$ 对应 $r\alpha$，$\alpha=i+\omega j+\omega^2k$。
+**Proof.** Write $\omega=e^{2\pi i/3}$. In the component containing $f$ (odd under $-1$ and with $C_3$-frequencies $\pm1$), the group algebra is isomorphic to $\mathbb H\otimes\mathbb C\cong M_2(\mathbb C)$, where the cyclic generator acts by the inverse root of unity. Throughout, divide these block coordinates by the cyclic order. This rescaling preserves the zero-product test. In this convention $f$ corresponds to $r\alpha$, where $\alpha=i+\omega j+\omega^2k$.
 
-轮换 $i\to j\to k\to i$ 配合 $C_3$ 平移一格保持 $f$ 不变，因而也保持 $q=1/(1+f)$ 不变。所以 $q$ 在该分量上的坐标也按 $1,\omega,\omega^2$ 轮换，又因 $q$ 在 $\pm1$ 处取常数，实部分量为零，故它是 $\alpha$ 的复数倍。而
+The cyclic permutation $i\to j\to k\to i$ combined with a shift of the exponent by minus one in $C_3$ leaves $f$ invariant and hence also leaves $q=1/(1+f)$ invariant. Thus the coordinates of $q$ in this component also cycle in the pattern $1,\omega,\omega^2$. Moreover, since $q$ is constant at $\pm1$, its quaternionic scalar component vanishes, so its projection is a complex multiple of $\alpha$. Now
 
 $$
 \alpha^2=-(1+\omega^2+\omega^4)=0 .
 $$
 
-$f$ 与 $q$ 的其余分量相乘为零，所以 $f*q=0$，$p*q=(1+f)*q=\sum q$ 为常数。$\blacksquare$
+The product of $f$ with every other component of $q$ vanishes. Hence $f*q=0$ and $p*q=(1+f)*q=\sum q$ is constant. $\blacksquare$
 
-### 一般情形
+### The general case
 
-- **不能**：阿贝尔群与 $Q_8\times C_2^a$，见 [34 第三节](quaternion.md)。
-- **能，有非正规子群**：[21 定理 3](uniform.md)。
-- **能，剩余情形**：子群全正规的非阿贝尔群必为 $Q_8\times C_2^a\times O$（Dedekind–Baer）。$O\ne1$ 时它有商群 $Q_8\times C_\ell$，$\ell$ 为奇素数。商群上的解沿商映射拉回并归一化仍是解。$\ell=3$ 已显式给出。
+- **Nonexistence** holds for abelian groups and $Q_8\times C_2^a$. See [the proof in 34](quaternion.md).
+- **Existence in the presence of a nonnormal subgroup** follows from [21, Theorem 3](uniform.md).
+- **Existence in the remaining cases.** Every nonabelian finite group all of whose subgroups are normal is of the form $Q_8\times C_2^a\times O$, where $O$ is abelian of odd order. See [Dedekind’s classification for finite groups](https://doi.org/10.1007/BF01447922). If $O\ne1$, it has a quotient $Q_8\times C_\ell$, where $\ell$ is an odd prime. Pulling back a solution on the quotient along the quotient map and normalizing again gives a solution. An explicit solution for $\ell=3$ has already been given.
 
-**$\ell\ge5$。** 仍取 $f$ 只落在频率 $\pm1$ 的那个分量，$f(\pm u,t^k)=\pm r\operatorname{Re}(\alpha_u\zeta^k)$，$\zeta=e^{2\pi i/\ell}$，$\alpha=\alpha_0+\alpha_1i+\alpha_2j+\alpha_3k$。同上只需 $\alpha\beta=0$，$\beta$ 为 $1/(1+f)$ 在该分量的坐标。$\ell$ 为奇数时立方不产生额外的频率 $\pm1$，展开得
+**$\ell\ge5$.** Again take $f$ supported only in the component with frequencies $\pm1$. Set $f(\pm u,t^k)=\pm r\operatorname{Re}(\alpha_u\zeta^k)$, where $\zeta=e^{2\pi i/\ell}$ and $\alpha=\alpha_0+\alpha_1i+\alpha_2j+\alpha_3k$. As before, it suffices to have $\alpha\beta=0$, where $\beta$ is the coordinate of $1/(1+f)$ in this component. Since $\ell$ is odd, cubing produces no additional terms at frequencies $\pm1$. Expanding gives
 
 $$
 \beta=-r\big(\alpha+\tfrac34r^2c+O(r^4)\big),\qquad c_u=|\alpha_u|^2\alpha_u .
 $$
 
-令 $\alpha_0=r^2s$，并限制 $\sum\alpha_u^2=0$，则 $\alpha^2=2\alpha_0\alpha$，
+Set $\alpha_0=r^2s$ and impose the constraint $\sum\alpha_u^2=0$. Then $\alpha^2=2\alpha_0\alpha$, and
 
 $$
 \alpha\beta=-r^3\big[2s\alpha+\tfrac34\alpha c+O(r^2)\big]\in\alpha\,\mathbb H_{\mathbb C},
 $$
 
-右边是复二维空间。在 $r=0,\ s=0,\ (\alpha_1,\alpha_2,\alpha_3)=(1,\omega,\omega^2)$ 处括号为零。对 $s$ 求导给出方向 $2\alpha$；标量部分为 $-\frac34\sum|\alpha_u|^2\alpha_u^2$，沿 $\alpha_u^2=(1,\ \omega^2(1+\varepsilon),\ \omega(1-\omega\varepsilon))$ 求导得 $\frac12(\omega^2-1)\bar\varepsilon$ 的非零倍数，是满射。由隐函数定理，充分小的 $r>0$ 都有解。$\blacksquare$
+The bracket vanishes at $r=0,\ s=0,\ (\alpha_1,\alpha_2,\alpha_3)=(1,\omega,\omega^2)$. Take complex parameters $s,\varepsilon$ and set $\alpha_1=1$, $\alpha_2^2=\omega^2(1+\varepsilon)$ and $\alpha_3^2=\omega(1-\omega\varepsilon)-r^4s^2$. Local square roots through the base point enforce the quadratic constraint. Here $\alpha$ is a nonzero matrix of rank one, so its right ideal has complex dimension two. Projection to the scalar and $i$ coordinates is an isomorphism on this ideal at the base point, as one sees on $\alpha,\alpha i$, and remains so nearby. The differential of the bracket in $s$ is $2\alpha\,ds$. The differential of the scalar coordinate in $\varepsilon$ is $-3(\omega^2-1)\,d\bar\varepsilon/8$. Thus the real Jacobian has rank four. The real implicit function theorem gives solutions for all sufficiently small $r>0$. $\blacksquare$
 
-数值上 $Q_8\times C_5$、$Q_8\times C_7$ 的解残差均在 $10^{-15}$ 量级。
+Numerically, the residuals of the solutions on $Q_8\times C_5$ and $Q_8\times C_7$ are both of order $10^{-15}$.
 
-### 与已有定理的关系（重要）
+### Relation to earlier theorems (important)
 
-[Diaconis 与 Shahshahani（1986）](https://www.ams.org/journals/proc/1986-098-02/S0002-9939-1986-0854044-9) 对 $p*p=u$ 得到**同一条分界线**：只有阿贝尔群与 $Q_8\times C_2^a$ 没有非平凡平方根（陈述亦见 [arXiv:1012.2004](https://arxiv.org/abs/1012.2004) 定理 2.7）。所以**界线本身不是新的**。这里多出的是：两张表可以不同，同时要求逐点乘积也恒定，界线仍然不动。
+[Diaconis and Shahshahani (1986)](https://www.ams.org/journals/proc/1986-098-02/S0002-9939-1986-0854044-9) obtained **exactly the same dividing line** for $p*p=u$. Only abelian groups and $Q_8\times C_2^a$ have no nontrivial square roots of the uniform distribution (see also [arXiv:1012.2004](https://arxiv.org/abs/1012.2004), Theorem 2.7, for the statement). Thus **the dividing line itself is not new**. The additional result here is that the dividing line remains unchanged when the two probability tables are allowed to differ but their pointwise product is also required to be constant.
 
 ---

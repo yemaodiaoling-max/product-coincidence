@@ -1,89 +1,89 @@
-# 九个解能一起保住多大的信道扰动？
+# A simultaneous perturbation bound for nine solutions
 
-[研究目录](../README.md) · D110 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D110 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/applications/stability.md)
 
-[108](nine-solutions.md) 先选方向、之后不再调整。本篇允许知道新信道后，在**同一局部子空间**内重调方向。两类半径不可互换。
+In [108](nine-solutions.md), the directions are selected first and never subsequently adjusted. Here we allow the directions to be retuned within the **same local subspaces** once the new channels are known. The two types of radii are not interchangeable.
 
-**结论。** 取第 108 篇 $\lambda=-1$ 的九实解档。允许全部 16 个四阶信道矩阵各自独立作任意实扰动，每条链路的算子范数误差不超过
+**Result.** Consider the setting $\lambda=-1$ of Paper 108 with nine real solutions. Allow arbitrary independent real perturbations of all 16 channel matrices of order four, with the operator norm of the error on each link at most
 $$
 \boxed{\varepsilon=6\times10^{-6}.}
 $$
-调整方向后，恰有九组互异的有效复方向解，而且全部为实、全部简单。每一组都在预定的互不相交邻域内。允许复扰动时九个简单复解仍在，不保证为实。此为保守的充分半径，没有声称临界值。该结论独立于全阶分类。
+After retuning the directions, there are exactly nine distinct valid solutions in complex directions, all real and all simple. Each lies in one of the prescribed pairwise disjoint neighborhoods. If complex perturbations are allowed, the nine simple complex solutions persist, but they need not be real. This is a conservative sufficient radius, with no claim that it is the critical value. The result is independent of the classification in all orders.
 
-[复核程序](../../checks/stability.py) 与 [全部数据](../../data/stability110.csv)。用 Python、NumPy 和 SymPy 在仓库根目录运行 python -m checks.stability。脚本以 checked108.json 为候选输入，用有理数重新检验证书，不要求相信浮点解的精度。CSV 最后一列按 $10^{-14}$ 向下取整，其他小数用于展示。不同数值库选取的局部基可能略有不同。
+[Verification program](../../checks/stability.py) and [complete data](../../data/stability110.csv). With Python, NumPy, and SymPy, run python -m checks.stability from the repository root. The script takes checked108.json as candidate input and rechecks the certificates using rational arithmetic, without requiring confidence in the accuracy of the floating-point solutions. The last column of the CSV is rounded down to a multiple of $10^{-14}$. The other decimal values are for display. Different numerical libraries may select slightly different local bases.
 
-## 一、SVD 应当放在哪里
+## 1. Where to apply the SVD
 
-在每个允许的线性子空间中选非零向量 $p_v$，以垂直于它的基 $B_v$ 写局部方向
+In each allowed linear subspace, choose a nonzero vector $p_v$ and use a basis $B_v$ orthogonal to it to write the local direction as
 $$
 x_v(z)=p_v+B_v z_v .
 $$
-接收向量以列记，配对时转置。四个接收端各一个坐标，四个发射端各两个，共十二个坐标。对十二条交叉式求导，得到一个方阵
+Receive vectors are written as columns and transposed in the pairing. Each of the four receivers has one coordinate, and each of the four transmitters has two, giving twelve coordinates in all. Differentiating the twelve cross-channel equations gives a square matrix
 $$
 J_{ij}\dot z=(B_i\dot z_i)^T H_{ij}p_{4+j}
  +p_i^T H_{ij}B_{4+j}\dot z_{4+j}.
 $$
-对这个 $12\times12$ 矩阵作 SVD。若在精确解、单位代表及正交单位切基处求值，$1/\sigma_{\min}$ 给出交叉残差到局部坐标修正的一阶最坏放大倍数。它衡量局部可解性，和最弱用户功率是两个不同量。
+Apply the SVD to this $12\times12$ matrix. When evaluated at an exact solution with unit representatives and orthonormal tangent bases, $1/\sigma_{\min}$ gives the worst-case first-order amplification factor from the cross-channel residual to the correction in local coordinates. It measures local solvability and is distinct from the weakest-user power.
 
-在九解档，按最弱直达功率降序编号，程序在近单位有理中心计算的结果为
+At the nine-solution setting, number the configurations in decreasing order of weakest-user direct-signal power. The program gives the following results at rational centers of nearly unit norm
 
-| 方案 | 最弱功率 $g$ | $\sigma_{\min}$ 估计 | 已证明的可重调半径下界，向下取整 |
+| Configuration | Weakest-user power $g$ | Estimate of $\sigma_{\min}$ | Certified lower bound on the retuning radius, rounded down |
 | --- | ---: | ---: | ---: |
 | 1 | 0.028054 | 0.07299 | $5.89\times10^{-5}$ |
 | 3 | 0.014245 | 0.03214 | $1.40\times10^{-5}$ |
 | 4 | 0.006262 | 0.25330 | $1.73\times10^{-4}$ |
 | 9 | 0.00005854 | 0.06013 | $6.03\times10^{-6}$ |
 
-第 1 组直达功率指标最高，第 4 组的线性化更不容易放大残差。后者的证书下界更大，不能由下界大小断定其真实失稳半径更大。
+Configuration 1 has the highest direct-signal power score, while the linearization for configuration 4 is less prone to amplifying residuals. The latter has a larger certified lower bound, but the relative sizes of the lower bounds do not establish that its actual radius of instability is larger.
 
-## 二、把数值估计变成有理证书
+## 2. Rational certificates for numerical estimates
 
-用允许空间的精确正交投影修正十进制候选得到 $p_v$。再把数值切基有理化，准确投到允许空间与 $p_v^\perp$ 的交。程序核实
+Correct the decimal candidates using the exact orthogonal projections onto the allowed spaces to obtain $p_v$. Then rationalize the numerical tangent bases and project them exactly onto the intersection of the allowed space with $p_v^\perp$. The program verifies
 $$
 0.99<\|p_v\|<1.01,\qquad
 \|B_v\|\le1.01,\quad p_v^TB_v=0 .
 $$
-基的 Gram 矩阵与单位阵逐项误差小于 $10^{-10}$，每组最多两列，故满列秩并有上述界。名义交叉残差是 $F(0)$，其二范数小于 $10^{-11}$。取浮点逆的有理近似 $K$，用有理运算验证
+The entries of each basis Gram matrix differ from the corresponding entries of the identity by less than $10^{-10}$. Each basis has at most two columns, so it has full column rank and satisfies the stated bound. The nominal cross-channel residual is $F(0)$, with Euclidean norm less than $10^{-11}$. Take a rational approximation $K$ to the floating-point inverse and verify by rational arithmetic that
 $$
 \eta\ge\|I-KJ\|_F,\quad\eta<1,\qquad
 \|J^{-1}\|_2\le\frac{\|K\|_F}{1-\eta}\le\beta .
 $$
-具体以整数平方根向上包围有理数平方根。所有关键判定均以有理比较进行。
+Specifically, integer square roots are used to bound square roots of rational numbers from above. All critical decisions are made by rational comparisons.
 
-把新信道的交叉方程写成
+Write the cross-channel equations for the new channels as
 $$
 F_\Delta(z)=F_\Delta(0)+Jz+L_\Delta z+Q_\Delta(z).
 $$
-当 $\varepsilon\le0.01$ 时有
+For $\varepsilon\le0.01$, we have
 $$
 \|F_\Delta(0)\|\le10^{-11}+4\varepsilon,\quad
 \|L_\Delta\|\le3\varepsilon,\quad
 \|Q_\Delta(z)\|\le1.1\|z\|^2 .
 $$
-第一条来自 $\sqrt{12}(1.01)^2<4$，第二条来自每端有三条边及 $\sqrt6(1.01)^2<3$。第三条将接收、发射两组坐标分开，利用 $\|H_{ij}\|\le2$ 及两组范数之积至多为总平方范数的一半。半径 $R$ 球内二次项的 Lipschitz 常数至多 $2.2R$，可将差写为两线性项并用 Cauchy 不等式。
+The first bound follows from $\sqrt{12}(1.01)^2<4$, and the second from the fact that each endpoint has three incident edges and from $\sqrt6(1.01)^2<3$. For the third, separate the receive and transmit coordinates into two groups and use $\|H_{ij}\|\le2$ together with the fact that the product of the two group norms is at most half the squared total norm. On the ball of radius $R$, the quadratic term has Lipschitz constant at most $2.2R$, as follows by writing the difference as the sum of two linear terms and applying the Cauchy–Schwarz inequality.
 
-置 $h=\min_i|p_i^Tp_{4+i}|$。逐点取
+Set $h=\min_i|p_i^Tp_{4+i}|$. At each point take
 $$
 R=\min(1/10,h/6,1/(6\beta)),\qquad
 e=\min(1/100,R/(12\beta)).
 $$
-程序把 $\varepsilon=e$ 代入逐条检验
+The program substitutes $\varepsilon=e$ and verifies each of the following inequalities
 $$
 \beta(10^{-11}+4e+3eR+1.1R^2)<R,\qquad
 \beta(3e+2.2R)<1,\qquad h>3R+2e .
 $$
-前两条使 $z\mapsto z-J^{-1}F_\Delta(z)$ 成为闭球到自身的严格压缩，给出唯一简单解，也给出求它的收敛迭代。对实输入从零开始迭代保持实数。第三条保证直达响应非零，因为方向变化造成的损失至多 $(1.01)^2(2R+R^2)<3R$，信道误差另贡献至多 $2e$。
+The first two inequalities make $z\mapsto z-J^{-1}F_\Delta(z)$ a strict contraction of the closed ball into itself, yielding a unique simple solution and a convergent iteration for computing it. For real inputs, iteration starting at zero remains real. The third inequality guarantees nonzero direct responses, since the loss due to changes in direction is at most $(1.01)^2(2R+R^2)<3R$, and the channel error contributes at most a further $2e$.
 
-## 三、局部九组为何就是全体
+## 3. Exhaustion by the nine local solutions
 
-用两条线正交投影之差的算子范数度量方向距离，等于夹角正弦。第 $v$ 端偏离中心至多 $1.01R/0.99<1.03R$。对不同方案中心 $p,q$，程序找到至少一端使
+Measure the distance between two directions by the operator norm of the difference between the orthogonal projections onto the two lines. This equals the sine of the angle between them. At endpoint $v$, the deviation from the center is at most $1.01R/0.99<1.03R$. For the centers $p,q$ of any two distinct configurations, the program finds at least one endpoint at which
 $$
 1-\frac{|p_v^Tq_v|^2}{\|p_v\|^2\|q_v\|^2} > [1.03(R_p+R_q)]^2 .
 $$
-故各球的方向像互不重叠。九解档半径下界的最小值大于 $6\times10^{-6}$。
+Hence the images of the balls in the direction space are pairwise disjoint. The minimum of the lower bounds on the radii at the nine-solution setting exceeds $6\times10^{-6}$.
 
-还须排除额外的孤立点或正维分量。允许十二个交叉矩阵任意独立变化，取方向与矩阵的总入射簇。它在方向空间 $(\mathbb P^1)^4\times(\mathbb P^2)^4$ 上是向量丛，因为每条边对本边矩阵施加一个非平凡线性条件。故总空间光滑不可约。一般矩阵的纤维有且仅有九个简单解，由一般线性系统横截性及零对角表交数可得，也可由第 108 篇一个九简单点纤维、固有性和一般平展性得出。
+It remains to exclude additional isolated points or positive-dimensional irreducible components. Allow the twelve cross-channel matrices to vary arbitrarily and independently, and consider the total incidence variety of directions and matrices. It is a vector bundle over the direction space $(\mathbb P^1)^4\times(\mathbb P^2)^4$, since each edge imposes one nontrivial linear condition on its own matrix. The total space is therefore smooth and irreducible. The fiber over general matrices consists of exactly nine simple solutions. This follows from transversality for general linear systems and the intersection number given by the zero-diagonal table count. It also follows from the existence in Paper 108 of a fiber with nine simple points, together with properness and generic étaleness.
 
-若某扰动处还有第十个点，取与九个简单点的小邻域都不交的邻域。总空间中一般参数的逆像在复拓扑下也稠密，所以第十个点可由一般纤维中的点逼近。与此同时，九个简单点由隐函数定理在附近各贡献一个解，违反一般数目九。故没有多出的点。
+If a tenth point existed at some perturbation, choose a neighborhood of it disjoint from small neighborhoods of all nine simple points. The inverse image of the general parameter locus is dense in the total space in the complex topology as well, so the tenth point can be approximated by points in general fibers. At the same time, by the implicit function theorem, each of the nine simple points contributes a solution nearby, contradicting the general count of nine. Hence there are no additional points.
 
-其余四档的证书只跟踪列出的实解。没有对那些档位的非实解做同样的分离检验，故不由本程序声称它们在整个给定扰动球内的实解总数恒定。
+The certificates for the remaining four settings track only the listed real solutions. The same separation checks were not performed for the nonreal solutions at those settings. Accordingly, the program makes no claim that the total number of real solutions at those settings remains constant throughout the specified perturbation balls.

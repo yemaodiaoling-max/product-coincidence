@@ -1,12 +1,12 @@
-# 逐项非零重合对的全部秩组合
+# Attainable ranks of entrywise nonzero solution pairs
 
-[研究目录](../README.md) · D031 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D031 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/rank-pairs.md)
 
-以下只讨论普通重合方程，比例固定为一。逐项非零是指包括对角在内的每个元素都不为零，不要求元素为正。
+We consider only the ordinary coincidence equation, with the proportionality factor fixed at one. Entrywise nonzero means that every entry, including every diagonal entry, is nonzero. The entries need not be positive.
 
-## 1　主定理
+## 1 Main theorems
 
-令 $F=\mathbb R$ 或 $\mathbb C$，记
+Let $F=\mathbb R$ or $\mathbb C$ and write
 
 $$
 \mathcal R_n(F)=
@@ -14,7 +14,7 @@ $$
  A,B\in M_n(F),\ a_{ij}b_{ij}\ne0\ (\forall i,j),\ AB=A\circ B\}.
 $$
 
-**定理 1（秩组合的完全分类）。**
+**Theorem 1 (Complete classification of rank pairs).**
 
 $$
 \boxed{
@@ -27,33 +27,33 @@ $$
 \end{cases}}
 $$
 
-**定理 2（同时实现）。** 每个允许的 $(r,s)$ 都能用同一对实矩阵同时做到
+**Theorem 2 (Simultaneous realization).** For every admissible $(r,s)$, a single pair of real matrices can simultaneously satisfy
 
 $$
 \begin{gathered}
 \operatorname{rank}(AB)=\operatorname{rank}(A\circ B)=\min(r,s),\\
-R(A)=\{BD:D\text{ 对角}\},\qquad
-L(B)=\{DA:D\text{ 对角}\}.
+R(A)=\{BD:D\text{ diagonal}\},\qquad
+L(B)=\{DA:D\text{ diagonal}\}.
 \end{gathered}
 $$
 
-这里 $R(A)=\{X:AX=A\circ X\}$，$L(B)=\{Y:YB=Y\circ B\}$。对角元允许取零。换言之，固定 $A$ 后每列搭档只有一个方向，固定 $B$ 后每行搭档也只有一个方向。定理 2 是存在性加强，未断言每对给定的解都具有上述性质。
+Here $R(A)=\{X:AX=A\circ X\}$ and $L(B)=\{Y:YB=Y\circ B\}$. The diagonal entries may vanish. In other words, for fixed $A$, each column of a partner has only one possible direction, and for fixed $B$, each row of a partner likewise has only one possible direction. Theorem 2 strengthens the existence assertion. It does not assert that every given solution pair has these properties.
 
-**直接推论。** 对每个 $n\ge3$，逐项非零的 $A$ 拥有可逆右搭档时的最小秩为
+**Immediate corollary.** For every $n\ge3$, the minimum rank of an entrywise nonzero matrix $A$ admitting an invertible right partner is
 
 $$
 \boxed{r_{\min}(n)=2.}
 $$
 
-要求该搭档逐项非零，答案不变。即使要求右搭档只差列缩放，答案也不变。此外，用[第 26 篇](partners.md)的记号，四阶起任给 $2\le r,s\le n$，都能使
+The answer remains unchanged if the partner is required to be entrywise nonzero. It remains unchanged even if the right partner is required to be unique up to column scaling. Moreover, in the notation of [Paper 26](partners.md), for every order at least four and any prescribed $2\le r,s\le n$, one can achieve
 
 $$
 \operatorname{rank}A=r,\qquad r(A)=s,\qquad d(A)=n
 $$
 
-且存在逐项非零右搭档。这个结论说明列核的一维性与所能拼出的最大秩可以分开控制。
+with an entrywise nonzero right partner. This result shows that the one-dimensionality of the column kernels and the maximum rank attainable by assembling columns from them can be controlled independently.
 
-### 一个可以直接相乘的例子
+### An example that can be checked by direct multiplication
 
 $$
 A=\begin{pmatrix}6&1&-4\\10&7&4\\5&1&-3\end{pmatrix},\qquad
@@ -64,13 +64,13 @@ $$
 AB=A\circ B=\begin{pmatrix}24&2&-16\\200&-210&-80\\25&-5&-15\end{pmatrix}.
 $$
 
-$\det A=0$，左上二阶子式为 $32$，$\det B=-1200$。故三阶已有一侧秩二的逐项非零例子。
+We have $\det A=0$, the leading principal minor of order two is $32$, and $\det B=-1200$. Thus an entrywise nonzero example with one matrix of rank two already exists in order three.
 
-## 一个短证明　秩二门槛的显式解
+## A short proof An explicit solution at the rank-two threshold
 
-如果只关心复数域上的存在性，可以先读这一节。下文长证明的作用是把存在性推进到实数域，并同时指定两个秩。
+Readers interested only in existence over the complex numbers may begin with this section. The longer proof below extends the existence result to the real numbers and allows both ranks to be prescribed simultaneously.
 
-**差分矩阵的精确判据。** 取 $n\ge2$，$x_1,\ldots,x_n$ 互异，$y_1,\ldots,y_n$ 互异，两组不相交。记
+**An exact criterion for difference matrices.** Take $n\ge2$, with $x_1,\ldots,x_n$ pairwise distinct, $y_1,\ldots,y_n$ pairwise distinct, and the two sets disjoint. Write
 
 $$
 A_{ij}=x_i-y_j,\quad C_{ij}=\frac1{x_i-y_j},\quad
@@ -82,100 +82,100 @@ X(z)=\prod_i(z-x_i),\quad Y(z)=\prod_j(z-y_j),\qquad
 w_i=x_i+(n-1)y_i-\sum_k y_k.
 $$
 
-下列三条等价。
+The following three conditions are equivalent.
 
-1. $A$ 的每一列位置都允许搭档的该列非零。
+1. For each column position of $A$, there is a partner whose column in that position is nonzero.
 2. $AB=A\circ B$。
-3. $Y(x_i)=w_iX'(x_i)$ 对所有 $i$ 成立。
+3. $Y(x_i)=w_iX'(x_i)$ holds for every $i$.
 
-一旦成立，$B$ 必可逆，且 $R(A)$ 只由 $B$ 的列缩放组成。这里还未断言 $B$ 逐项非零。
+Whenever these conditions hold, $B$ is necessarily invertible, and $R(A)$ consists precisely of the column scalings of $B$. We do not yet assert that $B$ is entrywise nonzero.
 
-**证明。** 固定 $j$。右搭档的第 $j$ 列 $b$ 必须满足
+**Proof.** Fix $j$. The $j$th column $b$ of a right partner must satisfy
 
 $$
 (x_i-y_j)b_i=x_i\sum_k b_k-\sum_k y_k b_k.
 $$
 
-由此 $b=s\mathbf1+tC_{\cdot j}$，其中 $s=\sum b_k$。非零解的 $t$ 不能为零，否则 $s=ns$。规范 $t=1$ 后必须有 $s=-\sum_i C_{ij}/(n-1)$，即上面的 $B$。剩下的常数项等式化为
+It follows that $b=s\mathbf1+tC_{\cdot j}$, where $s=\sum b_k$. For a nonzero solution, $t$ cannot vanish, since otherwise $s=ns$. After normalizing $t=1$, we must have $s=-\sum_i C_{ij}/(n-1)$, which gives the matrix $B$ above. The remaining equality of constant terms reduces to
 
 $$
 1+\sum_i\frac{w_i}{y_j-x_i}=0.
 $$
 
-对所有 $j$ 成立，等价于两个首一 $n$ 次多项式满足
+For this to hold for every $j$ is equivalent to the following identity between two monic polynomials of degree $n$.
 
 $$
 Y(z)=X(z)+\sum_i w_i\,\frac{X(z)}{z-x_i}.
 $$
 
-在 $z=x_i$ 比较即得第三条。反向两边之差次数至多 $n-1$，在所有 $x_i$ 处为零，故恒等。柯西矩阵 $C$ 可逆，因为列的线性组合通分后分子次数至多 $n-1$，若在所有 $x_i$ 消失，只能恒零。左乘的矩阵在常数方向上是 $-1/(n-1)$，在坐标和为零的子空间上是恒等，故 $B$ 可逆。
+Evaluating at $z=x_i$ gives the third condition. Conversely, the difference between the two sides has degree at most $n-1$ and vanishes at every $x_i$, so it vanishes identically. The Cauchy matrix $C$ is invertible because, upon bringing a linear combination of its columns to a common denominator, the numerator has degree at most $n-1$ and must vanish identically if it vanishes at every $x_i$. The left multiplier acts by $-1/(n-1)$ on the constant direction and as the identity on the subspace of vectors whose coordinates sum to zero. Hence $B$ is invertible.
 
-**等价的谱解释。** 令 $D_x=\operatorname{diag}(x)$，$D_y=\operatorname{diag}(y)$ 和 $G=I-\mathbf1\mathbf1^T/(n-1)$。由 $A\circ B=D_x B-BD_y$，搭档方程就是
+**An equivalent spectral interpretation.** Let $D_x=\operatorname{diag}(x)$, $D_y=\operatorname{diag}(y)$, and $G=I-\mathbf1\mathbf1^T/(n-1)$. Since $A\circ B=D_x B-BD_y$, the partner equation takes the form
 
 $$
 (D_x-A)B=BD_y,\qquad
 G^{-1}(D_x-A)G=D_x-\mathbf1 w^T.
 $$
 
-第二式由 $G^{-1}=I-\mathbf1\mathbf1^T$ 直接得到。于是 $B=GC$ 是一个对角阵加秩一修正的特征向量矩阵经固定变换得到的。与一般谱配置问题相比，这里的修正向量 $w$ 已由 $x,y$ 决定，不能随意选。
+The second identity follows directly from $G^{-1}=I-\mathbf1\mathbf1^T$. Thus $B=GC$ is obtained by applying a fixed transformation to an eigenvector matrix of a rank-one perturbation of a diagonal matrix. Unlike in a general spectrum assignment problem, the perturbation vector $w$ is already determined by $x,y$ and cannot be chosen freely.
 
-**全阶复数构造。** 取 $n\ge3$。令 $x_i$ 遍历全部 $n$ 次单位根，取 $y_i=q x_i$，其中
+**A complex construction in every order.** Take $n\ge3$. Let $x_i$ range over all $n$th roots of unity and set $y_i=q x_i$, where
 
 $$
 \boxed{ q^n+n(n-1)q+(n-1)=0,\qquad -1<q<0.}
 $$
 
-两端异号保证根存在。此时 $X(z)=z^n-1,\ Y(z)=z^n-q^n$，上面的条件统一变为 $1-q^n=n(1+(n-1)q)$，正好满足。$A$ 秩二。若 $B_{ij}=0$，利用 $\sum_i C_{ij}=n y_j^{n-1}/(1-y_j^n)$ 得
+The opposite signs at the endpoints guarantee the existence of a root. We then have $X(z)=z^n-1,\ Y(z)=z^n-q^n$, and the conditions above all reduce to $1-q^n=n(1+(n-1)q)$, which holds by construction. The matrix $A$ has rank two. If $B_{ij}=0$, then using $\sum_i C_{ij}=n y_j^{n-1}/(1-y_j^n)$ gives
 
 $$
 n y_j^{n-1}x_i=(n-1)+y_j^n=-n(n-1)q.
 $$
 
-取绝对值得 $|q|^{n-2}=n-1$，矛盾。故搭档也逐项非零。这直接解决原稿的首问。
+Taking absolute values yields $|q|^{n-2}=n-1$, a contradiction. Thus the partner is also entrywise nonzero. This directly settles the first question in the original manuscript.
 
-**四阶实数例。** 同一公式取 $t=\sqrt{1732/7}$，
+**A real example of order four.** In the same formula, take $t=\sqrt{1732/7}$ and
 
 $$
 x=(t,1,-1,-t),\qquad y=(-t/2,-24,24,t/2).
 $$
 
-直接代回便满足上面的多项式恒等式，$B$ 逐项非零且 $\det B=-362678428/6495054395625$。这给出了不需要极限过程的实数例子。
+Direct substitution verifies the polynomial identity above. The matrix $B$ is entrywise nonzero, and $\det B=-362678428/6495054395625$. This gives a real example requiring no limiting argument.
 
-## 2　低阶和必要条件
+## 2 Small orders and necessary conditions
 
-### 2.1　秩一的排除
+### 2.1 Exclusion of rank one
 
-设 $A=uv^T$ 逐项非零。由 $v^Tb_j=v_jb_{ij}$，每列 $b_j$ 都是常数向量，因此 $B$ 的秩至多一。这已排除可逆右搭档。若 $B$ 还逐项非零，消去各列常数得到 $v_j=\sum_k v_k$ 对每个 $j$ 成立。于是所有 $v_j$ 相等，且 $(n-1)v_1=0$，在 $n>1$ 时矛盾。由
+Suppose that $A=uv^T$ is entrywise nonzero. By $v^Tb_j=v_jb_{ij}$, every column $b_j$ is a constant vector, so $B$ has rank at most one. For $n>1$ this rules out an invertible right partner. If $B$ is also entrywise nonzero, cancelling the constant in each column gives $v_j=\sum_k v_k$ for every $j$. Thus all $v_j$ are equal, and $(n-1)v_1=0$, a contradiction when $n>1$. Since
 
 $$
 (A,B)\longmapsto(B^T,A^T)
 $$
 
-保留重合关系，也排除了 $B$ 秩一。二阶更直接，$(1,1)$ 项强制 $a_{12}b_{21}=0$。一阶显然。
+preserves the coincidence relation, this also rules out rank one for $B$. The argument in order two is even more direct, as the $(1,1)$ entry forces $a_{12}b_{21}=0$. The case of order one is immediate.
 
-### 2.2　三阶的行列式恒等式
+### 2.2 A determinant identity in order three
 
-左乘可逆对角阵缩放 $A$ 各行，右乘可逆对角阵缩放 $B$ 各列，均保留重合关系、秩以及定理 2 的性质。把 $A_{12},A_{23},A_{31}$ 规范为一，写
+Scaling the rows of $A$ by left multiplication by an invertible diagonal matrix and scaling the columns of $B$ by right multiplication by an invertible diagonal matrix both preserve the coincidence relation, the ranks, and the properties in Theorem 2. Normalize $A_{12},A_{23},A_{31}$ to one and write
 
 $$
 A=\begin{pmatrix}x&1&a\\b&y&1\\1&c&z\end{pmatrix},\qquad abc\ne0.
 $$
 
-由 $M_j=A-\operatorname{diag}(Ae_j)$ 奇异，
+Since $M_j=A-\operatorname{diag}(Ae_j)$ is singular, we have
 $$
 ay+bz=abc+ab+b+1,\quad
 bz+cx=abc+bc+c+1,\quad
 cx+ay=abc+ca+a+1.
 $$
 
-这是关于 $ay,bz,cx$ 的可逆线性系统。记
+This is a nonsingular linear system in $ay,bz,cx$. Write
 
 $$
 u=\frac{bc-b+c+1}{2},\quad v=\frac{ca-c+a+1}{2},\quad
 w=\frac{ab-a+b+1}{2}.
 $$
 
-则 $x=(a+1)u/c,\ y=(b+1)v/a,\ z=(c+1)w/b$。每个 $M_j$ 的秩恰为二，因为含 $j$ 的二阶主子式为 $-a_{ij}a_{ji}\ne0$。代入可验一组列核代表为
+Then $x=(a+1)u/c,\ y=(b+1)v/a,\ z=(c+1)w/b$. Each $M_j$ has rank exactly two, since any principal minor of order two involving index $j$ is $-a_{ij}a_{ji}\ne0$. Direct substitution verifies that representatives of the respective column kernels are given by the columns of
 
 $$
 B=\begin{pmatrix}
@@ -185,7 +185,7 @@ b&-bc&(c-1)w
 \end{pmatrix}.
 $$
 
-逐项非零保证 $a,b,c$ 都不等于 $\pm1$。展开两个三阶行列式，得到
+Entrywise nonvanishing ensures that $a,b,c$ all avoid the values $\pm1$. Expanding the two determinants of order three gives
 
 $$
 \boxed{
@@ -193,7 +193,7 @@ $$
 -\frac{abc\det A}{(a+1)(b+1)(c+1)}=abc.}
 $$
 
-为便于复算，令 $p_\pm=(a\pm1)(b\pm1)(c\pm1)$，则
+To facilitate verification, let $p_\pm=(a\pm1)(b\pm1)(c\pm1)$. Then
 
 $$
 \begin{aligned}
@@ -202,18 +202,18 @@ abc\det A&=p_+uvw+abc[1+abc-(a+1)u-(b+1)v-(c+1)w],\\
 \end{aligned}
 $$
 
-消去 $uvw$ 后代入 $u,v,w$ 即得上框。因此两张表不能同时奇异。第一节整数例及其转置交换实现 $(2,3),(3,2)$。取两张首行分别为 $(15,4,8),(5,4,-8)$、其余行依次右移一格的循环阵得到 $(3,3)$，行列式分别为 $2511,157$。这些例子里左右各核都恰一维，由同一个二阶主子式论证即可。至此三阶完全解决。
+Eliminating $uvw$ and substituting the expressions for $u,v,w$ gives the boxed identity above. Hence the two matrices cannot both be singular. The integer example in Section 1 and the pair obtained by transposing and interchanging its matrices realize $(2,3),(3,2)$, respectively. Taking two circulant matrices with first rows $(15,4,8),(5,4,-8)$, respectively, and each subsequent row obtained by a cyclic shift of one position to the right gives $(3,3)$. Their determinants are $2511,157$, respectively. In these examples, all the left and right kernels are exactly one-dimensional by the same argument using principal minors of order two. This completely settles the case of order three.
 
-## 3　把任意阶归到带重数的方程
+## 3 Reduction in arbitrary order to equations with multiplicities
 
-下设 $n\ge4$。借助转置交换，只需实现 $2\le r\le k\le n$ 时的 $(r,k)$。分成 $k$ 组，组大小为 $m_i\ge1$，$\sum_i m_i=n$。令 $U$ 为 $n\times k$ 的分组指示矩阵，每行恰有一个一，
+Henceforth suppose that $n\ge4$. By transposing and interchanging the matrices, it suffices to realize $(r,k)$ for $2\le r\le k\le n$. Partition the indices into $k$ groups of sizes $m_i\ge1$, with $\sum_i m_i=n$. Let $U$ be the $n\times k$ group indicator matrix, with exactly one entry equal to one in each row, and set
 
 $$
 D=U^TU=\operatorname{diag}(m_1,\ldots,m_k),\qquad
 A=UaU^T,\quad B=UbU^T.
 $$
 
-此处小写 $a,b$ 是 $k$ 阶矩阵。由于 $U$ 列满秩，
+Here the lowercase letters $a,b$ denote matrices of order $k$. Since $U$ has full column rank,
 
 $$
 AB=A\circ B\iff aDb=a\circ b,\qquad
@@ -221,7 +221,7 @@ AB=A\circ B\iff aDb=a\circ b,\qquad
 \operatorname{rank}B=\operatorname{rank}b.
 $$
 
-要使定理 2 同时成立，只须构造逐项非零的 $a,b$，满足
+To obtain the properties of Theorem 2 simultaneously, it suffices to construct entrywise nonzero matrices $a,b$ satisfying
 
 $$
 \begin{aligned}
@@ -231,54 +231,54 @@ aDb&=a\circ b,\qquad \operatorname{rank}a=r,\quad \det b\ne0,\\
 \end{aligned}\tag{1}
 $$
 
-理由是固定大矩阵的一列求解时，等式左边在同一组内为常数，右边的系数在组内相同且非零，故未知列也在组内为常数。代回即为 (1) 的列方程。固定一行同理。最后 $\operatorname{rank}(AB)=\operatorname{rank}(aDb)=r$。
+Indeed, when solving for a fixed column of the larger matrix, the left-hand side of the equation is constant within each group, while the coefficients on the right-hand side are identical and nonzero within each group. Hence the unknown column is also constant within each group. Substitution gives precisely the column equation in (1). The same argument applies to a fixed row. Finally, $\operatorname{rank}(AB)=\operatorname{rank}(aDb)=r$.
 
-### 3.1　两组的显式解
+### 3.1 An explicit solution for two groups
 
-取 $m_1=p=n-2,\ m_2=q=2$。在区间 $0<h<\min(p(q-1),q(p-1))$ 内取
+Take $m_1=p=n-2,\ m_2=q=2$. In the interval $0<h<\min(p(q-1),q(p-1))$, choose a real root of
 
 $$
 h=pq\left(p-\frac h{q-1}\right)\left(q-\frac h{p-1}\right)
 $$
 
-的一个实根。左右两边之差在两端异号。写 $u=p-h/(q-1),\ v=q-h/(p-1)$，令
+The difference between the two sides has opposite signs at the endpoints. Write $u=p-h/(q-1),\ v=q-h/(p-1)$ and set
 
 $$
 a=\begin{pmatrix}1&u\\v&1\end{pmatrix},\qquad
 b=\begin{pmatrix}qu&qu\\1-p&u-p\end{pmatrix}.
 $$
 
-由 $pquv=(p-1)(q-v)=(q-1)(p-u)=h$ 得重合。$0<uv<1$，且若 $u=1$，后两式给出 $v=1$，矛盾。因此 $a,b$ 均可逆，逐项非零。两种核方程都有非零解且非对角项非零，自动恰一维。
+The coincidence relation follows from $pquv=(p-1)(q-v)=(q-1)(p-u)=h$. We have $0<uv<1$, and if $u=1$, the last two expressions for the common value give $v=1$, a contradiction. Thus $a,b$ are both invertible and entrywise nonzero. Both types of kernel equation admit nonzero solutions and have nonzero off-diagonal entries, so their solution spaces are automatically exactly one-dimensional.
 
-## 4　三组及以上的秩二构造
+## 4 A rank-two construction for three or more groups
 
-这一节建立 (1) 的秩二情形。第 5 节只需在一个二阶主块之外作对角扰动，就能把左边的秩指定为 $2,\ldots,k$ 中任意一个数。
+This section establishes (1) in the rank-two case. In Section 5, a diagonal perturbation outside a principal block of order two will suffice to prescribe the rank of the left matrix as any integer in $2,\ldots,k$.
 
-### 4.1　参数及小行列式
+### 4.1 Parameters and small determinants
 
-设 $3\le k\le n$，记 $p=k-1,\ M=n-1$。用
+Suppose that $3\le k\le n$ and write $p=k-1,\ M=n-1$. Take
 
 $$
 (m_1,\ldots,m_k)=(n-k+1,1,\ldots,1).
 $$
 
-在本节 $\sum_{i\le p}m_i=M$，$m_p=m_k=1$。先取 $h_1,\ldots,h_{p-1}$ 为接近一的两两不同正实数，令
+Throughout this section, $\sum_{i\le p}m_i=M$ and $m_p=m_k=1$. First choose $h_1,\ldots,h_{p-1}$ to be pairwise distinct positive real numbers close to one and set
 
 $$
 h_p=-\sum_{i<p}m_i h_i,\qquad
 \mu=\frac1M\sum_{i\le p}\frac{m_i}{h_i}.
 $$
 
-可使所有 $h_i$ 互异非零，且 $\mu\ne0,\ \mu\ne1/h_i$。事实上前 $p-1$ 项趋近一时，$h_p\to-(M-1)$，$\mu\to(M-2)/(M-1)\in(0,1)$。这里正是 $n\ge4$ 的用途。
+We can arrange that all $h_i$ are distinct and nonzero and that $\mu\ne0,\ \mu\ne1/h_i$. Indeed, as the first $p-1$ terms tend to one, $h_p\to-(M-1)$ and $\mu\to(M-2)/(M-1)\in(0,1)$. This is precisely where we use $n\ge4$.
 
-固定充分小的 $\varepsilon>0$，设
+Fix a sufficiently small $\varepsilon>0$ and set
 
 $$
 z_i=\varepsilon h_i,\quad y_i=1-z_i/M\quad(i\le p),
 \qquad y_k=0,\qquad T=\sum_{i\le p}m_i y_i=M.
 $$
 
-于是 $z_i=T-My_i$，所有 $y_j$ 互异，$z_i\ne y_j$。令 $\nu_1=\cdots=\nu_p=1,\ \nu_k=v$。用 $x_1,\ldots,x_p,v$ 作待调的 $k$ 个变量，$t$ 为自由小参数。定义
+Then $z_i=T-My_i$, all $y_j$ are distinct, and $z_i\ne y_j$. Let $\nu_1=\cdots=\nu_p=1,\ \nu_k=v$. Use $x_1,\ldots,x_p,v$ as the $k$ variables to be adjusted, with $t$ a free small parameter. Define
 
 $$
 a_{ij}=
@@ -295,15 +295,15 @@ t/(1-t y_j),&i=k.
 \tag{2}
 $$
 
-基点取 $x_i=z_i,\ v=1,\ t=0$。在其邻域 $a$ 逐项非零且秩恰二。确实，所有行都由 $(\nu_j)$ 和 $(y_j\nu_j)$ 张成，基点处第 $1,k$ 行与第 $1,k$ 列交成的二阶块行列式为 $-y_1\ne0$。
+Take $x_i=z_i,\ v=1,\ t=0$ as the base point. In a neighborhood of this point, $a$ is entrywise nonzero and has rank exactly two. Indeed, all its rows lie in the span of $(\nu_j)$ and $(y_j\nu_j)$, and at the base point the block of order two formed by rows $1,k$ and columns $1,k$ has determinant $-y_1\ne0$.
 
-记 $S=\sum_i m_i\nu_i=M+v$，$\Delta_j=\operatorname{diag}(a_{\cdot j})$。要使每列都有搭档，须解
+Write $S=\sum_i m_i\nu_i=M+v$ and $\Delta_j=\operatorname{diag}(a_{\cdot j})$. To ensure that a partner is available in every column, we must solve
 
 $$
 G_j=\nu_j^2\det(I-\Delta_j^{-1}aD)=0,\quad 1\le j\le k.
 $$
 
-由 (2)，
+By (2),
 
 $$
 (\Delta_j^{-1}aD)_{i\ell}
@@ -311,13 +311,13 @@ $$
 \big[1+(y_j-y_\ell)C_{ij}\big].
 $$
 
-因此它的像落在 $\mathbf1,C_{\cdot j}$ 张成的平面内。令 $P_j=\sum_i m_i\nu_i C_{ij}$，$Q_j=\sum_i m_i\nu_i(y_j-y_i)C_{ij}$。在该平面上，$\nu_j\Delta_j^{-1}aD$ 的矩阵为
+Its image therefore lies in the plane spanned by $\mathbf1,C_{\cdot j}$. Set $P_j=\sum_i m_i\nu_i C_{ij}$ and $Q_j=\sum_i m_i\nu_i(y_j-y_i)C_{ij}$. On this plane, the matrix of $\nu_j\Delta_j^{-1}aD$ in the indicated basis is
 
 $$
 \begin{pmatrix}S&P_j\\ y_j S-T&Q_j\end{pmatrix}.
 $$
 
-注意 $y_k=0$，所以变动 $v$ 不改变 $T$。展开得到
+Note that $y_k=0$, so varying $v$ does not change $T$. Expansion gives
 
 $$
 G_j=\nu_j(\nu_j-S)
@@ -326,7 +326,7 @@ G_j=\nu_j(\nu_j-S)
 \tag{3}
 $$
 
-只要 $G_j=0$，由 $S-\nu_j\ne0$，该列解空间恰为一维。可取
+Whenever $G_j=0$, the solution space for that column is exactly one-dimensional because $S-\nu_j\ne0$. We may take
 
 $$
 b_{\cdot j}=C_{\cdot j}+s_j\mathbf1,\qquad
@@ -334,44 +334,44 @@ s_j=-P_j/(S-\nu_j).
 \tag{4}
 $$
 
-这也解释了新稿中纯柯西试探为何失败。一般的秩二方程还允许每列加一个常数，且这个常数由方程决定。
+This also explains why the pure Cauchy ansatz in the new manuscript fails. The general rank-two equation also allows a constant to be added to each column, and the equation determines this constant.
 
-### 4.2　基点的左右核
+### 4.2 The left and right kernels at the base point
 
-在基点，(3) 中求和的前 $p$ 个括号均为 $y_j-z_i$，最后一个 $C_{kj}=0$，故 $G_j=-M+\sum_{i\le p}m_i=0$。记 $w=(m_1,\ldots,m_p,0)^T$，(4) 此时为
+At the base point, the first $p$ bracketed expressions in the sum in (3) are all $y_j-z_i$, and in the last term $C_{kj}=0$. Hence $G_j=-M+\sum_{i\le p}m_i=0$. Writing $w=(m_1,\ldots,m_p,0)^T$, we obtain from (4)
 
 $$
 b=\left(I-\frac{\mathbf1 w^T}{M}\right)C,\qquad w^Tb=0.
 $$
 
-$C$ 的前 $p$ 行是矩形柯西矩阵，行秩为 $p$。若有行相关，函数 $\sum_i c_i/(z_i-y)$ 的分子次数至多 $p-1$，却有 $k$ 个不同零点，故所有 $c_i=0$。$C$ 最后一行为零，列空间不含 $\mathbf1$。所以左边的投影并不降低 $C$ 的秩，$\operatorname{rank}b=p=k-1$。
+The first $p$ rows of $C$ form a rectangular Cauchy matrix of row rank $p$. If there were a linear dependence among the rows, the numerator of the function $\sum_i c_i/(z_i-y)$ would have degree at most $p-1$ but would have $k$ distinct zeros, forcing $c_i=0$ for every index. The last row of $C$ is zero, and its column space does not contain $\mathbf1$. Thus the projection on the left does not lower the rank of $C$, and $\operatorname{rank}b=p=k-1$.
 
-还要核查逐项非零以及 (1) 中的左核条件。固定 $h$ 后令 $\varepsilon\to0$，对 $j\le p$ 有
+We must also verify entrywise nonvanishing and the left-kernel condition in (1). Fix $h$ and let $\varepsilon\to0$. For $j\le p$ we have
 
 $$
 b_{ij}=-\varepsilon h_i+O(\varepsilon^2)\quad(i\le p),
-\qquad b_{kj}=-1+O(\varepsilon).
+\qquad b_{kj}=1+O(\varepsilon).
 $$
 
-这是将 $1/(z_i-y_j)$ 展开，减去前 $p$ 行的加权均值所得。末列恰为
+This follows by expanding $1/(z_i-y_j)$ and subtracting the weighted mean over the first $p$ rows. The last column is given exactly by
 
 $$
 b_{ik}=\frac{1/h_i-\mu}{\varepsilon}\quad(i\le p),\qquad
 b_{kk}=-\frac{\mu}{\varepsilon}.
 $$
 
-各项非零。对固定行 $i$，取 $Db-\operatorname{diag}(b_{i\cdot})$ 的前 $p$ 阶主块。若 $i\le p$，该块除以 $\varepsilon$ 后趋于
+Every entry is nonzero. For a fixed row $i$, consider the matrix $Db-\operatorname{diag}(b_{i\cdot})$ and its leading principal block of order $p$. If $i\le p$, this block divided by $\varepsilon$ tends to
 
 $$
 h_i I_p-g\mathbf1_p^T,\qquad
 g=(m_1h_1,\ldots,m_ph_p)^T.
 $$
 
-$\mathbf1_p^Tg=0$，故行列式为 $h_i^p\ne0$。若 $i=k$，该主块直接趋于 $I_p$。又因 $aDb=a\circ b$ 给出了非零左核，所有左核都恰一维。上述非零子式在足够小的扰动下仍非零。
+Since $\mathbf1_p^Tg=0$, the determinant is $h_i^p\ne0$. If $i=k$, the principal block itself tends to $-I_p$. Moreover, $aDb=a\circ b$ provides a nonzero vector in each left kernel, so all the left kernels are exactly one-dimensional. The nonzero minors above remain nonzero under sufficiently small perturbations.
 
-### 4.3　保持所有列方程的变动
+### 4.3 A variation preserving all the column equations
 
-现在检查 (3) 对 $x_1,\ldots,x_p,v$ 的雅可比。在基点有
+We now examine the Jacobian of (3) with respect to $x_1,\ldots,x_p,v$. At the base point,
 
 $$
 \begin{aligned}
@@ -385,7 +385,7 @@ $$
 \end{aligned}\tag{5}
 $$
 
-前 $p$ 列独立。为检验最后一列，作部分分式分解
+The first $p$ columns are linearly independent. To check the last column, use the partial fraction decomposition
 
 $$
 \frac{\prod_{i\le p}(X-z_i)}{\prod_{j\le k}(X-y_j)}
@@ -394,7 +394,7 @@ $$
                  {\prod_{d\ne j}(y_j-y_d)}.
 $$
 
-在 $X=z_i$ 处代入，并比较无穷远处 $X^{-1},X^{-2}$ 两项，可得
+Evaluating at $X=z_i$ and comparing the coefficients of $X^{-1},X^{-2}$ at infinity gives
 
 $$
 C\ell=0,\qquad
@@ -403,7 +403,7 @@ C\ell=0,\qquad
 \ell_k=\frac{\prod_{i\le p} z_i}{\prod_{i\le p} y_i}=O(\varepsilon^p).
 $$
 
-$\ell^T$ 消掉雅可比的前 $p$ 列，而
+The row vector $\ell^T$ annihilates the first $p$ columns of the Jacobian, whereas
 
 $$
 L=\ell^T\partial_v G
@@ -411,74 +411,74 @@ L=\ell^T\partial_v G
 =-1+O(\varepsilon^{p-1})\ne0.
 $$
 
-故雅可比可逆。固定这样一个小 $\varepsilon$，由实隐函数定理，可唯一地在基点附近解出 $x_i(t),v(t)$，使全部 $G_j$ 保持为零。沿解曲线在 $t=0$ 求导，用 $\ell^T$ 消去 $x_i'(0)$ 得
+Hence the Jacobian is invertible. Fix such a small $\varepsilon$. By the real implicit function theorem, we can solve uniquely for $x_i(t),v(t)$ near the base point so that all $G_j$ remain zero. Differentiating along the solution curve at $t=0$ and using $\ell^T$ to eliminate $x_i'(0)$ gives
 
 $$
 v'(0)=-\frac{T-\sum_j y_j+\sum_{i\le p}z_i}{L}=O(1).
 \tag{6}
 $$
 
-估计对 $\varepsilon\to0$ 而言，阶数和重数固定。这里用到了有界性，不能只凭每个固定 $\varepsilon$ 下导数存在。
+The estimate is taken as $\varepsilon\to0$, with the order and multiplicities fixed. Boundedness is needed here. The mere existence of the derivative for each fixed $\varepsilon$ does not suffice.
 
-### 4.4　搭档的行列式确实离开零
+### 4.4 The determinant of the partner does indeed become nonzero
 
-在 $t=0$，$w^T b=0,\ b\ell=0$ 且 $\operatorname{rank}b=k-1$。只须证明
+At $t=0$, we have $w^T b=0,\ b\ell=0$ and $\operatorname{rank}b=k-1$. It suffices to prove that
 
 $$
 w^T b'(0)\ell\ne0.
 $$
 
-因为此时经典伴随矩阵 $\operatorname{adj}(b)$ 是 $\ell w^T$ 的非零倍数，行列式导数正是上述数乘一个非零常数。
+Indeed, the classical adjugate $\operatorname{adj}(b)$ is then a nonzero multiple of $\ell w^T$, so the derivative of the determinant is precisely the quantity above multiplied by a nonzero constant.
 
-对所有小 $t$，由 (4) 得
+For all sufficiently small $t$, equation (4) gives
 
 $$
 w^Tb_{\cdot j}=-v C_{kj}-(v-\nu_j)s_j.
 $$
 
-$C_{kj}(0)=0,\ C_{kj}'(0)=1$，且基点处 $\sum_j s_j\ell_j=0$。逐列求导后与 $\ell$ 配对，得到
+We have $C_{kj}(0)=0,\ C_{kj}'(0)=1$ and, at the base point, $\sum_j s_j\ell_j=0$. Differentiating column by column and pairing with $\ell$ gives
 
 $$
 w^Tb'(0)\ell=-1+v'(0)s_k(0)\ell_k
 =-1+O(\varepsilon^{p-1}).
 $$
 
-最后一步用到 $s_k(0)=-\mu/\varepsilon$ 和 (6)。因 $p\ge2$，可预先把 $\varepsilon$ 选到这项也非零。于是对充分小的 $t\ne0$，$b$ 可逆，逐项非零和两个方向的核维数均保持。至此 (1) 在 $r=2$ 时成立。
+The last step uses $s_k(0)=-\mu/\varepsilon$ and (6). Since $p\ge2$, we can choose $\varepsilon$ sufficiently small at the outset to ensure that this expression is also nonzero. Thus, for sufficiently small $t\ne0$, the matrix $b$ is invertible, while entrywise nonvanishing and the kernel dimensions on both sides are preserved. This establishes (1) for $r=2$.
 
-## 5　把左矩阵的秩精确提高到任意给定值
+## 5 Raising the rank of the left matrix to any prescribed value
 
-固定第 4 节得到的一个充分小的 $t\ne0$。对 $2\le r\le k$，把 (2) 改成
+Fix a sufficiently small $t\ne0$ obtained in Section 4. For $2\le r\le k$, replace (2) by
 
 $$
 a^{(\sigma)}=a+\sigma\sum_{i=2}^{r-1}E_{ii}.
 $$
 
-$r=2$ 时和为空。重新用 $a^{(\sigma)}$ 定义 $\Delta_j$ 和 $G_j=\nu_j^2\det(I-\Delta_j^{-1}a^{(\sigma)}D)$。现在无需假定 (3) 还能原样使用。由于 (5) 的雅可比在基点可逆，对所选小 $t$ 仍可逆。再用一次隐函数定理，调节 $x_1,\ldots,x_p,v$，即可让所有 $G_j$ 在小 $\sigma$ 下继续为零。
+The sum is empty when $r=2$. Redefine $\Delta_j$ and $G_j=\nu_j^2\det(I-\Delta_j^{-1}a^{(\sigma)}D)$ using $a^{(\sigma)}$. We no longer need to assume that (3) remains valid in its original form. Since the Jacobian in (5) is invertible at the base point, it remains invertible for the chosen small $t$. Applying the implicit function theorem once more, we can adjust $x_1,\ldots,x_p,v$ so that all $G_j$ remain zero for small $\sigma$.
 
-每个列核仍恰一维，因为原来存在非零的 $k-1$ 阶子式。固定一个非零分量作规范，沿参数连续取核向量，例如用同一非零子式回代。所得 $b^{(\sigma)}$ 仍可逆、逐项非零。左核也保留原有的非零子式，且由重合方程仍有非零解，所以维数恰一。
+Each column kernel remains exactly one-dimensional because there was originally a nonzero minor of order $k-1$. Normalize by fixing a nonzero component and choose the kernel vectors continuously along the parameter, for example by back substitution using the same nonzero minor. The resulting $b^{(\sigma)}$ remains invertible and entrywise nonzero. The left-kernel equations also retain their original nonzero minors and still admit nonzero solutions by the coincidence equation, so their solution spaces are exactly one-dimensional.
 
-最后检查秩。即使 $x_i,v$ 已经改变，去掉显式扰动后的 $a$ 仍秩二，指标 $\{1,k\}$ 的主块仍可逆。把这个主块移到左上角，原矩阵的 Schur 补为零。扰动只加在另一个对角块上，故新 Schur 补恰为
+It remains to check the rank. Even after $x_i,v$ have changed, the matrix $a$ obtained by removing the explicit perturbation still has rank two, and its principal block indexed by $\{1,k\}$ remains invertible. Move this principal block to the upper left. Its Schur complement in the unperturbed matrix is zero. The perturbation affects only the other diagonal block, so the new Schur complement is exactly
 
 $$
 \sigma\,\operatorname{diag}(I_{r-2},0_{k-r}).
 $$
 
-$\sigma\ne0$ 时总秩恰为 $r$。结合分组提升和转置交换，定理 1、2 证毕。
+For $\sigma\ne0$, the total rank is exactly $r$. Combining this construction with the lifting by groups and the operation of transposing and interchanging the matrices completes the proofs of Theorems 1 and 2.
 
-### 还有多少自由度
+### How many degrees of freedom remain?
 
-上述构造还给出局部维数。对 $k\ge3$，在所得 $k$ 阶小矩阵 $a$ 附近，固定重数 $D$ 和秩 $r$，满足每列有解的矩阵形成局部光滑族，其实维数为
+The construction above also yields a local dimension count. For $k\ge3$, near the smaller matrix $a$ of order $k$ obtained above, with the multiplicity matrix $D$ and rank $r$ fixed, the matrices admitting a solution in every column form a locally smooth family of real dimension
 
 $$
 \boxed{2kr-r^2-k.}
 $$
 
-秩恰为 $r$ 的矩阵在某个可逆 $r$ 阶子块附近可由该块和两侧矩形块自由指定，剩余块由 Schur 补确定，故局部维数为 $2kr-r^2$。保持 $\sigma$ 固定，改变 $x_i,v$ 的 $k$ 个方向始终留在秩 $r$ 层。沿它们，$k$ 个行列式约束的导数满秩，故再减 $k$。非零子式、逐项非零及可逆搭档的条件在此局部均保持。这个数是所构造的小矩阵族的局部维数，不是所有 $n$ 阶解的全局维数。
+Near an invertible subblock of order $r$, a matrix of rank exactly $r$ can be specified freely by that block and the two adjacent rectangular blocks. The remaining block is determined by the Schur complement, so the local dimension is $2kr-r^2$. Keeping $\sigma$ fixed and varying $x_i,v$ gives $k$ directions along which the matrix remains in the stratum of rank $r$. Along these directions, the derivative of the $k$ determinant constraints has full rank, so we subtract a further $k$. The conditions that the specified minors be nonzero, that all entries be nonzero, and that an invertible partner exist all persist locally. This number is the local dimension of the constructed family of smaller matrices, not the global dimension of all solutions of order $n$.
 
-特别地，当 $k=n$，不需要重复任何行列。实秩二、有逐项非零可逆搭档的 $A$ 至少有一个维数为 $3n-4$ 的光滑局部族（$n\ge4$），模去独立行缩放后为 $2n-4$ 维。
+In particular, when $k=n$, no rows or columns need to be repeated. The real matrices $A$ of rank two admitting an entrywise nonzero invertible partner contain at least one smooth local family of dimension $3n-4$ ($n\ge4$). Modulo independent row scalings, its dimension is $2n-4$.
 
-## 6　核验和适用范围
+## 6 Verification and scope
 
-- [精确核验脚本](../../checks/rank_spectrum.py) 从原行列式求导核对 (5)，独立对核方程求导核对第 4.4 节。它还验证三阶恒等式、四阶实数例和两组构造。
-- [高精度构造脚本](../../coincidence/rank_pairs.py) 可按指定秩生成数值样本。例如运行 `python -m coincidence.rank_pairs 5 2 5`。输出给出舍入前的数值秩及重合残差。脚本取一组具体小参数作数值求解，高阶时可能病态。理论中每一阶按先 $\varepsilon$、再 $t$、最后 $\sigma$ 的次序选取充分小的参数，未给出通用步长。不要用打印后截断的矩阵来作精确判秩。
-- 实数已经能实现全部允许秩组合。结论不涉及严格正矩阵、有限域、给定某一张 $A$ 的分类，也没有给出共同乘积所有可能的秩。
+- The [exact verification script](../../checks/rank_spectrum.py) checks (5) by differentiating the original determinants and independently checks Section 4.4 by differentiating the kernel equations. It also verifies the identity in order three, the real example in order four, and the two-group construction.
+- The [high-precision construction script](../../coincidence/rank_pairs.py) can generate numerical samples with prescribed ranks. For example, run `python -m coincidence.rank_pairs 5 2 5`. The output reports the numerical ranks and coincidence residual before rounding. The script uses a particular choice of small parameters to solve the equations numerically and may encounter ill-conditioning in higher orders. In the proof, sufficiently small parameters are chosen separately for each order, first $\varepsilon$, then $t$, and finally $\sigma$. No universal step size is given. Do not use matrices truncated for printing to determine ranks exactly.
+- All admissible rank pairs can already be realized over the real numbers. The results do not address strictly positive matrices, finite fields, or the classification for a given matrix $A$, nor do they determine all possible ranks of the common product.

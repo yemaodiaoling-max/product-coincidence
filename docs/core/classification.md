@@ -1,10 +1,10 @@
-# 任意非零逐格权重的全阶分类
+# Classification in all orders with unit diagonal weights and nonzero off-diagonal weights
 
-[研究目录](../README.md) · D114 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D114 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/core/classification.md)
 
-原方程已见 [Copenhaver、Hiller、Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/)。本文的对象是两张矩阵同时变化时的复代数解集，逐格加权的假设见下文。已有工作的范围见[文献对照](../references.md)。
+The original equation appears in [Copenhaver, Hiller, and Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/). We study the complex algebraic solution set when both matrices vary, under the entrywise weighting assumptions given below. For the scope of previous work, see the [literature comparison](../references.md).
 
-全文在 $\mathbb C$ 上。保留对角格，允许每个非对角格独立改变，包括特殊取值。
+We work over $\mathbb C$ throughout. We retain the diagonal entries and allow the weight at each off-diagonal entry to vary independently, including special values.
 
 $$
 \lambda_{ii}=1,\quad \lambda_{ij}\ne0,\qquad
@@ -12,39 +12,39 @@ H_{ij}=I-\lambda_{ij} e_je_i^T,\qquad
 \Gamma(\lambda)=\{(A,B):AB=\lambda\circ A\circ B\}.
 $$
 
-**定理。** 对每一个这样的系数表，有下表。方向空间 $W$ 只允许非零的行 $a_i$ 和列 $b_j$，分别除去尺度。
+**Theorem.** The following table holds for every such coefficient array. In the direction space $W$, the rows $a_i$ and columns $b_j$ must all be nonzero, and each is taken up to its own scalar factor.
 
-| 阶数 | $W$ 的不可约分支 | 仿射解集的不可约分支数 |
+| Order | Irreducible components of $W$ | Number of irreducible components of the affine solution set |
 |---|---|---|
-| $3$ | 一个非对角元全非零族的闭包，六个同时三角族的闭包 | $21$ |
-| $n\ge4$ | 一个，维数 $n(n-2)$ | $2^{n+1}-1$ |
+| $3$ | The closure of one family with all off-diagonal entries nonzero and the closures of six simultaneously triangular families | $21$ |
+| $n\ge4$ | One, of dimension $n(n-2)$ | $2^{n+1}-1$ |
 
-两行的仿射解集都是纯 $n^2$ 维的约化完全交。除方向分支恢复尺度取闭包外，其余分支是 $B$ 的非零列集恰为任一真子集 $S$ 的解族的闭包，以及 $A$ 的非零行集的对偶版本。转置交换同时要把权重转置。$n\ge4$ 时可直接调用 [111](directions.md)，得到每个子图的结论。
+In both rows of the table, the affine solution set is a reduced complete intersection of pure dimension $n^2$. Apart from the components obtained by restoring the scales on the irreducible components of the direction space and taking closures, the remaining components are the closures of the solution families for which the set of nonzero columns of $B$ is precisely a prescribed proper subset $S$, together with their duals defined in terms of the nonzero rows of $A$. Interchanging the matrices and transposing them also requires transposing the weights. For $n\ge4$, one can invoke [111](directions.md) directly to obtain the result for every subgraph.
 
-这是**充分的系数条件**。也允许逐点换基及逐边乘非零数，即实际数据为 $c_{ij}P_i H_{ij}Q_j$，其中 $P_i,Q_j$ 可逆。给定这些矩阵就能直接验算。[识别算法](recognition.md) 讨论怎样从原始配对表认出这种形式。
+These are **sufficient conditions on the coefficients**. We also allow a change of basis at each vertex and multiplication by a nonzero scalar on each edge, so that the actual data are $c_{ij}P_i H_{ij}Q_j$, where $P_i,Q_j$ are invertible. Given these matrices, one can verify the conditions directly. The [recognition algorithm](recognition.md) addresses how to recognize this form from the original array of pairings.
 
-证明采用双侧降阶。关键步骤是让分裂的三阶截面接回同一分支，排除共用小空间的情形，并在系数换元失秩时从另一侧补回条件。论证不依赖四阶计算机证书。
+The proof reduces the order on both sides. The key steps are to reconnect the components of the reducible order-three sections within a single component, to rule out the case of a common small subspace, and to recover conditions from the other side when the change of variables involving the coefficients loses rank. The argument does not rely on a computer-generated certificate in order four.
 
-## 1　记号与三阶起点
+## 1 Notation and the base case of order three
 
-写
+Write
 $$
 K_j(A)=A-\operatorname{diag}(\lambda_{ij}A_{ij})_{i},\qquad
 N_i(B)=B-\operatorname{diag}(\lambda_{ij}B_{ij})_{j}.
 $$
-它们的行、列分别是 $a_iH_{ij}$、$H_{ij}b_j$。方程等价于 $K_j b_j=0$，也等价于 $a_i N_i=0$。当 $B$ 只保留一部分列时，$N_i$ 也只取这些列。记 $D_S$ 为指示对角阵。雅可比行相关矩阵 $\Lambda$ 满足
+Their rows and columns are $a_iH_{ij}$ and $H_{ij}b_j$, respectively. The equations are equivalent to $K_j b_j=0$ and also to $a_i N_i=0$. When only some columns of $B$ are retained, we retain only those columns of $N_i$ as well. Write $D_S$ for the diagonal indicator matrix. A matrix $\Lambda$ of linear relations among the rows of the Jacobian satisfies
 $$
 N_i(B)\Lambda_{i*}^T=0,\qquad \Lambda_{*j}^T K_j(A)=0. \tag{1}
 $$
 
-### 1.1　三阶的行列式
+### 1.1 The determinants in order three
 
-把 [37](../global/order-three.md) 的计算带上系数。令
+We incorporate the coefficients into the calculation in [37](../global/order-three.md). Let
 $$
 A=\begin{pmatrix}x&a&b\\c&y&d\\e&f&z\end{pmatrix},
 \quad u=ac,\quad v=be,\quad w=df,\quad H=bcf+ade.
 $$
-则 $F_j=\det K_j$ 为
+Then the determinants $F_j=\det K_j$ are given by
 $$
 \begin{aligned}
 F_1&=H-v(y-\lambda_{21}c)-u(z-\lambda_{31}e),\\
@@ -52,277 +52,277 @@ F_2&=H-w(x-\lambda_{12}a)-u(z-\lambda_{32}f),\\
 F_3&=H-w(x-\lambda_{13}b)-v(y-\lambda_{23}d).
 \end{aligned} \tag{2}
 $$
-先限 $A$ 无零行。若三个秩都至少二，令 $s$ 为行列式为零的个数，$t$ 为六个非对角元中零的个数，$l$ 为 $u,v,w$ 中非零个数。选定这 $s$ 个方程后，对 $x,y,z$ 的秩 $\rho$ 是 $-(\mathbf 1\mathbf 1^T-I)\operatorname{diag}(w,v,u)$ 对应行的秩。总维数至多 $9-t-\rho+s$。
+First restrict to $A$ with no zero rows. If all three ranks are at least two, let $s$ be the number of vanishing determinants, $t$ the number of zeros among the six off-diagonal entries, and $l$ the number of nonzero elements among $u,v,w$. Once the $s$ equations have been selected, their rank with respect to $x,y,z$ is $\rho$, the rank of the corresponding rows of $-(\mathbf 1\mathbf 1^T-I)\operatorname{diag}(w,v,u)$. The total dimension is at most $9-t-\rho+s$.
 
-* $t=0$ 时可直接以三个 $F_j$ 替换对角元。各 $K_j$ 秩至少二，因第 $j$ 行非零、该行第 $j$ 项为零、其余行第 $j$ 项非零。每个奇异位置的核是一条直线。因此每个给定的奇异集合给一个九维不可约族。全部奇异时，核向量的另两个坐标都非零，故翻转后仍是这一个族。
-* $t>0,\ s\le2$ 时由任意二阶子式非零、$l\ge3-t$ 得 $t+\rho>s$（$s=t=1$ 时至少两列保留）。$s=3$ 时 $\rho=l$，只需查 $t+l=3$，即每对反向格至少留一格。
-* $s=3$ 且 $t=1,2$，重标使 $a=0,c\ne0$。若 $b\ne0$，则
+* When $t=0$, we can replace the diagonal entries directly by the three $F_j$. Each $K_j$ has rank at least two because row $j$ is nonzero, its entry in position $j$ is zero, and the entries in position $j$ of the other rows are nonzero. The kernel at each singular position is a line. Thus each prescribed set of singular positions gives a nine-dimensional irreducible family. When all three matrices are singular and each column is a nonzero kernel vector, the other two coordinates in each such vector are nonzero. The flip therefore carries this open family to its counterpart for the transposed weights.
+* When $t>0,\ s\le2$, the nonvanishing of every minor of order two of $\mathbf1\mathbf1^T-I$, together with $l\ge3-t$, gives $t+\rho>s$ (when $s=t=1$, at least two columns remain). When $s=3$, we have $\rho=l$, so it suffices to examine $t+l=3$, meaning that at least one entry remains in each pair of opposite positions.
+* Suppose $s=3$ and $t=1,2$. Relabel so that $a=0,c\ne0$. If $b\ne0$, then
 $$
 0=F_1+F_2-F_3=b(cf+\lambda_{21}ce-\lambda_{23}de-\lambda_{13}df).
 $$
-在 $d,e,f$ 至多再置零一个的每层，至少一个单项式保留，故再降一维。若 $b=0$，则 $df\ne0$，$F_2=-dfx$ 迫使第一行零。
-* $s=t=3$ 时三个方向成环就有 $H\ne0$。其余恰为六个全序。按该序上三角的 $A$ 可自由取，一般每个核一维且由回代给出上三角 $B$。靠近可逆对角阵，用 $b_{jj}=1$ 归一，有 $b_{ij}=-A_{ij}/A_{ii}+O(\|\operatorname{offdiag}A\|^2)$ 对 $i<j$ 成立，故一般严格上方项非零，翻转仍在这六族中。
+On every stratum obtained by setting at most one further entry among $d,e,f$ to zero, at least one monomial survives, so the dimension drops by one more. If $b=0$, then $df\ne0$, and $F_2=-dfx$ forces the first row to vanish.
+* When $s=t=3$, a cycle of the three oriented edges gives $H\ne0$. The remaining possibilities are precisely the six total orders. We may choose $A$ freely among matrices that are upper triangular with respect to the given order. Generically, each kernel is one-dimensional, and back substitution gives an upper triangular $B$. Near an invertible diagonal matrix, normalize by $b_{jj}=1$. Then $b_{ij}=-A_{ij}/A_{ii}+O(\|\operatorname{offdiag}A\|^2)$ for $i<j$, so the strictly upper triangular entries are generically nonzero, and the flip again gives one of these six families.
 
-### 1.2　秩一的全部可能
+### 1.2 All possibilities of rank one
 
-若 $K_1$ 秩不足二，因第 2、3 行的变换可逆，其秩为一。取其射影行方向 $L=(p,q,r)$，则 $A$ 三行是
+If $K_1$ has rank less than two, its rank is one because the transformations of rows 2 and 3 are invertible. Let $L=(p,q,r)$ be its projective row direction. The three rows of $A$ are then
 $$
 \xi e_1^T+\eta L,\qquad \beta(L+\lambda_{21}p e_2^T),\qquad
 \gamma(L+\lambda_{31}p e_3^T),\qquad p\eta=0,\quad\beta\gamma\ne0 .
 $$
-$p\ne0$ 与 $p=0$ 各至多五维，且各自不可约。若只有一个秩一，总维数达到九还需 $F_2=F_3=0$。但两片上均有 $F_2=-df(x-\lambda_{12}a)$，一般非零。
+The loci $p\ne0$ and $p=0$ are each irreducible of dimension at most five. If only one matrix has rank one, attaining total dimension nine further requires $F_2=F_3=0$. On both loci, however, $F_2=-df(x-\lambda_{12}a)$, which is generically nonzero.
 
-若 $K_2$ 也秩一，$p\ne0$ 时第一行沿 $e_1^T$，迫使 $r=q=0$ 且 $\lambda_{31}p=0$。$p=0$ 时第二、三行给 $qr=0$。若 $r=0$，第一行的末坐标为零，不能与 $(0,q,-\lambda_{32}q)$ 平行。故 $q=0$，再得 $\xi=0$。此时 $A$ 仅第三列非零且三项全非零，$K_3$ 秩二，总维数至多 $3+2+2+1=8$。
+Suppose $K_2$ also has rank one. When $p\ne0$, the first row lies along $e_1^T$, forcing $r=q=0$ and $\lambda_{31}p=0$. When $p=0$, the second and third rows give $qr=0$. If $r=0$, the last coordinate of the first row is zero, so this row cannot be parallel to $(0,q,-\lambda_{32}q)$. Thus $q=0$, and we further obtain $\xi=0$. Now only the third column of $A$ is nonzero, with all three entries nonzero, and $K_3$ has rank two. The total dimension is at most $3+2+2+1=8$.
 
-有零行时各 $K_j$ 都奇异，可把零列在核内扰动成非零列再翻转。九个方程的每片至少九维，故上述清单完备。两端真标签各七片，加上七个满支撑方向族，得到 $21$。给定真列集的层本身不可约，因为在该层环境中仍每片至少九维，只有所列同标签分支可达到。行侧同理。一般点雅可比满秩可由 (2) 的独立对角坐标及核直线消元看出。三角族在可逆对角阵附近，三个 $F_j$ 对三个反向零格的微分以各对正向元乘非零常数为首项，系数矩阵是行列置换及缩放后的 $\mathbf1\mathbf1^T-I$，故一般可逆。这里可以先把三个正向元同取 $\varepsilon$，对角元取一。于是完全交泛约化，从而约化。
+If there is a zero row, all the $K_j$ are singular, so we can perturb the zero columns within their kernels to make them nonzero and then apply the flip. Every component cut out by the nine equations has dimension at least nine, so the preceding list is complete. There are seven components with proper support labels on each side, together with seven full-support families in the direction space, giving $21$ in all. The stratum with a prescribed proper column support is itself irreducible because every component in the ambient space of that stratum still has dimension at least nine, and only the listed component with the same label can attain this bound. The same holds on the row side. Full Jacobian rank at a general point follows from the independent diagonal coordinates in (2) and elimination using the kernel lines. For the triangular families near an invertible diagonal matrix, the leading terms in the differentials of the three $F_j$ with respect to the three vanishing entries in the reverse positions have the corresponding forward entries as factors, multiplied by nonzero constants. The coefficient matrix is obtained from $\mathbf1\mathbf1^T-I$ by permuting and scaling rows and columns, so it is generically invertible. Here one may first set all three forward entries equal to $\varepsilon$ and the diagonal entries equal to one. Thus the complete intersection is generically reduced and hence reduced.
 
-### 1.3　低阶主族的两个细节
+### 1.3 Two details about the principal family in low order
 
-三阶稠密族中，一般 $A,B$ 可逆，任一单行或单列投影支配。以 $A$ 为例，设 $P_1=H+v\lambda_{21}c+u\lambda_{31}e$，另两式类似，即 $P_i$ 为 (2) 的常数项。则
+In the dense family of order three, $A,B$ are generically invertible, and the projection to any single row or column is dominant. Consider $A$, for example. Set $P_1=H+v\lambda_{21}c+u\lambda_{31}e$ and define the other two expressions analogously, so that $P_i$ is the constant term of the corresponding equation in (2). Then
 $$
 2wx=P_2+P_3-P_1,\quad 2vy=P_1+P_3-P_2,\quad 2uz=P_1+P_2-P_3.
 $$
-固定其余五格，令 $a$ 趋于无穷。三个分子的首项系数分别含唯一的 $de$ 单项式，故一般 $x,y$ 一次增长，$z$ 趋于非零常数，行列式二次项非零。第一列在固定 $c,e$ 时可变 $x$。第一行在固定 $a,b$ 时可变 $c$，因 $2wx$ 中 $bcf$ 的系数为一。重标、翻转得其余。后文不假设这个族经过单位阵对。
+Fix the other five off-diagonal entries and let $a$ tend to infinity. The leading coefficient of each of the three numerators contains a unique occurrence of the monomial $de$. Thus, generically, $x,y$ grow linearly, $z$ tends to a nonzero constant, and the quadratic term of the determinant is nonzero. In the first column, we can vary $x$ while holding $c,e$ fixed. In the first row, with $a,b$ fixed, we can vary $c$ because the coefficient of $bcf$ in $2wx$ is one. Relabeling and applying the flip give the remaining assertions. We do not assume in what follows that this family passes through the pair of identity matrices.
 
-## 2　从低阶取得的余维界
+## 2 Codimension bounds from lower orders
 
-归纳设 $3$ 到 $m=n-1$ 阶的结论已证，包含所有主子表及其转置。对 $q\times\mu$ 的列阵 $C$，列标 $S\subseteq[q]$，$3\le q\le m$，在一个不可约族的一般点设 $D_i=\dim\ker N_i(C)$，这里都是**右核**。则
+Assume inductively that the results have been proved for orders $3$ through $m=n-1$, including all principal subarrays and their transposes. For a $q\times\mu$ matrix $C$ with column labels $S\subseteq[q]$, where $3\le q\le m$, set $D_i=\dim\ker N_i(C)$ at a general point of an irreducible family. All kernels here are **right kernels**. Then
 $$
 \operatorname{codim}\{C\}\ \ge\ \sum_{i=1}^q D_i. \tag{3}
 $$
-因为补零列后配回全部左核向量，增加 $q(q-\mu)+\sum D_i$ 维。若取等，配回后的闭包是一整个低阶分支。
+Indeed, after adjoining zero columns, pairing the resulting matrix with all possible left kernel vectors adds $q(q-\mu)+\sum D_i$ dimensions. In the case of equality, the closure of the resulting family is an entire lower-order component.
 
-* 若 $S$ 真且 $C$ 无零列，取等时各 $D_i=0$。在该标签取 $b_j=e_j+t e_l$，$l\notin S$，避开 $t=0$ 和有限个 $1/\lambda_{lj}$ 即可验满列秩。
-* 若 $S=[q]$ 且无零列，取等时各 $D_i\le1$。除三阶稠密族外，都含某个 $(D_R,I)$，三阶稠密族用 (2) 的翻转。所有这些族中 $C$ 一般可逆，每列作用任意指定的、对应对角系数非零的线性泛函后一般非零。对含 $(D_R,I)$ 的真行标签及 $q\ge4$ 满支撑族，单列方向支配。具体取
+* If $S$ is proper and $C$ has no zero columns, equality implies that all $D_i=0$. To verify full column rank on this stratum, take $b_j=e_j+t e_l$ with $l\notin S$, avoiding $t=0$ and the finitely many values $1/\lambda_{lj}$.
+* If $S=[q]$ and there are no zero columns, equality implies that all $D_i\le1$. Except for the dense family of order three, all the families contain some $(D_R,I)$. For the dense family of order three, use the flip of (2). In all these families, $C$ is generically invertible, and any prescribed linear functional whose coefficient at the corresponding diagonal position is nonzero takes a generically nonzero value on the column in question. On the proper row strata containing $(D_R,I)$ and on the full-support family for $q\ge4$, the projection to any single column direction is dominant. Specifically, take
 $$
  C=I+\nu e_j^T,\quad \nu_j=0,\qquad
  A=D_R(I+\omega e_j^T),\quad \omega_j=0,\quad
  \omega_i=-\nu_i/(1-\lambda_{ij}\nu_i)\ (i\ne j).
 $$
-三阶稠密族用 §1.3，三角族另行处理。真行标签上，缺失行 $i$ 的 $N_i(C)$ 一般可逆，否则能在该层上自由补一行，使维数增加一而超过 $q^2$。
+For the dense family of order three, use §1.3. We treat the triangular families separately. On a proper row stratum, for each missing row $i$, the matrix $N_i(C)$ is generically invertible. Otherwise, we could freely adjoin a row over that stratum, increasing the dimension by one and exceeding $q^2$.
 
-**附加行估计。** 在 $C$ 第 $j$ 列的第 $j$ 项减 $\alpha_j w_j$，$\alpha_j\ne0$，再添行 $w$。给定 $C$，总秩至多 $r$ 的 $w$ 至多有 $r$ 个参数，因任取 $r+1$ 个坐标，对应子式最高项是其乘积乘非零数。若 $r<\mu$ 且 $s_j=\sum_l\rho_l C_{lj}$ 全非零，其中 $\rho_j=1/\alpha_j$ 对 $j\in S$，那么至多有 $r-1$ 个参数。将 $\rho$ 加权的上方行加到末行，得到 $s$。任取 $r$ 个坐标，再多取一列，带末行的子式最高项系数含该列的 $s_j$。
+**Appended-row estimate.** In $C$, decrease the entry in column $j$ and row $j$ by $\alpha_j w_j$, where $\alpha_j\ne0$, and then append the row $w$. For fixed $C$ and total rank at most $r$, the choices of $w$ depend on at most $r$ parameters. Indeed, for any $r+1$ coordinates, the highest-degree term of the corresponding minor is a nonzero multiple of their product. If $r<\mu$ and the sums $s_j=\sum_l\rho_l C_{lj}$ are all nonzero, where $\rho_j=1/\alpha_j$ for $j\in S$, then there are at most $r-1$ parameters. Add the upper rows, weighted by $\rho$, to the last row to obtain $s$. Choose any $r$ coordinates and one additional column. In the minor involving the last row, the coefficient of the highest-degree term contains the entry $s_j$ of that additional column as a factor.
 
-**先证本阶真标签。** 设 $n\notin S$，非零列写成 $C=\binom Gw$，$d_i=\dim\ker N_i(C)$，$D_i=\dim\ker N_i(G)$ 对 $i\le m$。由附加行估计与 (3)，
+**We first prove the result for proper support labels in the current order.** Suppose $n\notin S$ and write the nonzero columns as $C=\binom Gw$. Set $d_i=\dim\ker N_i(C)$ and $D_i=\dim\ker N_i(G)$ for $i\le m$. By the appended-row estimate and (3),
 $$
 \operatorname{codim}\{C\}\ge\operatorname{codim}\{G\}+d_n
 \ge \sum_{i\le m}D_i+d_n\ge\sum_{i\le n}d_i.
 $$
-全取等时 $w$ 消掉全部 $\ker N_i(G)$，故 $G$ 不可能有零列。低阶取等族中 $\rho_l=1/\lambda_{nl}$ 的列加权和一般全非零（真列标签的 $G$ 此时自由）。若 $d_n>0$，附加行估计严格。若 $d_n=0$ 而某个 $D_i>0$，$w$ 也不能自由。故只在所有 $d_i=0$ 时取等。配回行向量后，非满秩层均不足 $n^2$ 维，满秩层为非空不可约底上的向量丛。每片至少 $n^2$ 维，故真标签已证。其对偶同理。
+If equality holds throughout, $w$ annihilates every $\ker N_i(G)$, so $G$ cannot have a zero column. In the lower-order equality families, the weighted column sums with $\rho_l=1/\lambda_{nl}$ are generically all nonzero (for a proper column label, $G$ is then unrestricted). If $d_n>0$, the appended-row estimate is strict. If $d_n=0$ but some $D_i>0$, then $w$ cannot vary freely either. Hence equality is possible only when all $d_i=0$. After adjoining the row vectors, every stratum of less than full rank has dimension strictly less than $n^2$, while the full-rank stratum is a vector bundle over a nonempty irreducible base. Every component has dimension at least $n^2$, proving the result for proper support labels. The dual assertion follows in the same way.
 
-## 3　碰到任一自身坐标方向的分支唯一
+## 3 Uniqueness of the component meeting any row or column in its own coordinate direction
 
-在 $W$ 中固定 $[a_n]=[e_n^T]$，得到闭集 $\mathcal F$。采用代表
+In $W$, fix $[a_n]=[e_n^T]$ to obtain a closed subset $\mathcal F$. Use representatives of the form
 $$
  A=\begin{pmatrix}C&x\\0&1\end{pmatrix},\qquad
  B=\begin{pmatrix}D&y\\0&\beta\end{pmatrix},\qquad
  (C,D)\in\Gamma_m,\quad c_i y=(\lambda_{in} y_i-\beta)x_i. \tag{4}
 $$
-$D$ 无零列。令 $T$ 为 $C$ 的非零行集，$J=\{i:\lambda_{in}y_i=\beta\}\supseteq T^c$，$f=m^2-m$。
+The matrix $D$ has no zero columns. Let $T$ be the set of nonzero rows of $C$, and put $J=\{i:\lambda_{in}y_i=\beta\}\supseteq T^c$ and $f=m^2-m$.
 
-**大块清单。** 低阶解除去 $|T|+m$ 个尺度后至多 $m^2-|T|-m$ 维。$[y:\beta]$ 有 $m-|J|$ 维。$T^c$ 中 $x_i$ 可归一，$T\setminus J$ 中已定，$T\cap J$ 中自由却需 $c_i y=0$。若交集非空，至少一条是实质条件。对真标签和三角族可代 $C=D_T,D=I,\beta=1$，对三阶稠密族用 §1.3。故只有 $J=T^c$ 可有 $f$ 维。这时每个低阶分支配上相应的开参数集，给一个不可约大块的闭包 $\mathcal F_{T,\alpha}$。下标 $\alpha$ 仅在 $m=3,T=[m]$ 时需要，共七种。若 $y=0$，则 $x=0$，仅余 $W_m$，维数 $f-m$。
+**List of large pieces.** After quotienting out $|T|+m$ scalings, the lower-order solutions have dimension at most $m^2-|T|-m$. The parameter $[y:\beta]$ has dimension $m-|J|$. For indices in $T^c$, we can normalize $x_i$. For those in $T\setminus J$, it is determined, and for those in $T\cap J$, it is free but subject to $c_i y=0$. If the intersection is nonempty, at least one of these conditions is nontrivial. For proper support labels, the triangular families and the unique full-support direction family for $m\ge4$, substitute $C=D_T,D=I,\beta=1$. Then $c_i y=1/\lambda_{in}\ne0$ for $i\in T\cap J$, so the equation really lowers the dimension. For the dense family of order three, use §1.3. Thus only $J=T^c$ can give dimension $f$. In this case, each lower-order component, together with the corresponding open parameter set, gives an irreducible large piece with closure $\mathcal F_{T,\alpha}$. The index $\alpha$ is needed only when $m=3,T=[m]$, in which case it takes seven values. If $y=0$, then $x=0$, leaving only $W_m$, of dimension $f-m$.
 
-**逐行连接。** 取 $S=T\cup\{i\}$，$i\notin T$。在 $S$ 层的任一低阶分支取一般 $(C',D)$，把 $c_i'$ 换成零得到 $C$。取 $\beta=1$，使 $J=T^c$，以 (4) 定 $x_T$，其余 $x_k$ 任取非零。可同时要求
+**Connecting the pieces one row at a time.** Take $S=T\cup\{i\}$ with $i\notin T$. On any lower-order component of the stratum labeled by $S$, choose a general $(C',D)$ and replace $c_i'$ by zero to obtain $C$. Take $\beta=1$ and arrange that $J=T^c$. Determine $x_T$ from (4) and choose the remaining $x_k$ arbitrarily but nonzero. We may simultaneously impose the conditions
 $$
-D\text{ 可逆},\qquad c'_iy\ne0,\qquad N_i(D)D^{-1}y\ne0 .
+D\text{ invertible},\qquad c'_iy\ne0,\qquad N_i(D)D^{-1}y\ne0 .
 $$
-对含 $(D_S,I)$ 的分支在该点检验，注意 $m\ge3$ 可令 $y$ 至少两个坐标非零。三阶稠密族只会在 $S=[3]$ 出现，此时仅固定 $y_i$ 为非零值，其余一般，故同样成立。所得点 $p$ 在 $T$ 大块上，也在所选的 $S$ 大块上。确实令第 $i$ 行变为 $\varepsilon c_i'$，保持 $x_i$ 不变，由 (4) 解出 $y_i$ 并相应改变 $x_T$，当 $\varepsilon\to0$ 即回到 $p$。
+For a component containing $(D_S,I)$, verify these conditions at that point, noting that since $m\ge3$, we can choose $y$ with at least two nonzero coordinates. The dense family of order three can arise only when $S=[3]$. In this case, only $y_i$ is fixed at a nonzero value, and the remaining coordinates are general, so the same conclusion holds. The resulting point $p$ belongs both to the large piece labeled by $T$ and to the chosen large piece labeled by $S$. Indeed, replace row $i$ by $\varepsilon c_i'$, keep $x_i$ fixed, solve (4) for $y_i$, and adjust $x_T$ accordingly. As $\varepsilon\to0$, we recover $p$.
 
-检查 $p$ 光滑。写 (1) 的相关阵为 $\begin{pmatrix}\Pi&q\\r^T&s\end{pmatrix}$。前 $m$ 行条件给 $q$ 支撑在 $T^c$，末列条件给 $q^T(C-\operatorname{diag}(\lambda_{in}x_i))=0$，于是 $q=0$。$\Pi$ 满足低阶 $(C,D)$ 的 (1)。在 $S^c$ 行它为零，因对应的 $N_k(D)$ 一般可逆。把 $\Pi$ 的第 $i$ 行也置零就满足 $(C',D)$ 的 (1)，由低阶一般光滑性为零。只剩第 $i$ 行 $\pi^T$，$N_i(D)\pi=0$。前 $m$ 列条件和末行条件依次给 $r=-x_i\pi$ 及 $Dr+sy=0$。故 $x_i\pi=sD^{-1}y$，由开条件 $s=0,\pi=0$。全雅可比满秩，故两个大块落在同一分支且该点只在这一片。每个大块都有这样的相邻块，逐行删至空集把它们全部接在一起。
+We check that $p$ is smooth. Write the matrix of relations in (1) as $\begin{pmatrix}\Pi&q\\r^T&s\end{pmatrix}$. The conditions from the first $m$ rows imply that $q$ is supported on $T^c$. The last-column condition gives $q^T(C-\operatorname{diag}(\lambda_{in}x_i))=0$, whence $q=0$. The matrix $\Pi$ satisfies (1) for the lower-order pair $(C,D)$. It vanishes in the rows indexed by $S^c$ because the corresponding $N_k(D)$ are generically invertible. Setting row $i$ of $\Pi$ to zero as well gives a matrix satisfying (1) for $(C',D)$, which must vanish by generic smoothness in the lower order. Only row $i$, denoted by $\pi^T$, remains, with $N_i(D)\pi=0$. The conditions from the first $m$ columns and the condition from the last row give $r=-x_i\pi$ and $Dr+sy=0$, respectively. Hence $x_i\pi=sD^{-1}y$, and the open conditions imply $s=0,\pi=0$. The full Jacobian has full rank, so the two large pieces lie on the same irreducible component, and this point lies on no other component. Every large piece has such a neighboring piece. Deleting rows one at a time down to the empty set connects all of them.
 
-**排除只碰小块的分支。** 若一片 $Z$ 遇 $\mathcal F$，则 $\delta=\dim Z\ge n(n-2)=f+m-1>f$。写 $a_n=[u:\alpha]$，在 $\mathcal F$ 外记录 $[u]\in\mathbb P^{m-1}$，取图闭包。$\mathcal F$ 的原像非空，局部由 $u$ 的一个选定坐标为零切出（其余坐标由比例决定），维数 $\delta-1$。对角式 $uy=0$ 在极限上仍要求 $[u]y=0$，故
+**Ruling out components that meet only small pieces.** If a component $Z$ meets $\mathcal F$, then $\delta=\dim Z\ge n(n-2)=f+m-1>f$. Write $a_n=[u:\alpha]$. Away from $\mathcal F$, record $[u]\in\mathbb P^{m-1}$ and take the closure of the graph. The inverse image of $\mathcal F$ is nonempty and is cut out locally by the vanishing of one chosen coordinate of $u$, the remaining coordinates being determined by their ratios. It has dimension $\delta-1$. The diagonal equation $uy=0$ still imposes $[u]y=0$ in the limit, so
 $$
 \delta-1\le\max\{\dim(Z\cap\mathcal F)+m-2,\ f-m+m-1\}.
 $$
-因此 $Z$ 含有整个大块。上一步的光滑交点保证它只能是那一片 $W^0$。该片含 $(I,I)$，维数 $n(n-2)$。对每行、每列重做，因都经过 $(I,I)$，唯一性说明是同一片。
+Thus $Z$ contains an entire large piece. The smooth intersection points from the preceding step ensure that it can only be the component $W^0$. This component contains $(I,I)$ and has dimension $n(n-2)$. Repeat the argument for every row and every column. Since all the resulting components pass through $(I,I)$, uniqueness shows that they are the same component.
 
-## 4　额外分支必须付出的余维
+## 4 The codimension required of an additional component
 
-若还有一片，恢复尺度后记为 $Z$，$\dim Z\ge n^2$。以下总在不可约族的一般点计算，投影取闭包。设
+Suppose there is another component. After restoring the scales, denote it by $Z$, with $\dim Z\ge n^2$. Throughout what follows, we work at general points of irreducible families and take closures of projections. Set
 $$
 U_i=\ker_{\rm left}N_i(B),\quad V_j=\ker K_j(A),\quad
 u_i=\dim U_i,\quad v_j=\dim V_j,\quad h=\min\{u_i,v_j\}\ge1 .
 $$
-固定一般 $A$，各 $b_j$ 在 $V_j$ 中独立一般，因在投影的一般开集上配回全部核向量得到含本片的不可约族。另一侧同理。因此
+For fixed general $A$, the columns $b_j$ are independently general in their respective spaces $V_j$. Indeed, over a dense open subset of the projection, adjoining all possible kernel vectors gives an irreducible family containing the component. The same holds on the other side. Consequently,
 $$
 \operatorname{codim}Z_B\le\sum_i u_i . \tag{5}
 $$
-单列锥 $Z_j$ 不含 $e_j$，因为方向投影是闭映射而 §3 已排除该方向。故 $Z_j$ 不支配，且 $H_{ij}$ 在 $V_j$ 上单射。$V_j$ 甚至不含任何 $e_l$。若 $l\ne j$ 且 $K_j e_l=0$，则 $Ae_l$ 平行于 $e_l$，所以 $K_l e_l=0$，矛盾。
+The single-column cone $Z_j$ does not contain $e_j$ because the projection in the direction space is a closed map and §3 has ruled out this direction. Thus $Z_j$ is not dense, and $H_{ij}$ is injective on $V_j$. In fact, $V_j$ contains no coordinate vector $e_l$. If $l\ne j$ and $K_j e_l=0$, then $Ae_l$ is parallel to $e_l$, so $K_l e_l=0$, a contradiction.
 
-用到一个选取事实。若 $N$ 个线性空间各至少 $\rho$ 维，从每个独立选取一般向量，秩为 $\rho<N$，则空间全相同且维数为 $\rho$。先留出一个指标，从其余选满 $\rho$ 个，留出的空间只能等于其张成。若有两空间不同，先取一个落在另一空间外的向量再补满，即矛盾。
+We use the following selection fact. Suppose that each of $N$ linear subspaces has dimension at least $\rho$ and that independently chosen general vectors, one from each subspace, have rank $\rho<N$. Then all the subspaces coincide and have dimension $\rho$. Set aside one index and choose $\rho$ linearly independent vectors from the remaining subspaces. The omitted subspace must equal their span. If two subspaces were distinct, we could first choose a vector in one but outside the other and then complete the selection to full rank, a contradiction.
 
-令 $s=\min_i(u_i+v_i)$，则 $s\le n-1$。事实上令 $v=\min v_j$，按上法 $N_i$ 秩至少 $v$，故 $s\le n$。若 $s=n$，在 $v_i=v$ 处秩恰为 $v$，迫使所有 $H_{ij}V_j$ 相同，进而全部 $v_j=v$，每行都发生这种相同。可第 $i$ 行的共同空间因对角投影而第 $i$ 坐标为零，非对角变换保持该坐标，遂有 $V_j\subseteq\langle e_j\rangle$，矛盾。
+Let $s=\min_i(u_i+v_i)$. Then $s\le n-1$. Indeed, put $v=\min v_j$. By the same selection argument, $N_i$ has rank at least $v$, so $s\le n$. If $s=n$, then at an index with $v_i=v$ the rank is exactly $v$, forcing all the spaces $H_{ij}V_j$ to coincide. It follows that $v_j=v$ for every index, and the same coincidence occurs in every row. But the common subspace for row $i$ has zero coordinate $i$ because of the diagonal projection, whereas the off-diagonal transformations preserve that coordinate. Hence $V_j\subseteq\langle e_j\rangle$, a contradiction.
 
-### 4.1　删一列与纤维极限
+### 4.1 Deleting a column and taking limits in a fiber
 
-任选一个编号重标为 $n$，置 $a=u_n,b=v_n$。删末列后 $C=\binom Gw$，$G$ 为 $m$ 阶，记
+Relabel any chosen index as $n$ and put $a=u_n,b=v_n$. After deleting the last column, write $C=\binom Gw$, where $G$ is of order $m$. Set
 $$
 M_i=N_i(G),\ W_i=\ker M_i,\ D_i=\dim W_i\quad(i\le m),\qquad
 d_i=\dim\ker N_i(C)\quad(i\le n),\quad z=d_n,\quad r=m-z.
 $$
-$G$ 无零列，否则原列沿 $e_n$。$d_i\ge u_i-1$ 且 $d_i\le u_i$。$D_i-d_i$ 为零或一，前者称普通，恰指 $wW_i=0$，后者称例外。置
+The matrix $G$ has no zero columns, since otherwise the original column would lie along $e_n$. We have $d_i\ge u_i-1$ and $d_i\le u_i$. The difference $D_i-d_i$ is either zero or one. We call the index ordinary in the former case, which is equivalent to $wW_i=0$, and exceptional in the latter. Put
 $$
 \theta=\operatorname{codim}Z_G-\sum_{i\le m}D_i,\quad
 \ell=\sum_{i\le m}(D_i-d_i),\quad
 \phi=\dim Z_C-\dim Z_G,\quad e=r-\phi.
 $$
-则
+Then
 $$
 \theta,\ell,e\ge0,\qquad
 \theta+\ell+e=\operatorname{codim}Z_C-\sum_{i\le n}d_i\le b. \tag{6}
 $$
-非负性由 (3) 和附加行估计。删列至多损失 $b$ 维，给定 $C$ 每行至多有 $1+d_i$ 维，得右端不等式。
+Nonnegativity follows from (3) and the appended-row estimate. In projecting $(A,B)$ to $(A,C)$ we retain $A$. The missing column lies in $V_n$, so the general fiber has dimension at most $b$, and for fixed $C$ each row has at most $1+d_i$ degrees of freedom. This gives the inequality on the right.
 
-令 $W_*=\sum_{i\text{ 普通}}W_i$。存在 $K\subseteq[m]$，记 $T=[m]\setminus K$，$p=\dim\operatorname{pr}_K W_*$，使
+Let $W_*=\sum_{i\text{ ordinary}}W_i$. There exists a set $K\subseteq[m]$ such that, writing $T=[m]\setminus K$ and $p=\dim\operatorname{pr}_K W_*$, we have
 $$
  |K|\le r,\qquad p\le |K|-\phi\le e,\qquad |T|\le z+e-p . \tag{7}
 $$
-若 $|K|=r$，则
+If $|K|=r$, then
 $$
-G_{TT}\text{ 对角},\qquad
+G_{TT}\text{ diagonal},\qquad
 (\rho^T G)_T=0,\quad \rho_l=1/\lambda_{nl}. \tag{8}
 $$
 
-证明时固定一般 $G$。若 $\phi=0$ 取 $K=\varnothing$（$r\ge1$，因 $N_n(C)$ 的变换可逆且 $C\ne0$）。否则在一片最大纤维上选 $\phi$ 个代数独立坐标 $w_I$。像含开集，可沿一般直线 $w_I=\tau c$ 取 $\tau\to\infty$，取子列使各坐标在 $\mathbb P^1$ 收敛。$K\supseteq I$ 取发散坐标。$G-\operatorname{diag}(\lambda_{nj}w_j)$ 的 $K$ 主块逐行除以 $w_j$ 后趋于可逆对角阵，故 $|K|\le r$。若 $x\in W_*$ 且 $x_{K\setminus I}=0$，由 $wx=0$ 得 $cx_I=0$。对每种候选 $K$，这些 $x_I$ 构成预先固定的子空间。$c$ 可同时避开所有非零子空间的湮灭子，故出现的 $K$ 只能有 $x_I=0$。这证明 (7)。当 $|K|=r$ 时，把末行换成 $\rho^TG$，消去 $K$ 主块，剩下的块恒零。主块逆趋零，取极限得 (8)。候选有限，可取同一 $K$ 在稠密一批 $G$ 上出现，所需秩界和等式因而对一般点成立。
+To prove this, fix a general $G$. If $\phi=0$, take $K=\varnothing$ (we have $r\ge1$ because the transformations defining $N_n(C)$ are invertible and $C\ne0$). Otherwise, on a component of maximal dimension of the fiber, choose $\phi$ algebraically independent coordinates $w_I$. The image contains an open set, so we may follow a general line $w_I=\tau c$ as $\tau\to\infty$ and pass to a subsequence along which every coordinate converges in $\mathbb P^1$. Let $K\supseteq I$ be the set of divergent coordinates. Dividing the rows of the principal $K$-block of $G-\operatorname{diag}(\lambda_{nj}w_j)$ by their respective $w_j$ gives a matrix tending to an invertible diagonal matrix, so $|K|\le r$. If $x\in W_*$ and $x_{K\setminus I}=0$, then $wx=0$ gives $cx_I=0$. For each candidate $K$, the vectors $x_I$ in question form a fixed subspace determined in advance. We can choose $c$ to avoid simultaneously the annihilators of all the nonzero such subspaces. Thus for any $K$ that occurs, we must have $x_I=0$. This proves (7). When $|K|=r$, replace the last row by $\rho^TG$ and eliminate the principal $K$-block. The remaining block vanishes identically. The inverse of the principal block tends to zero, so taking limits gives (8). There are finitely many candidates, so we may take the same $K$ to occur for a dense set of $G$. The required rank bounds and identities therefore hold at a general point.
 
-### 4.2　排除 $h=1$，包含 $n=4$
+### 4.2 Ruling out $h=1$, including the case $n=4$
 
-翻转、重标使 $b=1$，于是 $\theta+\ell+e\le1$。各列不支配还给出 $\operatorname{codim}Z_C\ge m$。
+Apply the flip and relabel so that $b=1$. Then $\theta+\ell+e\le1$. Nondominance of every column projection also gives $\operatorname{codim}Z_C\ge m$.
 
-**若 $\theta=0$。** 首先处理低阶三角族。它有 $m=3$，一般 $D_i=1$ 且三个 $W_i$ 张满，由 $G=I$ 检验。$\ell=0$ 迫使 $w=0$，于是 $e=m$。若 $\ell=1$ 则 $e=0$，加权列和一般非零，附加行估计迫使 $z=0$，所以 $\phi=m$，一般 $w$ 不消掉任何 $W_i$，矛盾。
+**The case $\theta=0$.** First consider the lower-order triangular families. Here $m=3$, generically $D_i=1$, and the three $W_i$ span the whole space, as can be checked at $G=I$. If $\ell=0$, then necessarily $w=0$, so $e=m$. If $\ell=1$, then $e=0$. The weighted column sums are generically nonzero, so the appended-row estimate forces $z=0$. Thus $\phi=m$, and a general $w$ annihilates none of the $W_i$, a contradiction.
 
-其他取等族由 §2 知 $G$ 的每列支配。因 $(G_{*j},w_j)$ 满足非零多项式，一般 $G$ 后 $w_j$ 只有有限种选择。所以 $\phi=0$，$1\le r=e\le1$。在 $m\ge4$ 时，$N_n(C)$ 的秩一条件余维 $m(m-1)$，但 (6) 给上界 $1+m+(m-1)=2m$，矛盾。$m=3$ 时需另证。秩一使 $G-\operatorname{diag}(\lambda_{nj}w_j)$ 与 $\rho^TG$ 叠成的矩阵秩一。三阶稠密族的六个非对角项自由，无法满足 $G_{12}G_{23}G_{31}=G_{13}G_{21}G_{32}$。真行标签则用 §2 的 $G=I+\nu e_j^T$，仅取一个 $\nu_i\ne0$，$k\notin\{i,j\}$。第 $i$ 行与加权和行在 $j,k$ 两列上的子式为 $\nu_i\rho_k\ne0$，也不可能。
+For the other equality families, §2 shows that every column projection of $G$ is dominant. Since $(G_{*j},w_j)$ satisfies a nontrivial polynomial relation, for general $G$ there are only finitely many choices of $w_j$. Hence $\phi=0$ and $1\le r=e\le1$. When $m\ge4$, the condition that $N_n(C)$ have rank one has codimension $m(m-1)$, whereas (6) gives the upper bound $1+m+(m-1)=2m$, a contradiction. The case $m=3$ requires a separate argument. The rank-one condition implies that the matrix obtained by stacking $G-\operatorname{diag}(\lambda_{nj}w_j)$ above $\rho^TG$ has rank one. The six off-diagonal entries of the dense family of order three vary freely, so they cannot satisfy $G_{12}G_{23}G_{31}=G_{13}G_{21}G_{32}$ identically. For a proper row label, use $G=I+\nu e_j^T$ from §2, taking only one $\nu_i\ne0$ and choosing $k\notin\{i,j\}$. The minor of row $i$ and the weighted-sum row in columns $j,k$ is $\nu_i\rho_k\ne0$, which is again impossible.
 
-**若 $\theta=1$。** 此时 $\ell=e=p=0$，$|K|=r,\ |T|=z$，有 (8) 且 $W_i\subseteq\mathbb C^T$。记 $R=G_{KT}$，$d'_j=G_{jj}=-\rho_j^{-1}\sum_{l\in K}\rho_l R_{lj}$。$R$ 无零列。若 $z>0$，所有 $W_i$ 都要满足 $Rx=0$，故 $D_i\le z-1$。对 $i\in K$ 更有
+**The case $\theta=1$.** Now $\ell=e=p=0$ and $|K|=r,\ |T|=z$, so (8) holds and $W_i\subseteq\mathbb C^T$. Write $R=G_{KT}$ and $d'_j=G_{jj}=-\rho_j^{-1}\sum_{l\in K}\rho_l R_{lj}$. The matrix $R$ has no zero columns. If $z>0$, every $W_i$ must satisfy $Rx=0$, so $D_i\le z-1$. For $i\in K$, we have the stronger bound
 $$
 E_i=\{j\in T:\lambda_{ij}R_{ij}=d'_j\},\qquad
 D_i\le |E_i|-\mathbf1_{E_i\ne\varnothing}.
 $$
-(8) 先给 $z^2$ 条独立条件。再按 $R$ 的每列看 $E_i$ 的等式，系数是可逆对角加秩一。由于 $\rho_l$ 全非零，任何真行子集都独立（看遗漏的那一列），只有全取才可能少一条。设少一条的列数为 $b_0$，$t_0$ 是非空 $E_i$ 数。于是
+Equation (8) first gives $z^2$ independent conditions. Now consider, column by column in $R$, the equations defining membership in the sets $E_i$. Their coefficient matrix is the sum of an invertible diagonal matrix and a rank-one matrix. Since all the $\rho_l$ are nonzero, every proper subset of the rows is linearly independent (consider a column indexed by an omitted row). Only when all the rows are taken can one condition be lost. Let $b_0$ be the number of columns in which one condition is lost, and let $t_0$ be the number of nonempty $E_i$. Then
 $$
 1=\theta\ge z^2+\sum_{i\in K}|E_i|-b_0-z(z-1)-\sum_{i\in K}|E_i|+t_0=z+t_0-b_0.
 $$
-若 $b_0=0$，则 $z\le1$。若 $b_0>0$，则 $t_0=|K|,\ b_0\le z$，只能 $|K|=1$。此时每个 $d'_j\ne0$，对 $i\in T$，$W_i$ 只能支撑在 $i$，又被 $R$ 消掉，所以 $D_i=0$。上界中可去掉 $z(z-1)$ 这一扣项，于是 $z\le1$。综上 $z=0$ 或 $1$，均有全部 $D_i=0$，故 $\operatorname{codim}Z_C=1+z\le2<m$，矛盾。
+If $b_0=0$, then $z\le1$. If $b_0>0$, then $t_0=|K|,\ b_0\le z$, so necessarily $|K|=1$. In this case every $d'_j\ne0$, and for $i\in T$ the space $W_i$ can be supported only at $i$. Since it is also annihilated by $R$, we have $D_i=0$. We may therefore omit the deduction of $z(z-1)$ in the preceding bound, giving $z\le1$. In summary, $z=0$ or $1$, and in either case all $D_i=0$. Thus $\operatorname{codim}Z_C=1+z\le2<m$, a contradiction.
 
-所以 $h\ge2$。由 $2h\le s\le n-1$，四阶已经证完。以下 $m\ge4$。任意删列时若 $\theta=0$，则 $1\le u_i-1\le d_i\le D_i\le1$，故 $w$ 消掉全部 $W_i$。低阶取等族含 $G=I$，各核一般张满，故 $w=0$，$G$ 一般可逆给 $z=0$，与 $z\ge h-1$ 矛盾。于是
+Consequently, $h\ge2$. Since $2h\le s\le n-1$, the proof in order four is complete. Henceforth $m\ge4$. If $\theta=0$ upon deleting any column, then $1\le u_i-1\le d_i\le D_i\le1$, so $w$ annihilates every $W_i$. The lower-order equality family contains $G=I$, and the kernels generically span the whole space. Hence $w=0$, and generic invertibility of $G$ gives $z=0$, contradicting $z\ge h-1$. Thus
 $$
 \theta\ge1,\qquad p\le e\le b-1-\ell . \tag{9}
 $$
 
-## 5　共用一个小空间的情形
+## 5 The case of a common small subspace
 
-不存在这样的 $T\subsetneq[n]$，使 $t=|T|\ge c$，$u_i=c$ 对 $i\in T$，且 $V_j=L$ 对 $j\in T$，$g=\dim L<t$，$L$ 在 $T$ 的坐标全零。
+There is no $T\subsetneq[n]$ such that $t=|T|\ge c$, $u_i=c$ for $i\in T$, and $V_j=L$ for $j\in T$, with $g=\dim L<t$ and with all coordinates of $L$ indexed by $T$ equal to zero.
 
-设反例存在。置 $J=T^c,\ j_0=|J|$，$S\subseteq J$ 为 $L$ 的实际支撑，$d=|S|\ge g+1\ge3$，因为 $L$ 不含坐标轴。按 $J,T$ 排序，
+Suppose otherwise. Put $J=T^c,\ j_0=|J|$ and let $S\subseteq J$ be the actual support of $L$. Then $d=|S|\ge g+1\ge3$ because $L$ contains no coordinate axis. Ordering the indices as $J,T$, write
 $$
 B=\begin{pmatrix}Q&Y\\ M&0\end{pmatrix}.
 $$
-$Y$ 的列独立一般地取自 $L$，故张满 $L$。这也说明固定一般 $B$ 再变化 $A$ 时，$L$ 仍由 $Y$ 确定。记 $\delta_i=\dim\ker N_i(Q)$，$i\in J$。由 (3) 知 $Q$ 的余维至少 $\sum\delta_i$，允许 $Q$ 有零列。
+The columns of $Y$ are independently chosen general vectors in $L$ and hence span $L$. This also shows that when we fix a general $B$ and vary $A$, the space $L$ is still determined by $Y$. Write $\delta_i=\dim\ker N_i(Q)$ for $i\in J$. By (3), the codimension of $Q$ is at least $\sum\delta_i$, even if $Q$ has zero columns.
 
-对 $i\in S$，把 $a_i=(x,\zeta)$ 代入与 $T$ 配对的方程。因固定一般 $A$ 后各列可取遍 $L$，故 $xy=\lambda_{il}\zeta_l y_i$ 对每个 $l\in T,y\in L$ 成立。于是 $\lambda_{il}\zeta_l$ 与 $l$ 无关。由固定一般 $B$ 后的完整行纤维，这对整个 $U_i$ 成立。给定 $\zeta$，$x N_i(Q)=-\zeta M$ 的解至多 $\delta_i$ 维。故
+For $i\in S$, substitute $a_i=(x,\zeta)$ into the equations pairing this row with $T$. Since for fixed general $A$ each column can range over all of $L$, we have $xy=\lambda_{il}\zeta_l y_i$ for every $l\in T,y\in L$. Thus $\lambda_{il}\zeta_l$ is independent of $l$. By the full row fiber over a fixed general $B$, this holds throughout $U_i$. For fixed $\zeta$, the solution space of $x N_i(Q)=-\zeta M$ has dimension at most $\delta_i$. Hence
 $$
 u_i\le\delta_i+1\ (i\in S),\qquad u_i\le\delta_i+t\ (i\in J\setminus S).
 $$
 
-对 $i\in T$ 置 $\rho_{il}=1/\lambda_{il}$（$l\in J$），若 $\rho_i^T L\ne0$ 置 $\epsilon_i=1$，否则为零。给定 $Q,L,Y$，$M$ 的第 $i$ 行 $\zeta$ 至多有 $j_0+t-c-\epsilon_i$ 个参数。只有 $t=c,\epsilon_i=1$ 需要证明。从 $N_i(B)$ 抽出 $J$ 行及第 $i$ 行并加权消去 $\zeta$ 得
+For $i\in T$, put $\rho_{il}=1/\lambda_{il}$ ($l\in J$). If $\rho_i^T L\ne0$, set $\epsilon_i=1$, and otherwise set it to zero. For fixed $Q,L,Y$, row $i$ of $M$, denoted by $\zeta$, depends on at most $j_0+t-c-\epsilon_i$ parameters. Only the case $t=c,\epsilon_i=1$ requires proof. From $N_i(B)$, extract the rows indexed by $J$ and row $i$, and use a weighted row operation to eliminate $\zeta$ from the last row. This gives
 $$
 \operatorname{rank}\begin{pmatrix}
  Q-\operatorname{diag}(\lambda_{il}\zeta_l)&Y\\
  \rho_i^TQ&\rho_i^TY
 \end{pmatrix}\le n-c=j_0.
 $$
-取前 $j_0$ 列与最后块中末项非零的一列，子式含非零最高项 $\prod_l\zeta_l$。
+Take the first $j_0$ columns and one column of the last block whose final entry is nonzero. The resulting minor has a nonzero highest-degree term proportional to $\prod_l\zeta_l$.
 
-若至少一个 $\epsilon_i=0$，置 $\eta=1$，否则 $\eta=0$。选 $L$ 至多用 $g(d-g)-g\eta$ 维，因为一次非零线性泛函就使 $L$ 落在支撑空间的超平面里。再选 $Y$ 用 $gt$ 维。把 $Q,L,Y,M$ 的上界代入 (5)，得
+If $\epsilon_i=0$ for at least one index, put $\eta=1$. Otherwise put $\eta=0$. Choosing $L$ requires at most $g(d-g)-g\eta$ dimensions because a single nonzero linear functional already constrains $L$ to lie in a hyperplane of its support space. Choosing $Y$ then requires $gt$ dimensions. Substituting the upper bounds for $Q,L,Y,M$ into (5) gives
 $$
 0\ge\operatorname{codim}Z_B-\sum u_i
 \ge(d-g)(t-g-1)-g+g\eta+\sum_{i\in T}\epsilon_i\ge0.
 $$
-若全为一则末项合计至少 $t-g>0$。故只能所有 $\epsilon_i=0$，且上界全取等。此时 $t=c$，$M$ 必有完整的 $tj_0$ 个自由参数。但对任一 $i\in S$，$\delta_i=u_i-1\ge1$，且 $U_i$ 投到 $\zeta$ 的像恰是一条直线。因此
+If all the indicators are one, the final terms together contribute at least $t-g>0$. Thus all $\epsilon_i=0$, and equality must hold in every upper bound. In particular, $t=c$, and $M$ must have the full $tj_0$ free parameters. But for any $i\in S$, we have $\delta_i=u_i-1\ge1$, and the image of $U_i$ under projection onto $\zeta$ is precisely a line. Consequently,
 $$
 (1/\lambda_{il})_{l\in T}M\in\operatorname{Row}N_i(Q).
 $$
-左侧随自由 $M$ 可取遍整个行空间环境，右侧余维至少一，矛盾。这里没有把不同权重下的若干行和当成同一行和。
+As $M$ varies freely, the left-hand side ranges over the entire ambient space of row vectors, whereas the right-hand side has codimension at least one, a contradiction. Here we have not identified row sums formed with different weights.
 
-## 6　两侧的核都必须等维
+## 6 The kernels on both sides must have equal dimension
 
-在达到 $s$ 的指标中取 $v$ 最小者作为 $n$。令 $c$ 为普通行的 $u_i$ 最大值，取达到它的 $i$。普通行存在，因为 $\ell\le b-1<m$。由 (7)(9)
+Among the indices attaining $s$, choose one with the smallest $v$ and label it $n$. Let $c$ be the maximum of $u_i$ over the ordinary rows, and choose $i$ attaining it. Ordinary rows exist because $\ell\le b-1<m$. By (7) and (9),
 $$
 |T|\le s-1-\ell-p,\qquad
 \kappa=\dim\ker N_i(B)[*,T]=\dim(W_i\cap\mathbb C^T)\ge c-1-p .
 $$
-这里 $wW_i=0$，所以投到 $K$ 所损失的维数至多 $p$。普通的 $j\in T$ 满足 $\dim H_{ij}V_j=v_j\ge s-c$。
+Here $wW_i=0$, and $\dim\operatorname{pr}_K W_i\le p$. By rank–nullity, imposing zero coordinates on $K$ within $W_i$ costs at most $p$ dimensions. Every ordinary $j\in T$ satisfies $\dim H_{ij}V_j=v_j\ge s-c$.
 
-若 $\ell>0$ 且 $c\ge b$，则 $\kappa\ge\ell$，而秩至多 $s-c-\ell<s-c$。从 $T$ 中先取一个例外指标（若有），再逐个取普通指标。按维数每个普通指标都可使秩增一，因此 $\kappa$ 为零或至多 $\ell-1$，矛盾。
+If $\ell>0$ and $c\ge b$, then $\kappa\ge\ell$, whereas the rank is at most $s-c-\ell<s-c$. From $T$, first choose one exceptional index if there is one, and then choose the ordinary indices successively. By the dimension bound, each ordinary index can increase the rank by one. Thus $\kappa$ is either zero or at most $\ell-1$, a contradiction.
 
-若 $\ell=0$ 且 $c\ge p+2$，则 $\kappa\ge1$，秩至多 $g=s-c$。每个空间至少 $g$ 维，故秩恰为 $g<|T|$，由选取事实，$H_{ij}V_j$ 都是同一 $g$ 维空间。因此 $j\in T$ 均有 $v_j=g,u_j=c$。对每个 $i\in T$ 重做，得 $H_{ij}V_j=L_i$ 对所有 $i,j\in T$ 成立。对角投影使 $L_i$ 第 $i$ 坐标为零，故 $j\ne i$ 时 $V_j$ 该坐标为零且 $V_j=L_i$。因 $g\ge h\ge2$，$|T|\ge3$，任选两个指标可用第三个比较，得所有 $V_j$ 相同且在 $T$ 上为零。由 $n$ 的选择，$g\ge b\ge p+1$，所以 $|T|=g+\kappa\ge g+c-1-p\ge c$，恰被 §5 排除。
+If $\ell=0$ and $c\ge p+2$, then $\kappa\ge1$, and the rank is at most $g=s-c$. Every subspace has dimension at least $g$, so the rank is exactly $g<|T|$. By the selection fact, all the $H_{ij}V_j$ coincide with a single subspace of dimension $g$. Hence every $j\in T$ satisfies $v_j=g,u_j=c$. Repeating the argument for each $i\in T$ gives $H_{ij}V_j=L_i$ for all $i,j\in T$. The diagonal projection forces coordinate $i$ of $L_i$ to vanish. Thus when $j\ne i$, that coordinate of $V_j$ vanishes and $V_j=L_i$. Since $g\ge h\ge2$, we have $|T|\ge3$. Any two indices can be compared using a third, so all the $V_j$ coincide and vanish on $T$. By the choice of $n$, we have $g\ge b\ge p+1$, and therefore $|T|=g+\kappa\ge g+c-1-p\ge c$. This is precisely the case excluded by §5.
 
-于是普通的 $u_i\le b$，有例外时严格，无例外时更有 $u_i\le p+1$。在达到 $s$ 的指标上，记最小的 $v$ 为 $b_*$、最小的 $u$ 为 $a_*$，分别在 $n,n'$ 达到。对第二个指标翻转操作。两边例外数之和至多 $a_*+b_*-2\le s-2\le n-3$，故有 $i\ne n,n'$ 两侧都普通，满足
+Thus every ordinary index satisfies $u_i\le b$, with strict inequality if there are exceptional indices. If there are none, we have the stronger bound $u_i\le p+1$. Among the indices attaining $s$, denote the minimum of $v$ by $b_*$ and the minimum of $u$ by $a_*$, attained at $n,n'$, respectively. Apply the flipped argument at the second index. The sum of the numbers of exceptional indices on the two sides is at most $a_*+b_*-2\le s-2\le n-3$. Hence some $i\ne n,n'$ is ordinary on both sides and satisfies
 $$
  s\le u_i+v_i\le b_*+a_*\le s.
 $$
-于是两侧均无例外，全体达到 $s$ 的指标都取 $(u,v)=(a_*,b_*)$。而选出的 $i$ 同时有 $(u_i,v_i)=(b_*,a_*)$，故二者相等。其余指标同样取等。现在任意编号都能重做，结合 (6)(7)(9) 得
+It follows that neither side has exceptional indices, and every index attaining $s$ has $(u,v)=(a_*,b_*)$. But the chosen $i$ also satisfies $(u_i,v_i)=(b_*,a_*)$, so the two minima are equal. Equality holds for the remaining indices as well. We may now repeat the argument with any choice of index. Combining (6), (7), and (9) gives
 $$
 u_i=v_i=h,\quad m\ge2h,\quad \ell=0,\quad p=e=h-1,\quad
 \theta=1,\quad k:=|K|=r,\quad |T|=z\in\{h-1,h\}. \tag{10}
 $$
 
-## 7　权重使换元奇异时，另一组方程恰好补回
+## 7 When the weights make the change of variables singular, the other equations recover exactly the missing conditions
 
-仍用 (8)，记 $R=G_{KT}$，$d'_j=-\rho_j^{-1}\sum_{l\in K}\rho_l R_{lj}$，$G_{TT}=\operatorname{diag}d'$。对 $j\in T$，一般 $A$ 的 $V_j$ 投到 $K$ 上单射。事实上 (8) 是列的线性恒等式，若 $K$ 坐标为零，则 $T$ 坐标也全零，只剩 $e_n$，已排除。各投影空间都有 $h$ 维，列可独立选取，$z\le h$，故 $R$ 满列秩。于是 $W_i$ 投到 $K$ 上单射（只看 $M_i$ 的 $K,T$ 块）。又 $D_i\ge h-1=p$，所有投影包含在同一个 $p$ 维空间，故
+Continue to use (8), and write $R=G_{KT}$, $d'_j=-\rho_j^{-1}\sum_{l\in K}\rho_l R_{lj}$, and $G_{TT}=\operatorname{diag}d'$. For $j\in T$ and general $A$, the projection of $V_j$ onto $K$ is injective. Indeed, (8) gives linear identities on the column. If the $K$ coordinates vanish, then all the $T$ coordinates vanish as well, leaving only the direction $e_n$, which has already been excluded. Each projected subspace has dimension $h$, the columns can be chosen independently, and $z\le h$, so $R$ has full column rank. Consequently, the projection of $W_i$ onto $K$ is injective (consider just the $K,T$-block of $M_i$). Moreover, $D_i\ge h-1=p$, and all the projections lie in a common subspace of dimension $p$. Hence
 $$
 D_i=p,\qquad\operatorname{pr}_K W_i=L_0,\qquad
 \operatorname{codim} Z_G=m(h-1)+1. \tag{11}
 $$
 
-$L_0$ 不缺任何坐标。对 $j\in K$，由 §4.1 在稠密一批 $G$ 上 $w_j$ 无界。故 $G_{*j}$ 不支配，否则如 §4.2 一般只允许有限个 $w_j$。若 $L_0$ 缺第 $j$ 坐标，删掉 $G$ 第 $j$ 列，各右核维数仍为 $D_i>0$。由 (3) 的真标签严格性，保留列的余维至少 $1+\sum_iD_i$。被删列本身再损失至少一维，违背 (11)。
+The space $L_0$ has full coordinate support. For $j\in K$, §4.1 shows that for a dense set of $G$, the coordinate $w_j$ is unbounded. Thus $G_{*j}$ is not dominant, since otherwise there would generically be only finitely many choices of $w_j$, as in §4.2. If $L_0$ lacked coordinate $j$, deleting column $j$ of $G$ would leave all the right kernel dimensions equal to $D_i>0$. By the strict inequality in (3) for proper support labels, the retained columns have codimension at least $1+\sum_iD_i$. The deleted column itself costs at least one further dimension, contradicting (11).
 
-取 $l\in L_0$ 全支撑并归一某一项为一。每个 $W_i$ 中唯一地有 $(l,x_i)$，置 $Y=G_{KK}l$。从 $M_i(l,x_i)^T=0$ 取 $K$ 行及 $T$ 行，得
+Choose $l\in L_0$ with full support and normalize one coordinate to one. Each $W_i$ contains a unique vector $(l,x_i)$. Put $Y=G_{KK}l$. Taking the rows indexed by $K$ and $T$ in $M_i(l,x_i)^T=0$ gives
 $$
  G_{ij}=\frac{Y_j+(Rx_i)_j}{\lambda_{ij}l_j}\quad(j\in K),\qquad
  G_{TK}l=0,\qquad (d'_j-\lambda_{ij}G_{ij})x_{ij}=0\quad(j\in T). \tag{12}
 $$
-中间式来自对每个 $i\in T$ 取第 $i$ 坐标，利用 $\lambda_{ii}=1$。至此所有行都可恢复。
+The middle identity follows by taking coordinate $i$ for each $i\in T$ and using $\lambda_{ii}=1$. At this point, all the rows can be recovered.
 
-对 $i\in K$，令 $E_i=\{j\in T:\lambda_{ij}R_{ij}=d'_j\}$。照 §4.2，逐列条件至多各少一条，记实际少掉的列数为 $b_0$。少掉的列必然全取，且 $d'_j\ne0$，否则 $R$ 有零列。此时对 $i\in T\setminus\{j\}$，(12) 强制 $x_{ij}=0$。所以有下表。
+For $i\in K$, let $E_i=\{j\in T:\lambda_{ij}R_{ij}=d'_j\}$. As in §4.2, at most one condition can be lost in each column. Let $b_0$ be the number of columns in which a condition is actually lost. In every such column, all the equations must be present, and $d'_j\ne0$, since otherwise $R$ would have a zero column. For $i\in T\setminus\{j\}$, equation (12) then forces $x_{ij}=0$. We therefore obtain the following table.
 
-| 数据 | 自由参数上界 |
+| Data | Upper bound on the number of free parameters |
 |---|---:|
-| $R$，含已确定的 $d'$ | $kz-\sum_{i\in K}\vert E_i\vert +b_0$ |
+| $R$, including the already determined $d'$ | $kz-\sum_{i\in K}\vert E_i\vert +b_0$ |
 | $x_i$，$i\in K$ | $\sum_{i\in K}\vert E_i\vert $ |
 | $x_i$，$i\in T$ | $z^2-b_0(z-1)$ |
 | $l$ | $k-1$ |
 | $Y$ | $k-1$ |
 
-最后一行也省了一个。任选 $i\in T$，把恢复式代进 $G_{iK}l=0$，得到 $\sum_{j\in K}(Y_j+(Rx_i)_j)/\lambda_{ij}=0$，对尚未选取的 $Y$ 确有一条非零线性条件。
+The last row of the table also saves one parameter. Choose any $i\in T$ and substitute the reconstruction formula into $G_{iK}l=0$ to obtain $\sum_{j\in K}(Y_j+(Rx_i)_j)/\lambda_{ij}=0$. This is indeed a nontrivial linear condition on $Y$, which has yet to be chosen.
 
-这些数据能恢复 $G$，所以其余维下界减去 (11) 的余维至少为
+Since these data determine $G$, the resulting lower bound on its codimension exceeds the codimension in (11) by at least
 $$
  (m-2)k-m(h-1)+1+b_0(z-2).
 $$
-当 $z\ge2$，因 $k\ge m-h$，下界至少 $(m-1)(m-2h)+1>0$。当 $z=1$，$h=2,k=m-1,b_0\le1$，下界至少 $m^2-4m+2\ge2$。两种都矛盾。至此没有额外分支，归纳完成。§3 的光滑点及真标签的一般满秩性给泛约化，也可直接由方向空间定理得到。$\square$
+When $z\ge2$, since $k\ge m-h$, this lower bound is at least $(m-1)(m-2h)+1>0$. When $z=1$, we have $h=2,k=m-1,b_0\le1$, and the lower bound is at least $m^2-4m+2\ge2$. Both cases give contradictions. Thus there are no additional components, and the induction is complete. The smooth points of §3 and generic full rank on the proper support strata give generic reducedness, which also follows directly from the direction space theorem. $\square$
 
-## 8　三阶例外到底依赖什么
+## 8 What the exception in order three depends on
 
-给定全序，令 $A$ 为该序的一般上三角阵，每列 $B$ 由回代唯一确定方向。恢复全部尺度后有 $n(n+1)/2+n$ 个参数，与 $n^2$ 的差是
+Fix a total order and let $A$ be a general upper triangular matrix with respect to that order. Back substitution uniquely determines the direction of each column of $B$. Restoring all the scales gives $n(n+1)/2+n$ parameters. The difference from $n^2$ is
 $$
  n^2-\big(n(n+1)/2+n\big)=n(n-3)/2.
 $$
-三阶恰好为零，四阶已差二。这个维数式解释六个全序为何在三阶能各自成片。§§3–7 另外证明升阶后没有别的族补上空缺。两件事缺一不可。若希望单从形状看出原系数的特殊性，关键在于 $H_{ii}$ 抹去自身坐标，而 $H_{ij}$ 只沿第 $j$ 轴剪切且保持第 $i$ 坐标。剪切量无需相等。
+The difference is exactly zero in order three and already two in order four. This dimension formula explains why each of the six total orders can give a separate component in order three. Sections §§3–7 additionally prove that no other families fill the gap in higher orders. Both arguments are essential. To see from the form of the original coefficients alone what is special about them, the key is that $H_{ii}$ erases its own coordinate, whereas $H_{ij}$ shears only along axis $j$ and preserves coordinate $i$. The shear parameters need not be equal.
 
-## 9　一、二阶的完整清单
+## 9 The complete list in orders one and two
 
-二阶不能沿用这个预期维计数。设
+The preceding expected-dimension count does not apply in order two. Let
 $$
 A=\begin{pmatrix}x&a\\b&y\end{pmatrix},\qquad B=\begin{pmatrix}u&c\\d&v\end{pmatrix}.
 $$
-四式为 $ad=bc=0$，$xc+av=\lambda_{12}ac$，$bu+yd=\lambda_{21}bd$。恰有四片。
+The four equations are $ad=bc=0$, $xc+av=\lambda_{12}ac$, and $bu+yd=\lambda_{21}bd$. There are exactly four irreducible components.
 
-| 方程 | 维数 |
+| Equations | Dimension |
 |---|---:|
 | $a=c=0,\ bu+yd=\lambda_{21}bd$ | 5 |
 | $b=d=0,\ xc+av=\lambda_{12}ac$ | 5 |
 | $A=0$ | 4 |
 | $B=0$ | 4 |
 
-前两式的剩余二次型均为秩四，故不可约。由 $ad=bc=0$ 分四种选零方式。除了前两种，若 $a=b=0$ 而 $c,d$ 均非零，则 $x=y=0$，否则已在前两片之一。若 $c=d=0$，同理。四片互不包含。方向空间只剩前两族，均为一维。二阶特别之处是维数已经超出预期，三阶则恰有预期维但满支撑仍分裂，四阶起满支撑才合成一片。一阶方程恒等，仿射为一个二维平面，方向为一个点。
+The remaining quadratic forms in the first two cases both have rank four and are therefore irreducible. The equations $ad=bc=0$ give four ways to select entries that vanish. Apart from the first two cases, if $a=b=0$ and $c,d$ are both nonzero, then $x=y=0$. Otherwise, the point already belongs to one of the first two components. The case $c=d=0$ is analogous. None of the four components contains another. Only the first two families remain in the direction space, and both are one-dimensional. What distinguishes order two is that the dimension already exceeds the expected dimension. In order three, the dimension is exactly as expected, but the full-support locus is still reducible. Only from order four onward does the full-support locus form a single component. In order one, the equation is an identity, the affine solution set is a single two-dimensional plane, and the direction space is a point.

@@ -1,45 +1,45 @@
-# 文献与结论边界
+# Prior work and the scope of the results
 
-[研究目录](README.md)
+[Research index](README.md) · [中文对照](../docs-zh/references.md)
 
-本页讨论关键结论与既有工作的分界。按题名、作者、出处和引用位置检索，见[全库书目](bibliography.md)。查阅本项目各项结论的证据类型及 AI 参与情况，见[成果来源与研究说明](provenance.md)。D1–D4 是本页的四条文献标识，D002 等三位编号指本项目章节。
+This page distinguishes the main results from earlier work. To search by title, author, publication venue, or citation location, see the [project-wide bibliography](bibliography.md). For the types of evidence supporting each result in this project and the extent of AI involvement, see [Provenance of the results and notes on the research](provenance.md). D1–D4 identify four references on this page. Three-digit codes such as D002 identify chapters of this project.
 
-## 双积重合、图正交理想与箭图格拉斯曼簇
+## Coincidence of the two products, graph orthogonality ideals, and quiver Grassmannians
 
-Keith Copenhaver、Josh Hiller、Christopher Sciortino 的 [A Schur-fire Way to Make Matrix Products Coincide](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) 直接研究两种矩阵乘积相等的条件。见 *Journal of Humanistic Mathematics* 16(1) (2026), 29–40，[DOI 10.5642/jhummath.LUKM2785](https://doi.org/10.5642/jhummath.LUKM2785)。有关上三角搭档的量词及左右搭档的比较，见 [D030](algebra/triangular-partners.md)。
+Keith Copenhaver, Josh Hiller, and Christopher Sciortino’s [A Schur-fire Way to Make Matrix Products Coincide](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) directly addresses the conditions under which the two matrix products coincide. See *Journal of Humanistic Mathematics* 16(1) (2026), 29–40, [DOI 10.5642/jhummath.LUKM2785](https://doi.org/10.5642/jhummath.LUKM2785). For the quantifiers in the statements on upper triangular partners and a comparison of left and right partners, see [D030](algebra/triangular-partners.md).
 
-局部分析中，单位点的二次方程可与 [Bulois 关于环面余切表示的工作](https://arxiv.org/abs/1706.05456) 对照。切锥的判据与原解弧的存在性需要区分。参见 [D041](local/velocities.md) 及 [D046](local/diagonal.md)。
+In the local analysis, the quadratic equations at the identity point can be compared with [Bulois’s work on cotangent representations of tori](https://arxiv.org/abs/1706.05456). A criterion for the tangent cone must be distinguished from the existence of arcs in the original solution set. See [D041](local/velocities.md) and [D046](local/diagonal.md).
 
-以下按实际重叠的数学内容列出。检索覆盖图正交理想、箭图格拉斯曼簇、乘积射影空间多重次数、带模、普通乘积与 Hadamard 乘积重合及环奇异性。没有找到相同表述不等于取得优先权。
+The entries below are organized according to the mathematical content that actually overlaps. The search covered graph orthogonality ideals, quiver Grassmannians, multidegrees on products of projective spaces, band modules, coincidence of the ordinary and Hadamard products, and singularities of cycles. Failure to find an identical formulation does not establish priority.
 
-| 方向与原文 | 已经覆盖的内容 | 本项目仍应单独证明的部分 |
+| Topic and original source | What is already covered | What this project still needs to prove separately |
 |---|---|---|
-| [When powers of a matrix coincide with its Hadamard powers](https://doi.org/10.1515/spma-2015-0002) | 同一个矩阵的普通幂和 Hadamard 幂重合 | 两个矩阵独立变化、逐格非零权重、整个解集的分支分类是另一组问题 |
-| [Conca–Welker，Corollary 1.2(2)、Theorem 1.3](https://arxiv.org/pdf/1801.07916) | LSS 仿射理想的素性、完全交向任意子图传递，正匹配分解给充分条件 | 一般图删边定理的输入为方向空间整，允许仿射多分支、逐边异配对及顶点异维。不能把“向子图传递”本身声称为新 |
-| [Liwski，Theorems 3.18、4.2、5.8](https://arxiv.org/pdf/2512.22954) | 森林的标准图正交表示按零向量集分层、求维数和准素分解 | 独立集计数在共同范围内有重合。这里处理满足方向输入的任意图，不取代森林专门定理 |
-| [Castillo 等，Theorem A](https://arxiv.org/pdf/2005.07808) | 多重次数正性与各投影维数 | [D111](core/directions.md) 中小交数的构造是具体运用，不把投影原理列作原创 |
-| [Cerulli Irelli–Feigin–Reineke，Theorem 1.1](https://arxiv.org/pdf/1106.2399) 与 [Theorem A](https://arxiv.org/pdf/2607.20336) | Dynkin 箭图的特定射影加内射表示及其退化，研究预期维不可约区域 | 完全二部箭图和 [D114](core/classification.md) 的稀疏边映射不在上述定理的直接范围内。共同问题是识别哪些具体表示仍有预期几何 |
-| [Poettering，Theorem 1.2(b)](https://arxiv.org/pdf/1002.3040) 与 [Caldero–Chapoton，Proposition 3.6](https://arxiv.org/pdf/math/0410187#page=9)，亦见 [Caldero–Reineke，Proposition 1](https://arxiv.org/pdf/math/0611074) | 仿射 A 型带模欧拉数及直和卷积 | [D112](core/cycles.md) 的欧拉数已可由这些工具算出，单块代入即 $(n-1)^{2k}$。任意环积按 Jordan 块分解再作卷积。该卷积本身不直接给任意直和的动机乘法 |
-| [Lorscheid–Weist，§2](https://arxiv.org/pdf/1706.00860) 与 [Cerulli Irelli 等，Theorem 26](https://arxiv.org/pdf/1804.07736) | 齐次管奇异性、扩张分层等已有大量方法 | 此次未找到直接给出 [D116](core/hidden-singularity.md) 的同一完全二部图、可逆边、全部简单环光滑而指定九格产生唯一微分关系的结果 |
+| [When powers of a matrix coincide with its Hadamard powers](https://doi.org/10.1515/spma-2015-0002) | Coincidence of the ordinary and Hadamard powers of a single matrix | Allowing two matrices to vary independently, assigning a nonzero weight to each entry, and classifying the irreducible components of the entire solution set constitute a different set of problems |
+| [Conca–Welker, Corollary 1.2(2), Theorem 1.3](https://arxiv.org/pdf/1801.07916) | Primality and the complete intersection property of affine LSS ideals pass to arbitrary subgraphs. Positive matching decompositions give sufficient conditions | The edge deletion theorem for general graphs assumes that the direction space is integral. It allows the affine solution set to have several irreducible components, the pairing to vary from edge to edge, and the dimension to vary from vertex to vertex. Passage to subgraphs cannot itself be claimed as new |
+| [Liwski, Theorems 3.18, 4.2, 5.8](https://arxiv.org/pdf/2512.22954) | Stratification of standard orthogonal representations of forests by the set of vertices assigned the zero vector, dimension calculations, and primary decomposition | The independent set counts overlap where both results apply. Here we treat arbitrary graphs satisfying the hypothesis on the direction space. This does not supersede the theorems specific to forests |
+| [Castillo et al., Theorem A](https://arxiv.org/pdf/2005.07808) | Positivity of multidegrees and the dimensions of the various projections | The construction of small intersection numbers in [D111](core/directions.md) is a concrete application. The projection principle is not claimed as original |
+| [Cerulli Irelli–Feigin–Reineke, Theorem 1.1](https://arxiv.org/pdf/1106.2399) and [Theorem A](https://arxiv.org/pdf/2607.20336) | Certain direct sums of projective and injective representations of Dynkin quivers and their degenerations, with a study of the regions where the quiver Grassmannians are irreducible of the expected dimension | The complete bipartite quiver and the sparse edge maps in [D114](core/classification.md) lie outside the direct scope of these theorems. The common question is which specific representations still exhibit the expected geometry |
+| [Poettering, Theorem 1.2(b)](https://arxiv.org/pdf/1002.3040) and [Caldero–Chapoton, Proposition 3.6](https://arxiv.org/pdf/math/0410187#page=9), see also [Caldero–Reineke, Proposition 1](https://arxiv.org/pdf/math/0611074) | Euler characteristics of band modules of affine type A and convolution for direct sums | These tools already suffice to compute the Euler characteristics in [D112](core/cycles.md). Substitution for a single block gives $(n-1)^{2k}$. For an arbitrary cycle product, decompose it into Jordan blocks and then apply convolution. This convolution does not by itself give motivic multiplicativity for arbitrary direct sums |
+| [Lorscheid–Weist, §2](https://arxiv.org/pdf/1706.00860) and [Cerulli Irelli et al., Theorem 26](https://arxiv.org/pdf/1804.07736) | Numerous methods already exist for studying singularities in homogeneous tubes, extension stratifications, and related questions | The present search found no result directly yielding the configuration in [D116](core/hidden-singularity.md) on the same complete bipartite graph, with invertible edge maps, all simple cycles smooth, and the nine specified cells giving rise to a relation among the differentials unique up to nonzero scalar multiplication |
 
-## 单矩阵各次幂
+## Powers of a single matrix
 
-**[D1] Moubinool Omarjee，2013。** [IMAGE 50，第 44 页，问题 50-4](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44)。问实矩阵以及一般交换域上普通幂与逐项幂何时相等。下一期有编辑勘误，明确指数取**正整数**。若加入零次幂，两个单位 $I$ 和 $J$ 在 $n>1$ 已经不同。
+**[D1] Moubinool Omarjee, 2013.** [IMAGE 50, p. 44, Problem 50-4](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44). The problem asks when ordinary powers coincide with entrywise powers for real matrices and, more generally, for matrices over an arbitrary commutative field. An editorial correction in the next issue specifies that the exponents are **positive integers**. If the zeroth power is included, the two identities $I$ and $J$ already differ for $n>1$.
 
-**[D2] Eugene A. Herman，2013。** [IMAGE 51，第 38–40 页，解答 50-4.1](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38)。以含唯一对角锚点的常值矩形描述支撑，给出一般域上的充分性和零特征的必要性。还明确写出特征 $p$ 下的 $J_{p+1}$ 障碍。常值矩形表述在此已有明确先例。
+**[D2] Eugene A. Herman, 2013.** [IMAGE 51, pp. 38–40, Solution 50-4.1](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38). Herman describes the support in terms of constant rectangles, each containing a unique diagonal anchor, and proves sufficiency over arbitrary fields and necessity in characteristic zero. In characteristic $p$, he also explicitly identifies the obstruction posed by $J_{p+1}$. The constant rectangle formulation thus has a clear precedent here.
 
-**[D3] Bojan Kuzma，2013。** [同一期，第 40–41 页，解答 50-4.2](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=40)。针对实矩阵，把问题转成带权有向图的两步路径和权值条件，允许自环。对 0–1 支撑而言，从 $i$ 到 $j$ 的两步走法数恰为邻接矩阵的对应元素。枢纽本身带有自环。
+**[D3] Bojan Kuzma, 2013.** [Same issue, pp. 40–41, Solution 50-4.2](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=40). For real matrices, Kuzma recasts the problem in terms of conditions on two-step paths and weights in a weighted directed graph, allowing loops. When the 0–1 adjacency matrix of the support is idempotent over the reals, the number of two-step walks from $i$ to $j$ is exactly the corresponding entry of the adjacency matrix. The hub itself carries a loop.
 
-**[D4] Roman Drnovšek，2015。** [Special Matrices 3, 18–21](https://doi.org/10.1515/spma-2015-0002)，[公开全文](https://arxiv.org/pdf/1509.00241)。期刊版和 arXiv 版合计一项。以公开全文编号为准。
+**[D4] Roman Drnovšek, 2015.** [Special Matrices 3, 18–21](https://doi.org/10.1515/spma-2015-0002), [publicly available full text](https://arxiv.org/pdf/1509.00241). The journal and arXiv versions count as a single work. The numbering follows the publicly available full text.
 
-| 定理 | 具体结论 | 与本项目的关系 |
+| Theorem | Specific result | Relation to this project |
 |---|---|---|
-| 1 | 任意域，检验 $2,\dots,n+1$ 次即可。等价于按不同非零取值分解成两种乘法下均正交的 0–1 幂等元 | [子代数](algebra/subalgebras.md)中的插值思路有直接先例。还能把无限多个方程化成有限多个 |
-| 2 | 特征 0 或 $p>n$ 的 0–1 幂等矩阵分块标准型 | 本项目分块时调整了块的次序 |
-| 3 | 同样特征下的秩一展开，系数允许重复。证明使用所有幂等元之和，再把各元表达为若干秩一项之和 | [固定单位 $P$ 的分解](algebra/subalgebras.md)用到这一思路 |
+| 1 | Over any field, it suffices to check the powers $2,\dots,n+1$. The condition is equivalent to a decomposition according to the distinct nonzero entry values into 0–1 idempotents that are pairwise orthogonal under both products | The interpolation argument in [Subalgebras](algebra/subalgebras.md) has a direct precedent. The result also reduces infinitely many equations to finitely many |
+| 2 | A block canonical form for 0–1 idempotent matrices in characteristic 0 or $p>n$ | This project uses a different ordering of the blocks |
+| 3 | A rank-one expansion under the same characteristic assumptions, with repeated coefficients allowed. The proof takes the sum of all the idempotents and then expresses each idempotent as a sum of rank-one terms | The [decomposition for a fixed identity $P$](algebra/subalgebras.md) uses this idea |
 
-## 哪些结果需要继续核查
+## Which results still need to be checked?
 
-- **证明**。复核 [D114](core/classification.md) 的三阶起点、坐标方向附着、共核排除与最后的失秩补偿。一般参数的结论本身不能保证全部特殊系数。
-- **几何**。[D116](core/hidden-singularity.md) 的指定整数例认证局部奇点。整个参数族一般成员的正规不可约性另有证明。
-- **应用**。[D107](applications/alignment.md) 的严格预算是充分条件。[D110](applications/stability.md) 给出可认证半径，不声称它最大。固定信道上的数学结论不能自动外推到实际通信性能。
+- **Proof**. Recheck the order-three base case, the attachment along coordinate directions, the exclusion of the common-kernel case, and the final compensation for rank loss in [D114](core/classification.md). A result for general parameters alone does not guarantee the conclusion for every special choice of coefficients.
+- **Geometry**. The specified integer example in [D116](core/hidden-singularity.md) certifies a local singularity. A separate proof establishes normality and irreducibility for a general member of the entire parameter family.
+- **Applications**. The strict budget in [D107](applications/alignment.md) is a sufficient condition. [D110](applications/stability.md) gives a certifiable radius without claiming that it is maximal. Mathematical conclusions for a fixed channel do not automatically carry over to actual communication performance.

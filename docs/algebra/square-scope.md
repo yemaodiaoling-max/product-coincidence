@@ -1,14 +1,14 @@
-# 平方判据与秩维等式的适用范围
+# Scope of the square criterion and the rank–dimension equality
 
-[研究目录](../README.md) · D028 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D028 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/square-scope.md)
 
-全篇在域 $F$ 上讨论。重合方程给出
+Throughout, we work over a field $F$. The coincidence equation gives
 
 $$
 R(A)=\{X:AX=A\circ X\},\quad M_j=A-\operatorname{diag}(Ae_j),\quad K_j=\ker M_j.
 $$
 
-先把 $K_j\le F^n$ 换成任意子空间，记
+First, replace the $K_j\le F^n$ by arbitrary subspaces and write
 
 $$
 \mathcal S=\bigoplus_{j=1}^n K_j e_j^T,\quad
@@ -16,91 +16,91 @@ J=\{j:K_j\ne0\},\quad m=|J|,\quad
 r=\max_{X\in\mathcal S}\operatorname{rank}X,\quad d=\dim\mathcal S .
 $$
 
-这个直和是在矩阵空间里取的。不同的 $K_j$ 在 $F^n$ 中可以相交，甚至相等。除专门说明外，$H$ 是同一个固定的环境矩阵，允许奇异，**无须属于** $\mathcal S$。称乘法有单位时要求 $\mathcal S\ne0$ 且单位 $B\in\mathcal S$。
+This direct sum is taken in the matrix space. Different $K_j$ may intersect in $F^n$ or even coincide. Unless otherwise specified, $H$ is a single fixed ambient matrix that may be singular and **need not belong to** $\mathcal S$. When we say that a multiplication has an identity, we require $\mathcal S\ne0$ and an identity $B\in\mathcal S$.
 
-## 1　平方判据到底用了什么
+## 1 What does the square criterion actually use?
 
-### 1.1　两列就够，特征二也成立
+### 1.1 Two columns suffice even in characteristic two
 
-写 $Q_H(X)=XHX$。下列条件等价。
+Write $Q_H(X)=XHX$. The following conditions are equivalent.
 
 $$
 \begin{aligned}
 &\forall X,Y\in\mathcal S,\quad XHY\in\mathcal S \\
 \iff{}&\forall X\in\mathcal S,\quad Q_H(X)\in\mathcal S\\
-\iff{}&\text{只检验至多两列非零的 }X\text{ 即全部通过}\\
+\iff{}&\text{the test holds for every }X\text{ with at most two nonzero columns}\\
 \iff{}&e_i^THK_j\ne0\ \Longrightarrow\ K_i\subseteq K_j\qquad(\forall i,j).
 \end{aligned}
 $$
 
-**证明。** 前两步直接。对 $i\ne j$，取 $x\in K_i,y\in K_j$，令 $Z=xe_i^T+ye_j^T$。则
+**Proof.** The first two forward implications are immediate. For $i\ne j$, take $x\in K_i,y\in K_j$ and set $Z=xe_i^T+ye_j^T$. Then
 
 $$
 Q_H(Z)e_j=(e_i^THy)x+(e_j^THy)y.
 $$
 
-左端与第二项同属 $K_j$。若第一个系数非零，就能推出所有 $x\in K_i$ 都属于 $K_j$。反过来，$(XHY)e_j=\sum_i(e_i^THy_j)x_i$ 的每一项都在 $K_j$ 中。证毕。
+Both the left-hand side and the second term belong to $K_j$. If the first coefficient is nonzero, it follows that every $x\in K_i$ belongs to $K_j$. Conversely, every summand in $(XHY)e_j=\sum_i(e_i^THy_j)x_i$ belongs to $K_j$. This completes the proof.
 
-这里没有把 $XHY+YHX$ 除以二。混合项分别落在不同列，故能分开。固定每个 $K_i$ 的一组基后，逐对检查不同列的两个基向量之和即可，最多检验 $\sum_{i<j}\dim K_i\dim K_j$ 次。单列矩阵的平方总是自身的倍数，无法见证失败。
+We have not divided $XHY+YHX$ by two. The mixed terms occur in different columns and can therefore be separated. Once a basis of each $K_i$ has been fixed, it suffices to test the sum of each pair of basis vectors from distinct columns, requiring at most $\sum_{i<j}\dim K_i\dim K_j$ tests. The square of a matrix supported in a single column is always a scalar multiple of the matrix itself and cannot witness failure.
 
-右乘保持 $\mathcal S$ 的矩阵恰为
+The matrices that preserve $\mathcal S$ under right multiplication are precisely
 
 $$
-\mathcal P=\{T:t_{ij}=0\text{ 若 }K_i\not\subseteq K_j\}.
+\mathcal P=\{T:t_{ij}=0\text{ if }K_i\not\subseteq K_j\}.
 $$
 
-必要性用 $xe_i^T$ 单独测试，充分性逐列求和。包含关系具有自反性、传递性，因此 $\mathcal P$ 是含单位的结构矩阵代数。所有可行 $H$ 构成线性空间，维数正好是
+Necessity follows by testing $xe_i^T$ alone, and sufficiency follows by summing column by column. Since inclusion is reflexive and transitive, $\mathcal P$ is a unital structural matrix algebra. All admissible $H$ form a linear space of dimension exactly
 
 $$
 \sum_{i=1}^n\left(n-\dim\sum_{j:K_i\not\subseteq K_j} K_j\right).
 $$
 
-因为第 $i$ 行只须消掉括号中的子空间，各行条件独立。第 27 篇定理 1 及其右乘判据通过。
+Indeed, row $i$ need only annihilate the subspace in parentheses, and the conditions on different rows are independent. This verifies Theorem 1 of Chapter 27 and its criterion for right multiplication.
 
-### 1.2　平方判据比一般的极化多了哪一步
+### 1.2 What step in the square criterion goes beyond ordinary polarization?
 
-只要求空间由秩一矩阵张成仍不够。任意域上，二阶对称矩阵空间由 $E_{11},E_{22},\mathbf1\mathbf1^T$ 张成。取 $H=I$，每个平方对称，而 $E_{11}\mathbf1\mathbf1^T$ 不对称。这也给出最小阶反例。
+It is still insufficient merely to require that the space be spanned by rank-one matrices. Over any field, the space of symmetric matrices of order two is spanned by $E_{11},E_{22},\mathbf1\mathbf1^T$. Take $H=I$. Every square is symmetric, whereas $E_{11}\mathbf1\mathbf1^T$ is not symmetric. This also gives a counterexample of the smallest possible order.
 
-还可以把充分条件说得更宽。假设一个矩阵空间由秩一矩阵张成，并可由一族标量方程 $f^TXg=0$ 精确刻画。则它也满足平方判据。对秩一生成元 $U=uv^T,V=st^T$，若某条方程上 $f^TUHVg\ne0$，必有 $f^Tu\ne0,t^Tg\ne0$。由 $f^TUg=f^TVg=0$ 得 $v^Tg=f^Ts=0$。于是 $f^TVHUg=0$，与 $Q_H(U+V)-Q_H(U)-Q_H(V)$ 满足该方程矛盾。对生成元再用双线性即可。
+The sufficient condition can be broadened further. Suppose that a matrix space is spanned by rank-one matrices and can be characterized exactly by a family of scalar equations $f^TXg=0$. Then it too satisfies the square criterion. For rank-one generators $U=uv^T,V=st^T$, if $f^TUHVg\ne0$ for one of the equations, then necessarily $f^Tu\ne0,t^Tg\ne0$. From $f^TUg=f^TVg=0$ we obtain $v^Tg=f^Ts=0$. Hence $f^TVHUg=0$, contradicting the fact that $Q_H(U+V)-Q_H(U)-Q_H(V)$ satisfies that equation. Bilinearity then extends the result from the generators to the entire space.
 
-按列约束时可取 $g=e_j$，使 $f$ 遍历消掉 $K_j$ 的线性泛函。这个证明连固定的列坐标也能删掉。上面的对称矩阵反例无法用这类方程刻画，因其唯一定义方程 $x_{12}-x_{21}=0$ 的系数矩阵秩为二。
+For columnwise constraints, we may take $g=e_j$ and let $f$ range over the linear functionals annihilating $K_j$. This proof even dispenses with fixed column coordinates. The symmetric matrix space in the preceding counterexample cannot be characterized by equations of this kind, since the coefficient matrix of its sole defining equation $x_{12}-x_{21}=0$ has rank two.
 
-### 1.3　系数相等判据实际依赖的结构
+### 1.3 The structure underlying the coefficient equality criterion
 
-令 $P,Q$ 为两张互不相关的矩阵，$q_j=Qe_j$。改为
+Let $P,Q$ be two unrelated matrices and set $q_j=Qe_j$. Consider instead
 
 $$
 PX=Q\circ X,\qquad K_j=\ker(P-\operatorname{diag}q_j).
 $$
 
-记 $S$ 为解空间中可以非零的位置的并。对 $x\in K_i$ 有
+Let $S$ be the union of the positions at which elements of the solution space can have nonzero entries. For $x\in K_i$, we have
 
 $$
 (P-\operatorname{diag}q_j)x=(q_i-q_j)\circ x .
 $$
 
-故 $K_i\subseteq K_j$ 当且仅当对每个 $(p,i)\in S$ 都有 $q_{pi}=q_{pj}$。代入 $H=I$ 得
+Thus $K_i\subseteq K_j$ if and only if, for every $(p,i)\in S$, we have $q_{pi}=q_{pj}$. Setting $H=I$ gives
 
 $$
-\boxed{\quad\text{乘法封闭}\iff
+\boxed{\quad\text{closure under multiplication}\iff
  (p,i),(i,j)\in S\ \Longrightarrow\ q_{pi}=q_{pj}.\quad}
 $$
 
-若失败，选 $x\in K_i,y\in K_j$ 使 $x_py_i\ne0$。因 $i\ne j$，拼成的 $Z=xe_i^T+ye_j^T$ 满足
+If the criterion fails, choose $x\in K_i,y\in K_j$ such that $x_py_i\ne0$. Since $i\ne j$, the matrix $Z=xe_i^T+ye_j^T$ formed from these two columns satisfies
 
 $$
 (PZ^2-Q\circ Z^2)_{pj}=(q_{pi}-q_{pj})x_p y_i\ne0.
 $$
 
-这里依赖各个核来自同一个左乘算子减去不同的对角阵。左端的 $P$ 在相减时消掉了。**直到把 $q_{pi},q_{pj}$ 读成 $A$ 的元素，才需要置 $P=Q=A$。** 给出这个等价式后仍须求出 $S$，不能把它换成 $A$ 的非零位置。
+The argument relies on the fact that the kernels arise from a common left multiplication operator minus different diagonal matrices. The matrix $P$ on the left cancels upon subtraction. **Only when we interpret $q_{pi},q_{pj}$ as entries of $A$ do we need to set $P=Q=A$.** Even after establishing this equivalence, we must still determine $S$. It cannot be replaced by the set of nonzero positions of $A$.
 
-第 27 篇定理 2 的反例 $A=\left(\begin{smallmatrix}1&0\\1&2\end{smallmatrix}\right)$、$Z=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)$ 满足 $AZ=A\circ Z$、$Z^2=I$、$(AI-A\circ I)_{21}=1$，包括特征二。
+The counterexample illustrating Theorem 2 of Chapter 27, with $A=\left(\begin{smallmatrix}1&0\\1&2\end{smallmatrix}\right)$ and $Z=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)$, satisfies $AZ=A\circ Z$, $Z^2=I$, and $(AI-A\circ I)_{21}=1$, even in characteristic two.
 
-**两个推论均成立。** 有可逆解且普通平方封闭时，由乘法封闭和 Cayley–Hamilton 得 $I\in R(A)$，故 $A$ 对角。反向按行代入。若 $S$ 是全表，普通平方封闭等价于 $A$ 所有列相同。两项条件同时满足时，$n\ge2$ 才能推出 $A=0$。一阶时每个 $A$ 都有 $R(A)=F$。在一般 $P,Q$ 情形，$I$ 为解只给出 $P=\operatorname{diag}(q_{11},\ldots,q_{nn})$，不会迫使 $Q$ 对角。
+**Both corollaries hold.** If an invertible solution exists and the solution space is closed under ordinary squaring, closure under multiplication and the Cayley–Hamilton theorem give $I\in R(A)$, so $A$ is diagonal. The converse follows by substitution row by row. If $S$ is the entire set of positions, closure under ordinary squaring is equivalent to all columns of $A$ being identical. When both conditions hold, the assumption $n\ge2$ is needed to conclude that $A=0$. In order one, every $A$ satisfies $R(A)=F$. For general $P,Q$, the fact that $I$ is a solution gives only $P=\operatorname{diag}(q_{11},\ldots,q_{nn})$ and does not force $Q$ to be diagonal.
 
-## 2　$r=d$ 的实质
+## 2 The meaning of $r=d$
 
-### 2.1　可独立截列的版本
+### 2.1 The version with independently isolable columns
 
 $$
 d-r=\underbrace{\sum_{j\in J}(\dim K_j-1)}_{d-m}
@@ -108,73 +108,73 @@ d-r=\underbrace{\sum_{j\in J}(\dim K_j-1)}_{d-m}
        \left(|I|-\dim\sum_{j\in I}K_j\right)}_{m-r}.
 $$
 
-第一项逐列计数，第二项来自 [Rado 独立代表定理](https://doi.org/10.1093/qmath/os-13.1.83)。只判断等号时完全用不到最大秩公式。由 $r\le m\le d$ 得
+The first term counts the contributions column by column, and the second follows from [Rado’s theorem on independent representatives](https://doi.org/10.1093/qmath/os-13.1.83). Let $h$ be the maximum deficiency on the right. Add to each basis of $K_j$ the same $h$ vectors forming a basis of an auxiliary direct summand. Every nonempty index set $I$ now has rank at least $|I|$. Rado’s theorem gives $m$ independent representatives, at most $h$ of them auxiliary. Thus rank $m-h$ is attainable. Conversely, count the representatives inside and outside an index set $I$ attaining the maximum deficiency to obtain the matching upper bound. The maximum-rank formula is entirely unnecessary if we wish only to determine when equality holds. From $r\le m\le d$ we obtain
 
 $$
 r=d\iff
-\text{各非零 }K_j\text{ 均为一维，且这些直线的和为直和。}
+\text{each nonzero }K_j\text{ is a line, and these lines form a direct sum.}
 $$
 
-按下标计数。两列给出同一条非零直线时等号失败。行和条件的内容也很明确。映射 $X\mapsto X\mathbf1$ 就是 $\bigoplus_j K_j\to F^n$ 的求和映射。单射等价于各列空间直和，**单射本身不保证一维**。取 $A=\operatorname{diag}(1,\mathbf1_2\mathbf1_2^T)$，则 $K_1=\langle e_1,e_2-e_3\rangle$，$K_2=K_3=0$。行和映射单射而 $r=1<d=2$。第 27 篇定理 3 第四条保留 $d=m$ 确有必要。第 26 篇定理 1 则有 $m=n$，单射自动给出 $n=m\le d\le n$。
+The lines are counted by index. If two columns give the same nonzero line, equality fails. The meaning of the row-sum condition is equally clear. The map $X\mapsto X\mathbf1$ is precisely the summation map $\bigoplus_j K_j\to F^n$. Injectivity is equivalent to the sum of the column spaces being direct, but **injectivity alone does not guarantee one-dimensionality**. Take $A=\operatorname{diag}(1,\mathbf1_2\mathbf1_2^T)$. Then $K_1=\langle e_1,e_2-e_3\rangle$ and $K_2=K_3=0$. The row-sum map is injective, yet $r=1<d=2$. Thus retaining $d=m$ in condition 4 of Theorem 3 of Chapter 27 is indeed necessary. In Theorem 1 of Chapter 26, by contrast, we have $m=n$, so injectivity automatically gives $n=m\le d\le n$.
 
-### 2.2　更一般的等价定理
+### 2.2 A more general equivalence theorem
 
-**命题。** 任意非零矩阵线性空间 $\mathcal T\subseteq M_n(F)$，若由秩一矩阵张成，记 $r$ 为其最大秩，$d$ 为其维数。下列三条等价。
+**Proposition.** Let $\mathcal T\subseteq M_n(F)$ be any nonzero linear space of matrices spanned by rank-one matrices. Denote its maximum rank by $r$ and its dimension by $d$. The following three conditions are equivalent.
 
 1. $r=d$。
-2. 经独立的可逆行变换和列变换，它化为 $\{\operatorname{diag}(t_1,\ldots,t_d,0,\ldots,0)\}$。
-3. 存在固定 $H\in M_n(F)$，使 $XHY$ 在 $\mathcal T$ 上封闭、交换、有双侧单位元。
+2. Independent invertible row and column transformations reduce the space to $\{\operatorname{diag}(t_1,\ldots,t_d,0,\ldots,0)\}$.
+3. There exists a fixed $H\in M_n(F)$ such that $XHY$ defines a closed, commutative multiplication on $\mathcal T$ with a two-sided identity.
 
-**证明。** 取秩一基 $L_i=u_iv_i^T$，令 $U=[u_1,\ldots,u_d]$，$V=[v_1,\ldots,v_d]$。每个元素都可表示为
+**Proof.** Choose a rank-one basis $L_i=u_iv_i^T$ and set $U=[u_1,\ldots,u_d]$ and $V=[v_1,\ldots,v_d]$. Every element can be written as
 
 $$
 X=U\operatorname{diag}(t_1,\ldots,t_d)V^T.
 $$
 
-若有秩 $d$ 的 $X$，则 $U,V$ 均列满秩。两边分别换基即得 2。反过来，两族向量各自独立时，取全部 $t_i=1$ 即得秩 $d$。再取 $H$ 满足 $V^THU=I_d$，可由补基构造，甚至能取可逆的 $H$。由
+If rank $d$ is attained by some $X$, then $U,V$ both have full column rank. Independent changes of basis on the two sides give 2. Conversely, if each of the two families of vectors is linearly independent, setting all $t_i=1$ gives rank $d$. Now choose $H$ satisfying $V^THU=I_d$. Such a matrix can be constructed by extending bases, and we can even choose an invertible $H$. The relation
 
 $$
 L_iHL_j=\delta_{ij}L_i
 $$
 
-得交换乘法，单位元为 $\sum_iL_i$。
+gives a commutative multiplication with identity $\sum_iL_i$.
 
-最后假设 3。若 $i\ne j$，则 $L_iHL_j=L_jHL_i$。若这个矩阵非零，它的列空间同时为 $Fu_i,Fu_j$，行空间同时为 $Fv_i^T,Fv_j^T$，这会使两个基元成比例。因此异指标乘积全为零。把单位写成 $B=\sum_i b_i L_i$，由 $L_iHB=L_i$ 得
+Finally, assume 3. If $i\ne j$, then $L_iHL_j=L_jHL_i$. If this matrix were nonzero, its column space would coincide with each of the spaces $Fu_i,Fu_j$ and its row space with each of the spaces $Fv_i^T,Fv_j^T$, making the two basis elements proportional. Thus all products with distinct indices vanish. Write the identity as $B=\sum_i b_i L_i$. From $L_iHB=L_i$ we obtain
 
 $$
 b_i v_i^THu_i=1,\qquad v_i^THu_j=0\quad(i\ne j).
 $$
 
-所以 $V^THU$ 是可逆对角阵，两族向量都独立。证毕。
+Thus $V^THU$ is an invertible diagonal matrix, and both families of vectors are linearly independent. This completes the proof.
 
-上述反向证明只用了交换律和单位元。给定秩一基时，这两条已推出封闭性。$R(A)$ 自动有秩一基，分别取每个 $K_j$ 的基并放在单列即可。
+The preceding proof of the reverse implication used only commutativity and the existence of an identity. Given a rank-one basis, these two properties already imply closure. The space $R(A)$ automatically has a rank-one basis. Simply choose a basis of each $K_j$ and place each basis vector in its corresponding column alone.
 
-**删去秩一生成后的两个反例。**
+**Two counterexamples without the rank-one spanning hypothesis.**
 
-- 取 $\mathcal T=FI_2,H=I_2$，有交换乘法和单位，但 $r=2,d=1$。即使有秩一生成，若删去单位要求，$H=0$ 也总给出交换的零乘法。
-- 反方向最小阶为三。$\mathcal T=\operatorname{span}(I_3,E_{12},E_{23})$ 满足 $r=d=3$。若有单位 $B$，代入 $I_3$ 得 $H=B^{-1}$，因而 $h_{22}\ne0$，但 $E_{12}HE_{23}=h_{22}E_{13}\notin\mathcal T$。二阶时 $r=d=1$ 显然成立。若 $r=d=2$，取可逆 $B\in\mathcal T$，$B^{-1}\mathcal T$ 为含 $I$ 的二维空间 $\operatorname{span}(I,T)$，由二阶 Cayley–Hamilton 即为交换代数。
+- Take $\mathcal T=FI_2,H=I_2$. The multiplication is commutative and has an identity, but $r=2,d=1$. Even under the rank-one spanning hypothesis, if we drop the identity requirement, $H=0$ always gives the commutative zero multiplication.
+- In the other direction, the smallest possible order is three. The space $\mathcal T=\operatorname{span}(I_3,E_{12},E_{23})$ satisfies $r=d=3$. If there were an identity $B$, substituting $I_3$ would give $H=B^{-1}$ and hence $h_{22}\ne0$. Yet $E_{12}HE_{23}=h_{22}E_{13}\notin\mathcal T$. In order two, the case $r=d=1$ is immediate. If $r=d=2$, choose an invertible $B\in\mathcal T$. Then $B^{-1}\mathcal T$ is a two-dimensional space containing $I$ and has the form $\operatorname{span}(I,T)$, which is a commutative algebra by the Cayley–Hamilton theorem for matrices of order two.
 
-### 2.3　等式成立时可选的乘法有多少
+### 2.3 How many multiplications are available when equality holds?
 
-在上面的秩一基下，$r=d$ 时封闭当且仅当 $V^THU$ 对角。因为 $i\ne j$ 时，$u_iv_j^T$ 在独立换基后是非对角矩阵单位，不能落在 $\mathcal T$。写 $V^THU=\operatorname{diag}(\lambda_i)$，则
+With the rank-one basis above, when $r=d$, closure holds if and only if $V^THU$ is diagonal. Indeed, for $i\ne j$, independent changes of basis transform $u_iv_j^T$ into an off-diagonal matrix unit, so it cannot belong to $\mathcal T$. Write $V^THU=\operatorname{diag}(\lambda_i)$. Then
 
 $$
 (s*t)_i=\lambda_i s_i t_i,\qquad
-\text{有单位}\iff\prod_i\lambda_i\ne0,\qquad
+\text{unital}\iff\prod_i\lambda_i\ne0,\qquad
 B=\sum_i\lambda_i^{-1}L_i.
 $$
 
-映射 $H\mapsto V^THU$ 满射。故使乘法封闭的 $H$ 共 $n^2-d(d-1)$ 维。在 $\mathbb F_q$ 上，其中恰有 $(q-1)^d q^{n^2-d^2}$ 个使乘法带单位。特别地，$r=d$ 保证存在可用的 $H$，对预先给定的 $H=I$ 并无保证。
+The map $H\mapsto V^THU$ is surjective. Hence the space of matrices $H$ for which the multiplication is closed has dimension $n^2-d(d-1)$. Over $\mathbb F_q$, exactly $(q-1)^d q^{n^2-d^2}$ of these matrices give a unital multiplication. In particular, $r=d$ guarantees the existence of a suitable $H$ but offers no guarantee for the prescribed choice $H=I$.
 
-## 3　量词修订与一般带单位乘法
+## 3 Revised quantifiers and general unital multiplications
 
-### 3.1　若把 $H$ 也限定为搭档，原命题会变假
+### 3.1 Requiring $H$ to be a partner as well makes the original assertion false
 
-第 27 篇第 3 节开头建议改成
+The opening of Section 3 of Chapter 27 should be revised to read
 
-> 只考虑 $R(A)\ne0$。允许选取一个固定的 $H\in M_n(F)$，另选 $B\in R(A)$ 作双侧单位元。二者均不预设可逆。所有乘积使用同一个 $H$。
+> We consider only $R(A)\ne0$. We may choose a fixed $H\in M_n(F)$ and separately choose $B\in R(A)$ as a two-sided identity. Neither matrix is assumed in advance to be invertible. The same $H$ is used in every product.
 
-第 27 篇自己的实数例子已经能排除另一种读法。令
+The real example in Chapter 27 itself already rules out the alternative interpretation. Let
 
 $$
 A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&1\end{pmatrix},\quad
@@ -182,39 +182,39 @@ B=\begin{pmatrix}1&-1&0\\-1&1&0\\1&1&0\end{pmatrix},\quad
 H_0=\tfrac12\begin{pmatrix}1&0&1\\-1&0&1\\0&0&0\end{pmatrix}.
 $$
 
-三个核维数为 $1,1,0$，$R(A)=\{B\operatorname{diag}(s,t,0)\}$。$H_0B=\operatorname{diag}(1,1,0)$，所以 $B$ 确实是单位。但每个 $H\in R(A)$ 都满足 $He_3=0$，而 $b_1+b_2=2e_3$。故对任意候选单位 $B'\in R(A)$，$\operatorname{rank}(HB')\le1$。右单位条件 $XHB'=X$ 逐列测试，要求 $HB'$ 的前两行分别为 $e_1^T,e_2^T$，矛盾。
+The three kernels have dimensions $1,1,0$, and $R(A)=\{B\operatorname{diag}(s,t,0)\}$. Since $H_0B=\operatorname{diag}(1,1,0)$, the matrix $B$ is indeed the identity. However, every $H\in R(A)$ satisfies $He_3=0$, whereas $b_1+b_2=2e_3$. Thus for any candidate identity $B'\in R(A)$, we have $\operatorname{rank}(HB')\le1$. Testing the right identity condition $XHB'=X$ one column at a time requires the first two rows of $HB'$ to be $e_1^T,e_2^T$, respectively, a contradiction.
 
-### 3.2　第 27 篇定理 4 的两个关键步骤
+### 3.2 Two key steps in Theorem 4 of Chapter 27
 
-对每个不同的非零列空间 $W$ 记
+For each distinct nonzero column space $W$, write
 
 $$
 U=\sum_i K_i,\quad W_-=\sum_{i:K_i\subsetneq W}K_i,\quad
 c(W)=\#\{i:K_i=W\}.
 $$
 
-带双侧单位的封闭乘法存在，当且仅当
+Assume $\mathcal S\ne0$. A closed multiplication with a two-sided identity exists if and only if
 
 $$
-\dim U=m,\qquad \dim W-\dim W_-=c(W)\quad(\text{每个 }W).
+\dim U=m,\qquad \dim W-\dim W_-=c(W)\quad(\text{each }W).
 $$
 
-**必要性。** 右单位给出 $e_i^THB=e_i^T$ 对所有 $i\in J$ 成立，故活跃列 $b_i$ 独立。左单位给出 $BH|_U=I_U$，所以这些列张成 $U$。平方判据保证
+**Necessity.** The right identity property gives $e_i^THB=e_i^T$ for all $i\in J$, so the active columns $b_i$ are linearly independent. The left identity property gives $BH|_U=I_U$, so these columns span $U$. The square criterion ensures that
 
 $$
 K_j=\operatorname{span}\{b_i:i\in J,\ K_i\subseteq K_j\}.
 $$
 
-其中从左到右用 $y=BHy$ 展开，从右到左用 $b_i\in K_i$。由此 $W_-$ 恰由严格较小的那些下标对应的 $b_i$ 张成，扣去这些独立向量便得 $c(W)$。
+The inclusion from left to right follows by expanding $y=BHy$, and the reverse inclusion follows from $b_i\in K_i$. Consequently, $W_-$ is precisely the span of the $b_i$ corresponding to indices with strictly smaller column spaces. Subtracting the contributions of these independent vectors gives $c(W)$.
 
-**充分性。** 按维数递增，在每个 $W$ 中选出 $c(W)$ 个向量，其像给出 $W/W_-$ 的一组基。归纳可知较小空间选出的向量张成 $W_-$，所以按包含关系选出的向量张成每个 $W$。此时还不能直接断言它们独立。最后所有 $m$ 个向量张成 $m$ 维的 $U$，独立性才成立。令 $Hb_i=e_i$ 并作任意延拓即得双侧单位和封闭性。原稿用到了这一步，没有遗漏。
+**Sufficiency.** Proceeding in order of increasing dimension, choose in each $W$ a family of $c(W)$ vectors whose images form a basis of $W/W_-$. By induction, the vectors chosen in the smaller spaces span $W_-$, so the vectors selected according to the inclusion relation span each $W$. At this stage, we cannot yet assert that they are linearly independent. Only at the end, when all $m$ vectors span the $m$-dimensional space $U$, does independence follow. Setting $Hb_i=e_i$ and extending arbitrarily gives a two-sided identity and closure. The original manuscript uses this step and has not omitted it.
 
-还可明确写出所得代数。设 $\widetilde B$ 的列是活跃 $b_i$，每个 $X\in\mathcal S$ 的活跃部分写成 $\widetilde B C_X$。则
+The resulting algebra can also be described explicitly. Let $\widetilde B$ be the matrix whose columns are the active $b_i$, and write the active part of each $X\in\mathcal S$ as $\widetilde B C_X$. Then
 
 $$
-(C_X)_{ij}=0\text{ 若 }K_i\not\subseteq K_j,\qquad C_{XHY}=C_XC_Y.
+(C_X)_{ij}=0\text{ if }K_i\not\subseteq K_j,\qquad C_{XHY}=C_XC_Y.
 $$
 
-所有允许位置可独立填写。这把存在性与最终得到的结构矩阵代数分开了。
+All allowed positions can be filled independently. This separates the existence question from the description of the resulting structural matrix algebra.
 
-两条维数条件缺一不可。例如 $K_1=K_2=\langle e_1\rangle,K_3=\langle e_2,e_3\rangle$ 满足 $\dim U=m$，重数不符。反之，三条互异的共面直线满足每一条局部条件，$\dim U=2<3$。后一个例子正由第 26 篇第 3 节实现。
+Both dimension conditions are indispensable. For example, $K_1=K_2=\langle e_1\rangle,K_3=\langle e_2,e_3\rangle$ satisfies $\dim U=m$ but fails the multiplicity condition. Conversely, three distinct coplanar lines satisfy every local condition, yet $\dim U=2<3$. The latter example is realized in Section 3 of Chapter 26.

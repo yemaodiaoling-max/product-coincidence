@@ -1,12 +1,12 @@
-# 四阶的黄金比例例外
+# The golden-ratio exception in order four
 
-[研究目录](../README.md) · D025 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D025 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/golden-ratio.md)
 
-接 [24](products.md)。先给出可以直接手算的一族，再证明它是唯一可能的四阶例外。全篇在实数或复数上。
+Continuing [24](products.md), we first present a family that can be checked directly by hand and then prove that it is the only possible exception in order four. We work over the real or complex numbers throughout.
 
-## 1　无穷多个可交换的搭档
+## 1 Infinitely Many Commuting Partners
 
-取 $r^2+r=1$，令 $q=-1/r$，它正是另一个根。置
+Suppose $r^2+r=1$ and set $q=-1/r$, which is precisely the other root. Define
 
 $$
 A_r=\begin{pmatrix}
@@ -23,17 +23,17 @@ t&1-t&1&q\\
 \end{pmatrix}.
 $$
 
-**对任意 $t$，都有 $A_r B_t=B_t A_r=A_r\circ B_t$。** 两张表对称，验证一个乘法方向就够。以第一列为例，写 $M_j(A)=A-\operatorname{diag}(Ae_j)$，直接消元得
+**For every $t$, we have $A_r B_t=B_t A_r=A_r\circ B_t$.** Since both matrices are symmetric, it suffices to check the product in one order. Taking the first column as an example, write $M_j(A)=A-\operatorname{diag}(Ae_j)$. Direct elimination gives
 
 $$
 \ker M_1(A_r)=\{(p,qp,s,p-s)^T:p,s\in\mathbb F\}.
 $$
 
-也可把右侧代入验证，再用非零二阶主子式确认维数。其余列由交换同组的两个指标、交换两组得到，两组分别是 $\{1,2\},\{3,4\}$。每一列的搭档方向都有两个自由度。
+Alternatively, one can verify the right-hand side by substitution and then confirm the dimension using a nonzero principal minor of order two. The remaining columns follow by interchanging the two indices within either pair and by interchanging the two pairs, which are $\{1,2\},\{3,4\}$. The direction space for each column of a partner has dimension two.
 
-$A_r$ 的特征值为 $1+r^2+2r,1+r^2-2r,1-r^2,1-r^2$，均不为零。$B_t$ 的特征值为 $2+q,q,1-q\pm(2t-1)$。取 $r=(\sqrt5-1)/2$ 和 $0<t<1$ 时，两张表都可逆且逐项非零。
+The eigenvalues of $A_r$ are $1+r^2+2r,1+r^2-2r,1-r^2,1-r^2$, all of which are nonzero. The eigenvalues of $B_t$ are $2+q,q,1-q\pm(2t-1)$. When $r=(\sqrt5-1)/2$ and $0<t<1$, both matrices are invertible and entrywise nonzero.
 
-**一个能直接看到平方失效的格子。** 取 $B=B_{1/2}$，$X=B_t$，$h=t-1/2$，则 $X=B+hH$，其中
+**An entry that directly exhibits the failure of closure under squaring.** Take $B=B_{1/2}$, $X=B_t$, and $h=t-1/2$. Then $X=B+hH$, where
 
 $$
 H=\begin{pmatrix}
@@ -41,75 +41,75 @@ H=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-直接乘得 $BH=(1-q)H$，故
+Direct multiplication gives $BH=(1-q)H$, so
 
 $$
 Z=XB^{-1}X=B+2hH+\frac{h^2}{1-q}H^2.
 $$
 
-前两项的和仍是搭档，$H^2$ 第一列为 $(2,-2,0,0)^T$。于是
+The sum of the first two terms is still a partner, and the first column of $H^2$ is $(2,-2,0,0)^T$. Hence
 
 $$
 \boxed{(A_rZ-A_r\circ Z)_{11}=-\frac{2r^2}{1-q}(t-1/2)^2.}
 $$
 
-只要 $t\ne1/2$，新平方就离开了搭档空间。这是 [24 第 2 节](products.md) 逆向判据的一个对照例。
+Whenever $t\ne1/2$, the new square lies outside the partner space. This example provides a contrast with the converse criterion in [Section 2 of Paper 24](products.md).
 
-## 2　为什么仍然接不上第三张
+## 2 Why a Third Matrix Still Cannot Be Appended
 
-设 $B$ 为 $A_r$ 的任意可逆、逐项非零搭档，并假设
+Let $B$ be any invertible, entrywise nonzero partner of $A_r$, and suppose that
 
 $$
 BC=B\circ C,\qquad A_rBC=A_r\circ B\circ C .
 $$
 
-**结论更强，$\operatorname{rank} C\le2$。**
+**In fact, we obtain the stronger conclusion $\operatorname{rank} C\le2$.**
 
-写 $b_j,c_j$ 为 $B,C$ 的第 $j$ 列。第一列 $b_1$ 与 $Bc_1=b_1\circ c_1$ 都在上节的核中。因 $b_1$ 前两项非零且比值固定，$c_1$ 的前两项相同，记为 $p$。减去 $pb_1$ 后，前两项为零，故
+Let $b_j,c_j$ denote the respective columns of $B,C$ with index $j$. Both the first column $b_1$ and $Bc_1=b_1\circ c_1$ belong to the kernel described in the preceding section. Since the first two entries of $b_1$ are nonzero and have a fixed ratio, the first two entries of $c_1$ are equal. Denote their common value by $p$. Subtracting $pb_1$ leaves the first two entries zero, so
 
 $$
 B(c_1-p e_1)\in \langle e_3-e_4\rangle.
 $$
 
-令 $w=B^{-1}(e_3-e_4)$。于是 $c_1=p e_1+s w$，若 $c_1\ne0$ 则 $s\ne0$，比较第一项得 $w_1=0$。同理若 $c_2\ne0$ 则 $w_2=0$。若两列均非零，$w_1=w_2=0$，而这两列各自前两项相同，故 $c_1,c_2$ 均为 $w$ 的倍数。若有一列为零，两列也线性相关。后两列同理，所以总秩至多为二。
+Let $w=B^{-1}(e_3-e_4)$. Then $c_1=p e_1+s w$. If $c_1\ne0$, then $s\ne0$ since otherwise equality of the first two entries would force the column to vanish. Comparison of the first entries gives $w_1=0$. Similarly, if $c_2\ne0$, then $w_2=0$. If both columns are nonzero, then $w_1=w_2=0$. Since the first two entries of each of these columns are equal, $c_1,c_2$ are both multiples of $w$. If either column is zero, the two columns are again linearly dependent. The same argument applies to the last two columns, so the total rank is at most two.
 
-## 3　唯一性定理
+## 3 The Uniqueness Theorem
 
-**定理。** $n\ge4$。设 $A$ 可逆且逐项非零，存在逐项非零的 $B$ 满足 $AB=A\circ B$。若
+**Theorem.** Let $n\ge4$. Suppose that $A$ is invertible and entrywise nonzero and that there exists an entrywise nonzero matrix $B$ satisfying $AB=A\circ B$. If
 
 $$
 \operatorname{rank} M_j(A)\le2\qquad(\forall j),
 $$
 
-则 $n=4$。经同时重编号、独立缩放 $A$ 的各行后，$A$ 恰为第 1 节的 $A_r$ 之一。反过来，这两张表满足所有要求。
+then $n=4$. After a simultaneous permutation of the row and column indices and independent rescaling of the rows of $A$, the matrix $A$ is precisely one of the matrices $A_r$ in Section 1. Conversely, both of these matrices satisfy all the requirements.
 
-**推论。** 在 [24 第 4 节](products.md) 的连续段条件下，$n\ge4$ 时 $m\le n-2$。否则 $m=n-1$，第一张表每个列核至少有 $n-2$ 维，故所有 $M_j$ 的秩至多为二。由定理只剩四阶，前两节又排除了可逆的第三张。行缩放第一张表及同时重编号所有表均保持连续段条件，故归一化无碍。
+**Corollary.** Under the conditions on consecutive segments in [Section 4 of Paper 24](products.md), if $n\ge4$, then $m\le n-2$. Otherwise, $m=n-1$, and every column kernel of the first matrix has dimension at least $n-2$, so all the $M_j$ have rank at most two. By the theorem, only order four remains, and the first two sections rule out an invertible third matrix. Rescaling the rows of the first matrix and simultaneously relabeling the indices of all the matrices both preserve the conditions on consecutive segments, so the normalization causes no difficulty.
 
-以下给出唯一性证明。只想使用这个例子可停在这里。
+We now prove uniqueness. Readers interested only in using the example may stop here.
 
-### 3.1　用第一列消元
+### 3.1 Elimination Using the First Column
 
-每个 $M_j$ 的秩恰为二，因为含 $j$ 的任意二阶主子式为 $-a_{ij}a_{ji}\ne0$。将 $A$ 的第 $i$ 行除以 $a_{i1}$（$i>1$），使第一列为 $(x,1,\ldots,1)^T$。这种缩放只左乘 $M_j$，不改变核。记 $J=\{2,\ldots,n\}$，$v_i=a_{1i}$（$i\in J$）。
+Each $M_j$ has rank exactly two, since every principal minor of order two involving index $j$ equals $-a_{ij}a_{ji}\ne0$. In $A$, divide row $i$ by $a_{i1}$ ($i>1$) so that the first column becomes $(x,1,\ldots,1)^T$. This rescaling merely left-multiplies $M_j$ by an invertible diagonal matrix and leaves its kernel unchanged. Write $J=\{2,\ldots,n\}$ and $v_i=a_{1i}$ ($i\in J$).
 
-在 $M_1$ 中，除第一行之外的各行之差都是第一行的倍数，因为它们第一项相同，而行空间只有二维。因此可写
+In $M_1$, the difference between any two rows other than the first is a multiple of the first row, since those rows have the same first entry and the row space has dimension only two. We may therefore write
 
 $$
 a_{ik}=\delta_{ik}+(u_i+w_k)v_k,\qquad i,k\in J.
 $$
 
-记 $h_{ik}=u_i+w_k$。对 $i\ne k$ 有 $h_{ik}\ne0$。
+Write $h_{ik}=u_i+w_k$. For $i\ne k$, we have $h_{ik}\ne0$.
 
-### 3.2　对其他列重复一次
+### 3.2 Repeating the Elimination for the Other Columns
 
-固定 $\ell\in J$，记 $p_\ell=x-v_\ell$。只为计算秩，将 $M_\ell$ 的各列 $k\in J$ 分别除以 $v_k$。第 1 行为 $(p_\ell,1,\ldots,1)$，第 $\ell$ 行首项为 $1$，其余位置是 $h_{\ell k}$，唯独第 $\ell$ 位为零。
+Fix $\ell\in J$ and write $p_\ell=x-v_\ell$. Solely for the rank calculation, divide each column of $M_\ell$ indexed by $k\in J$ by the corresponding $v_k$. Row 1 is $(p_\ell,1,\ldots,1)$. Row $\ell$ has first entry $1$, and its remaining entries are $h_{\ell k}$ except at position $\ell$, where the entry is zero.
 
-对 $i\ne\ell$ 且 $i\in J$，利用第 1、$\ell$ 列定出行组合
+For $i\ne\ell$ with $i\in J$, columns 1 and $\ell$ determine the coefficients in the row expansion
 
 $$
-\text{行}_i=h_{i\ell}\text{行}_1+(1-p_\ell h_{i\ell})\text{行}_\ell.
+\text{row}_i=h_{i\ell}\text{row}_1+(1-p_\ell h_{i\ell})\text{row}_\ell.
 $$
 
-比较第 $k$ 列及第 $i$ 列，其中 $i,k,\ell$ 互异且都属于 $J$，得到
+Comparing the entries in columns $k$ and $i$, where $i,k,\ell$ are pairwise distinct elements of $J$, gives
 
 $$
 h_{\ell\ell}=p_\ell h_{i\ell}h_{\ell k}, \tag{1}
@@ -120,43 +120,43 @@ $$
 =h_{\ell\ell}-p_\ell h_{i\ell}h_{\ell i}. \tag{2}
 $$
 
-若 $p_\ell=0$，则 $h_{\ell\ell}=0$，且所有 $i\in J\setminus\{\ell\}$ 有 $v_\ell h_{i\ell}=1$，此时 $A$ 的第 $\ell$ 列等于第一列，矛盾。故 $p_\ell,h_{\ell\ell}$ 都非零。
+If $p_\ell=0$, then $h_{\ell\ell}=0$, and for every $i\in J\setminus\{\ell\}$ we have $v_\ell h_{i\ell}=1$. In this case, column $\ell$ of $A$ equals the first column, a contradiction. Hence $p_\ell,h_{\ell\ell}$ are both nonzero.
 
-若 $n\ge5$，固定 $\ell$ 后其余指标至少三个。在 (1) 中选取共同的 $k$，可知所有 $i\ne\ell$ 的 $u_i$ 相同；选取共同的 $i$，可知所有 $k\ne\ell$ 的 $w_k$ 相同。变动 $\ell$，得到 $h_{ik}$ 全等于同一个 $h$。(1)(2) 给 $v_i=1/h$。此时 $M_1$ 第一行为 $(0,1/h,\ldots,1/h)$，其他行全为一，核向量第一项必为零，与 $B$ 逐项非零矛盾。
+If $n\ge5$, then for fixed $\ell$ there are at least three other indices. For any two of these indices, we can choose a common $k$ in (1), showing that for all $i\ne\ell$ the values of $u_i$ are equal. Choosing a common $i$ shows that for all $k\ne\ell$ the values of $w_k$ are equal. Varying $\ell$, we find that the $h_{ik}$ all have the same value $h$. Equations (1) and (2) give $v_i=1/h$. The first row of $M_1$ is now $(0,1/h,\ldots,1/h)$, and all the other rows consist entirely of ones. Every kernel vector must therefore have first entry zero, contradicting the assumption that $B$ is entrywise nonzero.
 
-### 3.3　四阶只剩三个数
+### 3.3 Reduction to Three Numbers in Order Four
 
-现在 $|J|=3$。在 (1) 中交换 $i,k$，得
+We now have $|J|=3$. Interchanging $i,k$ in (1) gives
 
 $$
 \frac{h_{i\ell}}{h_{\ell i}}=\frac{h_{k\ell}}{h_{\ell k}}.
 $$
 
-右侧只依赖 $\ell$，记为 $s_\ell$。两两有 $s_i s_\ell=1$，故三者全为 $1$ 或全为 $-1$。全为 $-1$ 将给出 $h_{ii}+h_{\ell\ell}=h_{i\ell}+h_{\ell i}=0$，三对相加减迫使所有对角值为零，矛盾。因此 $h$ 对称，写成 $h_{ik}=z_i+z_k$，其中 $z_i=h_{ii}/2\ne0$。
+The right-hand side depends only on $\ell$. Denote it by $s_\ell$. For each pair of distinct indices, we have $s_i s_\ell=1$, so the three values are either all $1$ or all $-1$. If they were all $-1$, we would have $h_{ii}+h_{\ell\ell}=h_{i\ell}+h_{\ell i}=0$. Adding and subtracting the three pairwise identities would force all the diagonal entries to vanish, a contradiction. Thus $h$ is symmetric and can be written as $h_{ik}=z_i+z_k$, where $z_i=h_{ii}/2\ne0$.
 
-把 $(z_\ell,z_i,z_k)$ 简写为 $(a,b,c)$，相应的 $v,p$ 分量记作 $v_a,v_b,v_c$ 和 $p_a,p_b,p_c$。同值指标由下式可见有相同的 $v,p$。由 (1)(2)，
+Abbreviate $(z_\ell,z_i,z_k)$ to $(a,b,c)$ and denote the corresponding components of $v,p$ by $v_a,v_b,v_c$ and $p_a,p_b,p_c$, respectively. The formulas below show that indices with equal values have the same components of $v,p$. By (1) and (2),
 
 $$
 p_a=\frac{2a}{(a+b)(a+c)},\qquad v_a=x-p_a,\qquad
 1-(a+b)v_a=p_a(a+b)v_b(c-b). \tag{3}
 $$
 
-若 $b\ne c$，把最后一式减去交换 $b,c$ 后的式子，约掉 $c-b$，再用 $(a+b)p_b+(a+c)p_c=2$，可得
+If $b\ne c$, subtract from the last equation the equation obtained by interchanging $b,c$, cancel $c-b$, and then use $(a+b)p_b+(a+c)p_c=2$ to obtain
 
 $$
 [3a^2+a(b+c)-bc]x=2a. \tag{4}
 $$
 
-若三者互异，将 (4) 与交换 $a,b$ 后的式子相减，得到 $[3(a+b)+2c]x=2$。轮换后再相减，矛盾。若三者全相同，回到上节 $h$ 恒定的矛盾。故恰好两个相同，设 $b=c\ne a$。
+If all three values are distinct, subtracting from (4) the equation obtained by interchanging $a,b$ gives $[3(a+b)+2c]x=2$. Cyclically permuting the variables and subtracting again yields a contradiction. If all three values are equal, we recover the contradiction for constant $h$ in the preceding subsection. Thus exactly two values are equal, say $b=c\ne a$.
 
-此时 (3) 给出 $v_a=1/(a+b)$，而以 $b$ 为首的 (4) 给出 $x=1/(2b)$。再用 $x=v_a+p_a$，有
+In this case, (3) gives $v_a=1/(a+b)$, while (4) with $b$ in the first position gives $x=1/(2b)$. Using $x=v_a+p_a$, we obtain
 
 $$
 \frac{1}{2b}=\frac{3a+b}{(a+b)^2},\qquad
 a^2-4ab-b^2=0.
 $$
 
-把 $a$ 放在指标 2。记 $u=2b/(a+b)$，$r=1-u$。于是 $u^2-3u+1=0$，$u=r^2$，$r^2+r=1$。将第 1 行除以 $x$，其余行尚未作最后的归一化，此时矩阵为
+Assign $a$ to index 2. Write $u=2b/(a+b)$ and $r=1-u$. Then $u^2-3u+1=0$, $u=r^2$, and $r^2+r=1$. Divide row 1 by $x$. Before the final normalization of the remaining rows, the matrix is
 
 $$
 \begin{pmatrix}
@@ -167,8 +167,8 @@ $$
 \end{pmatrix}.
 $$
 
-利用 $1/(3-u)=u$ 和 $1/(1+r)=r$，将每行除以本行对角元即得到第 1 节的 $A_r$。证毕。
+Using $1/(3-u)=u$ and $1/(1+r)=r$, we divide each row by its diagonal entry to obtain precisely the matrix $A_r$ of Section 1. This completes the proof.
 
-## 4　范围
+## 4 Scope
 
-分类要求所有 $M_j$ 的秩同时至多二，并且至少有一张逐项非零的右搭档。这不是全部四阶重合矩阵的分类。连续段结论不涉及只校验首尾总乘积的情况。上述证明没有用数值拟合，伴随脚本 checks/products.py 用精确运算核对关键恒等式。
+The classification requires all the $M_j$ to have rank at most two simultaneously and the existence of at least one entrywise nonzero right partner. It is not a classification of all coincidence matrices of order four. The conclusion for consecutive segments does not cover the case in which only the full product from the first factor to the last is checked. The proof uses no numerical fitting. The accompanying script checks/products.py verifies the key identities by exact arithmetic.

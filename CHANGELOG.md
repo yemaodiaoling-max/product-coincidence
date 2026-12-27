@@ -1,12 +1,16 @@
-# 更新记录
+# Change log · 更新记录
 
-[首页](README.md) · [维护流程](CONTRIBUTING.md) · [完整提交历史](https://github.com/yemaodiaoling-max/product-coincidence/commits/main/)
+[Home](README.md) · [Contributing](CONTRIBUTING.md) · [Release process](RELEASING.md) · [History](https://github.com/yemaodiaoling-max/product-coincidence/commits/main/)
 
-记录影响阅读、引用和复现的变化。后续条目按日期倒序排列。
+## v1.1.0 · 2026-12-27
 
-## 待发布
+[Release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [Fixed source](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-zh.pdf)
 
-- GitHub 首页和引用说明改为英文优先，保留[中文首页](README.zh-CN.md)。扩充[英文导读](README.en.md)，说明分支计数与低阶例外。已归档的中文工作稿和版本标签保持原样。
+The [English edition](docs/README.md) includes the full mathematical text, proofs and references. The [Chinese edition](docs-zh/README.md) follows the same chapter order. Both editions incorporate the [corrections to v1.0.0](REVIEW.md), including a sign in the rank-pair construction, a missing term in the three-cycle example, and hypotheses on low orders and degeneracy. The component counts in D114 are unchanged.
+
+The automated checks now compare both editions and their bibliographies. The geometry examples test the three-cycle arc and its tangent line symbolically. Use the fixed source link to cite this release. The previous [v1.0.0 release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) is unchanged.
+
+本版新增完整英文数学正文及证明，中文对应稿同步修订。两版可逐篇切换。主要勘误、证明补充及适用范围见[复核说明](REVIEW.md)。D114 的全阶分支数不变。首版的归档和版本标签保留。
 
 ## v1.0.0 · 2026-12-27
 

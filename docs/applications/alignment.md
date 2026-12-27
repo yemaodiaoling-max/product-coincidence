@@ -1,75 +1,75 @@
-# 固定信道的干扰对齐与单值群
+# Interference alignment and monodromy for fixed channels
 
-[研究目录](../README.md) · D107 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D107 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/applications/alignment.md)
 
-## 1　真实的通信方程要求保留直达信号
+## 1 The Actual Communication Equations Require the Desired Signals to Survive
 
-$n$ 对收发端，每端有 $n$ 个复坐标，每用户发一条数据流。$b_j$ 是发射方向，$a_i=u_i^*$ 是接收合并行向量。把行向量本身作为代数变量。固定交叉信道
+There are $n$ transmitter–receiver pairs, with $n$ complex coordinates at each endpoint and one data stream per user. Let $b_j$ be the transmit direction and $a_i=u_i^*$ the receive combining row vector. We take the row vector itself as an algebraic variable. Fix the cross channels
 $$
 H_{ij}=I-e_je_i^T,\quad i\ne j.
 $$
-各矩阵都是可逆的秩一扰动，其逆为 $I+e_je_i^T$。设直达信道为预先给定的任意非零矩阵 $D_i$。后合并的理想信号为
+Each matrix is an invertible rank-one perturbation of the identity, with inverse $I+e_je_i^T$. Let the direct channels be arbitrary prescribed nonzero matrices $D_i$. The ideal signal after combining is
 $$
 a_i D_i b_i s_i+\sum_{ij\in E}a_i H_{ij}b_j s_j.
 $$
-$E$ 只包含存在的交叉干扰链路。要求干扰系数全零，且每个期望信号系数非零。未列入 $E$ 的链路在此模型中不存在或由其他机制消除。代数上正好是删格后的方向解空间再去掉一批闭集。把原对角式直接当作期望信号消零会破坏模型。
+The set $E$ contains only the cross-interference links that are present. We require all interference coefficients to vanish and every desired-signal coefficient to be nonzero. Links not listed in $E$ are either absent from this model or eliminated by other mechanisms. Algebraically, this gives precisely the direction solution space obtained by deleting cells and then removing a collection of closed subsets. Using the original diagonal equations directly to null the desired signals would invalidate the model.
 
-**定理 C。** 令 $G\subseteq K_{n,n}\setminus\{ii\}$，$Y_G$ 见 [删格定理](../core/directions.md)。固定如上的信道，每端再独立给一个一般的 $(c_v+1)$ 维线性子空间，$0\le c_v\le n-1$。存在有效复方向解当且仅当
+**Theorem C.** Let $G\subseteq K_{n,n}\setminus\{ii\}$, and let $Y_G$ be as in the [cell deletion theorem](../core/directions.md). Fix the channels as above and independently prescribe a general linear subspace of dimension $(c_v+1)$ at each endpoint, where $0\le c_v\le n-1$. A valid solution in complex directions exists if and only if
 $$
-\boxed{\ \sum_{v\in S}c_v\ge e(S)\quad\text{对所有顶点集 }S.\ }
+\boxed{\ \sum_{v\in S}c_v\ge e(S)\quad\text{for every vertex set }S.\ }
 $$
-其中 $e(S)$ 是内部边数。可行时一般有效解集维数为 $\sum c_v-|E|$。若等号在全体顶点上成立，则所有复解均有效、互异，数目为入度恰为 $c_v$ 的定向数。
+Here $e(S)$ is the number of internal edges. When the problem is feasible, the general valid solution set has dimension $\sum c_v-|E|$. If equality holds for the full vertex set, then all complex solutions are valid and distinct, and their number is the number of orientations with indegrees exactly $c_v$.
 
-**证明。** 任意顶点子集上的解都能逐点补成全图解，因为每次至多遇到 $N=n-1$ 条已知线性约束。故投影到 $S$ 恰为对应诱导图的解集，维数 $N|S|-e(S)$。特别地，投到任一同标行列对是满射，因为两者间无边。由不可约性，任意固定的非零直达矩阵都在同一个稠密开集上同时给出非零响应。
+**Proof.** Any solution on a subset of the vertices extends to a solution on the entire graph one vertex at a time, since at most $N=n-1$ known linear constraints arise at each step. Thus the projection onto $S$ is precisely the solution set of the corresponding induced graph, of dimension $N|S|-e(S)$. In particular, the projection onto any row–column pair with the same index is surjective, since there is no edge between them. By irreducibility, for any fixed choice of nonzero direct-channel matrices, all direct responses are simultaneously nonzero on a common dense open subset.
 
-每端施加 $d_v=N-c_v$ 条一般超平面条件。若不等式失败，对应投影维数不足，一般截面为空。若全部成立，按有容量 Hall 匹配给每条边选择一个端点，令入度 $c'_v\le c_v$。具体是把每个顶点复制 $c_v$ 次，给每条边分配一个独占副本。任意边集的端点集就是需要检查的 $S$。再多切 $c_v-c'_v$ 刀，据 [106](recovery.md) 的交数公式，至少得到一个点。一般零维截面避开任意预先指定的真闭集，包括奇点和直达增益为零的点。去掉追加条件仍可行。入射维数上界与方程条数下界相等，给出维数公式。$\square$
+Impose $d_v=N-c_v$ general hyperplane conditions at each endpoint. If an inequality fails, the corresponding projection has insufficient dimension, and the general section is empty. If all the inequalities hold, use Hall's theorem with capacities to select one endpoint of each edge so that the resulting indegrees satisfy $c'_v\le c_v$. Specifically, make $c_v$ copies of each vertex and assign a distinct copy to each edge. For any set of edges, its set of endpoints is precisely the set $S$ to be checked. Make $c_v-c'_v$ additional cuts at each vertex. By the intersection number formula in [106](recovery.md), we obtain at least one point. A general zero-dimensional section avoids any prescribed proper closed subset, including the singular locus and the locus where a direct gain vanishes. Removing the additional conditions preserves feasibility. The upper bound from the incidence dimension agrees with the lower bound from the number of equations, giving the dimension formula. $\square$
 
-在临界情形，一般实子空间若给出奇数个复解，至少有一个有效实解。即使实子空间特殊化，紧致性仍保证一个实消干扰解，但可能无法保住直达信号。
+In the critical case, if general real subspaces yield an odd number of complex solutions, at least one valid real solution exists. Even if the real subspaces are specialized, compactness still guarantees a real solution that cancels interference, although it may fail to preserve the desired signals.
 
-## 2　同一几何结果在任意拓扑上的加强
+## 2 A Stronger Form of the Same Geometric Result for Arbitrary Topologies
 
-**定理 D。** 对 [删格定理](../core/directions.md) 的任意图，包括完整方程，设 $\sum c_v=|E|$，且
+**Theorem D.** For any graph in the [cell deletion theorem](../core/directions.md), including the graph of the full system of equations, suppose that $\sum c_v=|E|$ and
 $$
 \sum_{v\in S}c_v>e(S)\qquad(\varnothing\ne S\subsetneq V).
 $$
-若有附加条件，所得 $D$ 个一般方向解在**每个单独端点**都两两不同。指定任一条附加条件，固定其余为一般值，单独改变所指定的复超平面，解的单值群为 $S_D$。这表示沿避开坏值的参数闭路作连续延拓可实现任意置换。没有保证实参数闭路也能如此。
+If there are additional conditions, the resulting $D$ general direction solutions are pairwise distinct at **each individual endpoint**. Designate any one of the additional conditions, fix the others at general values, and vary only the designated complex hyperplane. The monodromy group of the solutions is $S_D$. Thus continuous continuation along closed parameter paths avoiding the bad values realizes every permutation. There is no guarantee that real parameter loops can do the same.
 
-**证明。** Hall 给出定向。每个真非空集合都有入边，故定向强连通。令 $O=\{v:d_v>0\}$，称其为读数端。记 $p(S)=\dim\pi_S(Y_G)$。
+**Proof.** Hall's theorem gives an orientation. Every nonempty proper subset has an incoming edge, so the orientation is strongly connected. Let $O=\{v:d_v>0\}$ be the set of vertices that we call readout endpoints. Write $p(S)=\dim\pi_S(Y_G)$.
 
-第一步，证明
+Step 1. We prove
 $$
 p(S)>d(S)\quad(\varnothing\ne S\subsetneq O),\qquad
-\pi_O\text{ 一般一对一}.\tag{1}
+\pi_O\text{ is generically one-to-one}.\tag{1}
 $$
-取 $w\in O\setminus S$，沿有向路径走到 $S$ 的第一个顶点 $v$，反转整条路径。入度只在 $w$ 增一、$v$ 减一，仍合法。于是可使 $S$ 内预算多一刀而保持正交数，得严格不等式。这一步避免了跨边全向外翻时某些顶点超过容量的问题。
+Choose $w\in O\setminus S$ and follow a directed path until it first reaches $S$ at a vertex $v$. Reverse the entire path. The only changes in indegree are an increase of one at $w$ and a decrease of one at $v$, both of which are admissible. Thus we can increase the budget for cuts within $S$ by one while retaining a positive intersection number, which gives the strict inequality. This step avoids the risk of exceeding the capacities of some vertices when all crossing edges are redirected outward.
 
-未读数端入度均为 $N$，出度至多一。若它们内部有有向圈，就没有从该圈出去的边，矛盾。因此按拓扑序逐点补回，每次已有 $N$ 个入邻点，(L) 保证唯一。这给出有理逆。在全图均匀切割的端点情形，不能对所有顶点子集硬套严格投影不等式，因为读数可能集中在一侧。
+Every nonreadout endpoint has indegree $N$ and outdegree at most one. A directed cycle among these endpoints would have no outgoing edge, a contradiction. We may therefore restore them one at a time in topological order. At each step, $N$ in-neighbors are already present, and (L) guarantees uniqueness. This gives a rational inverse. In the endpoint cases of uniform slicing of the full graph, one cannot indiscriminately impose the strict projection inequality on every vertex subset, since the readouts may be concentrated on one side.
 
-第二步，在所有遇到的投影上删去跳维坏集，在 $Y_G$ 中取共同稠密光滑开集 $U$，并使 $\pi_O$ 在其上单射。设 $m=\dim Y_G$。对 $U$ 中两个不同点，令 $S$ 为它们方向相同的读数端，维数至多 $2m-p(S)$。固定一套切割数 $b$，超平面参数空间为 $P_b$。超平面经过两个不同点给两条条件，经过同一点给一条。于是双点入射维数至多
+Step 2. Remove the bad loci where fiber dimensions jump for all projections under consideration. Choose a common dense smooth open subset $U$ of $Y_G$ on which $\pi_O$ is also injective. Set $m=\dim Y_G$. For two distinct points of $U$, let $S$ be the set of readout endpoints at which their directions coincide. The locus of such pairs has dimension at most $2m-p(S)$. Fix a collection $b$ of numbers of cuts, and let $P_b$ be the hyperplane parameter space. Requiring a hyperplane to contain two distinct points imposes two conditions, whereas requiring it to contain a single point imposes one. Hence the two-point incidence locus has dimension at most
 $$
 \dim P_b+2(m-|b|)-p(S)+b(S).\tag{2}
 $$
-对完整预算 $b=d$，非空 $S$ 均被排除，故读数端每个方向都区分所有候选。若想考察未读数端 $v$，对相同方向集仅为该端的点对再用 $p(\{v\})>0$，同样得到严格维数下降。该投影非常值由全图满秩点附近的变形可见；也可把任意一行指定、其余行取坐标行，逐列求非零解，另一侧对称。所有有限截点一般均属于 $U$。
+For the full budget $b=d$, every nonempty $S$ is excluded, so the direction at each readout endpoint distinguishes all candidates. To examine a nonreadout endpoint $v$, apply $p(\{v\})>0$ to all pairs that agree at $v$ and differ at every readout endpoint. Any further coincidences at nonreadout endpoints leave the count of conditions on the readout hyperplanes unchanged. This again gives a strict drop in dimension. The projection is nonconstant, as can be seen from deformations near a full-rank point of the full graph. Alternatively, prescribe any one row, take the remaining rows to be coordinate rows, and solve for a nonzero vector in each column separately. The argument on the other side is symmetric. In general, all points of the finite section lie in $U$.
 
-第三步，去掉位于 $f$ 的最后一刀，令 $b=d-\mathbf1_f$。单点入射是 $Y_G$ 上射影空间丛的纤维积，不可约且支配 $P_b$，一般纤维为曲线。由 (1)(2)，异点中非空 $S$ 的层与对角层至多有 $\dim P_b+1$ 维。空 $S$ 的层在非空时是不可约开基底上的射影空间丛的纤维积。故双点入射至多有一个支配底且相对二维的分量。几何泛曲线若有多片，同片点对与异片点对将给出两组非空、互不包含、分别在伽罗瓦作用下稳定的顶维分量，矛盾。限制到 $U$ 没有丢掉泛曲线的分量，因为坏集单点入射至多有 $\dim P_b$ 维。由[几何不可约性传播](https://stacks.math.columbia.edu/tag/0559)，一般曲线不可约。
+Step 3. Remove the last cut at $f$ and set $b=d-\mathbf1_f$. The one-point incidence variety is a fiber product of projective space bundles over $Y_G$. It is irreducible and dominates $P_b$, with general fiber a curve. By (1) and (2), both the strata of distinct pairs with nonempty $S$ and the diagonal stratum have dimension at most $\dim P_b+1$. The stratum with empty $S$, when nonempty, is a fiber product of projective space bundles over an irreducible open base. Thus the two-point incidence variety has at most one irreducible component dominating the base and of relative dimension two. If the geometric generic curve had several irreducible components, pairs on the same component and pairs on distinct components would give two nonempty collections of top-dimensional irreducible components, neither containing the other and each stable under the Galois action, a contradiction. Restriction to $U$ loses no irreducible component of the generic curve, since the one-point incidence locus over the bad set has dimension at most $\dim P_b$. By [spreading out geometric irreducibility](https://stacks.math.columbia.edu/tag/0559), the general curve is irreducible.
 
-若 $f\in S$，则 $b(S)=d(S)-1$，(2) 降至 $\dim P_b$。所以一般曲线上投到 $f$ 同像的异点对至多有限，投影非常值且双有理。像曲线次数为 $D$。由 [Kadets 命题 1.1](https://arxiv.org/abs/1809.07293)，特征零不可约曲线的超平面截面单值群是全对称群。避开有限个额外坏点及其对应超平面不改变结论。$\square$
+If $f\in S$, then $b(S)=d(S)-1$, and the bound in (2) drops to $\dim P_b$. Thus on the general curve there are at most finitely many pairs of distinct points with the same image under projection onto $f$. The projection is nonconstant and birational. The image curve has degree $D$. Work in its linear span, where every hyperplane is the restriction of an ambient hyperplane. By [Kadets, Proposition 1.1](https://arxiv.org/abs/1809.07293), the monodromy group of hyperplane sections of an irreducible curve in characteristic zero is the full symmetric group. Excluding finitely many additional bad points and the corresponding hyperplanes does not change the conclusion. $\square$
 
-严格条件是方便的充分条件。不能由计数直接推单值群。把各格换成彼此不复用标量坐标的乘积 $a_{ij}b_{ij}=0$，方程仍给出约化完全交。均衡四阶截面也有 90 解，但给每格指定哪个坐标为零后各解都可由线性方程有理求出，单值群平凡。
+The strict inequalities are convenient sufficient conditions. The monodromy group cannot be deduced from the count alone. Replace each cell by a product $a_{ij}b_{ij}=0$, with no scalar coordinate reused across cells. The equations still define a reduced complete intersection. A balanced section in order four also has 90 solutions, but once we specify which coordinate vanishes in each cell, every solution can be obtained rationally by solving linear equations. The monodromy group is trivial.
 
-## 3　统一计数
+## 3 A Unified Count
 
-连通 $d$ 正则二部图，行入度 $k$、列入度 $d-k$，$0<k<d$。每边把 $k/d$ 分给行，其余给列，跨越任何真非空集合的边均对严格不等式作正贡献。故定理 D 适用。
+Consider a connected $d$-regular bipartite graph with row indegree $k$ and column indegree $d-k$, where $0<k<d$. Allocate a fraction $k/d$ of each edge to its row and the remainder to its column. Every edge crossing a nonempty proper subset contributes positively to the strict inequality. Hence Theorem D applies.
 
-| 配对 | 行、列有效维数 | 答案 |
+| Pairing | Effective row and column dimensions | Count |
 | --- | --- | --- |
-| 原方程，$d=n$ | $k+1,n-k+1$ | 行列和为 $k$ 的零一表数，$1\le k\le n-1$ |
-| 普通全干扰，$d=n-1$ | $k+1,n-k$ | 对角为零、行列和为 $k$ 的零一表数，$1\le k\le n-2$ |
+| Original equations, $d=n$ | $k+1,n-k+1$ | Number of zero–one tables with all row and column sums equal to $k$, $1\le k\le n-1$ |
+| Standard full interference, $d=n-1$ | $k+1,n-k$ | Number of zero–one tables with zero diagonal and all row and column sums equal to $k$, $1\le k\le n-2$ |
 
-前者将第 94 篇延伸到两个端点。四阶 $k=2$ 给 90，$k=1$ 给 24。后者 $k=1$ 给错排数 $!n$，四用户为 9，五用户 44，六用户 265。偶数 $n$ 时 $!n$ 为奇数，故此时对一般实子空间和预定非零实直达信道至少有一组有效实解。固定一个复超平面之外的全部数据，所有候选仍能互换，因而不能用错排给所有参数下的解作全局连续编号。
+The first case extends Paper 94 to both endpoints of the range. In order four, $k=2$ gives 90 and $k=1$ gives 24. In the second case, $k=1$ gives the derangement number $!n$, which is 9 for four users, 44 for five users, and 265 for six users. For even $n$, the number $!n$ is odd, so in this case there is at least one valid real solution for general real subspaces and prescribed nonzero real direct channels. Even when all data except one complex hyperplane are fixed, all candidates can still be permuted arbitrarily. Thus derangements cannot provide a globally continuous labeling of the solutions over all parameter values.
 
-## 4　和通信文献的界线
+## 4 Relation to the Communications Literature
 
-[González、Beltrán、Santamaría，定理 4、式 (24)](https://arxiv.org/pdf/1301.6196#page=17) 已给单流一般信道的零对角表计数，也明确写过错排。一般信道的几何与可行性还可对照 [Bresler、Cartwright、Tse](https://arxiv.org/abs/1303.5678)。可行性与变量预算见 [Yetis 等](https://arxiv.org/abs/0904.4526)。这里固定各交叉矩阵，再移动各端允许的子空间，同端所有边同步受影响。对 $n=5, k=2$，20 条交叉边的一般 $3\times3$ 矩阵即使逐边除尺度仍有 160 维，十个局部 $5\times3$ 基矩阵只有 150 个参数。故不能用“有效信道当然一般”代替证明。
+[González, Beltrán, and Santamaría, Theorem 4 and equation (24)](https://arxiv.org/pdf/1301.6196#page=17) already give the zero-diagonal table count for general single-stream channels and explicitly discuss derangements. For the geometry and feasibility of general channels, see also [Bresler, Cartwright, and Tse](https://arxiv.org/abs/1303.5678). For feasibility and variable budgets, see [Yetis et al.](https://arxiv.org/abs/0904.4526). Here we fix the individual cross-channel matrices and vary the allowed subspaces at the endpoints, thereby affecting all edges incident to the same endpoint simultaneously. For $n=5, k=2$, general $3\times3$ matrices on the 20 cross edges have 160 dimensions even after quotienting by a separate scalar on each edge, whereas the ten local $5\times3$ basis matrices have only 150 parameters. Thus the assertion that “the effective channels are of course general” cannot replace a proof.
 
-[多重次数正性](https://arxiv.org/abs/2005.07808) 给出一般不可约多射影簇的相关判据。这里的定向及路径反转把所需的投影余量具体算出。工程上，这是一个可精确求解的相关信道测试族，尚无证据说明真实无线环境恰按这族分布。候选数和单值群都不直接度量功率、速率或迭代收敛。见 [108 的实数实验](nine-solutions.md)。
+[Positivity of multidegrees](https://arxiv.org/abs/2005.07808) gives a related criterion for arbitrary irreducible multiprojective varieties. Here orientations and path reversal explicitly determine the required slack in the projection inequalities. From an engineering perspective, this is an exactly solvable test family of correlated channels. There is as yet no evidence that real wireless environments follow precisely this family of distributions. Neither the candidate count nor the monodromy group directly measures power, rate, or convergence of an iterative method. See the [real experiments in 108](nine-solutions.md).

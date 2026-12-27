@@ -1,25 +1,25 @@
-# 四阶补全的实解与伽罗瓦群
+# Real solutions and the Galois group of diagonal completion in order four
 
-[研究目录](../README.md) · D008 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D008 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/completion/order-four.md)
 
-给定四阶矩阵 $A$ 的十二个非对角元，补上四个对角元，使 $AB=A\circ B$ 有各列都非零的解。记
+Given the twelve off-diagonal entries of a matrix $A$ of order four, fill in its four diagonal entries so that $AB=A\circ B$ admits a solution in which every column of the second matrix is nonzero. Write
 
 $$
 F_j(x)=\det(A-\operatorname{diag}(Ae_j)).
 $$
 
-**定理 3**
+**Theorem 3**
 
-1. 在八个有限复解都简单、没有额外边界解的正常情形下，实补全数的全部可能值为 $0,2,4,6,8$。每个值都在一个非空实开集上实现，且可要求全部解的 $A,B$ 均可逆、逐项非零。
-2. 将十二个非对角元 $c$ 看成代数独立参数。第四个对角元在 $\mathbb Q(c)$ 及 $\mathbb C(c)$ 上的最小多项式均为八次，分裂域的伽罗瓦群均为 $S_8$。其余坐标由指标对称性有同样结论。因而一般四阶补全不能用根式求出，连指定其中一组补全也不行。
+1. In the regular case, where all eight finite complex solutions are simple and there are no additional boundary solutions, the possible numbers of real completions are precisely $0,2,4,6,8$. Each value is attained on a nonempty real open set, and one may further require that both matrices $A,B$ be invertible and have no zero entries for every solution.
+2. Regard the twelve off-diagonal entries $c$ as algebraically independent parameters. The minimal polynomial of the fourth diagonal entry has degree eight over both $\mathbb Q(c)$ and $\mathbb C(c)$, and in each case the Galois group of its splitting field is $S_8$. The same conclusions hold for the other coordinates by symmetry of the indices. Consequently, the general order-four completion problem cannot be solved by radicals, even if only one particular completion is sought.
 
-这里的四阶证明可直接从下列有理数样本出发。所需计数上界来自 $(\mathbb P^1)^4$ 上的相交数 $D_4=9$，其中一处为固定的全无穷单点。无需假定更高阶的结论。
+The proof for order four can proceed directly from the rational samples below. The required upper bound on the number of solutions comes from the intersection number on $(\mathbb P^1)^4$, namely $D_4=9$, with one contribution from the fixed simple point at which all coordinates are infinite. No result for higher orders is needed.
 
-## 1　五组小整数
+## 1 Five Small-Integer Samples
 
-表中每格按从左到右的次序列出该行的三个非对角元，跳过对角位置。
+Each cell lists the three off-diagonal entries of the corresponding row from left to right, skipping the diagonal position.
 
-| 实补全数 | 第一行 | 第二行 | 第三行 | 第四行 |
+| Number of real completions | First row | Second row | Third row | Fourth row |
 |---:|---|---|---|---|
 | 0 | $-5,-5,-3$ | $6,-6,-5$ | $1,-2,-2$ | $3,-6,4$ |
 | 2 | $-5,1,-5$ | $3,-2,-1$ | $5,6,1$ | $4,4,-1$ |
@@ -27,25 +27,25 @@ $$
 | 6 | $5,4,-5$ | $4,5,6$ | $5,3,-6$ | $5,-1,2$ |
 | 8 | $5,-4,-1$ | $-1,-6,-5$ | $-4,-5,4$ | $-4,5,3$ |
 
-用 [derangements.py](../../checks/derangements.py) 对每行在 $\mathbb Q$ 上按字典序 $x_1>x_2>x_3>x_4$ 求 Gröbner 基。五次均得到如下形状，$T=x_4$。
+For each row of the table, use [derangements.py](../../checks/derangements.py) to compute a Gröbner basis over $\mathbb Q$ with respect to the lexicographic order $x_1>x_2>x_3>x_4$. All five computations yield a basis of the following form, with $T=x_4$.
 
 $$
 x_1-f_1(T),\quad x_2-f_2(T),\quad x_3-f_3(T),\quad p(T).
 $$
 
-$p$ 是无重根的八次多项式。故实补全与 $p$ 的实根一一对应。程序用有理区间隔离实根，复核雅可比与 $p$ 互素。对十四种非空真子集 $U\subsetneq[4]$，把 $U$ 外的坐标置于无穷远，所得方程为
+$p$ is a squarefree polynomial of degree eight. Thus the real completions are in bijection with the real roots of $p$. The program isolates the real roots in rational intervals and checks that the Jacobian determinant is coprime to $p$. For each of the fourteen nonempty proper subsets $U\subsetneq[4]$, setting the coordinates outside $U$ to infinity gives the equations
 
 $$
 \det M_j[U\cup\{j\}]=0,\qquad 1\le j\le4.
 $$
 
-每次 Gröbner 基都是 $\{1\}$。全无穷点处 $\det P\ne0$，故每个样本恰有九个射影单点。简单性和紧性保证小扰动不产生新解。实单根在实扰动下保持实，非实单根在小扰动下保持非实，所以表中五个数都在开集上实现。非实根成对，其他数不可能。
+In every case the Gröbner basis is $\{1\}$. At the point with all coordinates infinite, $\det P\ne0$, so each sample has exactly nine simple projective points. Simplicity and compactness ensure that small perturbations introduce no new solutions. Simple real roots remain real under real perturbations, and simple nonreal roots remain nonreal under small perturbations. Thus all five numbers in the table are attained on open sets. No other number is possible because nonreal roots occur in pairs.
 
-每个样本还可以直接验证可逆性与逐项非零性。在 $\mathbb Q[T]/(p)$ 中，对每个 $j$ 从 $\operatorname{adj}(M_j)$ 选出一列作为 $\beta_j$，使其各分量都与 $p$ 互素。五个样本都能这样选出。程序再验证每个 $x_i$ 以及 $\det A,\det B$ 均与 $p$ 互素。故这五个样本的全部四十组解都满足加强条件。由开性，附近的解也满足。
+Invertibility and the absence of zero entries can also be verified directly for each sample. Working in $\mathbb Q[T]/(p)$, for each $j$ choose a column of $\operatorname{adj}(M_j)$ as $\beta_j$ so that all its components are coprime to $p$. Such a choice is possible for all five samples. The program then verifies that each $x_i$ and both $\det A,\det B$ are coprime to $p$. Thus all forty solutions across the five samples satisfy the stronger conditions. By openness, so do the nearby solutions.
 
-## 2　六个实根带来的换位
+## 2 A Transposition from Six Real Roots
 
-取表中六实解的一行。消元多项式清分母取本原整系数后为
+Take the row of the table with six real solutions. After clearing denominators and taking the primitive part over the integers, the elimination polynomial is
 
 $$
 \begin{aligned}
@@ -57,7 +57,7 @@ g(T)={}&52308106200000T^8-2675913911216750T^7\\
 \end{aligned}
 $$
 
-两个素数都保持次数且模约化无重根。不可约因子的次数为
+Reduction modulo either of the two primes preserves the degree and yields a squarefree polynomial. The degrees of the irreducible factors are
 
 $$
 \begin{array}{c|c}
@@ -66,46 +66,46 @@ $$
 \end{array}
 $$
 
-模 $23$ 不可约说明 $g$ 在 $\mathbb Q$ 上不可约，故群传递。由 [Dedekind 的循环型定理](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf)，群中有一个七循环。它固定一个根，并在其余七根上传递，因此群二重传递。恰有六实根使得复共轭是一个换位。二重传递群中一个换位的所有共轭给出全部换位，故
+Irreducibility modulo $23$ implies that $g$ is irreducible over $\mathbb Q$, so the group is transitive. By [Dedekind's cycle type theorem](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf), the group contains a seven-cycle. It fixes one root and acts transitively on the other seven, so the group is doubly transitive. Since there are exactly six real roots, complex conjugation is a transposition. In a doubly transitive group, the conjugates of a single transposition comprise all transpositions. Hence
 
 $$
 \operatorname{Gal}(g/\mathbb Q)=S_8.
 $$
 
-## 3　从样本到一般参数
+## 3 From a Sample to Generic Parameters
 
-以下说明特化为什么足够。取六实解样本 $c_0$，令 $c=c_0+h$，其中 $h$ 有十二个独立分量。八组有限解的雅可比都可逆。逐次比较 $h$ 的齐次次数，每次只需解同一个可逆线性系统，故每组解唯一提升为
+We now explain why specialization suffices. Take the sample $c_0$ with six real solutions and set $c=c_0+h$, where $h$ has twelve independent components. The Jacobian matrices at all eight finite solutions are invertible. Comparing homogeneous terms of successive degrees in $h$ requires solving a linear system with the same invertible coefficient matrix at each step. Thus each solution lifts uniquely to
 
 $$
 x^{(a)}(h)\in L[[h]]^4,\qquad a=1,\ldots,8,
 $$
 
-$L$ 为 $g$ 的分裂域。第四坐标的常数项已经互异。所有参数下全无穷点都存在。样本处射影零点有限而且全部简单，射影性和雅可比判据给出一个参数开集，其上全系统有限 étale，次数为九。删去固定截面后有八组解。这八条形式解已穷尽一般纤维。
+where $L$ is the splitting field of $g$. The constant terms of the fourth coordinates are already pairwise distinct. The point with all coordinates infinite exists for every parameter value. At the sample, the projective zero locus is finite and all its points are simple. Projectivity and the Jacobian criterion give an open subset of parameter space over which the full system is finite étale of degree nine. Removing the fixed section leaves eight solutions. These eight formal solutions exhaust the generic fiber.
 
-第四坐标的首一消元多项式可取为该八维代数中乘以 $x_4$ 的特征多项式 $p_c(T)\in\mathbb Q(c)[T]$。八个根互异，故 $x_4$ 生成这个代数。$L$ 的每个伽罗瓦自同构逐项作用于形式级数，固定 $\mathbb Q(c)$。由提升的唯一性，它在八个级数根上的排列正是它对八个常数项的排列。故一般参数群包含 $S_8$，只能等于 $S_8$。
+As the monic elimination polynomial for the fourth coordinate, we may take the characteristic polynomial of multiplication by $x_4$ in this eight-dimensional algebra, denoted by $p_c(T)\in\mathbb Q(c)[T]$. Its eight roots are distinct, so $x_4$ generates the algebra. Every Galois automorphism of $L$ acts coefficientwise on the formal power series and fixes $\mathbb Q(c)$. By uniqueness of the lifts, its permutation of the eight series roots is precisely its permutation of their eight constant terms. Thus the generic Galois group contains $S_8$ and must equal $S_8$.
 
-## 4　允许复常数仍然无根式解
+## 4 Allowing Complex Constants Still Gives No Solution by Radicals
 
-令 $\Delta(c)=\operatorname{disc}(p_c)$。实系数无重根多项式的判别式符号为 $(-1)^b$，其中 $b$ 是非实共轭对数。六实根和八实根的两个实开集分别给出负号和正号。
+Let $\Delta(c)=\operatorname{disc}(p_c)$. The sign of the discriminant of a squarefree real polynomial is $(-1)^b$, where $b$ is the number of nonreal conjugate pairs. The two real open sets with six and eight real roots give negative and positive signs, respectively.
 
-若 $\Delta$ 在 $\mathbb C(c)$ 中是平方，写成 $f^2$，则 $\bar f=\pm f$，从而 $\Delta$ 是实有理函数的平方或其相反数。不可能在两个实开集上异号。
+If $\Delta$ were a square in $\mathbb C(c)$, we could write it as $f^2$. Then $\bar f=\pm f$, so $\Delta$ would be either the square of a real rational function or the negative of such a square. It could not have opposite signs on two real open sets.
 
-几何伽罗瓦群是算术群的正规子群。具体地，先将常数从 $\mathbb Q$ 扩到 $\overline{\mathbb Q}$，对应的子群由分裂域与 $\overline{\mathbb Q}(c)$ 的交域给出，故正规。再从代数闭域 $\overline{\mathbb Q}$ 扩到 $\mathbb C$ 不改变群，因为代数闭域上的不可约簇经代数闭扩域仍不可约。判别式非平方说明这个正规子群不包含于 $A_8$。所以它也是 $S_8$。$\square$
+The geometric Galois group is a normal subgroup of the arithmetic group. More explicitly, first extend the constants from $\mathbb Q$ to $\overline{\mathbb Q}$. The corresponding subgroup is determined by the intersection of the splitting field with $\overline{\mathbb Q}(c)$ and is therefore normal. Extending the algebraically closed field $\overline{\mathbb Q}$ further to $\mathbb C$ does not change the group, since an irreducible variety over an algebraically closed field remains irreducible after an algebraically closed extension of the ground field. The fact that the discriminant is not a square shows that this normal subgroup is not contained in $A_8$. Hence it too is $S_8$. $\square$
 
-这个结果说明了错位排列在这里扮演的角色。它给出相交数。八组有限解在参数变化下可以发生任意置换，因此无法用固定的八个组合标签给解作全局单值的代数编号。
+This result clarifies the role of derangements here. They give the intersection number. As the parameters vary, the eight finite solutions can undergo arbitrary permutations. Thus no fixed set of eight combinatorial labels can provide a globally single-valued algebraic numbering of the solutions.
 
-## 5　复算
+## 5 Reproducing the Computations
 
-在仓库根目录运行，使用 Python 3 和 SymPy，保留断言。
+Run the following command from the repository root using Python 3 and SymPy, with assertions enabled.
 
 ~~~powershell
 python -m checks.derangements
 ~~~
 
-程序同时验证五组四阶样本、两次模素数分解、[加权恒等式](partial.md) 的全部十六个四阶基单项式，以及十一个部分补全样本。加权和只用有理数计算。若 $p$ 首一且无重根，次数为 $d$，则
+The program verifies all five order-four samples, both factorizations modulo primes, all sixteen order-four basis monomials for the [weighted identity](partial.md), and eleven partial completion samples. The weighted sums are computed using rational arithmetic alone. If $p$ is monic and squarefree of degree $d$, then
 
 $$
 \sum_{p(t)=0}f(t)=[T^{d-1}]\big(p'(T)f(T)\bmod p(T)\big).
 $$
 
-这是对 $p'f$ 的余式作拉格朗日插值后比较最高次项所得。分母与 $p$ 互素时取模逆即可。样本检验与一般性证明的作用不同，前者单独支持本篇的四阶特化步骤。
+This follows by applying Lagrange interpolation to the remainder of $p'f$ and comparing leading coefficients. When the denominator is coprime to $p$, it suffices to take its modular inverse. The sample checks and the proof for generic parameters serve different purposes. The former suffice on their own to justify the order-four specialization step in this paper.

@@ -1,8 +1,8 @@
-# 正补全谱与最小值有向图
+# The positive completion spectrum and the digraph of row minima
 
-[研究目录](../README.md) · D014 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D014 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/applications/positive.md)
 
-给定 $n\ge2$，$c_{ij}>0$（$i\ne j$），$c_{ii}=0$。令
+Given $n\ge2$, suppose $c_{ij}>0$ for $i\ne j$ and $c_{ii}=0$. Set
 
 $$
 A=C+\operatorname{diag}x,\qquad
@@ -10,50 +10,50 @@ A=C+\operatorname{diag}x,\qquad
 \{x>0:\ \exists B>0,\ AB=\lambda(A\circ B)\}.
 $$
 
-本篇 $>0$ 表示每个元素严格为正，不表示正定。只在 $\lambda>0$ 上计数。伙伴矩阵 $B$ 的列可独立缩放。下文的阈值与计数定理均不要求数据代数一般。
+Throughout this chapter, $>0$ means that every entry is strictly positive, not that the matrix is positive definite. We count solutions only for $\lambda>0$. The columns of the partner matrix $B$ can be scaled independently. None of the threshold or counting theorems below requires the data to be algebraically general.
 
-## 1　一个可直接验证的问题
+## 1 A problem that can be checked directly
 
-甲、乙各有 $n$ 种起点，编号均为 $1,\ldots,n$，终点也用这些编号。从 $i$ 出发的甲按行概率 $P_{ik}$ 独立选择终点 $k$，从 $j$ 出发的乙按行概率 $Q_{jk}$ 独立选择终点 $k$。要求对全部起点对，包括 $i=j$，都有
+Alice and Bob each have $n$ possible starting points, numbered $1,\ldots,n$ in both cases, and the destinations carry the same labels. Starting from $i$, Alice uses the row probabilities $P_{ik}$ to choose a destination $k$. Independently, starting from $j$, Bob uses the row probabilities $Q_{jk}$ to choose a destination $k$. We require that for every pair of starting points, including $i=j$,
 
 $$
-\Pr(\text{同一终点}\mid i,j)
-=\lambda\,\Pr(\text{甲选 }j\text{ 且乙选 }i\mid i,j).
+\Pr(\text{same endpoint}\mid i,j)
+=\lambda\,\Pr(\text{player A chooses }j\text{ and player B chooses }i\mid i,j).
 $$
 
-甲只给定不留在原地时的相对权重，允许调整各起点的原地权重。乙的整张规则表待求。问有多少种严格正的方案。
+For Alice, only the relative weights of moves away from the starting point are prescribed. The weight of staying put can be adjusted at each starting point. Bob's entire table of rules is to be determined. How many strictly positive schemes are there?
 
-取 $P$ 为 $A$ 逐行归一化，$Q$ 为 $B^T$ 逐行归一化。上式正好是 $PQ^T=\lambda P\circ Q^T$。各行至少有一个已知的正权重，所以每个可行 $P$ 唯一还原 $x$。第 2 节证明 $Q$ 也唯一。因此所求方案数恰为 $|\Sigma_\lambda^+(C)|$。
+Let $P$ be the row normalization of $A$ and $Q$ the row normalization of $B^T$. The preceding equation is precisely $PQ^T=\lambda P\circ Q^T$. Each row contains at least one known positive weight, so every feasible $P$ uniquely determines $x$. Section 2 proves that $Q$ is also unique. Thus the number of schemes sought is exactly $|\Sigma_\lambda^+(C)|$.
 
-**四个位置的精确结果**　取 $\lambda=20$。两张表中每行的三个已知数都是 $1,2,2$。
+**An exact result for four locations** Take $\lambda=20$. In both tables, the three known numbers in each row are $1,2,2$.
 
 $$
 C_1=\begin{pmatrix}0&1&2&2\\2&0&1&2\\2&2&0&1\\1&2&2&0\end{pmatrix},
 \qquad C_2=\begin{pmatrix}0&1&2&2\\1&0&2&2\\2&2&0&1\\2&2&1&0\end{pmatrix}.
 $$
 
-第一张恰有 **2** 种方案，第二张恰有 **4** 种。第一张的最小值构成一个四环，第二张构成两个二环。这是第 4 节的一般定理在临界估计值上的直接应用。
+The first table admits exactly **2** schemes and the second exactly **4**. The row minima form one four-cycle in the first table and two two-cycles in the second. This is a direct application of the general theorem in Section 4 at the boundary value of its estimate.
 
-## 2　列谱、伙伴与唯一性
+## 2 Column spectra, partners, and uniqueness
 
-固定正矩阵 $A$。记
+Fix a positive matrix $A$. Write
 
 $$
 T_j(A)=\operatorname{diag}(Ae_j)^{-1}A,\qquad r_j(A)=\rho(T_j(A)).
 $$
 
-正的第 $j$ 列伙伴满足 $T_j(A)b_j=\lambda b_j$。Perron–Frobenius 定理给出
+A positive partner column in position $j$ satisfies $T_j(A)b_j=\lambda b_j$. The Perron–Frobenius theorem gives
 
 $$
 x\in\Sigma_\lambda^+(C)
 \iff r_1(A)=\cdots=r_n(A)=\lambda.
 $$
 
-每列正向量在缩放下唯一，按列和为一得到 $\Phi_\lambda(A)$。按行和为一后，$\Psi_\lambda(P)=Q$。交换甲乙并转置乘积，$QP^T=\lambda Q\circ P^T$，由同样的正向量唯一性，$\Psi_\lambda(Q)=P$。这里无需额外假定两端的子式非零。
+The positive vector in each column is unique up to scaling. Normalizing each column to have sum one gives $\Phi_\lambda(A)$. With the rows normalized to have sum one, we obtain $\Psi_\lambda(P)=Q$. Interchanging Alice and Bob and transposing the product gives $QP^T=\lambda Q\circ P^T$. The same uniqueness of positive vectors implies $\Psi_\lambda(Q)=P$. No additional assumption that minors on either side are nonzero is needed here.
 
-相反，只检查 $\det(A-\lambda\operatorname{diag}(Ae_j))=0$ 会把变号特征向量也计入。正谱在原补全谱中规定了特征值所在的位置。
+By contrast, checking only $\det(A-\lambda\operatorname{diag}(Ae_j))=0$ would also count eigenvectors that change sign. Within the original completion spectrum, the positive spectrum specifies the position of the eigenvalue in the spectrum.
 
-**下界**　把全部等式除以 $a_{ij}b_{ij}$，对 $i,j$ 求和。因每个分子因子和分母因子出现次数相同，
+**Lower bound** Divide all the equations by $a_{ij}b_{ij}$ and sum over $i,j$. Since each factor occurs equally often in the numerators and denominators,
 
 $$
 \frac{\lambda}{n}
@@ -62,11 +62,11 @@ $$
 \left(\prod_{i,j,k}\frac{a_{ik}b_{kj}}{a_{ij}b_{ij}}\right)^{1/n^3}=1 .
 $$
 
-等号要求所有比值为一。分别取 $k=i$ 和 $k=j$，得 $A$ 每行常值，$B$ 每列常值。故 $\lambda=n$ 当且仅当两张概率表都均匀。
+Equality requires every ratio to be one. Taking $k=i$ and $k=j$ in turn shows that each row of $A$ is constant and each column of $B$ is constant. Thus $\lambda=n$ if and only if both probability tables are uniform.
 
-## 3　任意正数据的精确存在阈值
+## 3 The exact existence threshold for arbitrary positive data
 
-记 $z_i=\log x_i$，令
+Write $z_i=\log x_i$ and set
 
 $$
 f_j(z)=\log r_j(C+\operatorname{diag}(e^z)),\quad
@@ -74,28 +74,28 @@ L(z)=\max_j f_j(z),\quad
 \lambda_*(C)=\exp\min_{z\in\mathbb R^n}L(z).
 $$
 
-**定理 A**　极小点唯一，且所有列在极小点恰好取到同一个值。正补全的数目满足
+**Theorem A** The minimizer is unique, and all columns attain exactly the same value there. The number of positive completions satisfies
 
 $$
 \begin{array}{c|c}
 0<\lambda<\lambda_* & 0\\
 \lambda=\lambda_* & 1\\
-\lambda>\lambda_* & \text{至少 }2
+\lambda>\lambda_* & \text{at least }2
 \end{array}
 $$
 
-当 $\lambda$ 从右侧充分靠近 $\lambda_*$ 时恰有两个正补全。$\lambda_*\ge n$，等号当且仅当 $C$ 每行的非对角元相等。
+There are exactly two positive completions when $\lambda$ is sufficiently close to $\lambda_*$ from the right. We have $\lambda_*\ge n$, with equality if and only if the off-diagonal entries in each row of $C$ are equal.
 
-### 3.1　严格凸性与极小点
+### 3.1 Strict convexity and the minimizer
 
-固定 $j$，沿直线 $z+\tau h$ 写 $T_{ik}(\tau)=T_{ik}(0)e^{\tau v_{ik}}$，则
+Fix $j$ and write $T_{ik}(\tau)=T_{ik}(0)e^{\tau v_{ik}}$ along the line $z+\tau h$. Then
 
 $$
 v_{ik}=\mathbf1_{i=k}h_i-\mathbf1_{i=j}h_j.
 $$
 
-取解析正右特征向量 $e^{u_i}$，写 $f=\log\rho(T)$，定义正随机矩阵
-$K_{ik}=T_{ik}e^{u_k-u_i-f}$，$\pi$ 为其平稳分布。将每行和为一的等式求导两次，并用 $\pi^TK=\pi^T$ 消去 $u''$，得
+Choose an analytic positive right eigenvector with components $e^{u_i}$, write $f=\log\rho(T)$, and define the positive stochastic matrix
+$K_{ik}=T_{ik}e^{u_k-u_i-f}$. Let $\pi$ be its stationary distribution. Differentiating the equations stating that each row sums to one twice and using $\pi^TK=\pi^T$ to eliminate $u''$ gives
 
 $$
 f'=\sum_{i,k}\pi_iK_{ik}v_{ik},\qquad
@@ -103,41 +103,41 @@ f''=\sum_{i,k}\pi_iK_{ik}
 (v_{ik}+u'_k-u'_i-f')^2.
 $$
 
-若 $f''=0$，先取 $i=k=j$ 得 $f'=0$，再取 $k=j$ 得全部 $u'_i$ 相同。于是所有 $v_{ik}=0$，强制 $h=0$。所以每个 $f_j$ 的 Hessian 都正定。其一阶偏导满足
+If $f''=0$, first take $i=k=j$ to obtain $f'=0$, then take $k=j$ to see that all $u'_i$ are equal. Hence every $v_{ik}=0$, forcing $h=0$. Thus the Hessian of each $f_j$ is positive definite. Its first partial derivatives satisfy
 
 $$
 \partial_i f_j=\pi_iK_{ii}>0\quad(i\ne j),\qquad
 \partial_j f_j=-\pi_j(1-K_{jj})<0.
 $$
 
-由 $r_j\ge x_i/c_{ij}$（$i\ne j$）以及 $r_j^2\ge c_{jk}/x_j$（$k\ne j$，取两步乘积），$L$ 的次水平集紧。有限个严格凸函数的最大值严格凸，故极小点 $z^*$ 唯一。若 $f_i(z^*)<L(z^*)$，略降 $z_i$ 会严格降低所有其余函数，而 $f_i$ 仍低于原最大值，矛盾。因此所有列活跃。下界及等号条件由第 2 节得出。
+The bounds $r_j\ge x_i/c_{ij}$ for $i\ne j$ and $r_j^2\ge c_{jk}/x_j$ for $k\ne j$, the latter obtained from a two-step product, imply that the sublevel sets of $L$ are compact. The maximum of finitely many strictly convex functions is strictly convex, so the minimizer $z^*$ is unique. If $f_i(z^*)<L(z^*)$, decreasing $z_i$ slightly would strictly decrease all the other functions, while $f_i$ would remain below the original maximum, a contradiction. Thus all columns are active. The lower bound and the equality condition follow from Section 2.
 
-### 3.2　阈值以上至少两个
+### 3.2 At least two solutions above the threshold
 
-固定 $s>\log\lambda_*$。令 $K_s=\{z:L(z)\le s\}$。在此紧集上极小化 $\sum_i z_i$。若某个 $f_i<s$，可略降 $z_i$ 仍留在集合内，矛盾。故得到一个共同解 $z^-$。
+Fix $s>\log\lambda_*$. Let $K_s=\{z:L(z)\le s\}$. Minimize $\sum_i z_i$ over this compact set. If $f_i<s$ for some index, we could decrease $z_i$ slightly and remain in the set, a contradiction. We thus obtain a common solution $z^-$.
 
-$K_s$ 对逐坐标取小封闭。因为当 $w_i=\min(u_i,v_i)=u_i$ 时，其余 $w_k\le u_k$，故 $f_i(w)\le f_i(u)$。因此 $z^-$ 是整个集合的逐坐标最小元。由于 $z^*$ 是内部点，$h=z^*-z^->0$。
+$K_s$ is closed under coordinatewise minima. Indeed, when $w_i=\min(u_i,v_i)=u_i$, the remaining coordinates satisfy $w_k\le u_k$, so $f_i(w)\le f_i(u)$. Thus $z^-$ is the coordinatewise least element of the entire set. Since $z^*$ is an interior point, $h=z^*-z^->0$.
 
-令 $F=(f_1,\ldots,f_n)$，$J=DF(z^-)$。凸性给 $Jh\le F(z^*)-s\mathbf1<0$。故 $-J\operatorname{diag}(h)$ 严格行对角占优，$z^-$ 是单根。
+Let $F=(f_1,\ldots,f_n)$ and $J=DF(z^-)$. Convexity gives $Jh\le F(z^*)-s\mathbf1<0$. Hence $-J\operatorname{diag}(h)$ is strictly row diagonally dominant and $z^-$ is a simple root.
 
-$F:\mathbb R^n\to\mathbb R^n$ 是固有映射，因为有界目标的原像落在紧次水平集内。其 Brouwer 度为零，取 $s'<\log\lambda_*$ 时 $s'\mathbf1$ 就没有原像。若 $z^-$ 是 $s\mathbf1$ 的唯一原像，度数为 $\operatorname{sign}\det J=\pm1$，矛盾。因此至少还有一个不同的解。若全部解简单，紧性及度数为零还说明正解数为偶数。
+The map $F:\mathbb R^n\to\mathbb R^n$ is proper because the preimage of a bounded set lies in a compact sublevel set. Its Brouwer degree is zero, since for $s'<\log\lambda_*$ the point $s'\mathbf1$ has no preimage. If $z^-$ were the unique preimage of $s\mathbf1$, the degree would be $\operatorname{sign}\det J=\pm1$, a contradiction. Thus there is at least one other distinct solution. If all solutions are simple, compactness and the vanishing of the degree also imply that the number of positive solutions is even.
 
-### 3.3　阈值处的二次分岔
+### 3.3 Quadratic bifurcation at the threshold
 
-在 $z^*$，最大值极小的一阶条件给出 $a\ge0$，$\sum a_i=1$，$a^TJ_*=0$，其中 $J_*=DF(z^*)$。若某个 $a_i=0$，看第 $i$ 列，其余各项严格为正，矛盾。故 $a>0$。
+At $z^*$, the first-order condition for minimizing the maximum gives $a\ge0$, $\sum a_i=1$, and $a^TJ_*=0$, where $J_*=DF(z^*)$. If $a_i=0$ for some index, consider column $i$. The remaining terms are nonnegative. At least one is positive because the weights sum to one and the off-diagonal derivatives are strictly positive. This contradicts stationarity. Hence $a>0$.
 
-$J_*+\gamma I$ 对充分大的 $\gamma$ 严格为正，正左特征向量 $a$ 对应特征值 $\gamma$。Perron 定理给出 $\ker J_*=\langle h\rangle$，$h>0$。在方程 $F(z)-s\mathbf1=0$ 中，$s$ 的导数与左核配对为 $-1$，增广导数满秩，局部解集为光滑曲线。沿切向 $(h,0)$ 的参数 $\tau$ 有
+The matrix $J_*+\gamma I$ is strictly positive for sufficiently large $\gamma$, and its positive left eigenvector $a$ corresponds to the eigenvalue $\gamma$. Perron's theorem gives $\ker J_*=\langle h\rangle$ with $h>0$. In the equation $F(z)-s\mathbf1=0$, the derivative with respect to $s$ pairs with the left null vector to give $-1$. The augmented derivative has full rank, and the local solution set is a smooth curve. For a parameter $\tau$ with tangent vector $(h,0)$, we have
 
 $$
 s'(0)=0,\qquad
 s''(0)=\sum_j a_j h^T\nabla^2 f_j(z^*)h>0.
 $$
 
-故右侧局部有且只有两支。紧性与阈值解唯一排除了从远处出现的额外解。证毕。
+Thus there are locally exactly two branches to the right. Compactness and uniqueness of the solution at the threshold rule out additional solutions appearing from afar. This proves the theorem.
 
-## 4　大比例下的精确正解数
+## 4 The exact number of positive solutions for large ratios
 
-设每行最小非对角元 $m_i=c_{i,\nu(i)}$ 唯一。画有向边 $i\to\nu(i)$。每个弱连通分量恰有一个有向环，记环数为 $r$。定义
+Suppose that in each row the minimum off-diagonal entry $m_i=c_{i,\nu(i)}$ is unique. Draw the directed edges $i\to\nu(i)$. Each weakly connected component contains exactly one directed cycle. Write $r$ for the number of cycles. Define
 
 $$
 R=\max_i\sum_{k\ne i} c_{ik},\qquad
@@ -145,13 +145,13 @@ g=\min\big(\{m_i\}_i\cup
 \{c_{ij}-m_i:j\ne i,\ j\ne\nu(i)\}\big).
 $$
 
-**定理 B**　若 $\lambda\ge4R/g$，则
+**Theorem B** If $\lambda\ge4R/g$, then
 
 $$
 \boxed{|\Sigma_\lambda^+(C)|=2^r.}
 $$
 
-每个环独立选取或不选取。令 $\sigma$ 在选取的环上为 $\nu$，其余指标固定。对应补全有
+Each cycle can independently be selected or left unselected. Let $\sigma$ agree with $\nu$ on the selected cycles and fix all other indices. The corresponding completion satisfies
 
 $$
 x_i=\lambda c_{i,\sigma(i)}+O(\lambda^{-1}),
@@ -159,11 +159,11 @@ x_i=\lambda c_{i,\sigma(i)}+O(\lambda^{-1}),
 \Phi_\lambda(A)_{\cdot j}\longrightarrow e_{\sigma^{-1}(j)} .
 $$
 
-这里 $c_{ii}=0$，$\Phi$ 取列和规范。故乙的极限规则是逆置换。所有解均为简单解。
+Here $c_{ii}=0$, and $\Phi$ is normalized by column sums. Thus Bob's limiting rule is the inverse permutation. All solutions are simple.
 
-### 4.1　任何正解都给出一个置换
+### 4.1 Every positive solution determines a permutation
 
-令 $t=1/\lambda$，$s_i=t x_i$。对伙伴的第 $j$ 列 $b$，方程等价于
+Let $t=1/\lambda$ and $s_i=t x_i$. For the partner's column $j$, denoted by $b$, the equations are equivalent to
 
 $$
 d_i^{(j)}b_i=\eta_i^{(j)}\sum_{k\ne i}c_{ik} b_k,\quad
@@ -174,17 +174,17 @@ d_i^{(j)}b_i=\eta_i^{(j)}\sum_{k\ne i}c_{ik} b_k,\quad
 \end{cases}
 $$
 
-故 $0<s_i<m_i$。记 $E=tR\le g/4$，$\eta_i^{(j)}\le t$。每列选其最大分量所在行 $i$，则 $0<d_i^{(j)}\le E$。若 $i=j$ 则 $s_i\le E$。若 $i\ne j$ 则只能有 $j=\nu(i)$ 且 $m_i-s_i\le E$。同一行不能同时满足两种要求，也不能对应两个不同的非对角列。$n$ 列选出的行互异，故形成置换 $\sigma:i\mapsto j$。置换的非平凡循环只能是原图中的完整有向环。
+Hence $0<s_i<m_i$. Write $E=tR\le g/4$ and note that $\eta_i^{(j)}\le t$. For each column, choose a row $i$ containing a maximal component. Then $0<d_i^{(j)}\le E$. If $i=j$, then $s_i\le E$. If $i\ne j$, the only possibility is $j=\nu(i)$ with $m_i-s_i\le E$. The same row cannot satisfy both requirements, nor can it correspond to two distinct off-diagonal columns. The rows selected by the $n$ columns are distinct and therefore define a permutation $\sigma:i\mapsto j$. The nontrivial cycles of the permutation can only be entire directed cycles of the original graph.
 
-### 4.2　每个选择恰给出一解
+### 4.2 Each choice gives exactly one solution
 
-令 $a_i=c_{i,\sigma(i)}$。在闭盒 $\|s-a\|_\infty\le g/4$ 中，逐列取 $i=\sigma^{-1}(j)$，归一化 $b_i=1$。其余各行的 $d_k^{(j)}$ 均至少 $3g/4$。剩余线性系统的非对角行和至多 $E$，故严格对角占优，逆矩阵非负，逆的无穷范数至多 $2/g$。可由非负 Neumann 级数或行最大分量估计验证。解满足
+Let $a_i=c_{i,\sigma(i)}$. In the closed box $\|s-a\|_\infty\le g/4$, take $i=\sigma^{-1}(j)$ for each column and normalize $b_i=1$. In all remaining rows, the quantities $d_k^{(j)}$ are at least $3g/4$. The off-diagonal absolute row sums of the remaining linear system are at most $E$. Thus the system is strictly diagonally dominant, its inverse is nonnegative, and the infinity norm of the inverse is at most $2/g$. These assertions can be verified using a nonnegative Neumann series or an estimate based on a component of maximal absolute value. The solution satisfies
 
 $$
 0<b_k\le 2E/g\le1/2\quad(k\ne i).
 $$
 
-留下的第 $i$ 行给出更新式
+The remaining row $i$ gives the update formula
 
 $$
 \mathcal T_i(s)=a_i+\epsilon_i\eta_i^{(j)}
@@ -192,7 +192,7 @@ $$
 \epsilon_i=\begin{cases}1&i=j,\\-1&i\ne j.\end{cases}
 $$
 
-估计得到 $\|\mathcal T(s)-a\|_\infty\le2E^2/g\le g/8$。对两个 $s$ 作差，剩余线性系统只有对角项有变化，故
+The estimates give $\|\mathcal T(s)-a\|_\infty\le2E^2/g\le g/8$. Taking the difference for two choices of $s$, we see that only the diagonal entries of the remaining linear system change. Hence
 
 $$
 \|b_{-i}(s)-b_{-i}(s')\|_\infty
@@ -203,25 +203,25 @@ $$
 \le(2E/g)^2\|s-s'\|_\infty\le\tfrac14\|s-s'\|_\infty.
 $$
 
-因此每个盒中恰有一个不动点。更新的符号使 $0<s_i<m_i$，得到严格正解。反向由 4.1，每个正解已经在某个这样的盒中。消去其余行时只除去了非零行列式，余下的标量方程是 $s_i-\mathcal T_i(s)=0$ 乘非零因子，导数可逆，故各根简单。由盒内误差 $O(t^2)$ 得所列渐近式。证毕。
+Thus each box contains exactly one fixed point. The signs in the update ensure that $0<s_i<m_i$, giving a strictly positive solution. Conversely, by 4.1, every positive solution already lies in one of these boxes. Eliminating the remaining rows involves division only by nonzero determinants. The remaining scalar equations are $s_i-\mathcal T_i(s)=0$ multiplied by nonzero factors, and the derivative is invertible, so every root is simple. The error estimate $O(t^2)$ within the box gives the stated asymptotic formulas. This proves the theorem.
 
-**直接结果**　一般的正权重表在大比例区间可以实现 $2,4,\ldots,2^{\lfloor n/2\rfloor}$ 中每个二的整数幂。固定 $r$ 个互不相交的二环，剩余顶点指向某一环即可。若 $r\ge2$，阈值附近只有两解，大比例下至少四解，故中间必有其他临界值。不能把局部二支误读为全局只有两解。
+**Immediate consequence** For large ratios, general positive weight tables can realize every integer power of two in $2,4,\ldots,2^{\lfloor n/2\rfloor}$. Simply fix $r$ disjoint two-cycles and direct the remaining vertices toward one of the cycles. If $r\ge2$, there are only two solutions near the threshold but at least four for large ratios, so there must be other critical values in between. The two local branches must not be mistaken for a global assertion that there are only two solutions.
 
-## 5　一般复解中的排列编号
+## 5 Permutation labels for generic complex solutions
 
-对复数据，再要求每一行的 $0,c_{ij}$ 两两不同。令 $g_0$ 为这些同一行数之间的最小距离，$R_0=\max_i\sum_{k\ne i}|c_{ik}|$。当 $|\lambda|\ge4R_0/g_0$ 时，上一证明的复数版本给出 $n!$ 个简单仿射解，分别满足
+For complex data, impose the additional condition that the numbers $0,c_{ij}$ with $j\ne i$ in each row be pairwise distinct. Let $g_0$ be the minimum distance between any two of these numbers in the same row, and let $R_0=\max_i\sum_{k\ne i}|c_{ik}|$. When $|\lambda|\ge4R_0/g_0$, the complex version of the preceding proof gives $n!$ simple affine solutions, respectively satisfying
 
 $$
 x_i/\lambda\longrightarrow c_{i,\sigma(i)}\quad(\sigma\in S_n).
 $$
 
-具体地，在任一非零列取模最大分量，得 $|d_i^{(j)}|\le R_0/|\lambda|$。同行各候选圆盘不交，故又得置换。反向在各复闭多圆盘上用同一对角占优和收缩估计，舍去正性和符号判定。只要 $|\lambda|\ge2$ 就有 $|t^2/(1-t)|\le|t|$，这里的界自动满足。所有置换均可使用。
+Specifically, choosing a component of maximal modulus in any nonzero column gives $|d_i^{(j)}|\le R_0/|\lambda|$. The candidate disks in each row are disjoint, so we again obtain a permutation. Conversely, apply the same diagonal dominance and contraction estimates on each closed complex polydisk, omitting the positivity and sign checks. Whenever $|\lambda|\ge2$, we have $|t^2/(1-t)|\le|t|$, and the bound here automatically meets this requirement. All permutations are admissible.
 
-这一编号有具体的极限和对应的核向量，适用于大 $|\lambda|$。在 $\lambda=1$ 附近不能据此假定沿不同延拓路径仍有同一个全局编号。
+This labeling comes with explicit limits and corresponding kernel vectors and applies for large $|\lambda|$. Near $\lambda=1$, it does not justify assuming that the same global labeling persists along different paths of continuation.
 
-## 6　正解数会先增加再减少
+## 6 The number of positive solutions can first increase and then decrease
 
-**反例**　固定下列有理数矩阵，第三个元素始终不随 $\lambda$ 改变。
+**Counterexample** Fix the following rational matrix, whose third entry remains unchanged as $\lambda$ varies.
 
 $$
 C=\begin{pmatrix}
@@ -232,7 +232,7 @@ C=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-图的边为 $1\to3,\ 2\to1,\ 3\to4,\ 4\to3$，只有一个环。$R=15,\ g=10^{-9}$，定理 B 保证所有 $\lambda\ge6\cdot10^{10}$ 恰有两组正补全。在 $\lambda=1000$ 时却有至少四个互异简单正解。下表列出 $s=x/\lambda$ 的近似值，非认证区间端点。
+The edges of the graph are $1\to3,\ 2\to1,\ 3\to4,\ 4\to3$, and there is only one cycle. We have $R=15,\ g=10^{-9}$, so Theorem B guarantees exactly two positive completions for every $\lambda\ge6\cdot10^{10}$. Yet at $\lambda=1000$ there are at least four distinct simple positive solutions. The following table lists approximate values of $s=x/\lambda$, not certified interval endpoints.
 
 | $s_1$ | $s_2$ | $s_3$ | $s_4$ |
 |---:|---:|---:|---:|
@@ -241,7 +241,7 @@ $$
 | 0.999991980 | 0.999997665 | 0.004007301 | $9.0554\cdot10^{-9}$ |
 | 0.999984863 | 0.999996519 | 0.999983973 | 0.716218879 |
 
-**认证方法**　取第 4.1 节逐行缩放后的系数阵 $M_j=\operatorname{diag}(d^{(j)})-\operatorname{diag}(\eta^{(j)})C$，令 $F=(\det M_j)_{j=1}^4$。[positive_count.py](../../checks/positive_count.py) 给出分母 $10^{48}$ 的四个有理中心 $v$ 以及半径 $\epsilon=10^{-25}$。各闭盒互不相交且位于 $(0,1)^4$。对 $Y=F'(v)^{-1}$，用有理数验证
+**Certification method** Take the coefficient matrices $M_j=\operatorname{diag}(d^{(j)})-\operatorname{diag}(\eta^{(j)})C$ obtained by row scaling in Section 4.1 and set $F=(\det M_j)_{j=1}^4$. [positive_count.py](../../checks/positive_count.py) gives four rational centers $v$ with denominator $10^{48}$ and a radius $\epsilon=10^{-25}$. The closed boxes are pairwise disjoint and contained in $(0,1)^4$. For $Y=F'(v)^{-1}$, rational arithmetic verifies that
 
 $$
 \|YF(v)\|_\infty<\epsilon/4,\qquad
@@ -250,10 +250,10 @@ $$
 L=\max_j\sum_{\alpha}|[s^\alpha]F_j|\,|\alpha|(|\alpha|-1).
 $$
 
-故 $s\mapsto s-YF(s)$ 在每个盒内自映且收缩，各有唯一简单零点。验证正性用 $\operatorname{adj}(M_j)e_j$ 的每个分量 $p$。计算得到 $p(v)>\epsilon\sum_\alpha |[s^\alpha]p|\,|\alpha|$，故整个盒上均严格为正。根处这些列即为所需伙伴。这里既没有假定总解数恰为四，也没有用浮点数判定符号。
+Thus $s\mapsto s-YF(s)$ maps each box into itself and is a contraction there, so each box contains a unique simple zero. To verify positivity, consider each component $p$ of $\operatorname{adj}(M_j)e_j$. The computation gives $p(v)>\epsilon\sum_\alpha |[s^\alpha]p|\,|\alpha|$, so each component is strictly positive throughout the box. At the root, these columns give the required partner. We have neither assumed that the total number of solutions is exactly four nor used floating-point arithmetic to determine signs.
 
-四个单根可随比例作局部延拓，故阈值严格小于 $1000$。结合定理 A，同一固定的 $C$ 在不同区间依次出现两解、至少四解、两解。极限的环数不能控制整个参数区间内的最大解数。
+The four simple roots admit local continuation as the ratio varies, so the threshold is strictly less than $1000$. Together with Theorem A, this shows that for the same fixed $C$, successive intervals exhibit two solutions, at least four solutions, and two solutions. The limiting cycle count cannot control the maximum number of solutions over the entire parameter range.
 
-## 7　结果来源与限制
+## 7 Sources and limitations of the results
 
-正矩阵的谱半径对数凸性属于经典理论，可参见 [Altenberg 对 Kingman 及严格性条件的整理](https://arxiv.org/abs/1208.1036)。本篇直接计算了这里所需的方向导数和严格性。阈值、分支及环数来自本题各列共享对角元的特殊形式。大比例界是充分条件，未主张最优。重合谱的原始值 $\lambda=1$ 上没有严格正解，本篇解决的是其带参数版本。
+Log-convexity of the spectral radius of positive matrices belongs to the classical theory. See [Altenberg's account of Kingman's theorem and the conditions for strictness](https://arxiv.org/abs/1208.1036). We have computed directly the directional derivatives and strictness properties needed here. The threshold, local branches, and cycle count arise from the special form of this problem, in which all columns share the same diagonal entries. The large-ratio bound is sufficient and is not claimed to be optimal. There are no strictly positive solutions at the original value $\lambda=1$ of the coincidence spectrum. This chapter solves its parameterized version.

@@ -1,132 +1,132 @@
-# 任意矩阵的平方判据与乘法分类
+# The square criterion and the classification of partner multiplications
 
-[研究目录](../README.md) · D027 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D027 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/algebra/squares.md)
 
-在任意域上，给定任意 $n$ 阶矩阵 $A$。记
+Over an arbitrary field, fix any matrix of order $n$, denoted by $A$. Write
 
 $$
 R=\{X:AX=A\circ X\},\qquad
 a_j=Ae_j,\qquad K_j=\ker(A-\operatorname{diag}(a_j)).
 $$
 
-$X$ 属于 $R$ 恰好指第 $j$ 列属于 $K_j$。当 $R=0$ 时，第一节的封闭性仍成立，但没有非零乘法可供研究。如何分辨这个情形，见 [26](partners.md)。
+$X$ belongs to $R$ if and only if, for each column index $j$, the corresponding column belongs to $K_j$. When $R=0$, the closure result of Section 1 still holds, but there is no nonzero multiplication to study. For a criterion distinguishing this case, see [26](partners.md).
 
-## 1　平方和乘法等价
+## 1 Closure under squaring and closure under multiplication are equivalent
 
-**定理 1。** 任意给定 $A,H$，以下条件等价。
+**Theorem 1.** For any given $A,H$, the following conditions are equivalent.
 
-1. 对每个搭档 $X$，$XHX$ 仍是搭档。
-2. 对任意两个搭档 $X,Y$，$XHY$ 仍是搭档。
-3. 只对至多有两列非零的搭档 $X$ 检验 $XHX$，全部通过。
-4. 若某个 $y\in K_j$ 使 $(Hy)_i\ne0$，则 $K_i\subseteq K_j$。
+1. For every partner $X$, the matrix $XHX$ is also a partner.
+2. For any two partners $X,Y$, the matrix $XHY$ is also a partner.
+3. Every partner $X$ with at most two nonzero columns passes the test that $XHX$ be a partner.
+4. If some $y\in K_j$ satisfies $(Hy)_i\ne0$, then $K_i\subseteq K_j$.
 
-$H$ 不必可逆，不必是搭档的逆。$H=I$ 就是原来的普通矩阵乘法。
+$H$ need not be invertible or be the inverse of a partner. The choice $H=I$ recovers ordinary matrix multiplication.
 
-**证明。** 显然 2 推出 1，1 推出 3。假设 3 成立。取 $i\ne j$，$x\in K_i,y\in K_j$。拼一张搭档 $Z$，仅在第 $i,j$ 列放 $x,y$。则
+**Proof.** Clearly, 2 implies 1, and 1 implies 3. Assume 3. Take $i\ne j$ and $x\in K_i,y\in K_j$. Form a partner $Z$ whose columns $i,j$ are $x,y$, respectively, and whose remaining columns are zero. Then
 
 $$
 (ZHZ)e_j=(Hy)_i x+(Hy)_j y.
 $$
 
-左边和第二项都在 $K_j$。只要 $(Hy)_i\ne0$，就有 $x\in K_j$。$x$ 任取，故 $K_i\subseteq K_j$。$i=j$ 无须证明。
+Both the left-hand side and the second term belong to $K_j$. Whenever $(Hy)_i\ne0$, it follows that $x\in K_j$. Since $x$ was arbitrary, we obtain $K_i\subseteq K_j$. The case $i=j$ requires no proof.
 
-反过来，由 4，
+Conversely, by 4, in the expansion
 
 $$
 (XHY)e_j=\sum_i (Hy_j)_i\,x_i
 $$
 
-的每个非零项都已在 $K_j$，相加仍在其中，故 2 成立。证毕。
+every nonzero summand already belongs to $K_j$. Their sum therefore belongs to the same space, proving 2. This completes the proof.
 
-**为什么有内容。** 一般线性空间对平方封闭只能立刻推出 $XY+YX$ 也在其中。比如对称矩阵的平方对称，但两个对称矩阵之积未必对称。这里能分出 $XY$ 和 $YX$，用的是搭档的列能独立截取。这个机制同样适用于任何按列独立指定子空间的矩阵空间。
+**Why this is substantive.** For a general linear space, closure under squaring immediately implies only that $XY+YX$ also belongs to the space. For instance, the square of a symmetric matrix is symmetric, but the product of two symmetric matrices need not be symmetric. Here we can separate $XY$ and $YX$ because the columns of a partner can be isolated independently. The same mechanism applies to any matrix space defined by prescribing a subspace independently for each column.
 
-### 更强的等价表述
+### A stronger equivalent formulation
 
-设 $U(X)=\{(i,j):x_{ij}\ne0\}$，对一族矩阵取这些集合的并。定义
+Let $U(X)=\{(i,j):x_{ij}\ne0\}$. For a family of matrices, take the union of these sets. Define
 
 $$
-\mathcal P=\{T:XT\in R\text{ 对每个 }X\in R\}.
+\mathcal P=\{T:XT\in R\text{ for each }X\in R\}.
 $$
 
-直接逐列测试得
+Testing one column at a time gives
 
 $$
 \boxed{T\in\mathcal P\iff t_{ij}\ne0\ \Longrightarrow\ K_i\subseteq K_j.}
 $$
 
-特别地 $\mathcal P$ 总是一个含单位的代数。定理 1 的四条还等价于 $HR\subseteq\mathcal P$。此时只要 $T$ 的非零位置都包含在 $HR$ 的允许位置中，无论这些位置具体填什么，$XT$ 对每个搭档 $X$ 都是搭档。固定 $A$ 后，所有使定理 1 成立的 $H$ 也可用一组线性方程求出：第 $i$ 行必须在 $\sum_{j:K_i\not\subseteq K_j} K_j$ 上恒为零。
+In particular, $\mathcal P$ is always a unital algebra. The four conditions of Theorem 1 are also equivalent to $HR\subseteq\mathcal P$. Under these conditions, whenever the nonzero positions of $T$ lie among the allowed positions of $HR$, the matrix $XT$ is a partner for every partner $X$, regardless of the entries assigned to those positions. For fixed $A$, all matrices $H$ satisfying Theorem 1 can also be found by solving a system of linear equations. Row $i$ must vanish identically on $\sum_{j:K_i\not\subseteq K_j} K_j$.
 
-## 2　原方程特有的判据只比较相同一行中的两个数
+## 2 A criterion specific to the original equation compares only two entries in the same row
 
-把 $R$ 中至少有一张矩阵可以非零的位置标出来，记为 $S$。则
+Mark every position at which some matrix in $R$ has a nonzero entry, and denote the resulting set by $S$. Then
 
 $$
 \boxed{
 K_i\subseteq K_j\iff
-a_{pi}=a_{pj}\quad\text{对每个 }(p,i)\in S.
+a_{pi}=a_{pj}\quad\text{for each }(p,i)\in S.
 }
 $$
 
-理由是 $x\in K_i$ 意味着 $Ax=a_i\circ x$，所以 $x\in K_j$ 恰好要求 $(a_i-a_j)\circ x=0$。
+Indeed, $x\in K_i$ implies $Ax=a_i\circ x$, so the condition $x\in K_j$ is precisely the requirement that $(a_i-a_j)\circ x=0$.
 
-**定理 2。** 对任意 $A$，以下四件事等价。
+**Theorem 2.** For any $A$, the following four statements are equivalent.
 
-- 每个搭档的平方还是搭档。
-- 任意两个搭档的普通乘积还是搭档。
-- 任意搭档 $X$ 右乘任意只在 $S$ 上取值的矩阵，所得仍是搭档。
-- 对每一对允许位置 $(p,i),(i,j)\in S$，都有 $a_{pi}=a_{pj}$。
+- The square of every partner is a partner.
+- The ordinary product of any two partners is a partner.
+- Right multiplication of any partner $X$ by any matrix supported on $S$ yields another partner.
+- For every pair of allowed positions $(p,i),(i,j)\in S$, we have $a_{pi}=a_{pj}$.
 
-由定理 1 取 $H=I$ 及上框即得。它说明了原问题中普通乘法何时封闭，完全不用选参考搭档。$S$ 来自全部搭档的可用位置，不是 $A$ 自身的非零位置。实际计算时分别求各 $K_j$ 的一组基，取同列基向量非零位置的并即可。
+This follows immediately from Theorem 1 with $H=I$ and the boxed equivalence above. It characterizes closure under ordinary multiplication in the original problem without requiring the choice of a reference partner. The set $S$ consists of the positions available across all partners, not the nonzero positions of $A$ itself. In practice, it suffices to compute a basis of each $K_j$ separately and take the union of the nonzero positions of the basis vectors for each column.
 
-**失败时的短证据。** 若最后一条失败，取 $x\in K_i,y\in K_j$ 使 $x_p y_i\ne0$，只保留这两列得到 $Z$。直接有
+**A short certificate of failure.** If the last condition fails, choose $x\in K_i,y\in K_j$ such that $x_p y_i\ne0$ and retain only these two columns to form $Z$. A direct calculation gives
 
 $$
 (AZ^2-A\circ Z^2)_{pj}=(a_{pi}-a_{pj})x_p y_i\ne0 .
 $$
 
-一列非零的矩阵的平方总是它自身的倍数，所以两列是可能给出反例的最小列数。
+The square of a matrix with only one nonzero column is always a scalar multiple of the matrix itself. Thus two is the smallest possible number of nonzero columns in a counterexample.
 
-**例。** 取 $A=\begin{pmatrix}1&0\\1&2\end{pmatrix}$，$Z=\begin{pmatrix}-1&0\\1&1\end{pmatrix}$。有 $AZ=A\circ Z$，但 $Z^2=I$，且 $AI\ne A\circ I$。第 $(2,1)$ 格正好见证失败。
+**Example.** Take $A=\begin{pmatrix}1&0\\1&2\end{pmatrix}$ and $Z=\begin{pmatrix}-1&0\\1&1\end{pmatrix}$. We have $AZ=A\circ Z$, but $Z^2=I$ and $AI\ne A\circ I$. The entry in position $(2,1)$ witnesses the failure.
 
-### 两个直接推论
+### Two immediate corollaries
 
-1. $R$ 对平方封闭且含有可逆矩阵，当且仅当 $A$ 是对角阵。若有可逆搭档 $B$，封闭性给出 $B,B^2,\ldots$ 全是搭档。由 Cayley–Hamilton 定理，$I$ 是这些正次幂的线性组合，故 $A= A\circ I$。反过来，对角 $A$ 对应的搭档在 $a_{ii}\ne0$ 的行只能填对角位置，其余行任意，显然含 $I$ 且对乘法封闭。
-2. 若已有逐项非零的搭档，则 $R$ 对平方封闭当且仅当 $A$ 所有列相同，因为此时 $S$ 是全表。特别地，若已有一张可逆且逐项非零的搭档，$n\ge2$，则普通乘法封闭当且仅当 $A=0$。
+1. $R$ is closed under squaring and contains an invertible matrix if and only if $A$ is diagonal. If there is an invertible partner $B$, closure implies that $B,B^2,\ldots$ are all partners. By the Cayley–Hamilton theorem, $I$ is a linear combination of these positive powers, so $A= A\circ I$. Conversely, for diagonal $A$, a partner can have a nonzero entry only in the diagonal position of each row for which $a_{ii}\ne0$, while the remaining rows are arbitrary. The partner space clearly contains $I$ and is closed under multiplication.
+2. If a partner with no zero entries exists, then $R$ is closed under squaring if and only if all columns of $A$ are identical, since $S$ is then the entire set of positions. In particular, if an invertible partner with no zero entries exists and $n\ge2$, then closure under ordinary multiplication holds if and only if $A=0$.
 
-这解释了 [24](products.md) 中为什么要额外插入 $B^{-1}$。若 $A\ne0$ 且两种非退化条件都满足，普通乘法必然离开搭档空间。这里指至少一对乘积会离开，并非每一对都离开。
+This explains why [24](products.md) inserts the additional factor $B^{-1}$. If $A\ne0$ and both nondegeneracy conditions hold, ordinary multiplication necessarily takes some products outside the partner space. This means that at least one pair has a product outside the space, not that every pair does.
 
-## 3　什么时候能在搭档上得到带单位的交换乘法
+## 3 When do the partners admit a commutative unital multiplication?
 
-只讨论 $R\ne0$，乘法形式限定为 $X*Y=XHY$。它自动满足结合律。允许 $H$ 和单位元 $B$ 都由方程本身的搭档空间来选，不预设其中某一张矩阵可逆。
+We consider only $R\ne0$ and restrict attention to multiplications of the form $X*Y=XHY$. Associativity is automatic. The parameter $H$ may be chosen from the full matrix space. The identity element $B$ must belong to $R$. We assume neither matrix invertible in advance.
 
-记 $J=\{j:K_j\ne0\}$，$m=|J|$，$d=\sum_j\dim K_j$，$r=\max_{X\in R}\operatorname{rank}X$。
+Write $J=\{j:K_j\ne0\}$, $m=|J|$, $d=\sum_j\dim K_j$, and $r=\max_{X\in R}\operatorname{rank}X$.
 
-**定理 3。** 以下条件等价。
+**Theorem 3.** The following conditions are equivalent.
 
-1. 存在 $H$ 使得 $R$ 在 $XHY$ 下封闭、交换、存在双侧单位元。
-2. $r=d$，即有一张搭档的秩恰好等于整个搭档空间的维数。
-3. 非零的 $K_j$ 全是一维，且从每条线各取一个非零向量，所得向量线性无关。
-4. $d=m$，而且 $R$ 中行和全部为零的矩阵只有零矩阵。
+1. There exists $H$ such that $R$ is closed under $XHY$ and the resulting multiplication is commutative and has a two-sided identity.
+2. $r=d$, meaning that some partner has rank equal to the dimension of the entire partner space.
+3. All nonzero $K_j$ are one-dimensional, and choosing one nonzero vector from each of these lines yields a linearly independent family.
+4. $d=m$, and the zero matrix is the only matrix in $R$ whose row sums all vanish.
 
-**证明。** 若 1 成立，取单位元 $B$。由于 $BE_{jj}\in R$，交换律与单位元条件给出
+**Proof.** Assume 1 and let $B$ be the identity. Since $BE_{jj}\in R$, commutativity and the identity property give
 
 $$
 XE_{jj}=XH(BE_{jj})=(BE_{jj})HX.
 $$
 
-右侧每列都落在 $b_j$ 张成的直线上。因此每个非零 $K_j$ 都由 $b_j$ 张成。再取 $X=BE_{jj}$ 代入 $XHB=X$，得到 $e_j^T HB=e_j^T$（$j\in J$）。所以这些 $b_j$ 线性无关，得到 3。
+Every column on the right-hand side lies in the span of $b_j$. Thus every nonzero $K_j$ is spanned by $b_j$. Now substitute $X=BE_{jj}$ into $XHB=X$ to obtain $e_j^T HB=e_j^T$ for $j\in J$. Hence these $b_j$ are linearly independent, proving 3.
 
-反过来，按 3 取 $B$，在未启用的列填零。选线性变换 $H$ 使 $Hb_j=e_j$（$j\in J$），它甚至可以延拓为可逆变换。所有搭档都可写成 $BD$，且
+Conversely, choose $B$ as in 3, filling the inactive columns with zeros. Choose a linear transformation $H$ such that $Hb_j=e_j$ for $j\in J$. It can even be extended to an invertible transformation. Every partner can be written as $BD$ with a diagonal right factor, and
 
 $$
 (BD)H(BE)=BDE.
 $$
 
-故乘法交换、封闭，单位元为 $B$。条件 2 与 3 等价是因为 $r\le m\le d$。条件 4 中 $d=m$ 给出一维性，行和检验给出独立性。证毕。
+Thus the multiplication is commutative and closed, with identity $B$. Conditions 2 and 3 are equivalent because $r\le m\le d$. In condition 4, the equality $d=m$ gives one-dimensionality, while the row-sum test gives independence. This completes the proof.
 
-这套乘法在列系数上就是 $m$ 个数分别相乘。若 $m=n$，单位元 $B$ 必然可逆，$H$ 也只能是 $B^{-1}$。若 $m<n$，有可能所有搭档都奇异，却仍有这样的乘法。
+In terms of column coefficients, this multiplication is simply coordinatewise multiplication of $m$ scalars. If $m=n$, the identity $B$ must be invertible, and $H$ can only be $B^{-1}$. If $m<n$, every partner may be singular even though such a multiplication exists.
 
-**例。** 在实数上取
+**Example.** Over the real numbers, take
 
 $$
 A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&1\end{pmatrix},\qquad
@@ -134,52 +134,52 @@ B=\begin{pmatrix}1&-1&0\\-1&1&0\\1&1&0\end{pmatrix},\qquad
 H=\frac12\begin{pmatrix}1&0&1\\-1&0&1\\0&0&0\end{pmatrix}.
 $$
 
-前两列的核分别由 $b_1,b_2$ 张成，第三个核为零。所以全部搭档恰为 $X(s,t)=B\operatorname{diag}(s,t,0)$，第三列必为零。直接计算 $HB=\operatorname{diag}(1,1,0)$，于是
+The kernels corresponding to the first two columns are spanned by $b_1,b_2$, respectively, and the third kernel is zero. Thus the partners are precisely the matrices $X(s,t)=B\operatorname{diag}(s,t,0)$, whose third column must vanish. Direct calculation gives $HB=\operatorname{diag}(1,1,0)$, whence
 
 $$
 X(s,t)H X(u,v)=X(su,tv).
 $$
 
-没有任何搭档可逆，$H$ 也不可逆，但 $B=X(1,1)$ 就是这套乘法的单位元。
+No partner is invertible, and $H$ is not invertible either, but $B=X(1,1)$ is the identity for this multiplication.
 
-## 4　放弃交换律后的完整判据
+## 4 A complete criterion without commutativity
 
-仍取 $R\ne0$。对每个出现过的非零列空间 $V$，不重复计数，记
+Continue to assume $R\ne0$. For each distinct nonzero column space $V$ that occurs, write
 
 $$
 c(V)=\#\{j:K_j=V\},\qquad
 V_-=\sum_{i:K_i\subsetneq V}K_i,\qquad U=\sum_j K_j.
 $$
 
-**定理 4。** 存在 $H$ 使 $XHY$ 在 $R$ 中封闭并有双侧单位元，当且仅当
+**Theorem 4.** There exists $H$ such that $XHY$ defines a closed multiplication on $R$ with a two-sided identity if and only if
 
 $$
 \boxed{\dim U=m,\qquad \dim V-\dim V_-=c(V)\quad(\forall V).}
 $$
 
-**必要性。** 设单位元为 $B$。由 $XHB=X$ 对仅第 $i$ 列非零的搭档成立，有 $e_i^T HB=e_i^T$（$i\in J$）。故 $b_i$ 独立。由 $BHX=X$ 得 $BH$ 在 $U$ 上是恒等，故 $U$ 恰由这些列张成。对 $y\in K_j$，展开 $y=BHy$。定理 1 说明 $(Hy)_i\ne0$ 时 $K_i\subseteq K_j$，因此
+**Necessity.** Let $B$ be the identity. Applying $XHB=X$ to partners whose only nonzero column is column $i$ gives $e_i^T HB=e_i^T$ for $i\in J$. Hence the $b_i$ are linearly independent. By $BHX=X$, the transformation $BH$ acts as the identity on $U$, so $U$ is precisely the span of these columns. For $y\in K_j$, use the expansion $y=BHy$. Theorem 1 shows that $(Hy)_i\ne0$ implies $K_i\subseteq K_j$. Therefore
 
 $$
 K_j=\operatorname{span}\{b_i:i\in J,\ K_i\subseteq K_j\}.
 $$
 
-逐层扣去严格较小的空间，即得维数条件。
+Subtracting the contributions of the strictly smaller spaces level by level gives the dimension conditions.
 
-**充分性。** 按维数递增处理不同的 $V$。在 $V$ 中选取 $c(V)$ 个向量，把 $V_-$ 的基补成 $V$ 的基，将新增向量分别放进 $K_i=V$ 的列。对每个 $V$，已放入其中各层的向量张成 $V$。一共选了 $m$ 个向量，张成 $m$ 维的 $U$，所以独立。所得 $B$ 满足上框之后的展开式。令 $Hb_i=e_i$（$i\in J$），在 $U$ 外任选延拓。此时 $BH$ 固定 $U$，$HB$ 在活跃坐标上恒等、其余坐标上为零，故 $B$ 是单位元。定义 $H$ 时选取的基保证 $y\in K_j$ 的坐标只可能出现在 $K_i\subseteq K_j$ 处，由定理 1 得封闭性。证毕。
+**Sufficiency.** Process the distinct spaces $V$ in order of increasing dimension. In $V$, choose $c(V)$ vectors that extend a basis of $V_-$ to a basis of $V$, and place the new vectors in the respective columns for which $K_i=V$. For each $V$, the vectors placed at the various levels within it span $V$. Altogether, we have chosen $m$ vectors spanning the $m$-dimensional space $U$, so they are linearly independent. The resulting $B$ satisfies the expansion displayed after the boxed criterion. Set $Hb_i=e_i$ for $i\in J$ and extend arbitrarily beyond $U$. Then $BH$ fixes $U$ pointwise, while $HB$ acts as the identity on the active coordinates and vanishes on the remaining coordinates. Hence $B$ is the identity element. The basis chosen in defining $H$ ensures that the coordinates of $y\in K_j$ can be nonzero only at indices for which $K_i\subseteq K_j$. Closure follows from Theorem 1. This completes the proof.
 
-**例。** $A=\operatorname{diag}(1,0)$ 的搭档正是全部下三角矩阵。$H=I$ 可行，单位元为 $I$。这里 $r=2,d=3$，所以任意换 $H$ 都无法在保留单位元的同时得到交换乘法。
+**Example.** The partners of $A=\operatorname{diag}(1,0)$ are precisely all lower triangular matrices. The choice $H=I$ works, with identity $I$. Here $r=2,d=3$, so no choice of $H$ can yield a commutative multiplication while retaining an identity.
 
-## 5　核验
+## 5 Verification
 
-配套程序 checks/partners.py 在二元域二阶、三阶分别枚举了 256 与 262144 组 $(A,H)$，逐一核对平方、乘法、列空间包含判据和两列反例。它另用列向量穷举检查最大秩，独立搜索乘法的双侧单位元，核对第 3、4 节。下表按 $A$ 计数，最后两列要求 $R\ne0$，并分别判断是否存在合适的 $H$。
+The accompanying program checks/partners.py enumerated 256 and 262144 pairs $(A,H)$ over the field with two elements for matrices of orders two and three, respectively. For each pair, it checked closure under squaring, closure under multiplication, the column-space inclusion criterion, and the two-column counterexamples. It also checked the maximum rank by exhaustive enumeration of column vectors and independently searched for two-sided identities for the multiplication, thereby checking Sections 3 and 4. The following table counts matrices $A$. The last two columns require $R\ne0$ and separately determine whether a suitable $H$ exists.
 
-| 阶数 | 全部 $A$ | 非零搭档存在 | 可逆搭档存在 | 可逆且只差列缩放 | 可选带单位乘法 | 可选带单位交换乘法 |
+| Order | All $A$ | A nonzero partner exists | An invertible partner exists | Invertible partners exist and differ only by column scaling | A unital multiplication can be chosen | A commutative unital multiplication can be chosen |
 |---|---:|---:|---:|---:|---:|---:|
 | 2 | 16 | 12 | 8 | 5 | 8 | 5 |
 | 3 | 512 | 496 | 68 | 16 | 206 | 175 |
 
-有限核验不代替证明。这些计数只针对二元域，不能用来估算实数域的概率。本文未作优先权认定。
+Finite verification is no substitute for proof. These counts apply only to the field with two elements and cannot be used to estimate probabilities over the real numbers. This paper makes no determination of priority.
 
-## 乘法参数的范围
+## The range of the multiplication parameter
 
-固定的 $H$ 可以来自整个矩阵空间。若要求它也必须是搭档，存在性命题会改变，见[秩维等式与反例](square-scope.md)。
+The fixed matrix $H$ may be chosen from the entire matrix space. Requiring it to be a partner as well changes the existence statements. See [The rank–dimension equality and counterexamples](square-scope.md).

@@ -1,111 +1,111 @@
-# 从解关系到全体线性算子
+# Linear operators determined by the solution relation
 
-[研究目录](../README.md) · D050 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D050 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/operators.md)
 
-本篇是可选的代数拓展。取 $V=M_n(\mathbb F)$，$\mathbb F=\mathbb R$ 或 $\mathbb C$，$n\ge2$。已知的是
+This article presents an optional algebraic extension. Let $V=M_n(\mathbb F)$, where $\mathbb F=\mathbb R$ or $\mathbb C$, and $n\ge2$. The given data consist of the relation
 $$
 \Gamma_0=\{(A,B):AB=A\circ B\}.
 $$
-把所有在这个集合上恒为零的标量双线性式收集起来。每个式子借助迹配对可以看成一个作用在矩阵上的线性算子。记这批算子的空间为 $\mathcal S$。
+Collect all scalar-valued bilinear forms that vanish identically on this set. Via the trace pairing, each such form can be viewed as a linear operator on matrices. Denote the space of these operators by $\mathcal S$.
 
-**结论。**
+**Conclusions.**
 
-- 恰好三个算子的复合所张成的空间，能把任意一个给定的非零矩阵送到任意指定矩阵。
-- 若要同一个线性组合同时规定所有输入的像，二阶时三步已经足够，三阶起恰好需要四步。
-- 在本例中，即便允许把较短的复合与恒等算子加进来，以上两个最小步数也不变。
+- The span of compositions of exactly three operators can send any given nonzero matrix to any prescribed matrix.
+- To prescribe the images of all inputs simultaneously by a single linear combination, three steps suffice in order two, whereas exactly four steps are necessary from order three onward.
+- In this example, neither of these minimum step counts changes if shorter compositions and the identity operator are also allowed.
 
-这些步数统计的是**算子复合后取线性组合**。并不声称单个复合就能实现任意映射。也不涉及连续重合链的长度。
+These step counts refer to **composing operators and then taking linear combinations**. We do not claim that a single composition can realize an arbitrary map. Nor do these counts concern the lengths of chains of successive coincidences.
 
-## 1　从解关系读取算子
+## 1 Recovering Operators from the Solution Relation
 
-先取无须任何额外识别的双线性式空间
+We begin with the space of bilinear forms that requires no additional identification
 $$
-\mathcal B=\{b:V\times V\to\mathbb F\text{ 双线性},\ b|_{\Gamma_0}=0\}.
+\mathcal B=\{b:V\times V\to\mathbb F\text{ bilinear},\ b|_{\Gamma_0}=0\}.
 $$
 
-**命题。** $\mathcal B$ 恰由 $\Delta(A,B)=AB-A\circ B$ 的 $n^2$ 个坐标张成，它们线性独立。
+**Proposition.** $\mathcal B$ is precisely the span of the $n^2$ coordinate functions of $\Delta(A,B)=AB-A\circ B$, and these functions are linearly independent.
 
-**证明。** 把 $A$ 的第 $i$ 行写成 $x_i^T$，把 $B$ 的第 $j$ 列写成 $y_j$。任一双线性式唯一写成 $\sum_{ij} x_i^T C_{ij} y_j$。只保留第 $i$ 行和第 $j$ 列，这时重合关系变为单个标量条件
+**Proof.** Write row $i$ of $A$ as $x_i^T$ and column $j$ of $B$ as $y_j$. Every bilinear form has a unique representation $\sum_{ij} x_i^T C_{ij} y_j$. Retain only row $i$ and column $j$. The coincidence relation then reduces to the single scalar condition
 $$
 x_i^T H_{ij}y_j=0,\qquad H_{ij}=I-e_j e_i^T.
 $$
-故对每个 $y$ 都有 $C_{ij}y\in\langle H_{ij}y\rangle$。特别是 $\ker H_{ij}\subseteq\ker C_{ij}$，所以在 $\operatorname{im}H_{ij}$ 上可定义 $H_{ij}y\mapsto C_{ij}y$。此线性映射保持每条直线，因而是一个标量倍数。于是 $C_{ij}=c_{ij}H_{ij}$。不同 $(i,j)$ 属于不同块，且 $n\ge2$ 时 $H_{ij}\ne0$，故系数唯一。$\square$
+Thus, for every $y$, we have $C_{ij}y\in\langle H_{ij}y\rangle$. In particular, $\ker H_{ij}\subseteq\ker C_{ij}$, so we can define a map on $\operatorname{im}H_{ij}$ by $H_{ij}y\mapsto C_{ij}y$. This linear map preserves every line through the origin and is therefore a scalar multiple of the identity. Hence $C_{ij}=c_{ij}H_{ij}$. Distinct pairs $(i,j)$ correspond to distinct blocks, and for $n\ge2$ we have $H_{ij}\ne0$. The coefficients are therefore unique. $\square$
 
-**再作一项识别。** 双线性式自然给出 $V\to V^*$ 的线性映射。要谈复合，还须识别 $V^*$ 与 $V$。本文用非退化双线性配对
+**A further identification.** A bilinear form naturally induces a linear map $V\to V^*$. To discuss composition, we must also identify $V^*$ with $V$. We use the nondegenerate bilinear pairing
 $$
 (A,B)\longmapsto\operatorname{tr}(AB).
 $$
-复数域这里仍不用共轭。对每个 $C=(c_{ij})$，定义 $T_C$ 使
+Even over the complex field, we use no conjugation here. For each $C=(c_{ij})$, define $T_C$ by
 $$
 \operatorname{tr}(A\,T_C B)=\sum_{ij}c_{ij}\Delta(A,B)_{ij}.
 $$
-逐项展开得到
+Expanding entry by entry gives
 $$
 \boxed{T_C B=BC^T-(B\circ C)^T,\qquad
 \mathcal S=\{T_C:C\in M_n\}.} \tag{1}
 $$
 
-若输入已是通常的矩阵，迹配对直接给定。若从抽象向量空间、有序关系和指定的 $I$ 出发，$n\ge3$ 时 [22 的重构](../algebra/reconstruction.md) 在标准模型假设下给出矩阵单位，唯一的不确定性是同时重编号。故这个配对也随之确定。二阶下面的计算以标准矩阵坐标为前提，不把第 22 篇的高阶重构结论用于二阶。若随意改用另一种对偶识别，复合规律需要重算。
+If the inputs are already ordinary matrices, the trace pairing is given directly. If instead we start with an abstract vector space, a relation on ordered pairs, and a distinguished $I$, then for $n\ge3$ the [reconstruction in 22](../algebra/reconstruction.md) recovers the matrix units under the standard model assumption, with simultaneous relabeling as the only ambiguity. This also determines the pairing. The calculations below for order two presuppose standard matrix coordinates and do not apply the higher-order reconstruction result of Article 22 to order two. If one chooses an arbitrary alternative identification with the dual, the composition rules must be recomputed.
 
-## 2　三种已有研究读到同一个算子空间
+## 2 Three Earlier Lines of Investigation Yield the Same Operator Space
 
-1. **固定一边。** 记 $W^{\perp_{\rm tr}}=\{A:\operatorname{tr}(AB)=0\ (\forall B\in W)\}$，则左搭档空间正是 $(\mathcal S B)^{\perp_{\rm tr}}$，其中 $\mathcal S B=\{TB:T\in\mathcal S\}$。
-2. **双边线性补全。** 令 $\mathcal S W=\operatorname{span}\{TB:T\in\mathcal S,B\in W\}$。则 $U\times W\subseteq\Gamma_0$ 恰当 $U\subseteq(\mathcal S W)^{\perp_{\rm tr}}$。因此 [42](linear-sections.md) 的极值定理等价于
+1. **Fixing one argument.** Write $W^{\perp_{\rm tr}}=\{A:\operatorname{tr}(AB)=0\ (\forall B\in W)\}$. The left partner space is precisely $(\mathcal S B)^{\perp_{\rm tr}}$, where $\mathcal S B=\{TB:T\in\mathcal S\}$.
+2. **Two-sided linear completion.** Let $\mathcal S W=\operatorname{span}\{TB:T\in\mathcal S,B\in W\}$. Then $U\times W\subseteq\Gamma_0$ if and only if $U\subseteq(\mathcal S W)^{\perp_{\rm tr}}$. Thus the extremal theorem of [42](linear-sections.md) is equivalent to
 $$
 \boxed{\min_{W\ne0,\ \mathcal S W\ne V}
 (\dim\mathcal S W-\dim W)=n-2.}
 $$
-给定 $W$ 后直接取 $U=(\mathcal S W)^{\perp_{\rm tr}}$ 即可双向推出。等号例子取 $W=\langle E_{11}\rangle$。这给出一次作用时确切的最小维数增加量。
-3. **局部线性化。** 在 $(A,B)\in\Gamma_0$ 处，[43](linearization.md) 的一阶候选方向 $(X,Y)$ 恰满足
+Given $W$, simply take $U=(\mathcal S W)^{\perp_{\rm tr}}$ to obtain both implications. Equality is attained by $W=\langle E_{11}\rangle$. This gives the exact minimum increase in dimension under a single application.
+3. **Local linearization.** At $(A,B)\in\Gamma_0$, the candidate first-order directions $(X,Y)$ of [43](linearization.md) are precisely those satisfying
 $$
 \operatorname{tr}(X\,TB)+\operatorname{tr}(A\,TY)=0\qquad(\forall T\in\mathcal S).
 $$
-若要求整条直线都是解，再加 $\operatorname{tr}(X\,TY)=0$ 对所有 $T$ 成立。因此同一批算子既读出搭档，也读出一阶、直线与双边线性空间。
+For the entire line to consist of solutions, we must additionally require $\operatorname{tr}(X\,TY)=0$ for every $T$. Thus the same family of operators determines partners, first-order directions, lines, and two-sided linear spaces.
 
-## 3　恰好几步与至多几步
+## 3 Exact Length versus Bounded Length
 
-记
+Write
 $$
 \mathcal S^m=\operatorname{span}\{T_1\cdots T_m:T_i\in\mathcal S\},
 \qquad
 \mathcal S^{\le m}=\sum_{a=0}^m\mathcal S^a,\quad \mathcal S^0=\mathbb F I_V.
 $$
-$I_V$ 是作用于整个矩阵空间的恒等算子。$\mathcal S$ 不包含它，故区别这两个记号很有必要。约定 $\mathcal S^m$ **传递**是指对每个 $B\ne0$ 都有 $\mathcal S^mB=V$。
+Here $I_V$ is the identity operator on the entire matrix space. Since $\mathcal S$ does not contain it, the distinction between these two notations is essential. We say that $\mathcal S^m$ is **transitive** if, for every $B\ne0$, we have $\mathcal S^mB=V$.
 
-**定理。** 令 $N=n^2$。在 $\operatorname{End}(V)=M_N$ 中有
+**Theorem.** Let $N=n^2$. The following table holds in $\operatorname{End}(V)=M_N$.
 
-| 复合长度 $m$ | $\dim\mathcal S^m$ | 传递性 |
+| Composition length $m$ | $\dim\mathcal S^m$ | Transitive |
 |---|---:|---|
-| $1$ | $n^2$ | 否 |
-| $2$ | $n^3$ | 否 |
-| $3$ | $n^4-\frac32n(n-1)(n-2)$ | 是 |
-| $4$ | $n^4$ | 是 |
+| $1$ | $n^2$ | No |
+| $2$ | $n^3$ | No |
+| $3$ | $n^4-\frac32n(n-1)(n-2)$ | Yes |
+| $4$ | $n^4$ | Yes |
 
-此外 $\mathcal S^{\le3}=\mathcal S^3$，$\mathcal S^{\le2}$ 不传递。因此对于恰好长度和累计长度，最小传递步数均为 3，最小张成全体算子的步数在 $n=2$ 时为 3，$n\ge3$ 时为 4。
+Moreover, $\mathcal S^{\le3}=\mathcal S^3$, and $\mathcal S^{\le2}$ is not transitive. Thus, for both exact and cumulative lengths, the minimum number of steps for transitivity is 3, and the minimum number of steps for spanning all operators is 3 when $n=2$ and 4 when $n\ge3$.
 
-**分块方法。** 以列为单元排列 $B$，由 (1) 得
+**Block decomposition.** Arrange $B$ by columns. Equation (1) gives
 $$
 T_{E_{ij}}=E_{ij}\otimes H_{ij}.
 $$
-它只读取 $B$ 的第 $j$ 列 $y_j$，将 $H_{ij}y_j$ 放进输出的第 $i$ 列。特别地，若要恒等算子在 $\mathcal S$ 中，每个对角块都必须由 $H_{ii}=I-e_ie_i^T$ 的标量倍数给出，这是不可能的。
+This operator reads only column $j$ of $B$, namely $y_j$, and places $H_{ij}y_j$ in column $i$ of the output. In particular, for the identity operator to belong to $\mathcal S$, every diagonal block would have to be a scalar multiple of $H_{ii}=I-e_ie_i^T$, which is impossible.
 
-对固定输出块 $i$ 和输入块 $j$，$\mathcal S^m$ 的该块是下列矩阵的线性张成
+For a fixed output block $i$ and input block $j$, the corresponding block of $\mathcal S^m$ is the linear span of the matrices
 $$
 H_{i a_1}H_{a_1a_2}\cdots H_{a_{m-1}j}.
 $$
-每一条指标路径可用相应的 $T_{E_{ab}}$ 相乘，单独放进这一块，其余块全零。因此各块独立，维数可相加。
+For each index path, multiplying the corresponding operators $T_{E_{ab}}$ places the path matrix in this block alone, with all other blocks zero. The blocks are therefore independent, and their dimensions can be added.
 
-两步时每块有 $n$ 个生成元
+At length two, each block has $n$ generators
 $$
 H_{ia}H_{aj}=I-E_{ai}-E_{ja}+\mathbf1_{i=j}E_{aa}. \tag{2}
 $$
-它们线性独立。若 $i=j$，在零线性组合中看 $(a,i)$ 元即消去所有 $a\ne i$ 的系数，余下 $H_{ii}^2\ne0$。若 $i\ne j$，先同样看 $a\notin\{i,j\}$，再看 $(i,i),(j,j)$ 两项即可。因此 $\dim\mathcal S^2=n^3$。
+They are linearly independent. If $i=j$, inspection of entry $(a,i)$ in a vanishing linear combination eliminates the coefficients for all $a\ne i$, leaving $H_{ii}^2\ne0$. If $i\ne j$, first proceed in the same way for $a\notin\{i,j\}$ and then inspect the two entries $(i,i),(j,j)$. Thus $\dim\mathcal S^2=n^3$.
 
-即使累计到两步，也不能从 $E_{jj}$ 产生任意输出。对 $i\ne j$，其第 $i$ 个输出块的一步像及两步像都在 $\langle e_j\rangle$ 中，因为 $H_{ij}e_j=e_j$，且 (2) 作用于 $e_j$ 只得 $e_j$ 或零。零步时该块为零。这证明了传递性所需步数的下界。
+Even with all lengths up to two allowed, one cannot obtain an arbitrary output from $E_{jj}$. For $i\ne j$, both the one-step and the two-step images in output block $i$ lie in $\langle e_j\rangle$, since $H_{ij}e_j=e_j$ and applying (2) to $e_j$ gives only $e_j$ or zero. At length zero, this block is zero. This proves the lower bound on the number of steps required for transitivity.
 
-## 4　三步时每一块恰好缺什么
+## 4 Exactly What Each Block Lacks at Length Three
 
-按双线性配对 $\langle Z,T\rangle=\sum_{a,b}z_{ab}T_{ab}$，令 $\mathcal N_{ij}$ 表示三步第 $(i,j)$ 块的零化空间，即与该块所有路径矩阵配对均为零的 $Z$ 的集合。则
+With respect to the bilinear pairing $\langle Z,T\rangle=\sum_{a,b}z_{ab}T_{ab}$, let $\mathcal N_{ij}$ denote the annihilator of block $(i,j)$ at length three, that is, the set of all $Z$ that pair to zero with every path matrix in that block. Then
 $$
 \boxed{
 \begin{aligned}
@@ -116,62 +116,62 @@ $$
 \end{aligned}} \tag{3}
 $$
 
-**验证。** 令 $\tau=\operatorname{tr}Z$。把 $H_{ia}H_{ab}H_{bj}$ 展开，条件就是对所有 $a,b$，
+**Verification.** Let $\tau=\operatorname{tr}Z$. Expanding $H_{ia}H_{ab}H_{bj}$ shows that the condition is the following identity for all $a,b$
 $$
 0=\tau-z_{ai}-z_{ba}-z_{jb}
 +\mathbf1_{b=i}z_{aa}+\mathbf1_{a=j}z_{bb}
 +(\mathbf1_{i=j}-\mathbf1_{b=i}\mathbf1_{a=j})z_{ab}. \tag{4}
 $$
 
-若 $i=j$，先取 $a=b=i$ 得 $z_{ii}=\tau$。对 $h\ne i$ 依次取 $(a,b)=(h,h),(h,i),(i,h)$，得到
+If $i=j$, first take $a=b=i$ to obtain $z_{ii}=\tau$. For $h\ne i$, successively taking $(a,b)=(h,h),(h,i),(i,h)$ gives
 $$
 z_{hi}+z_{ih}=\tau,\qquad z_{hh}=z_{ih}=z_{hi}.
 $$
-所以 $\tau=z_{ii}+\sum_{h\ne i}z_{hh}=\tau+(n-1)\tau/2$，必有 $\tau=0$。这时 (4) 在余下指标上只要求对称。反向代入也成立。
+Consequently, $\tau=z_{ii}+\sum_{h\ne i}z_{hh}=\tau+(n-1)\tau/2$, which forces $\tau=0$. Equation (4) now requires only symmetry on the remaining indices. Conversely, direct substitution verifies the identity.
 
-若 $i\ne j$，记 $p_a=z_{ai},\ q_b=z_{jb},\ s=z_{ji}$。取 $(a,b)=(i,i),(j,j),(i,j)$ 依次得到
+If $i\ne j$, write $p_a=z_{ai},\ q_b=z_{jb},\ s=z_{ji}$. Successively taking $(a,b)=(i,i),(j,j),(i,j)$ gives
 $$
 z_{ii}=z_{jj}=\tau-s,\qquad s=\tau-z_{ii}-z_{jj}.
 $$
-所以 $s=\tau,\ z_{ii}=z_{jj}=0$。再取 $a=i,\ b=h\notin\{i,j\}$ 得 $p_h+q_h=\tau$。取 $a=b=h$ 得 $z_{hh}=0$。全部对角元已为零，故 $\tau=s=0$，$p_i=p_j=0$，且 $q=-p$。代回 (4) 有 $z_{ba}=p_b-p_a$ 对全部 $a,b$ 成立。反向也直接成立。证明了 (3)。
+Thus $s=\tau,\ z_{ii}=z_{jj}=0$. Next, taking $a=i,\ b=h\notin\{i,j\}$ gives $p_h+q_h=\tau$. Taking $a=b=h$ gives $z_{hh}=0$. All diagonal entries are now zero, so $\tau=s=0$, $p_i=p_j=0$, and $q=-p$. Substitution into (4) yields $z_{ba}=p_b-p_a$ for all $a,b$. The converse also follows directly. This proves (3).
 
-**计数。** 对角块缺 $\binom{n-1}{2}$ 维，非对角块缺 $n-2$ 维。后一项是因为 $p\mapsto p\mathbf1^T-\mathbf1p^T$ 在限制 $p_i=p_j=0$ 下为单射。共有 $n$ 个对角块、$n(n-1)$ 个非对角块，总缺额为
+**Dimension count.** Each diagonal block has codimension $\binom{n-1}{2}$, and each off-diagonal block has codimension $n-2$. The latter follows because $p\mapsto p\mathbf1^T-\mathbf1p^T$ is injective under the restriction $p_i=p_j=0$. There are $n$ diagonal blocks and $n(n-1)$ off-diagonal blocks, so the total deficit is
 $$
 n\binom{n-1}{2}+n(n-1)(n-2)=\frac32 n(n-1)(n-2).
 $$
 
-**为何已经传递。** (3) 中两类空间都没有秩一矩阵。对称且零对角的非零矩阵，任一非零非对角项对应非零的二阶主子式。非零反对称矩阵同理。若给定 $B\ne0$ 却有 $\mathcal S^3B\ne V$，就有某个非零行泛函零化所有输出。取其一个非零块 $x_i^T$ 和 $B$ 的一个非零列 $y_j$。因每条路径可单独取出，必有 $x_i y_j^T\in\mathcal N_{ij}$，矛盾。
+**Why transitivity already holds.** Neither type of space in (3) contains a rank-one matrix. In a nonzero symmetric matrix with zero diagonal, any nonzero off-diagonal entry gives a nonzero principal minor of order two. The same holds for a nonzero skew-symmetric matrix. If some $B\ne0$ satisfied $\mathcal S^3B\ne V$, there would be a nonzero row functional annihilating all outputs. Choose a nonzero block $x_i^T$ of this functional and a nonzero column $y_j$ of $B$. Since each path can be isolated, we must have $x_i y_j^T\in\mathcal N_{ij}$, a contradiction.
 
-**为何累计长度也一样。** (3) 中每个 $Z$ 都零化对应的 $H_{ij}$ 和 (2)。在对角块上这是因为 $Z$ 对角及第 $i$ 行列全零，在非对角块上则用 $p_i=p_j=0$ 及 $z_{ai}+z_{ja}=0$。对角块的 $Z$ 也零化该块的恒等阵。故 $\mathcal S^0,\mathcal S,\mathcal S^2$ 都包含于 $\mathcal S^3$。
+**Why cumulative lengths give the same result.** Every $Z$ in (3) annihilates the corresponding $H_{ij}$ and the matrices in (2). For a diagonal block, this follows because $Z$ has zero diagonal and vanishes in row and column $i$. For an off-diagonal block, use $p_i=p_j=0$ and $z_{ai}+z_{ja}=0$. In a diagonal block, $Z$ also annihilates the identity matrix of that block. Hence $\mathcal S^0,\mathcal S,\mathcal S^2$ are all contained in $\mathcal S^3$.
 
-## 5　第四步填满缺额
+## 5 The Fourth Step Eliminates the Deficit
 
-若 $n=2$，第三步已满。以下取 $n\ge3$，固定第 $(i,j)$ 块。设 $Z$ 零化所有四步路径，按第一因子分组有
+If $n=2$, the third power is already the full operator space. Now suppose $n\ge3$ and fix block $(i,j)$. Let $Z$ annihilate all four-step paths. Grouping them by their first factor gives
 $$
 Z_k=H_{ik}^T Z=(I-e_i e_k^T)Z\in\mathcal N_{kj}\qquad(\forall k).
 $$
-这相当于将 $Z$ 的第 $i$ 行减去第 $k$ 行。
+This amounts to replacing row $i$ of $Z$ by its difference with row $k$.
 
-若 $i\ne j$，取 $k=i$，$Z_i$ 的第 $i$ 行为零。按 (3) 的差值形式，任一整行为零都会强制整个差值矩阵为零。于是 $Z$ 最多仅第 $i$ 行非零。再取 $k$ 同时不同于 $i,j$，此时 $Z_k=Z$，由反对称性得 $Z=0$。
+If $i\ne j$, take $k=i$. Then row $i$ of $Z_i$ is zero. By the difference representation in (3), a single zero row forces the entire difference matrix to vanish. Thus $Z$ can be nonzero only in row $i$. Now choose $k$ distinct from both $i,j$. Then $Z_k=Z$, and skew-symmetry gives $Z=0$.
 
-若 $i=j$，取 $k=j$，由 (3) 可知 $Z$ 删去第 $j$ 行列后的子阵对称，且第 $j$ 列除对角元外全零。对 $k\ne j$ 这个子阵不受行变换影响，又必须反对称，故为零。于是 $Z$ 仅第 $j$ 行可能非零，$Z_k=Z$ 的反对称性同样强制它为零。
+If $i=j$, take $k=j$. By (3), the submatrix of $Z$ obtained by deleting row and column $j$ is symmetric, and column $j$ vanishes off the diagonal. For $k\ne j$, the row operation leaves this submatrix unchanged, yet it must also be skew-symmetric and hence zero. Thus $Z$ can be nonzero only in row $j$, and the skew-symmetry of $Z_k=Z$ again forces it to vanish.
 
-故各块的零化空间均为零。若 $n=2$ 或需要继续升阶，可取一个无固定点置换 $\pi$，则 $\sum_i T_{E_{i,\pi(i)}}$ 是块置换算子，每个非零块 $H_{i,\pi(i)}$ 都可逆。因此 $\mathcal S$ 含可逆元，某次幂满以后所有更高次幂都满。定理得证。
+Hence the annihilator of every block is zero. To handle $n=2$ or to pass to higher powers, choose a fixed-point-free permutation $\pi$. Then $\sum_i T_{E_{i,\pi(i)}}$ is a block permutation operator whose nonzero blocks $H_{i,\pi(i)}$ are all invertible. Thus $\mathcal S$ contains an invertible element, so once a power is the full operator space, every higher power is also the full operator space. This proves the theorem.
 
-**三步与四步的实际区别。** 在 $n\ge3$ 取输出、输入同一个块 $i$，并取两个异于 $i$ 的不同指标 $a,b$。由 (3)，所有三步结果的这个块都满足 $T_{ab}+T_{ba}=0$。若要把该块中的 $e_b$ 送到 $e_a$，同时把 $e_a$ 送到零，就做不到。只指定一个非零输入的像却始终能做到。四步可以任意指定一整组基向量的像。
+**The practical difference between three and four steps.** For $n\ge3$, choose the same block $i$ for the output and input, and choose two distinct indices $a,b$ different from $i$. By (3), this block of every three-step result satisfies $T_{ab}+T_{ba}=0$. It is therefore impossible to send $e_b$ in this block to $e_a$ while simultaneously sending $e_a$ to zero. By contrast, prescribing the image of a single nonzero input is always possible. Four steps allow arbitrary prescriptions for the images of an entire basis.
 
-## 6　精确复算与适用范围
+## 6 Exact Recalculation and Scope
 
-只需计算起止指标相同和不同两种代表块。下表是用整数矩阵逐条相乘，再按有理数做线性消元的结果。
+Only two representative blocks need to be computed, one with identical initial and terminal indices and one with distinct indices. The following table was obtained by multiplying the integer matrices along each path and then performing linear elimination over the rationals.
 
-| $n$ | 一步维数 | 两步维数 | 三步维数 | 四步维数 |
+| $n$ | Dimension at one step | Dimension at two steps | Dimension at three steps | Dimension at four steps |
 |---:|---:|---:|---:|---:|
 | 2 | 4 | 8 | 16 | 16 |
 | 3 | 9 | 27 | 72 | 81 |
 | 4 | 16 | 64 | 220 | 256 |
 | 5 | 25 | 125 | 535 | 625 |
 
-用 Python 和 SymPy 可以复算。
+The calculation can be reproduced using Python and SymPy.
 
 ~~~python
 from itertools import product
@@ -194,13 +194,13 @@ for n in range(2, 6):
               for m in range(1, 5)])
 ~~~
 
-一阶矩阵的 $\Delta$ 恒为零，故消失双线性式空间为零，任何正长度的幂都是零。上面的非平凡结论以 $n\ge2$ 为起点。本篇没有向任意特征推广。(4) 的对角块证明用了 $2$ 和 $n-1$ 可逆。
+For matrices of order one, $\Delta$ vanishes identically, so the space of vanishing bilinear forms is zero, as is every power of positive length. The nontrivial results above start at $n\ge2$. We do not extend them to arbitrary characteristic. The proof for diagonal blocks in (4) uses the invertibility of $2$ and $n-1$.
 
-## 7　与已有理论的关系
+## 7 Relation to Existing Theory
 
-- **传递算子空间。** 传递性等价于零化空间没有秩一矩阵，这是 [Azoff 判据](https://doi.org/10.1090/memo/0357)的一阶情形，本文据以下转述核对，见 Davidson、Marcoux、Radjavi 的 [Transitive spaces of operators 第 2 页](https://arxiv.org/pdf/0706.2449#page=2)。本文用分块直接验证了这一方向。这里的工作量在于算出 (3) 的两个确切零化空间。
-- **恰好长度的乘积张成。** Sanz、Pérez-García、Wolf、Cirac 的 [A quantum version of Wielandt’s inequality 第 1–2 页](https://arxiv.org/pdf/0909.5347#page=2) 区分了每个非零输入经过长度固定的作用能张成全空间，以及长度固定的乘积能张成全矩阵空间。两种步数的概念和可能不同的现象都已有先例。本文并未给算子组假设量子信道的归一化，不能直接套用它的信道结论。
-- **含恒等算子的情形。** 在复数域的列排列坐标中，$T_{E_{ij}}^*=T_{E_{ji}}$，故 $\mathbb C I_V+\mathcal S$ 是算子系统。其第 $m$ 次幂即 $\mathcal S^{\le m}$。Chávez-Domínguez 与 Swift 在 [Connectivity for quantum graphs，定义 3.1](https://arxiv.org/pdf/1911.00446#page=4) 用某次幂能否张成全矩阵空间定义连通性。本文证明这个系统连通，并算出最小长度。
-- **维数扩张。** Lubotzky、Zelmanov 的 [Dimension expanders](https://doi.org/10.1016/j.jalgebra.2005.12.033) 讨论小子空间在一组算子作用下的乘性扩张。第 2 节在一个特定模型中给出加性扩张的精确下界，条件是像空间尚未充满。
+- **Transitive operator spaces.** Transitivity is equivalent to the absence of rank-one matrices in the annihilator. This is the order-one case of [Azoff’s criterion](https://doi.org/10.1090/memo/0357). The source used here to check this attribution is the restatement by Davidson, Marcoux, and Radjavi in [Transitive spaces of operators, p. 2](https://arxiv.org/pdf/0706.2449#page=2). We verify the relevant implication directly by blocks. The substantive calculation here is the determination of the two exact annihilators in (3).
+- **Spans of products of exact length.** In [A quantum version of Wielandt’s inequality, pp. 1–2](https://arxiv.org/pdf/0909.5347#page=2), Sanz, Pérez-García, Wolf, and Cirac distinguish between the property that the images of each nonzero input under products of fixed length span the entire space and the property that products of fixed length span the entire matrix space. Both notions of step count and the possibility that they differ have precedents. We impose no quantum-channel normalization on our family of operators, so the channel results of that paper do not apply directly.
+- **The case including the identity operator.** In column-ordered coordinates over the complex field, $T_{E_{ij}}^*=T_{E_{ji}}$, so $\mathbb C I_V+\mathcal S$ is an operator system. Its $m$th power is precisely $\mathcal S^{\le m}$. In [Connectivity for quantum graphs, Definition 3.1](https://arxiv.org/pdf/1911.00446#page=4), Chávez-Domínguez and Swift define connectivity in terms of whether some power spans the entire matrix space. We prove that this system is connected and determine the minimum length.
+- **Dimension expansion.** In [Dimension expanders](https://doi.org/10.1016/j.jalgebra.2005.12.033), Lubotzky and Zelmanov study the multiplicative expansion of small subspaces under a family of operators. Section 2 gives an exact lower bound on additive expansion in a particular model, subject to the condition that the image space is not yet the entire space.
 
-相关文献涵盖矩阵乘积重合、传递算子空间、矩阵空间本原指数、固定长度生成及含单位算子系统的连通性。未见上述同一个 $E_{ij}\otimes(I-e_j e_i^T)$ 算子组的三步零化空间和精确维数公式。这里的原创候选是这一具体计算及其与 $\Gamma_0$ 的联系。一般的传递判据、固定长度生成问题和算子系统连通性均有既有文献，未作首创认定。
+The relevant literature covers matrix product coincidence, transitive operator spaces, primitivity indices of matrix spaces, fixed-length generation, and connectivity of unital operator systems. No determination of the three-step annihilators or exact dimension formulas for this same family of operators $E_{ij}\otimes(I-e_j e_i^T)$ has been identified. The candidate for an original contribution here is this specific calculation and its connection with $\Gamma_0$. The general transitivity criterion, the fixed-length generation problem, and connectivity of operator systems all have an existing literature, and no claim of priority is made for them.

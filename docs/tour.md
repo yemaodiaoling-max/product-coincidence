@@ -1,58 +1,58 @@
-# 从一个线性方程组到整张解集
+# From linear fibers to the full solution set
 
-[首页](../README.md) · [研究目录](README.md) · [几何演示](../demos/geometry.html)
+[Home](../README.md) · [Research index](README.md) · [Geometric demonstration](../demos/geometry.html) · [中文对照](../docs-zh/tour.md)
 
-## 第一步　先只动一列
+## Step 1. Vary just one column
 
-固定 $A$。写 $B=[b_1,\ldots,b_n]$，把每一列代回原方程，
+Fix $A$. Write $B=[b_1,\ldots,b_n]$ and substitute each column into the original equation to obtain
 
 $$
  (A-\operatorname{diag}(Ae_j))b_j=0.
 $$
 
-所以搭档空间的维数等于这些核的维数之和。比如 $A=I$，第 $j$ 列只能沿 $e_j$ 取值，全部搭档恰是对角矩阵。若 $A$ 的全部元素为一，且 $n>1$，每个系数阵都等于全一阵减去单位阵，在实数或复数上可逆，唯一解就是 $B=0$。
+The dimension of the partner space is therefore the sum of the dimensions of these kernels. For example, if $A=I$, column $j$ must be a scalar multiple of $e_j$, so the partners are precisely the diagonal matrices. If every entry of $A$ is one and $n>1$, each coefficient matrix is the all-ones matrix minus the identity. This matrix is invertible over the real or complex numbers, so the unique solution is $B=0$.
 
-## 第二步　两边各自线性，合起来是二次
+## Step 2. Linear in each argument separately and quadratic in the pair
 
-四阶取 $A$ 仅第一行可能非零，取 $B$ 仅第四列可能非零。具体写成
+In order four, take $A$ with only its first row possibly nonzero and $B$ with only its fourth column possibly nonzero. Specifically, write
 
 $$
 a_1=(1,x,0,0),\qquad b_4=(z,-y,0,1)^T .
 $$
 
-除了第 $(1,4)$ 格，其余等式都自动成立。剩下的一格是 $z=xy$。固定 $x$ 或固定 $y$，曲面上各有一族直线。这是选取仿射坐标后得到的一个截面。完整的单侧解集由上一步的齐次方程给出。
+All equations hold automatically except the one in position $(1,4)$. The remaining equation is $z=xy$. Holding $x$ constant gives one family of lines on the surface, and holding $y$ constant gives another. This surface is a section obtained by choosing affine coordinates. The homogeneous equations of the preceding step describe the full one-sided solution set.
 
-## 第三步　三阶的六个排列
+## Step 3. The six permutations in order three
 
-取一个指标次序，让两张矩阵都上三角。第一张矩阵有 $n(n+1)/2$ 个自由参数。一般情况下回代唯一决定每个搭档列的方向，还有 $n$ 个尺度。与完整预期维数相比相差
+Choose an ordering of the indices that makes both matrices upper triangular. The first matrix has $n(n+1)/2$ free parameters. For a general first matrix, each triangular coefficient matrix has exactly one zero diagonal entry. Back substitution uniquely determines the direction of each column of its partner, leaving $n$ free scale factors. The difference between the expected dimension of the full solution set and the dimension of this family is
 
 $$
  n^2-\left(\frac{n(n+1)}2+n\right)=\frac{n(n-3)}2.
 $$
 
-三阶差零，六个次序各给一片。四阶差二，这些族的维数已经不够。要排除其他未见的分支，还需要[双侧降阶证明](core/classification.md)。其中 §3 处理经过坐标方向的分支，§§4–7 排除避开所有这些方向的额外分支。
+In order three, the difference is zero. The six irreducible closures have distinct generic supports, and the classification below gives the dimension upper bound. Thus each is a component. In order four, the difference is two, so these families no longer have sufficient dimension. Ruling out further components undetected by this construction also requires the [proof by reducing the order on both sides](core/classification.md). There, §3 treats components passing through coordinate directions, and §§4–7 rule out additional components that avoid all such directions.
 
-## 第四步　从一片得到三十一片
+## Step 4. From one component to thirty-one
 
-四阶起，方向空间不可约。回到矩阵空间，允许出现零行、零列，就得分别记录 $A$ 的非零行和 $B$ 的非零列。一个主分支，加上每边各 $2^n-1$ 种真子集，合计 $2^{n+1}-1$ 片。分支按一般点的支撑命名，特殊点可能同时落在多片上。
+From order four onward, the direction space is irreducible. Back in matrix space, once zero rows and zero columns are allowed, we must record separately the nonzero rows of $A$ and the nonzero columns of $B$. By the [support classification](core/classification.md), one principal component, together with one component for each of the $2^n-1$ proper subsets on each side, gives $2^{n+1}-1$ components in all. Components are named according to the support of a general point. A special point may lie on several components simultaneously.
 
-更普遍地，在边约束图上让顶点集合 $Z$ 的向量为零，参数损失减去消失的方程数为
+More generally, in a graph with constraints on its edges, set the vectors at the vertices in $Z$ equal to zero. The number of parameters lost minus the number of equations that disappear is
 
 $$
 \sum_{v\in Z}(d_v-\deg v)+\#E(G[Z]).
 $$
 
-在[一般图定理](core/graph-deletion.md)的假设下，只有满度顶点的独立集使它为零。这个公式说明同样的分支计数为何会出现在不同配对中。
+Under the hypotheses of the [general graph theorem](core/graph-deletion.md), the vector dimension at each vertex is at least its degree. Hence only independent sets of vertices of full degree make this expression vanish. The formula explains why the same component counts arise for different pairings.
 
-## 相似的数字对应不同的问题
+## Similar numbers correspond to different problems
 
-| 数字 | 对象 | 参考 |
+| Number | What it counts | Reference |
 |---|---|---|
-| 31 | 三阶单矩阵所有正整数幂重合的线性分支数 | [重合子代数](algebra/subalgebras.md) |
-| 21 | 三阶矩阵对的仿射分支数 | [三阶分类](global/order-three.md) |
-| 31 | 四阶矩阵对的仿射分支数 | [全阶分类](core/classification.md) |
-| 178 | 四阶单位点处奇异集的最高维复解析分支数 | [定向计数](local/singular-locus.md) |
-| 90 | 四阶方向空间施加指定数量的一般线性条件后得到的解数 | [线性截面](global/sections.md) |
-| 9 | 四用户固定信道实例中的复方向解数 | [整数证书](applications/nine-solutions.md) |
+| 31 | Linear components of the locus of single matrices of order three for which ordinary and Hadamard powers coincide for every positive integer exponent | [Coincidence subalgebras](algebra/subalgebras.md) |
+| 21 | Affine irreducible components for pairs of matrices of order three | [Classification in order three](global/order-three.md) |
+| 31 | Affine irreducible components for pairs of matrices of order four | [Classification in all orders](core/classification.md) |
+| 178 | Top-dimensional complex analytic branches of the singular locus at the identity point in order four | [Counting orientations](local/singular-locus.md) |
+| 90 | Solutions in the direction space for order four after imposing the specified number of general linear conditions | [Linear sections](global/sections.md) |
+| 9 | Complex solutions for the directions in a four-user example with fixed channels | [Integer certificate](applications/nine-solutions.md) |
 
-继续阅读时先选研究对象。若要给定一对矩阵查它在哪几片，转到[分支归属](global/membership.md)。若想知道两张矩阵一起能沿哪些方向移动，转到[单位点速度](local/velocities.md)。
+Before reading on, decide which object you wish to study. To determine which components contain a given pair of matrices, see [Component membership](global/membership.md). To find the directions in which the two matrices can move together, see [Velocities at the identity](local/velocities.md).

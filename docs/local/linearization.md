@@ -1,21 +1,21 @@
-# 线性化与不同缺陷秩的局部关系
+# Linearization and strata of different defect ranks
 
-[研究目录](../README.md) · D043 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D043 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/local/linearization.md)
 
-设 $\Delta(A,B)=AB-A\circ B$，$\Gamma_k=\{(A,B):\operatorname{rank}\Delta(A,B)\le k\}$。在实数或复数上研究。$\Gamma_0$ 是精确解集。
+Let $\Delta(A,B)=AB-A\circ B$ and $\Gamma_k=\{(A,B):\operatorname{rank}\Delta(A,B)\le k\}$. We work over the real or complex field. The set $\Gamma_0$ is the exact solution set.
 
-下面用 $C_p\Gamma_k$ 表示点 $p$ 处的切锥，按割线极限定义。即取 $p_m\in\Gamma_k$，$t_m\to0$ 且 $t_m\ne0$，令 $(p_m-p)/t_m$ 收敛，收集所有极限。这个定义不自动保证每个方向都能由二次可微的曲线实现。
+Throughout, $C_p\Gamma_k$ denotes the tangent cone at $p$, defined by secant limits. Specifically, take $p_m\in\Gamma_k$ and $t_m\to0$ with $t_m\ne0$ such that $(p_m-p)/t_m$ converges, and collect all such limits. This definition does not automatically guarantee that every direction can be realized by a twice differentiable curve.
 
-## 1　双方各自的线性空间怎样拼合
+## 1 How the Linear Spaces on the Two Sides Fit Together
 
-取 $p=(A,B)\in\Gamma_0$。记
+Take $p=(A,B)\in\Gamma_0$. Write
 
 $$
 U(X)=\Delta(X,B),\qquad V(Y)=\Delta(A,Y),\qquad
 D_p(X,Y)=U(X)+V(Y).
 $$
 
-固定 $B$ 看到 $\ker U$，固定 $A$ 看到 $\ker V$。两边同时动，一阶条件的完整结构是
+Fixing $B$ gives $\ker U$, while fixing $A$ gives $\ker V$. When both sides vary simultaneously, the following exact sequence describes the complete structure of the first-order condition
 
 $$
 0\longrightarrow\ker U\oplus\ker V
@@ -25,123 +25,123 @@ $$
 \longrightarrow0 .
 $$
 
-因为在 $\ker D_p$ 内有 $U(X)=-V(Y)$。给定共同像中的任一矩阵 $C$，分别解 $U(X)=C,\ V(Y)=-C$ 即得原像，解的歧义正是两侧的核。故
+Indeed, on $\ker D_p$ we have $U(X)=-V(Y)$. Given any matrix $C$ in the common image, solve $U(X)=C,\ V(Y)=-C$ separately to obtain a preimage. The ambiguity in the solutions consists precisely of the kernels on the two sides. Hence
 
 $$
 \dim\ker D_p=\dim\ker U+\dim\ker V+
 \dim(\operatorname{im}U\cap\operatorname{im}V). \tag{1}
 $$
 
-最后一项恰好计数两侧各自产生非零变化、合在一起却能相互抵消的独立方式。翻转 $(A,B)\mapsto(B^T,A^T)$ 交换两侧，共同像取转置。
+The last term counts precisely the independent ways in which the two sides can each produce a nonzero change while their changes cancel each other. The involution $(A,B)\mapsto(B^T,A^T)$ interchanges the two sides and transposes the common image.
 
-在 [36](../completion/monodromy.md) 与 [39](../completion/mixed.md) 的主分支一般点，$\ker U=\{DA:D\text{ 对角}\}$，$\ker V=\{BE:E\text{ 对角}\}$，各 $n$ 维，$D_p$ 满射。满射性可由对角补全雅可比验证。每列的 $M_j(A)$ 秩 $n-1$，改动 $B$ 能填充每列 $n-1$ 维，剩余一维由左核向量检测。若 $\operatorname{adj}M_j=b_j\ell_j^T$，则
+Take $n\ge3$ and work on the open set where the column and row kernels on the two sides are all one-dimensional and the diagonal completion Jacobian is invertible. At a general point of the principal irreducible component in [36](../completion/monodromy.md) and [39](../completion/mixed.md), we have $\ker U=\{DA:D\text{ diagonal}\}$ and $\ker V=\{BE:E\text{ diagonal}\}$, each of dimension $n$, and $D_p$ is surjective. Surjectivity can be verified using the diagonal completion Jacobian. For each column, $M_j(A)$ has rank $n-1$. Varying $B$ spans $n-1$ dimensions in each column, and a left null vector detects the remaining dimension. If $\operatorname{adj}M_j=b_j\ell_j^T$, then
 
 $$
 d(\det M_j)[X]=\ell_j^T\Delta(X,B)_{\bullet j}.
 $$
 
-对角雅可比可逆恰好保证改动 $A$ 的对角线能补齐这 $n$ 个剩余方向。因此一般点的 $n^2$ 个自由度中，$2n$ 个是两边独立缩放，其余 $n(n-2)$ 个就来自共同像。
+Invertibility of the diagonal Jacobian is precisely what ensures that varying the diagonal of $A$ supplies these $n$ remaining directions. Thus, of the $n^2$ degrees of freedom at a general point, $2n$ arise from independent scalings on the two sides, and the remaining $n(n-2)$ come from the common image.
 
-## 2　一阶之后的精确局部解法
+## 2 An Exact Local Solution Method Beyond First Order
 
-取 $z=(X,Y)$，$Q(z)=\Delta(X,Y)$。对任意增量恒有
+Set $z=(X,Y)$ and $Q(z)=\Delta(X,Y)$. For every increment, we have the identity
 
 $$
 \Delta(p+z)=D_pz+Q(z).
 $$
 
-对 $z\in\ker D_p$ 有三个不同层次。
+For $z\in\ker D_p$, there are three distinct levels of analysis.
 
-- $Q(z)=0$ 当且仅当 $p+tz$ 整条直线在 $\Gamma_0$ 内。
-- 若存在解弧 $p+tz+t^2w+o(t^2)$，则 $D_pw=-Q(z)$，故 $Q(z)\in\operatorname{im}D_p$。
-- 若 $D_p$ 满射，所有一阶方向都能延拓为解析解弧。$D_p$ 不满射时，能消去二阶项也可能还有更高阶障碍。
+- We have $Q(z)=0$ if and only if the entire line $p+tz$ lies in $\Gamma_0$.
+- If a solution arc $p+tz+t^2w+o(t^2)$ exists, then $D_pw=-Q(z)$, and hence $Q(z)\in\operatorname{im}D_p$.
+- If $D_p$ is surjective, every first-order direction extends to an analytic solution arc. When $D_p$ is not surjective, higher-order obstructions may remain even if the second-order term can be eliminated.
 
-**可对称地求出实际解。** 在两边使用相同的 Frobenius 内积。$D^+$ 为 $D=D_p$ 的 Moore–Penrose 伪逆，$P=DD^+$ 为到 $\operatorname{im}D$ 的正交投影。把小增量分解为 $z+w$，其中 $z\in\ker D$，$w\perp\ker D$。先解
+**A symmetric construction of exact solutions.** Use the same Frobenius inner product on both sides. Let $D^+$ be the Moore–Penrose pseudoinverse of $D=D_p$ and let $P=DD^+$ be the orthogonal projection onto $\operatorname{im}D$. Decompose a small increment as $z+w$, where $z\in\ker D$ and $w\perp\ker D$. First solve
 
 $$
 w=-D^+Q(z+w).
 $$
 
-右端关于 $w$ 在原点的微分为零，故对充分小的 $z$ 存在唯一的小解析解 $w(z)$。也可从零开始迭代，因二次项在足够小的球上给出收缩。此时邻域内的全部真解恰为
+The derivative of the right-hand side with respect to $w$ vanishes at the origin, so for sufficiently small $z$ there is a unique small analytic solution $w(z)$. One may also iterate from zero, since the quadratic term defines a contraction on a sufficiently small ball. The exact solutions in a neighborhood are then precisely
 
 $$
 \boxed{p+z+w(z),\qquad (I-P)Q(z+w(z))=0.}
 $$
 
-这是把能线性消去的部分全部消去后，还必须满足的方程。$w(z)=-D^+Q(z)+O(\|z\|^3)$，其中二次项是相对于所选内积的法向修正。满射时没有剩余方程。这个局部解法平等地改动 $A,B$，它也可以限制到指定的允许增量子空间内。
+This is the equation that must still be satisfied after eliminating everything that can be eliminated linearly. We have $w(z)=-D^+Q(z)+O(\|z\|^3)$, where the quadratic term is the normal correction relative to the chosen inner product. In the surjective case, no residual equation remains. This local solution method treats $A,B$ on an equal footing and can also be restricted to a prescribed subspace of admissible increments.
 
-**二阶检查有时不够。** 在 $p=(I,0)$，$D_p(X,Y)=\operatorname{off}(Y)$。取 $Y=I$，则任意 $X$ 的二阶误差 $\operatorname{off}(X)$ 都可以补掉。若真有 $A(t)=I+tX+O(t^2)$，$B(t)=tI+t^2Z+o(t^2)$，必有 $Z_{ki}=-X_{ki}$ 对 $k\ne i$ 成立。对角式只含非对角项的乘积，故下一项要求
+**A second-order check is sometimes insufficient.** At $p=(I,0)$, we have $D_p(X,Y)=\operatorname{off}(Y)$. Take $Y=I$. Then for any $X$, the second-order error $\operatorname{off}(X)$ can be canceled. If there is indeed a solution with $A(t)=I+tX+O(t^2)$ and $B(t)=tI+t^2Z+o(t^2)$, we must have $Z_{ki}=-X_{ki}$ for $k\ne i$. The diagonal equations involve only products of off-diagonal entries, so the next term requires
 
 $$
 0=\sum_{k\ne i}A_{ik}(t)B_{ki}(t)
 =-t^3\sum_{k\ne i}X_{ik}X_{ki}+o(t^3).
 $$
 
-$X=E_{12}+E_{21}$ 就会失败。即使在奇异的线性化处，仍可逐阶分清能消去的变化与真正的障碍。
+The choice $X=E_{12}+E_{21}$ fails this condition. Even at a point where the linearization is singular, one can still distinguish eliminable changes from genuine obstructions order by order.
 
-## 3　同一条直线怎样联系不同的 $\Gamma_k$
+## 3 How a Single Line Links the Various Sets $\Gamma_k$
 
-对每个一阶方向 $z\in\ker D_p$ 和 $t\ne0$，恒有
+For every first-order direction $z\in\ker D_p$ and every $t\ne0$, we have the identity
 
 $$
 \boxed{\operatorname{rank}\Delta(p+tz)=\operatorname{rank}Q(z).}
 $$
 
-所以要研究离开 $\Gamma_0$ 后直线落在哪一层，只需给方向本身算一次缺陷秩。
+Thus, to determine which stratum a line occupies once it leaves $\Gamma_0$, we need only compute the defect rank of the direction itself once.
 
-但允许弯曲后，所需的秩可以更低。若取 $p+tz+t^2w+o(t^2)$，二阶首项可遍历 $Q(z)+\operatorname{im}D_p$。因此
+If we allow the arc to bend, however, a lower rank may suffice. For arcs of the form $p+tz+t^2w+o(t^2)$, the second-order leading coefficient ranges over $Q(z)+\operatorname{im}D_p$. Consequently,
 
 $$
 \min_{H\in\operatorname{im}D_p}\operatorname{rank}(Q(z)+H)
 $$
 
-是这种解弧要留在 $\Gamma_k$ 内时 $k$ 的下界。高阶项可能另有限制。
+is a lower bound on $k$ for such an arc to remain in $\Gamma_k$. Higher-order terms may impose additional restrictions.
 
-例如 $p=(I,I)$，$D_p(X,Y)=\operatorname{off}(X+Y)$，像为全体零对角矩阵。上述最小秩只取 $0,1$。若给定的对角线全零则取零，否则任意给定的对角线 $d$ 都是秩一矩阵 $d\mathbf1^T$ 的对角线。下一节说明切锥层面也有清楚的分界。
+For example, at $p=(I,I)$ we have $D_p(X,Y)=\operatorname{off}(X+Y)$, whose image is the space of all matrices with zero diagonal. The only possible values of the minimum rank above are $0,1$. If the prescribed diagonal vanishes, the minimum is zero. Otherwise, any prescribed diagonal $d$ is the diagonal of the rank-one matrix $d\mathbf1^T$. The next section shows that there is also a clear distinction at the level of tangent cones.
 
-## 4　单位矩阵处的全部秩层
+## 4 All Rank Strata at the Identity Matrices
 
-**定理。** 对 $p=(I,I)$ 及 $1\le k\le n$，
+**Theorem.** For $p=(I,I)$ and $1\le k\le n$,
 
 $$
 \boxed{\ C_p\Gamma_k
 =\{(X,Y):\operatorname{rank}\operatorname{off}(X+Y)\le k\}.\ } \tag{2}
 $$
 
-相比之下，[41](velocities.md) 证明
+By contrast, [41](velocities.md) proves that
 
 $$
 C_p\Gamma_0=\{(X,Y):\operatorname{off}(X+Y)=0,\
 \operatorname{diag}((\operatorname{off}X)^2)=0\}.
 $$
 
-特别地，把 (2) 的 $k$ 形式上改成 $0$，当 $n\ge2$ 时就会多算方向。$\Gamma_0$ 的二次平衡条件需要另外保留。
+In particular, formally replacing $k$ by $0$ in (2) gives too many directions when $n\ge2$. The quadratic balance condition for $\Gamma_0$ must be retained separately.
 
-**证明。** 任一割线极限方向都必须使一阶矩阵 $R=\operatorname{off}(X+Y)$ 的秩至多 $k$，因为把缺陷除以割线参数再取极限时，所有 $k+1$ 阶子式仍为零。
+**Proof.** Every secant-limit direction must make the first-order matrix $R=\operatorname{off}(X+Y)$ have rank at most $k$, since all minors of order $k+1$ still vanish when we divide the defect by the secant parameter and pass to the limit.
 
-反过来，取 $R=LM^T$，其中 $L,M$ 均为 $n\times k$ 矩阵，秩不足时添零列。设第 $i$ 行对应的两个向量为 $\ell_i,m_i$。它们满足 $\ell_i^Tm_i=0$。先假设对每个 $i$ 这两个向量不同时为零。
+Conversely, write $R=LM^T$, where $L,M$ are both $n\times k$ matrices, padding with zero columns if the rank is deficient. Denote the two vectors corresponding to row $i$ by $\ell_i,m_i$. They satisfy $\ell_i^Tm_i=0$. First suppose that for every $i$ these two vectors do not vanish simultaneously.
 
-令 $A(t)=I+tX,\ B(t)=I+t(Y+C(t))$，其中 $C$ 对角为零且 $C(0)=0$。要解
+Set $A(t)=I+tX,\ B(t)=I+t(Y+C(t))$, where $C$ has zero diagonal and $C(0)=0$. We seek to solve
 
 $$
 R+C+t\Delta(X,Y+C)=L(t)M(t)^T,\qquad L(0)=L,\ M(0)=M.
 $$
 
-在 $t=0$，$C$ 可以独立调节全部非对角项。右侧的第 $i$ 个对角项是 $\ell_i^Tm_i$，对其某个分量有非零偏导，且改动这对行向量不影响其他对角项。每个 $i$ 取这样一个变量，合并 $C$ 的全部非对角变量，整个微分是可逆的分块三角矩阵。由隐函数定理，可解出所需的解析曲线。实际缺陷为 $tL(t)M(t)^T$，秩始终至多 $k$。
+At $t=0$, the matrix $C$ can vary all off-diagonal entries independently. The diagonal entry of index $i$ on the right-hand side is $\ell_i^Tm_i$. Its partial derivative with respect to some coordinate is nonzero, and varying this pair of row vectors leaves the other diagonal entries unchanged. Choose one such variable for each $i$ and combine these variables with all the off-diagonal variables of $C$. The full derivative is an invertible block triangular matrix. The implicit function theorem gives the required analytic curves. The actual defect is $tL(t)M(t)^T$, whose rank is always at most $k$.
 
-若某个 $\ell_i,m_i$ 同时为零，把 $\ell_i$ 改成任意小的非零向量，保留 $m_i=0$。新的 $R'$ 对角仍为零，秩仍至多 $k$，且趋于 $R$。把 $Y$ 改为 $Y+R'-R$ 即得到已证的方向。割线极限组成闭集，再取极限可得原方向。最后一步只保证切锥归属。$\square$
+If for some index both vectors $\ell_i,m_i$ vanish, replace $\ell_i$ by an arbitrarily small nonzero vector and retain $m_i=0$. The resulting $R'$ still has zero diagonal and rank at most $k$, and it approaches $R$. Replacing $Y$ by $Y+R'-R$ gives a direction covered by the case already proved. The set of secant limits is closed, so passing to the limit once more gives the original direction. This last step guarantees only membership in the tangent cone. $\square$
 
-**一个具体差别。** 取 $X=E_{12}+E_{21}$。直线 $(I+tX,I-tX)$ 的缺陷为
+**A concrete distinction.** Take $X=E_{12}+E_{21}$. The defect along the line $(I+tX,I-tX)$ is
 
 $$
 t^2(E_{12}+E_{21}-E_{11}-E_{22}).
 $$
 
-$t\ne0$ 时它恰为秩一，故整条直线在 $\Gamma_1$ 中。它的一阶缺陷为零，但 $q_1=q_2=1$，所以连同初速的可微 $\Gamma_0$ 曲线也没有。
+For $t\ne0$, this matrix has rank exactly one, so the entire line lies in $\Gamma_1$. Its first-order defect vanishes, but $q_1=q_2=1$, so there is not even a differentiable curve in $\Gamma_0$ with the same initial velocity.
 
-## 5　满射点附近与单位矩阵附近的区别
+## 5 The Difference Between Neighborhoods of Surjective Points and of the Identity Matrices
 
-若 $p\in\Gamma_0$ 且 $D_p$ 满射，可把 $\Delta$ 的 $n^2$ 个分量取作局部坐标的一半，另一半取 $\ker D_p$ 上的线性坐标。逆函数定理给出**同一次换元**，对所有 $k$ 同时有效
+If $p\in\Gamma_0$ and $D_p$ is surjective, we may use the components of $\Delta$ as one half of the local coordinates, numbering $n^2$ in all, and linear coordinates on $\ker D_p$ as the other half. The inverse function theorem gives **a single change of variables** valid simultaneously for all $k$
 
 $$
 (\Gamma_k,p)\ \simeq\
@@ -149,6 +149,6 @@ $$
 \big(\{R\in M_n(\mathbb F):\operatorname{rank}R\le k\},0\big).
 $$
 
-故在这种点，$\Gamma_0$ 是把后半坐标全部取零，$\Gamma_k$ 是让后半坐标取秩至多 $k$ 的矩阵。在原坐标下，$\Gamma_0$ 仍可弯曲，二阶修正由第 2 节给出。在 $(I,I)$ 处，缺陷微分缺少整个对角方向，不能这样换元，第 4 节则给出了不同秩层在这里的一阶极限。
+Thus, at such a point, $\Gamma_0$ is obtained by setting all coordinates in the second half to zero, while $\Gamma_k$ is obtained by allowing the second half to range over matrices of rank at most $k$. In the original coordinates, $\Gamma_0$ may still be curved, with the second-order correction given in Section 2. At $(I,I)$, the derivative of the defect misses the entire space of diagonal directions, so this change of variables is unavailable. Section 4 instead gives the first-order limits of the different rank strata at this point.
 
-[33 的关系恢复](../algebra/rank-threshold.md) 讨论的是从整个秩阈值关系反推原关系。这里讨论同一点附近的形状。把一个点的局部方向全部知道，仍不等于知道全局的阈值关系。
+[The discussion of relation recovery in 33](../algebra/rank-threshold.md) concerns recovering the original relation from the entire rank-threshold relation. Here we study the local geometry at a single point. Knowing all the local directions at one point is still not equivalent to knowing the global threshold relation.

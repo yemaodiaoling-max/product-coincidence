@@ -1,42 +1,42 @@
-# 一般图上的删边与仿射分支定理
+# Edge deletion and affine components for general graphs
 
-[研究目录](../README.md) · D113 · [适用范围与复现](../reproducing.md)
+[Contents](../README.md) · D113 · [Verification](../reproducing.md) · [中文对照](../../docs-zh/core/graph-deletion.md)
 
-在有限简单图 $F$ 的顶点 $v$ 放一个 $d_v\ge2$ 维复向量空间，每条边给任意双线性式，允许不同维数和不同秩。记方向零点概形为 $Y_F$，其环境为 $\prod_v\mathbb P^{d_v-1}$。假设
+Given a finite simple graph $F$, assign to each vertex $v$ a complex vector space of dimension $d_v\ge2$ and to each edge an arbitrary bilinear form, allowing the dimensions and ranks to vary. Write $Y_F$ for the zero scheme in direction space, with ambient space $\prod_v\mathbb P^{d_v-1}$. Assume that
 
 $$
- \deg_F v\le d_v,\qquad Y_F\text{ 整且 }\dim Y_F=\sum_v(d_v-1)-|E(F)|,
- \qquad Y_F\to\mathbb P^{d_v-1}\text{ 对每个 }v\text{ 非常值}.
+ \deg_F v\le d_v,\qquad Y_F\text{ is integral and }\dim Y_F=\sum_v(d_v-1)-|E(F)|,
+ \qquad Y_F\to\mathbb P^{d_v-1}\text{ for each }v\text{ nonconstant}.
 $$
 
-**结论。** 每个子图 $G$ 都有整、预期维的方向完全交。仿射解集为约化完全交，分支一一对应于
+**Conclusion.** For every subgraph $G$, the zero scheme in direction space is an integral complete intersection of the expected dimension. The affine solution scheme is a reduced complete intersection whose irreducible components are in bijection with
 $$
- \{Z\subseteq T_G:Z\text{ 是独立集}\},\qquad T_G=\{v:\deg_G v=d_v\}.
+ \{Z\subseteq T_G:Z\text{ is independent}\},\qquad T_G=\{v:\deg_G v=d_v\}.
 $$
-相应分支由恰在 $Z$ 取零向量的层取闭包得到。一般方向解上任一顶点的任意至多 $d_v-1$ 条邻边，对该顶点给出的线性条件独立。
+The corresponding irreducible component is the closure of the stratum on which the zero vector occurs precisely at the vertices in $Z$. At a general solution in direction space, for every vertex, any collection of at most $d_v-1$ incident edges imposes linearly independent conditions on the vector at that vertex.
 
-**删边证明。** 连通分量之间是直积，可先在一个连通分量上论证。各因子都整且预期维，因为每片都有预期维下界。记 $d=\dim Y_F$。若删边 $uv$ 后有一片不遇 $Y_F$，就有维数至少 $d+1$ 的不可约闭集 $T$ 满足其余全部方程且处处避开此边。两个端点投影都恒定，因为它们的像在 Segre 嵌入的一个仿射超平面补集中，又是完备的。
+**Proof by edge deletion.** Since the solution scheme is the direct product of the solution schemes for the connected components, we may first argue within a single connected component. Each factor is integral and has the expected dimension, since every irreducible component has dimension at least the expected dimension. Write $d=\dim Y_F$. If some irreducible component after deletion of the edge $uv$ is disjoint from $Y_F$, then there is an irreducible closed subset of dimension at least $d+1$, say $T$, on which all the remaining equations hold and the equation for the deleted edge fails everywhere. Both endpoint projections are constant, since their joint image is complete and lies in an affine hyperplane complement under the Segre embedding.
 
-忘掉 $u$ 得同维闭集 $B$。若 $B\times\mathbb P^{d_u-1}$ 与全图相遇，交的维数至少为
+Forgetting $u$ gives a closed subset $B$ of the same dimension. If $B\times\mathbb P^{d_u-1}$ meets the solution scheme for the full graph, their intersection has dimension at least
 $$
  \dim B+d_u-1-\deg_F u\ge d .
 $$
-由于全图不可约，只能包含整个 $Y_F$，与 $v$ 恒定矛盾。因此在 $B$ 的每一点，$u$ 的全部邻边均无法同时配回非零解。这迫使 $\deg_F u=d_u$ 且相邻系数行列式处处非零。行列式在各邻居上都是一次的，仍用 Segre 仿射补集，知全部邻居方向恒定。
+By irreducibility of the solution scheme for the full graph, the intersection must then contain all of $Y_F$, contradicting the constancy of the projection to $v$. Thus at every point of $B$, it is impossible to restore a nonzero vector at $u$ satisfying all the incident edge equations simultaneously. This forces $\deg_F u=d_u$, and the determinant of the coefficient matrix of the incident edge equations is everywhere nonzero. The determinant has degree one in the coordinates of each neighbor, so the same argument with an affine complement under the Segre embedding shows that all neighboring directions are constant.
 
-现在可把缺边改为任意 $uw$。给 $u$ 选择满足其余 $d_u-1$ 个条件的唯一方向，必不满足 $uw$。该新方向是常量，故仍得到同维闭集，其他顶点保持原来的投影。沿相邻边重复这个动作，走遍整个连通分量。由此原来每个方向都恒定，与 $\dim T\ge d+1$ 矛盾。
+We may now take any incident edge $uw$ as the missing edge instead. Choose for $u$ the unique direction satisfying the remaining $d_u-1$ conditions. It necessarily fails to satisfy the equation for $uw$. This new direction is constant, so we again obtain a closed subset of the same dimension, with the projections to all other vertices unchanged. Each coordinate is already constant before its first replacement. Until that step its projection is the original one. Repeat this operation along adjacent edges until the entire connected component has been traversed. It follows that every original direction was constant, contradicting $\dim T\ge d+1$.
 
-所以删边后的每片都遇全图，交维至少 $d$，故都包含全图。选全图的一个光滑点，全部方程独立，删边后仍独立，该点只容一个分支且维数为 $d+1$。于是删边后不可约、预期维、泛约化，由完全交得整。各顶点原有非常值投影仍在。反复删边，再去掉自由的孤立点即得所有子图。
+Thus every irreducible component after deletion meets the solution scheme for the full graph in dimension at least $d$ and hence contains it. Choose a smooth point of the solution scheme for the full graph. The differentials of all the equations are linearly independent and remain so after deletion. After deletion, exactly one irreducible component passes through this point, and it has dimension $d+1$. The scheme after deletion is therefore irreducible, of the expected dimension, and generically reduced. Being a complete intersection, it is integral. The original nonconstant vertex projections remain nonconstant. Repeated edge deletion followed by removal of the unconstrained isolated vertices gives all subgraphs.
 
-**仿射证明。** 恰在 $Z$ 取零层是活跃方向解恢复尺度，维数比仿射预期维 $\sum d_v-|E(G)|$ 少
+**Proof in the affine case.** The stratum on which the zero vector occurs precisely at the vertices in $Z$ is obtained by restoring the scales of the active vertices to the solutions in direction space on the active subgraph. Its dimension falls short of the expected affine dimension $\sum d_v-|E(G)|$ by
 $$
  \sum_{v\in Z}(d_v-\deg_G v)+|E(G[Z])|.
 $$
-亏损为零恰得所列独立集，层均不可约且闭包有不同的一般零集。低维层不能自成分支。对满维层，补回任意 $u\in Z$ 的方向空间比 $Y_{G-Z}$ 少一维，投影恰为该顶点行列式消失集。因此一般点所有零顶点的导数块均可逆，它们互不相邻，活跃部分也泛光滑，故仿射完全交约化。
+The deficit vanishes precisely for the independent sets listed above. All strata are irreducible, and their closures have distinct generic sets of zero vertices. The lower-dimensional strata cannot give rise to irreducible components of their own. For a full-dimensional stratum, the direction space obtained by restoring any $u\in Z$ has dimension one less than $Y_{G-Z}$, and its image under projection is precisely the vanishing locus of the determinant at that vertex. Thus at a general point the Jacobian blocks for all zero vertices are invertible. These vertices are pairwise nonadjacent, and the active part is also generically smooth. Hence the affine complete intersection is reduced.
 
-**局部秩证明。** 若 $\deg_G u<d_u$，忘掉 $u$ 是满射，比较源靶维数即得一般秩。若满度，去掉一条邻边 $e$，$Y_{G-e}\to Y_{G-u}$ 满射且源靶同维。剩下 $d_u-1$ 个条件秩亏至少 $k\ge1$ 的底集，纤维至少 $k$ 维，原像又是真闭集，故底集余维至少 $k+1$。而 $Y_G$ 的像是非空的非恒零行列式除子，不可能全落在余维二的坏集里。对所有邻边同时取一般点即可。
+**Proof of the local rank assertion.** If $\deg_G u<d_u$, forgetting $u$ gives a surjection, and comparing the dimensions of the source and target yields the generic rank. If the vertex has full degree, delete an incident edge $e$. Then $Y_{G-e}\to Y_{G-u}$ is surjective, and its source and target have the same dimension. Over the locus in the base where the remaining $d_u-1$ conditions have rank deficiency at least $k\ge1$, the fibers have dimension at least $k$. The inverse image of this locus is also a proper closed subset, so the locus has codimension at least $k+1$ in the base. On the other hand, the image of $Y_G$ is the nonempty divisor cut out by a determinant that does not vanish identically, so it cannot lie entirely in the bad locus of codimension at least two. It suffices to take a point general for all incident edges simultaneously.
 
-**计数如何回到原题。** 在 $K_{n,n}$ 的任意子图上取 $d_v=n$，满度点诱导子图是 $K_{r,s}$，其独立集数为 $2^r+2^s-1$。这解释为何两类配对出现同样的计数，并指出该计数本身的通用性。一般图还允许非二部图，独立集多项式的值替代了这条幂公式。
+**How the count applies to the original problem.** For any subgraph of $K_{n,n}$, take $d_v=n$. The subgraph induced by the vertices of full degree is $K_{r,s}$, and the number of its independent sets is $2^r+2^s-1$. This explains why the two types of pairings yield the same count and shows how generally the count itself applies. General graphs need not be bipartite, and the value of the independence polynomial at one replaces this formula in powers of two.
 
-## 与正交表示的区别
+## How this differs from orthogonal representations
 
-[Conca 与 Welker，推论 1.2(2)](https://arxiv.org/pdf/1801.07916) 已证明标准图正交理想的素性或完全交性质向子图传递。[Liwski，定理 3.18、4.2、5.8](https://arxiv.org/pdf/2512.22954) 处理森林上的正交表示。上文允许每条边有自己的配对，并从方向空间的条件出发。比较结论时要保留顶点维数、度数和投影的假设。
+[Conca and Welker, Corollary 1.2(2)](https://arxiv.org/pdf/1801.07916) have already proved that primeness and the complete intersection property each pass to subgraphs for standard graph orthogonality ideals. [Liwski, Theorems 3.18, 4.2, and 5.8](https://arxiv.org/pdf/2512.22954) treats orthogonal representations of forests. The argument above allows each edge to have its own pairing and starts from hypotheses on the direction space. Any comparison of the conclusions must retain the hypotheses on vertex dimensions, degrees, and projections.
