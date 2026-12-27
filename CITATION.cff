@@ -5,6 +5,7 @@ authors:
   - name: "yemaodiaoling-max"
 repository-code: "https://github.com/yemaodiaoling-max/product-coincidence"
 url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0"
+doi: "10.5281/zenodo.25676730"
 version: "1.2.0"
 date-released: "2026-12-27"
 license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/LICENSE"
@@ -28,6 +29,7 @@ preferred-citation:
   title: "Ordinary–Hadamard product coincidence"
   year: 2026
   languages: ["en", "zh"]
+  doi: "10.5281/zenodo.25676730"
   version: "1.2.0"
   date-released: "2026-12-27"
   url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0"

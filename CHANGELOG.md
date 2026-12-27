@@ -4,9 +4,9 @@
 
 ## v1.2.0 · 2026-12-27
 
-[Release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [Fixed source](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
+[DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [Release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [Fixed source](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
 
-The [standalone paper](paper/README.md) includes the transfer proof, classification in every order from three on and the deletion maps. [D117](docs/core/deletions.md) records how the order-three exception changes with the mask. New tests cover the rectangle lemma, all 512 masks and all 19,683 nested pairs. The [review record](REVIEW.md) describes the corrected shear table in the unpublished draft and the shorter induction. No statement of v1.1.0 is withdrawn. Use the fixed source link to cite this release.
+The [standalone paper](paper/README.md) includes the transfer proof, classification in every order from three on and the deletion maps. [D117](docs/core/deletions.md) records how the order-three exception changes with the mask. New tests cover the rectangle lemma, all 512 masks and all 19,683 nested pairs. The [review record](REVIEW.md) describes the corrected shear table in the unpublished draft and the shorter induction. No statement of v1.1.0 is withdrawn. Use the version DOI above to cite this release.
 
 新增[双语核心论文](paper/README.md)及 [D117](docs-zh/core/deletions.md)，给出三阶删格修正、分支合并法则及每个目标分支的原像大小。高阶证明末步简化。旧版全部章节保留。
 

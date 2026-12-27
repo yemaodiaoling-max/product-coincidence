@@ -4,7 +4,7 @@
 
 [中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [本版勘误](REVIEW.md)
 
-[研究工作稿 v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
+[研究工作稿 v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
 
 **从[核心论文](paper/README.md)读起。** 英文 19 页，中文 15 页。定理 A 给出任意删格的分类，[定理 B](docs-zh/core/deletions.md) 给出每个旧分支的去向。完整的高阶证明已收入正文。
 

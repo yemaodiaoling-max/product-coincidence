@@ -2,7 +2,7 @@
 
 [Core paper](paper/README.md) · [English PDF · 19 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
 
-[Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
+[Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 
 **Start with the [standalone paper](paper/README.md).** Both the classification and its proof are in one place. [Theorem B](docs/core/deletions.md) tracks each component as equations are removed. The full collection remains available in [English](docs/README.md) and [Chinese](docs-zh/README.md).
 
@@ -76,9 +76,9 @@ Run `python -m checks --all` for the full suite or open [demos/index.html](demos
 
 ## Citation and scope
 
-> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.2.0) [Working paper]. [GitHub](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0).
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.2.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730)
 
-For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Use the version link above for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
+For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Use the version DOI above for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
 
 The [review notes](REVIEW.md) list the corrections in this edition. The [provenance statement](docs/provenance.md) describes human and AI contributions to the derivations, writing and checks. This working paper has not undergone independent peer review. The [literature review](docs/references.md) and [bibliography](docs/bibliography.md) identify earlier work and the scope of each claim.
 

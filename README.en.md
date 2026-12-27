@@ -1,6 +1,6 @@
 # From linear fibers to irreducible components
 
-[Project overview](README.md) · [Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) · [中文首页](README.zh-CN.md)
+[Project overview](README.md) · [Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [中文首页](README.zh-CN.md)
 
 For the complete deletion theorem, read [the core paper](paper/README.md) and its [results and scope](docs/core/deletions.md).
 
