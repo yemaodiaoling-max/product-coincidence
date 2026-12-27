@@ -8,7 +8,7 @@ from check_bilingual import check_parallel_text
 ROOT = Path(__file__).resolve().parents[1]
 links = re.compile(r'\]\(([^)\s]+)\)|\b(?:src|href)="([^"]+)"')
 files = set()
-for folder in ["docs", "docs-zh", "demos", "data"]:
+for folder in ["docs", "docs-zh", "demos", "data", "paper"]:
     files.update(f for f in (ROOT / folder).rglob("*") if f.suffix in {".md", ".html"})
 files.update(ROOT.glob("*.md"))
 seen = set()

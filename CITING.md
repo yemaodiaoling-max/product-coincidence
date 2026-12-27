@@ -2,19 +2,21 @@
 
 [Overview](README.md) · [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Bibliography](docs/bibliography.md) · [中文引用说明](#引用与再使用)
 
-## Working paper v1.1.0
+## Working paper v1.2.0
 
-> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.1.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25675576](https://doi.org/10.5281/zenodo.25675576)
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.2.0) [Working paper]. [GitHub](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0).
+
+For the [standalone paper](paper/README.md) cite “Irreducible components of ordinary–Hadamard product coincidence under deletion of equations”, Theorem A (classification) or Theorem B (deletion maps), in the release above.
 
 The English and Chinese editions are parallel texts of one working paper. Use the title and version above for either language. AI assisted with the mathematics, translation and verification. The paper has not undergone independent peer review.
 
 | Material cited | Identifier and location |
 |---|---|
-| A result or computation from v1.1.0 | Use the [version DOI](https://doi.org/10.5281/zenodo.25675576) and name the chapter, theorem, equation or data file. For example, cite [D114, §8](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0/docs/core/classification.md) for the dimension count of the triangular families. |
+| A result or computation from v1.2.0 | Use the [fixed version](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) and name the chapter, theorem, equation or data file. For example, cite [D114, §8](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/docs/core/classification.md) for the dimension count of the triangular families. |
 | The project across releases | Use the **[all-versions DOI](https://doi.org/10.5281/zenodo.25673501)**. It resolves to the latest archived version. |
 | A subsequent change on GitHub | Link to the exact commit and file and include the access date. |
 
-The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0) preserves the source cited here. The [release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) also provides both PDFs. The tag and archived files predate DOI registration. Use the [BibTeX](CITATION.bib) or [CFF](CITATION.cff) on the default branch for the registered DOI. For results used from prior work, cite the original authors directly. See the [provenance statement](docs/provenance.md) and the [license map](LICENSE).
+The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) preserves the source cited here. The [release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) also provides both PDFs. The series DOI may point to an earlier archive until this release is deposited. For results used from prior work, cite the original authors directly. See the [provenance statement](docs/provenance.md) and the [license map](LICENSE).
 
 ## 引用与再使用
 
@@ -22,24 +24,26 @@ The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/
 
 ### 引用这份工作稿
 
-> yemaodiaoling-max. *Ordinary–Hadamard product coincidence*（《小代数 · 双积重合方程》）. 研究工作稿，v1.1.0，2026-12-27. Zenodo. [https://doi.org/10.5281/zenodo.25675576](https://doi.org/10.5281/zenodo.25675576)
+> yemaodiaoling-max. *Ordinary–Hadamard product coincidence*（《小代数 · 双积重合方程》）. 研究工作稿，v1.2.0，2026-12-27. [GitHub](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0).
 
-引用具体结论时使用上面的版本 DOI，并标明篇号和定理或章节。Git 标签和存档内的引文早于 DOI 注册，主分支的引文已补入 DOI。概述整个项目时可用[全版本 DOI](https://doi.org/10.5281/zenodo.25673501)，它始终指向最新归档版。
+引用具体结论时使用上面的固定版本链接。概述整个项目时可用[全版本 DOI](https://doi.org/10.5281/zenodo.25673501)，它始终指向最新归档版。
+
+引用[核心论文](paper/README.md)时，分类请注明定理 A，分支映射请注明定理 B，并保留本版题名和版本号。
 
 署名沿用发布账号。AI 参与推导、写作与核验，文稿未经独立同行评议。可直接下载 [BibTeX](CITATION.bib) 或读取 [CITATION.cff](CITATION.cff)。研究正文是推荐引用对象。需要精确定位时请把下列信息附在版本之后。
 
 | 使用对象 | 定位示例 |
 |---|---|
-| 一条定理 | [D114，全文开头的分类定理与 §8](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0/docs-zh/core/classification.md)，注明复数域及权重假设 |
-| 一个反例 | [D116 的整数例](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0/docs-zh/core/hidden-singularity.md)与 [核验程序](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0/checks/hidden_singularity.py) |
-| 复算一张表 | [数据文件](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0/data/stability110.csv)、参数和 `python -m checks stability`，注明所用环境 |
+| 一条定理 | [D114，全文开头的分类定理与 §8](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/docs-zh/core/classification.md)，注明复数域及权重假设 |
+| 一个反例 | [D116 的整数例](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/docs-zh/core/hidden-singularity.md)与 [核验程序](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/checks/hidden_singularity.py) |
+| 复算一张表 | [数据文件](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/data/stability110.csv)、参数和 `python -m checks stability`，注明所用环境 |
 | 尚未发行的修订 | 给出完整提交号和该提交下的文件链接，注明引用日期 |
 
 引述已有定理时请直接引用原作者及相应版本。若同时使用本项目的推导，再列本项目。D 编号是内部索引，章节移动或重编号时以所引版本中的文件为准。
 
 ### 转载、翻译或改编
 
-- **文字和原创图示**沿用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。例如视频简介可写“据 yemaodiaoling-max《[小代数 · 双积重合方程](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0)》D114 改编，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，图示重绘、证明节略”。修改说明按实际情况填写，保留适用的原始声明。
+- **文字和原创图示**沿用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。例如视频简介可写“据 yemaodiaoling-max《[小代数 · 双积重合方程](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0)》D114 改编，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，图示重绘、证明节略”。修改说明按实际情况填写，保留适用的原始声明。
 - **程序**按 [MIT](LICENSES/MIT.txt) 保留版权与许可声明。整页复用离线演示时还要保留文稿与图示的署名。
 - **原始数值**的范围见 [CC0 1.0](LICENSES/CC0-1.0.txt) 与[数据说明](data/README.md)。标出版本便于他人复算。
 - 引用建议服务于学术追溯。权利与义务以[分区授权说明](LICENSE)指向的协议为准。仓库之外的视频、声音和人物素材不在本次授权范围内。

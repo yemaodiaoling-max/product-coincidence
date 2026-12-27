@@ -1,0 +1,124 @@
+\parthead{3}{Seven families of directions in order three}{三阶的七个方向族}
+\bi{Return to Theorem A. With $e_i$ the standard column, $a_iH_{ij}b_j=(AB)_{ij}-\lambda_{ij}A_{ij}B_{ij}$ for}
+{回到定理 A。以 $e_i$ 表示标准列向量。令}
+\[
+ H_{ij}=I-\lambda_{ij}e_j e_i^T,\quad
+ K_j(A)=A-\dg(\lambda_{ij}A_{ij})_{i},\quad
+ N_i(B)=B-\dg(\lambda_{ij}B_{ij})_{j}. \tag{1}
+\]
+\bi{For the full system $K_jb_j=0$ and $a_iN_i=0$. The flip $(A,B)\mapsto(B^T,A^T)$ transposes the weights. The diagonal maps delete a coordinate, and the off-diagonal maps shear the $j$th coordinate using the $i$th.}
+{此时 $a_iH_{ij}b_j=(AB)_{ij}-\lambda_{ij}A_{ij}B_{ij}$。完整方程可写成 $K_jb_j=0$，也可写成 $a_iN_i=0$。翻转 $(A,B)\mapsto(B^T,A^T)$ 同时转置权重。对角配对删掉一个坐标，非对角配对则用第 $i$ 坐标剪切第 $j$ 坐标。}
+
+\sub{3.1\quad Rectangle lemma}{3.1\quad 矩形引理}
+\bi{If either side has at most two vertices, $Y_G$ is integral of dimension $d_G$, with each vertex projection nonconstant. By transpose and exchange (also transpose the weights), we can keep two columns. Absent columns may be added as isolated vertices and then dropped.}
+{只要一侧至多有两个顶点，$Y_G$ 就是整的，维数为 $d_G$，且每个顶点的投影都非常值。转置并交换两矩阵时也转置权重，故只需保留两列。缺列可先补成孤立顶点，最后再去掉自由因子。}
+
+\bi{Relabel the columns $1,2$. Write their representatives as $u=(x,y,z)^T$ and $v=(s,t,w)^T$. Over $(u,v)\in\PP^2\times\PP^2$, the available directions for row $i$ form the projective annihilator of the retained vectors in row $i$ of the table.}
+{把这两列重标为 $1,2$，取代表元 $u=(x,y,z)^T$、$v=(s,t,w)^T$。给定 $(u,v)\in\PP^2\times\PP^2$，第 $i$ 行的可取方向就是同时消去下表第 $i$ 行所保留向量的射影协向量。}
+\[
+\begin{array}{c|cc}
+i&H_{i1}u&H_{i2}v\\ \hline
+1 &(0,y,z)^T &(s,t-\lambda_{12}s,w)^T\\
+2 &(x-\lambda_{21}y,y,z)^T &(s,0,w)^T\\
+3 &(x-\lambda_{31}z,y,z)^T &(s,t-\lambda_{32}w,w)^T
+\end{array}
+\]
+\bi{Let $E_i$ be the locus where the two vectors are dependent. A row can lose at most one rank because at most one pairing in it is singular. Even for just one retained vector a loss implies membership in $E_i$.}
+{记 $E_i$ 为表中第 $i$ 对向量线性相关的轨迹。每行至多有一个奇异配对，故至多损失一个秩。即使只留一个向量，损失秩也必落在 $E_i$ 上。}
+
+\bi{$E_1$ consists of $u=e_1$ with $v$ free and the closure of $v=[0:y:z]$ for $u\ne e_1$. Each is a surface. Neither lies in $E_2$ (take $v=e_3$ on the first and $y=z=1$ on the second). Thus $\dim(E_1\cap E_2)\le1$. Interchange $1,2$ for $E_2$.}
+{$E_1$ 由两张曲面组成。其一为 $u=e_1$ 且 $v$ 任取，其二为 $u\ne e_1$ 时 $v=[0:y:z]$ 的闭包。前者取 $v=e_3$，后者取 $y=z=1$，可见都不包含于 $E_2$。故 $\dim(E_1\cap E_2)\le1$。交换 $1,2$ 可得 $E_2$。}
+
+\bi{$E_3$ is the graph $v=[x-\lambda_{31}z:y+\lambda_{32}z:z]$. On this graph $E_1$ forces $\lambda_{32}z^2=0$ by the last two coordinates. Then $xy=0$, so $E_1\cap E_3$ consists of $(e_1,e_1),(e_2,e_2)$. The same holds for $E_2\cap E_3$.}
+{$E_3$ 是映射 $v=[x-\lambda_{31}z:y+\lambda_{32}z:z]$ 的图像。在图像上若还满足 $E_1$，比较末两坐标得 $\lambda_{32}z^2=0$，继而 $xy=0$。故 $E_1\cap E_3$ 只有 $(e_1,e_1),(e_2,e_2)$ 两点。$E_2\cap E_3$ 同理。}
+
+\bi{Thus $h>0$ rank losses cost at least $h+1$ dimensions and gain only $h$ in the fibers. The locus without losses is a smooth product of projective bundles over an open base. Every component has dimension at least $d_G$, so this locus is dense and the complete intersection is reduced [3]. Each column varies freely. No fixed nonzero row can annihilate an invertible pairing against every column direction. A row subject only to its diagonal constraint has at least a line of choices, and an isolated row is free.}
+{损失 $h>0$ 个秩，底空间至少少 $h+1$ 维，纤维只增加 $h$ 维。无损失处是开集上的光滑射影丛之纤维积。每个分支至少有 $d_G$ 维，故此开集稠密，完全交约化 [3]。列可任取。每行若有可逆配对，变动对应列便排除恒定行方向；仅受对角约束的行至少有一条射影直线可选，孤立的行则完全自由。}
+
+\sub{A useful reduction}{一个可复用的判据}
+\bi{For clarity, write $m_i$ for the number of retained cells in row $i$, and $\rho_i$ for their rank. Over a locally closed stratum $S$ of constant ranks in the two-column base, the inverse image has dimension}
+{更明确地，记 $m_i$ 为第 $i$ 行所保留的格数，$\rho_i$ 为相应向量的秩。在两列组成的底空间上取各秩恒定的局部闭层 $S$，其原像维数为}
+\[
+ \dim S+\sum_i(2-\rho_i)
+  =d_G-\operatorname{codim} S+\sum_i(m_i-\rho_i).
+\]
+\bi{The strict inequality between codimension and rank loss excludes an extra component. Equality is the case to investigate. It will occur when the third column is restored.}
+{只要余维严格大于损失的秩数，退化层便不可能另成分支。真正要检查的是两者相等的情形，补回第三列时就会遇到。}
+
+\topsec{\bi{3.2\quad The full system}{3.2\quad 完整系统}}
+\bi{We detail the starting calculation from [1, D114 §1]. Put $W=Y_{K_{3,3}}$ and $K_j=A-\dg(\lambda_{ij}A_{ij})_{i=1}^3$. Each $b_j$ must lie in $\ker K_j$. Use row representatives}
+{这里展开 [1, D114 第 1 节] 的起点。记 $W=Y_{K_{3,3}}$，$K_j=A-\dg(\lambda_{ij}A_{ij})_{i=1}^3$。每列 $b_j$ 必须属于 $\ker K_j$。取行代表元}
+\[
+ A=\begin{pmatrix}x&a&b\\ c&y&d\\ e&f&z\end{pmatrix},\qquad
+ u=ac,\quad v=be,\quad w=df,\quad H=bcf+ade .
+\]
+\bi{Write $F_j=\det K_j$. Expansion gives}{记 $F_j=\det K_j$。直接展开得}
+\[
+\begin{aligned}
+ F_1&=H-v(y-\lambda_{21}c)-u(z-\lambda_{31}e),\\
+ F_2&=H-w(x-\lambda_{12}a)-u(z-\lambda_{32}f),\\
+ F_3&=H-w(x-\lambda_{13}b)-v(y-\lambda_{23}d).
+\end{aligned}\tag{2}
+\]
+
+\sub{All three ranks equal two}{三者均为秩二}
+\bi{The kernel lines determine the column directions of $B$. If all six off-diagonal entries are nonzero, the coefficient determinant in $x,y,z$ is $-2uvw\ne0$. The ranks are at least two since row $j$ of $K_j$ is nonzero and has zero $j$th entry, unlike the other rows. This gives the principal irreducible family $M$ of dimension $6-3=3$, subtracting the row scales.}
+{各核直线确定了 $B$ 的方向。若六个非对角元全非零，$x,y,z$ 的系数行列式为 $-2uvw\ne0$。$K_j$ 的第 $j$ 行非零，其第 $j$ 项为零，另两行该项都非零，故秩至少为二。这样得到主族 $M$，除去三个行倍数后维数为 $6-3=3$。}
+
+\bi{Let $t>0$ entries off the diagonal vanish and let $\ell$ count the nonzero products $u,v,w$. The coefficient matrix is $-(\mathbf1\mathbf1^T-I)\dg(w,v,u)$ with $\mathbf1=(1,1,1)^T$. Its rank is $\ell$, so the dimension is at most $6-t-\ell$. Since $t+\ell\ge3$, equality with three requires at least one surviving entry per opposite pair. For $t=1,2$ relabel so $a=0$, $c\ne0$. Then}
+{设有 $t>0$ 个非对角元为零，$\ell$ 是 $u,v,w$ 中非零者的个数。系数矩阵 $-(\mathbf1\mathbf1^T-I)\dg(w,v,u)$ 的秩为 $\ell$，其中 $\mathbf1=(1,1,1)^T$。故维数至多 $6-t-\ell$。因 $t+\ell\ge3$，要达到三维，每对反向位置至少留一个非零元。若 $t=1,2$，重标使 $a=0,c\ne0$，则}
+\[
+ 0=F_1+F_2-F_3=b(cf+\lambda_{21}ce-\lambda_{23}de-\lambda_{13}df).
+\]
+\bi{For $b\ne0$ this imposes a further condition even if one of $d,e,f$ vanishes. For $b=0$, $df\ne0$ and $F_2=-dfx$ would kill the first row. If $t=3$ a directed cycle has $H\ne0$. Each of the six transitive orientations gives an upper triangular family $T_\pi$ of dimension three. Indeed $A$ has six free entries before quotienting by row scales. Near the identity each $K_j$ has rank two with a unique kernel line supported at and before $j$.}
+{$b\ne0$ 时，即使 $d,e,f$ 再有一个为零，仍多出一条非平凡约束。$b=0$ 时 $df\ne0$，由 $F_2=-dfx$ 迫使首行全零。$t=3$ 时有向三环导致 $H\ne0$。余下六种传递定向各给出一个三维上三角族 $T_\pi$。扣除行倍数前 $A$ 有六个自由元。在单位阵附近，$K_j$ 的秩为二，唯一的核直线在 $j$ 后的坐标全为零。}
+
+\sub{A rank drop}{出现秩一}
+\bi{Two invertible row transformations rule out rank zero. If $K_1$ has rank one with row direction $P=(p,q,r)$, the rows of $A$, up to scale, are}
+{有两行经过可逆变换，故秩零不可能。若 $K_1$ 秩一、行方向为 $P=(p,q,r)$，则 $A$ 的行在忽略倍数后为}
+\[
+ \xi e_1^T+\eta P,\qquad P+\lambda_{21}p e_2^T,\qquad
+ P+\lambda_{31}p e_3^T,\qquad p\eta=0.
+\]
+\bi{Each case $p=0$ or $p\ne0$ has two parameters. On each, $F_2=-df(x-\lambda_{12}a)$ is generically nonzero. If only $K_1$ drops rank, $F_2=0$ leaves at most one parameter plus one for $b_1$. If $K_2$ also drops, $p\ne0$ would force $r=q=\lambda_{31}p=0$ by comparison with row one. For $p=0$ the rows $(0,0,r)$ and $(0,q,r-\lambda_{32}q)$ of $K_2$ give $qr=0$. If $r=0$ the first row has last entry zero and the third does not. Hence $q=\xi=0$. All rows of $A$ point along $e_3^T$, $K_3$ has rank two, and only two parameters remain.}
+{$p=0$ 和 $p\ne0$ 各有两个参数，且 $F_2=-df(x-\lambda_{12}a)$ 在两者上均泛非零。若只有 $K_1$ 降秩，则 $F_2=0$ 后至多余一个参数，再加 $b_1$ 的一个自由度。若 $K_2$ 也降秩，$p\ne0$ 时与首行比较会得 $r=q=\lambda_{31}p=0$，矛盾。$p=0$ 时由 $K_2$ 末两行 $(0,0,r)$ 和 $(0,q,r-\lambda_{32}q)$ 得 $qr=0$。若 $r=0$，首行末项零而第三行末项非零。故 $q=\xi=0$，$A$ 各行都沿 $e_3^T$，$K_3$ 秩二，只剩两个参数。}
+
+\bi{By relabeling, this covers all rank drops. The nine equations in dimension twelve leave every component at least three-dimensional. Hence $M$ and the six $T_\pi$ exhaust $W$ after taking closures.}{经重标即穷尽降秩情形。十二维空间上的九条方程使每个分支至少三维，故 $M$ 及六个 $T_\pi$ 的闭包已穷尽 $W$。}
+
+\sub{Generic smoothness}{泛光滑性}
+\bi{At a general point of each of its seven components the nine differentials are independent. Indeed, on a rank-two chart we can solve two equations per column, leaving $F_1,F_2,F_3$ up to units. For $M$ use the coefficient determinant above. For $T_{123}$ put $x=y=z=1$, $a=b=d=t$, $c=e=f=0$. The Jacobian in $c,e,f$ has leading term}
+{七个分支各自的一般点处，九条等式的微分线性无关。秩二时每列可先解两条等式，余式等于 $F_j$ 乘以可逆因子。对 $M$ 用前述系数行列式。对 $T_{123}$ 取 $x=y=z=1$，$a=b=d=t$，$c=e=f=0$。关于 $c,e,f$ 的雅可比矩阵首项为}
+\[
+ -t\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}
+ + O(t^2).
+\]
+\bi{The displayed constant matrix has determinant $-2$. Relabel for the other orders. Dropping equations keeps the remaining differentials independent. Each original component therefore lies in a unique component after deletion.}
+{首项系数可逆，其余全序只需重标。删除等式后剩余微分依然独立。因此每个原分支都落在删格后的唯一一个分支中。}
+
+\bi{The two hypotheses (i) and (ii) of §2 now hold. In particular every direction component after deletion contains one of the seven original components. Denote the one containing $M$ by $M_D$.}
+{第 2 节的条件 (i)、(ii) 均已成立，故删格后每个方向分支都包含原来的七个分支之一。记包含 $M$ 的分支为 $M_D$。}
+
+\topsec{\bi{3.3\quad Which orders survive}{3.3\quad 全序的存活条件}}
+\sub{A single omitted cell $(i,j)$}{只删一格 $(i,j)$}
+\bi{Forget $b_j$. Over the irreducible rectangle, wherever the two rows of $K_j$ other than $i$ are independent, their common kernel gives a unique direction. This open graph is irreducible. It meets $M$ generically. For $i\ne j$ compare coordinate $j$ of the two remaining rows. For $i=j$ relabel to $1$. Then dependence would force $cz=de+\lambda_{31}ce$, whereas $2ac z$ from the determinants contains the monomial $bcf$ with coefficient one.}
+{忘去 $b_j$。在不可约矩形上，只要 $K_j$ 去掉第 $i$ 行后余下两行独立，公共核就给出唯一方向。这个开集是不可约的，且包含 $M$ 的一般点。$i\ne j$ 时比较第 $j$ 坐标即可。$i=j=1$ 时，相关将迫使 $cz=de+\lambda_{31}ce$，但由三个行列式解出的 $2ac z$ 含系数为一的 $bcf$。}
+
+\bi{On $T_\pi$ a general $K_j$ is upper triangular in order $\pi$ with its only zero diagonal at $j$. Normalize its left null vector $h$ at $h_j=1$. Its earlier entries vanish. Near the identity with all strict upper entries of $A$ equal to $t$, substitution gives $h_i=-t+O(t^2)$ for every later $i$. Deleting row $i$ preserves rank two exactly when $h_i\ne0$, hence whenever $i=j$ or $j\prec i$. That $T_\pi$ and $M$ now lie in the same component, and remain together after any further deletions.}
+{在 $T_\pi$ 上，一般的 $K_j$ 按 $\pi$ 上三角，只有第 $j$ 个对角元为零。把左核向量 $h$ 归一为 $h_j=1$，此前各项都为零。取 $A$ 的对角元为一，严格上三角元均为 $t$，回代得此后每一项 $h_i=-t+O(t^2)$。删去第 $i$ 行后秩仍为二的充要条件是 $h_i\ne0$。因此 $i=j$ 或 $j\prec i$ 时，余下两行独立。这个 $T_\pi$ 和 $M$ 遂落在同一分支，以后再删格也不会分开。}
+
+\centerline{\includegraphics[width=.88\linewidth]{orders.pdf}}
+{\centering\small\color{dim}\bi{Figure 2. Omit $(1,2)$. Three orders survive separately. The others join the component containing $M$.}
+{图 2　删去 $(1,2)$。三个全序各自保留，其余三个归入含 $M$ 的分支。}\par}
+
+\sub{Survival}{保留下来的全序}
+\bi{If all deleted cells lie strictly above the diagonal in order $\pi$, take both matrices upper triangular in that order and normalize their diagonals to one. The three upper entries of $A$ and the $|D|$ omitted entries of $B$ are free. Solve the remaining upper entries by decreasing $i$ within each column, using}
+{若所有被删格按全序 $\pi$ 都在严格上三角内，就让两矩阵按此序上三角，并把对角线都归一为一。$A$ 的三个上三角元和 $B$ 的 $|D|$ 个删格位置可以自由指定。对保留的上三角格，在每列按 $i$ 从后往前解}
+\[
+ (1-\lambda_{ij}A_{ij})B_{ij}
+  =-A_{ij}-\sum_{i\prec k\prec j} A_{ik} B_{kj}.
+\]
+\bi{The coefficients on the left are generically nonzero. This gives an irreducible family of dimension $3+|D|=d_G$ containing a dense open of $T_\pi$. Its closure is a component. Its forced zeros in $A$ distinguish it from every other such closure and from the component through $M$. Together with the preceding merger argument this proves the directional count.}
+{左边系数泛非零。所得不可约族维数为 $3+|D|=d_G$，含 $T_\pi$ 的稠密开集，故闭包是分支。$A$ 中被迫为零的位置可将它同其他全序及含 $M$ 的分支区分开。方向分支数得证。}
+
+\bi{Thus the directional count is $1+L(D)$. Section 2.3 gives the affine base of the induction, including its reducedness. In any order, the same triangular construction for the full system has dimension $n(n-1)/2$ in directions. Its shortfall from $n(n-2)$ is $n(n-3)/2$. This explains exactly when that family can be a component. Excluding other families in higher orders takes a separate argument.}
+{因此方向分支数为 $1+L(D)$。第 2.3 节给出仿射归纳起点及约化性。任意阶的完整系统都能做同样的三角构造，方向维数为 $n(n-1)/2$，比 $n(n-2)$ 少 $n(n-3)/2$。这解释了三角族何时能构成分支。高阶还需排除其他可能的族。}

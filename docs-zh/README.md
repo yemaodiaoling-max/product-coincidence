@@ -18,6 +18,7 @@
 
 先读 D114 的定理、§8 和 §9，再读完整归纳。D115 识别加权家族。D111、D113 说明如何向子图传递。D112、D116 比较分支计数看不到的奇点。
 
+- D117　[核心论文与分支之间的映射](core/deletions.md)
 - D114　[任意非零逐格权重的全阶分类](core/classification.md)
 - D115　[从系数表识别双积重合并读取几何](core/recognition.md)
 - D111　[一个不可约性判据如何控制所有删格](core/directions.md)

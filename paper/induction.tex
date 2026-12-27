@@ -1,0 +1,13 @@
+\parthead{4}{Why the full direction space is irreducible from order four on}{为什么四阶起完整方向空间不可约}
+\bi{We give the two-sided induction of [1, D114] in full. Within this section $G$ will denote a matrix, $D$ a block, and $r,s$ local rank parameters. Write $\Gamma_q$ and $W_q$ for the full affine and directional systems in order $q$ with the indicated principal weight array. A proper row or column label specifies the exact set of \emph{nonzero} rows or columns, a proper subset of all indices. The flip includes transposition of the weights.}
+{本节完整给出 [1，D114] 的双侧降阶证明。本节内 $G$ 表示矩阵，$D$ 表示分块，$r,s$ 用于局部秩参数。$\Gamma_q,W_q$ 代表使用相应主子阵权重的 $q$ 阶完整仿射系统及方向系统。真行或列标签在本节指定恰好哪些行或列\emph{非零}，这个集合为指标全集的真子集。翻转时同时转置权重。}
+
+\bi{Use $K_j,N_i$ from §3. For a matrix with just columns $S$, keep only these columns in $N_i$. Write $D_S$ for the diagonal indicator matrix. A linear dependence $\Lambda$ among the differentials has one coefficient per cell. Varying a single row and a single column gives respectively}
+{沿用第 3 节的 $K_j,N_i$。若矩阵只保留 $S$ 中的列，$N_i$ 也只保留这些列。$D_S$ 为指示对角阵。微分的线性关系 $\Lambda$ 每格有一个系数。分别变动一行和一列即得}
+\[
+ N_i(B)\Lambda_{i*}^T=0,\qquad \Lambda_{*j}^TK_j(A)=0. \tag{J}
+\]
+\bi{We first control the dimension of every proper support stratum. A coordinate section then joins all lower-order labels inside one component. Any additional component must avoid every such section. Comparing its two kernel families reduces the possibilities to equal kernel dimensions. A final parameter count rules this out even when the weights cause linear dependencies.}
+{先控制真支撑层的维数，再用坐标截面把低阶标签全部连到同一分支上。任何额外分支必须避开全部这类截面。比较两侧的核以后，唯一剩余的可能是全部核等维。最后在考虑权重造成线性相关的情况下用参数计数排除这种可能。}
+
+\ifzh\input{induction-zh}\else\input{induction-en}\fi

@@ -1,0 +1,37 @@
+\parthead{5}{The deletion maps and their fibers}{删格映射及其纤维}
+\bi{For $n\ge4$, §4 gives exactly the set-theoretic hypothesis of §2, so every retained graph has one directional component. In order three §3 gives $1+l_D$. In both cases restoring the scales, adjoining the two classes of zero-vector strata and applying §2.3 proves Theorem A. For $n\ge4$ use the sole directional component to define the principal label. For $n=3$ use the closure over $M_D$.}
+{四阶起，第 4 节恰好给出第 2 节的集合条件，各保留图均只有一个方向分支。三阶由第 3 节得到 $1+l_D$ 个。两种情形下恢复倍数，加入两类零向量层，再用第 2.3 节即得定理 A。四阶起主分支来自唯一的方向分支，三阶来自 $M_D$ 上方的闭包。}
+
+\sub{Proof of Theorem B}{定理 B 的证明}
+\bi{For $D\subseteq E$, a general point of any old component is smooth and the surviving Jacobian rows are still independent. Thus a unique new component contains it. Containment makes these maps compose. On the all-active locus, §2.2 and §3.3 give the stated rule by comparison with the full system.}
+{若 $D\subseteq E$，每个旧分支的一般点光滑，保留的雅可比行仍独立。因此每个旧分支包含在唯一的新分支内。包含关系保证映射可复合。对所有向量均非零的部分，由第 2.2、3.3 节与完整系统比较即得所述规则。}
+
+\bi{Take an old zero-row label $Z$. Each $i\in Z\cap R_E$ still has its entire square block of constraints. By §2.3 this block is invertible at a general old point. On the open set where its determinant stays nonzero, the new equations force $a_i=0$. This holds throughout the target component by closure. No other row can be generically zero there, since an old active row is not identically zero and a newly touched row cannot have a zero label. All columns remain generically active.}
+{取旧零行标签 $Z$。对每个 $i\in Z\cap R_E$，约束方块完整保留，由第 2.3 节知其在旧分支一般点处可逆。在行列式非零的开集上，新方程仍强制 $a_i=0$，取闭包后整个目标分支亦然。其他行都不可能泛零，因为旧活跃行并非恒零，新触及的行又不能列入零标签。所有列仍泛非零。}
+
+\bi{If the intersection is empty, in order three we must still exclude a triangular target. Such a target forces $b_j\in\CC e_j$ for its first index $j$, a closed condition. The old active rectangle has nonconstant projection to every column direction by §3.1, a contradiction. For a zero-column label use the last row instead. Every surviving label already occurs at the earlier stage. This proves surjectivity and finishes Theorem B. \hfill$\square$}
+{若交集为空，三阶时还要排除三角目标。三角全序的首指标 $j$ 强制 $b_j\in\CC e_j$，这是闭条件。旧活跃矩形的每个列方向投影由第 3.1 节知非常值，矛盾。零列标签改看末行。每个存活标签在早先阶段都已出现，故满射性成立，定理 B 得证。\hfill$\square$}
+
+\Needspace{16\baselineskip}\sub{Exact fiber sizes}{每个新分支接收的旧分支数}
+\bi{Put $a=|R_D\setminus R_E|$, $b=|C_D\setminus C_E|$. Additional zero indices can be chosen freely among these newly touched vertices. Counting the old labels above each new label gives}
+{令 $a=|R_D\setminus R_E|$，$b=|C_D\setminus C_E|$。旧标签可以自由添入新触及的指标。逐类计算每个新标签的原像大小，得到}
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\bi{Target label}{目标标签}&\bi{Number of source components}{来源分支数}\\
+\midrule
+\bi{Principal}{主分支}&$2^a+2^b-1+l_D-l_E$\\
+\bi{Each nonempty row label}{每个非空零行标签}&$2^a$\\
+\bi{Each nonempty column label}{每个非空零列标签}&$2^b$\\
+\bi{Each surviving order}{每个存活全序}&$1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{For a single deletion from the full order-three system the principal component receives nine old components for a diagonal omission and six for an off-diagonal one. For $n\ge4$ the corresponding number is always three.}
+{在三阶完整系统中删一格，删对角格时主分支接收九个旧分支，删非对角格时接收六个。四阶起这个数恒为三。}
+
+\sub{Primeness}{素性}
+\bi{The ideal is prime exactly when $D$ meets every row and column. Indeed the support count is one exactly then, and if every row is hit no index could come last in a compatible order. Theorem A gives reducedness.}
+{理想为素当且仅当 $D$ 触及每行和每列。恰在此时支撑项等于一，而每行都被触及时没有指标能排在相容全序的最后。约化性由定理 A 给出。}
+
+\input{distribution}

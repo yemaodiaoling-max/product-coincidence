@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Topic index](README.md) · [Comparison with the literature](references.md) · [Bibliography](bibliography.md) · [How to cite](../CITING.md) · [中文对照](../docs-zh/provenance.md)
 
+The [core paper](core/deletions.md) separates the results of the previous archive from the new deletion rules. AI-assisted reviews led to the corrected rectangle calculation and a shorter final step in the induction. See the [review record](../REVIEW.md).
+
 ## How to identify a contribution
 
 “Known” means that the table cites a precedent. “Derived here” means that this manuscript supplies an argument. Even if a result was obtained independently, that fact alone does not establish priority. “Pending comparison” identifies material whose hypotheses and conclusions still need to be compared point by point with the existing literature. A result is not listed as an independent discovery if there is no verifiable record of the chronology of its independent derivation.

@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=196mm,paperheight=266mm,left=20mm,right=20mm,top=20mm,bottom=21mm,headheight=15pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,Ligatures=TeX]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usepackage{xcolor,fancyhdr,graphicx,booktabs,adjustbox,needspace,longtable,array}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132F42}
+\definecolor{green}{HTML}{006D6C}
+\definecolor{dim}{HTML}{466071}
+\definecolor{red}{HTML}{A43F28}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Irreducible components of ordinary–Hadamard product coincidence under deletion of equations},pdfauthor={yemaodiaoling-max}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\headrulewidth}{.35pt}
+\newif\ifzh
+\newcommand{\bi}[2]{\ifzh #2\else #1\fi}
+\colorlet{ocean}{green}\colorlet{muted}{dim}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{green}ORDINARY–HADAMARD PRODUCT COINCIDENCE}
+\fancyhead[R]{\small\sffamily\color{dim}\bi{COMPONENTS UNDER DELETION}{删格与不可约分支}}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}yemaodiaoling-max \quad / \quad v1.2.0 \qquad \bi{Working paper}{研究工作稿}}
+\fancyfoot[R]{\small\bfseries\sffamily\color{green}\thepage}
+\newcommand{\parthead}[3]{\par\Needspace{7\baselineskip}\addvspace{12pt}\pdfbookmark[1]{#1\space\bi{#2}{#3}}{sec#1}{\sffamily\bfseries\fontsize{16}{19}\selectfont\raggedright\color{ink}\textcolor{red}{#1}\quad\bi{#2}{#3}\par}\nobreak}
+\newcommand{\sub}[2]{\par\Needspace{4\baselineskip}\addvspace{5pt}{\sffamily\bfseries\color{green}\bi{#1}{#2}}\quad\ignorespaces}
+\newcommand{\topsec}[1]{\par\Needspace{5\baselineskip}\addvspace{1.1em}{\sffamily\color{ocean}\bfseries\fontsize{13.3}{16}\selectfont\raggedright #1\par}\nobreak\vskip .15em\nobreak}
+\newcommand{\minorsec}[1]{\par\Needspace{4\baselineskip}\addvspace{.6em}{\sffamily\bfseries\color{ink}\fontsize{11.1}{13.4}\selectfont\raggedright #1\par}\nobreak}
+\newcommand{\formula}[2]{\par\penalty5000\vspace{.4pt}\bgroup\noindent\hbox to\linewidth{\hfil\adjustbox{max width=\dimexpr\linewidth-29pt\relax}{$\displaystyle #1$}\hfil\llap{\small\color{muted}#2}}\par\egroup\penalty1000\vspace{.6pt}}
+\newcommand{\itempara}[2]{\par\begingroup\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\color{ocean}\sffamily\bfseries\small #1}#2\par\endgroup}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\repo}{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0}
+\newcommand{\paperlink}{\href{https://doi.org/10.5281/zenodo.25675576}{10.5281/zenodo.25675576}}
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\maintext}{
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\ifzh\linespread{1.17}\selectfont\else\setlength{\parskip}{4.5pt plus .8pt}\linespread{1.027}\selectfont\fi
+\input{opening}
+\input{transfer}
+\input{three}
+\input{induction}
+\input{conclusions}
+\input{references}
+}

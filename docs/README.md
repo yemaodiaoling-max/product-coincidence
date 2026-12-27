@@ -18,6 +18,7 @@
 
 First read the theorem, §8, and §9 of D114, then the full induction. D115 identifies the weighted family. D111 and D113 explain how the results pass to subgraphs. D112 and D116 compare singularities that component counts fail to detect.
 
+- D117 [The core paper and the maps between components](core/deletions.md)
 - D114 [Classification in all orders with unit diagonal weights and nonzero off-diagonal weights](core/classification.md)
 - D115 [Recognizing the weighted equation from its coefficients](core/recognition.md)
 - D111 [An irreducibility criterion for deleting equations](core/directions.md)

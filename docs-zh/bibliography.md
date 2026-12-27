@@ -8,7 +8,7 @@
 
 | 资料 | 引用位置 |
 |---|---|
-| Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [原刊](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md)、[D023](algebra/symmetries.md)、[D030](algebra/triangular-partners.md)、[D045](local/obstruction.md)、[D048](local/motion-algebra.md)、[D082](global/triangular.md)、[D114](core/classification.md)、[文献与结论边界](references.md) |
+| Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [原刊](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md)、[D023](algebra/symmetries.md)、[D030](algebra/triangular-partners.md)、[D045](local/obstruction.md)、[D048](local/motion-algebra.md)、[D082](global/triangular.md)、[D114](core/classification.md)、[文献与结论边界](references.md)、[D117](core/deletions.md) |
 | Moubinool Omarjee (2013). *Matrix Power Coefficients*. IMAGE 50, problem 50-4, p. 44 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44) | [文献与结论边界](references.md) |
 | Eugene A. Herman (2013). *Solution 50-4.1*. IMAGE 51, pp. 38–40 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38) | [文献与结论边界](references.md) |
 | Bojan Kuzma (2013). *Solution 50-4.2*. IMAGE 51, pp. 40–41 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=40) | [文献与结论边界](references.md) |
@@ -26,8 +26,8 @@
 
 | 资料 | 引用位置 |
 |---|---|
-| Aldo Conca, Volkmar Welker (2018). *Lovász–Saks–Schrijver ideals and coordinate sections of determinantal varieties* · [arXiv:1801.07916](https://arxiv.org/abs/1801.07916) | [D047](local/relaxed-rank.md)、[D111](core/directions.md)、[D113](core/graph-deletion.md)、[文献与结论边界](references.md) |
-| Emiliano Liwski (2025). *Lovász–Saks–Schrijver Ideals and the Irreducible Components of the Variety of Orthogonal Representations of a Graph* · [arXiv:2512.22954](https://arxiv.org/abs/2512.22954) | [D113](core/graph-deletion.md)、[文献与结论边界](references.md) |
+| Aldo Conca, Volkmar Welker (2018). *Lovász–Saks–Schrijver ideals and coordinate sections of determinantal varieties* · [arXiv:1801.07916](https://arxiv.org/abs/1801.07916) | [D047](local/relaxed-rank.md)、[D111](core/directions.md)、[D113](core/graph-deletion.md)、[文献与结论边界](references.md)、[D117](core/deletions.md) |
+| Emiliano Liwski (2025). *Lovász–Saks–Schrijver Ideals and the Irreducible Components of the Variety of Orthogonal Representations of a Graph* · [arXiv:2512.22954](https://arxiv.org/abs/2512.22954) | [D113](core/graph-deletion.md)、[文献与结论边界](references.md)、[D117](core/deletions.md) |
 | Federico Castillo, Yairon Cid-Ruiz, Binglin Li, Jonathan Montaño, Naizhen Zhang (2020). *When are multidegrees positive?* · [arXiv:2005.07808](https://arxiv.org/abs/2005.07808) | [D107](applications/alignment.md)、[文献与结论边界](references.md) |
 | Giovanni Cerulli Irelli, Evgeny Feigin, Markus Reineke (2011). *Quiver Grassmannians and degenerate flag varieties* · [arXiv:1106.2399](https://arxiv.org/abs/1106.2399) | [D111](core/directions.md)、[文献与结论边界](references.md) |
 | Giovanni Cerulli Irelli, Evgeny Feigin, Markus Reineke (2026). *Extremality of principal quiver Grassmannians* · [arXiv:2607.20336](https://arxiv.org/abs/2607.20336) | [文献与结论边界](references.md) |
@@ -36,6 +36,8 @@
 | Philippe Caldero, Markus Reineke (2006). *On the quiver Grassmannian in the acyclic case* · [arXiv:math/0611074](https://arxiv.org/abs/math/0611074) | [D112](core/cycles.md)、[文献与结论边界](references.md) |
 | Oliver Lorscheid, Thorsten Weist (2017). *Representation type via Euler characteristics and singularities of quiver Grassmannians* · [arXiv:1706.00860](https://arxiv.org/abs/1706.00860) | [D112](core/cycles.md)、[文献与结论边界](references.md) |
 | Giovanni Cerulli Irelli, Francesco Esposito, Hans Franzen, Markus Reineke (2018). *Cell decompositions and algebraicity of cohomology for quiver Grassmannians* · [arXiv:1804.07736](https://arxiv.org/abs/1804.07736) | [文献与结论边界](references.md) |
+| The Stacks Project Authors. *The Stacks Project*, Serre’s criterion for reducedness · [Tag 031R](https://stacks.math.columbia.edu/tag/031R) | [D117](core/deletions.md) |
+| yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence*, v1.1.0, D111, D113, D114 · [Zenodo](https://doi.org/10.5281/zenodo.25675576) | [D117](core/deletions.md) |
 | The Stacks Project Authors. *The Stacks Project*, Cohomology of projective space, Tag 01XS · [原文](https://stacks.math.columbia.edu/tag/01XS) | [D082](global/triangular.md) |
 | The Stacks Project Authors. *The Stacks Project*, Irreducible components of fibres, Tag 0559 · [原文](https://stacks.math.columbia.edu/tag/0559) | [D094](global/sections.md)、[D107](applications/alignment.md) |
 | The Stacks Project Authors. *The Stacks Project*, Geometric and arithmetic fundamental groups, Tag 0BTX · [原文](https://stacks.math.columbia.edu/tag/0BTX) | [D108](applications/nine-solutions.md) |

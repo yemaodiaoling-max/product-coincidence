@@ -1,0 +1,49 @@
+{\raggedright\sffamily\bfseries\fontsize{19}{23}\selectfont
+\bi{Irreducible components of ordinary–Hadamard\\[2pt] product coincidence under deletion of equations}{普通乘积与 Hadamard 乘积重合方程\\[3pt]删格后的不可约分支}\par}
+\smallskip
+{\sffamily\color{green} yemaodiaoling-max\quad\textcolor{dim}{\bi{Working paper}{研究工作稿} \quad v1.2.0\quad 2026-12-27}}\par
+\medskip
+\bi{\textbf{Abstract.} Two complex square matrices vary together. We impose equality of their ordinary and weighted entrywise products at an arbitrary set of positions. We classify the irreducible components, prove reducedness and determine which components merge as equations are removed. In orders at least four the answer depends only on the untouched rows and columns. In order three a further term counts linear extensions. The proof separates a general result for bilinear incidence schemes from a two-sided induction for the given coefficients.}
+{\textbf{摘要}\quad 两张复方阵同时变化，在任选的格子上要求普通乘积与加权逐项乘积相等。本文分类全部不可约分支，证明解概形约化，并给出删去更多等式时每个分支的归宿。四阶起只需记录哪些行和列未受影响。三阶还须计算一个偏序的线性扩张数。证明分为一般双线性关联概形的判据与针对本方程系数的双侧降阶。}
+
+\parthead{1}{The classification}{分类定理}
+\bi{Deleting one of the nine scalar equations in $AB=A\circ B$ leaves either seven components or ten. The difference depends on whether the two indices of the missing equation agree. In order four deleting any one of the sixteen equations leaves fifteen components. We account for both facts with the same labels.}
+{三阶 $AB=A\circ B$ 有九条标量等式。删掉一条，若行列指标相同就剩七个分支，若不同则剩十个。四阶十六条等式中任删一条都剩十五个。两者可以用同一套标签解释。}
+
+\bi{Work over $\CC$. Let $n\ge3$, $[n]=\{1,\ldots,n\}$ and $D\subseteq[n]^2$. Retain every matrix entry as a variable. Omit just the equations in $D$. Fix weights with $\lambda_{ii}=1$ and $\lambda_{ij}\ne0$ for $i\ne j$. Write}
+{以下均在 $\CC$ 上。取 $n\ge3$，$[n]=\{1,\ldots,n\}$，$D\subseteq[n]^2$。矩阵的每个元素都保留作变量，只删去 $D$ 中的等式。固定权重，要求 $\lambda_{ii}=1$，且 $i\ne j$ 时 $\lambda_{ij}\ne0$。记}
+\[
+ \Gamma_D=\{(A,B)\in M_n(\CC)^2:(AB)_{ij}=\lambda_{ij}A_{ij}B_{ij}
+                  \ \text{for }(i,j)\notin D\}.
+\]
+\bi{Let $R_D,C_D$ be the sets of rows and columns untouched by $D$, of sizes $r,s$. In order three let $L(D)$ count the total orders $\pi$ of $[3]$ in which $i\prec_\pi j$ for every $(i,j)\in D$. A loop or a directed cycle gives zero. Set $l_D=L(D)$ in order three and $l_D=0$ otherwise.}
+{记没有删过格的行集、列集为 $R_D,C_D$，大小为 $r,s$。三阶时，$L(D)$ 是满足所有 $(i,j)\in D$ 均有 $i\prec_\pi j$ 的全序 $\pi$ 的个数。有自环或有向环时此数为零。三阶令 $l_D=L(D)$，其余令 $l_D=0$。}
+
+\sub{Theorem A}{定理 A}
+\bi{The equations define a reduced complete intersection. Its dimension and number of irreducible components are}
+{上述方程定义约化完全交。其维数与不可约分支数为}
+\[
+ \color{green}\boxed{\quad \dim\Gamma_D=n^2+|D|,\qquad
+ \#\Irr\Gamma_D=2^r+2^s-1+l_D.\quad}
+\]
+\bi{There is a principal component. Each nonempty subset of $R_D$ gives one further component on which precisely those rows of $A$ are generically zero and all columns of $B$ are generically nonzero. The dual labels come from $C_D$. In order three each compatible order gives one additional component with both matrices upper triangular in that order. The principal and triangular labels have no generically zero vector. Here and below a component is a maximal irreducible closed subset. All affine components contain the origin.}
+{首先有一个主分支。$R_D$ 的每个非空子集各给一个分支，其一般点上 $A$ 恰有这些行是零向量，$B$ 各列均非零。$C_D$ 给出对偶的标签。三阶时每个相容全序还给一个分支，两矩阵按此序同时上三角。主分支和三角分支的一般点没有零向量。分支均指极大不可约闭子集，仿射分支均经过原点。}
+
+\sub{Theorem B}{定理 B}
+\bi{For $D\subseteq E$ each component of $\Gamma_D$ lies in a unique component of $\Gamma_E$. The resulting map is onto. Keep the principal label. Intersect a row label with $R_E$ and a column label with $C_E$. Send empty intersections to the principal label. Retain an order precisely while it remains compatible, sending it to the principal label otherwise. These maps compose.}
+{若 $D\subseteq E$，$\Gamma_D$ 的每个分支都含于 $\Gamma_E$ 的唯一一个分支，所得映射为满射。主标签不动。行标签与 $R_E$ 取交，列标签与 $C_E$ 取交，交集为空则归入主标签。全序只要仍相容就保留，否则归入主标签。这些映射满足复合律。}
+
+\begin{center}\includegraphics[width=.94\linewidth]{examples.pdf}\end{center}
+{\small\color{dim}\bi{Figure 1. A cross omits an equation. Each sum separates the support count from the order correction. The last two masks have identical row and column degree lists up to independent permutations. One requires $1\prec2\prec1$, the other $1\prec2\prec3$.}
+{图 1　叉号表示删去等式。算式分列支撑项与全序修正项。最后两图的行、列度数分别排序后完全相同。前者要求 $1\prec2\prec1$，后者要求 $1\prec2\prec3$。}\par}
+
+\sub{Three questions}{三个问题}
+\bi{When do directions determine affine components? Section 2 gives a sufficient hypothesis on an arbitrary array of bilinear pairings, together with a version for reducible direction spaces. Why do the matrices $I-\lambda_{ij}e_je_i^T$ satisfy the hypothesis from order four on? Section 4 proves this by induction. What replaces it in order three? Section 3 computes the base case and the precise survival rule needed for Theorem B. Section 5 assembles the proofs and counts the fibers of the deletion maps.}
+{方向何时决定仿射分支？第 2 节给出适用于一般双线性配对的充分条件，并处理方向空间可约的情形。为什么 $I-\lambda_{ij}e_je_i^T$ 从四阶起满足此条件？第 4 节用归纳法证明。三阶遵循什么规律？第 3 节证明归纳起点与全序存活法则。第 5 节汇总证明并计算删格映射的纤维大小。}
+
+\sub{Scope and prior work}{与已有工作的关系}
+\bi{Copenhaver, Hiller and Sciortino [2] ask when the two unweighted products agree. For a fixed pairing on every edge, the Lovász–Saks–Schrijver literature already studies subgraph inheritance of primeness and complete intersections [4, Corollary 1.2(2)] and components indexed by admissible zero sets for forests [5, Theorems 3.18 and 4.2]. Our graph can have cycles, and the pairing changes with the edge. In particular the diagonal pairings are singular. Section 2 starts with projective directions even when the affine ideal is reducible.}
+{Copenhaver、Hiller 和 Sciortino [2] 讨论无权情形两种乘积何时相等。各边共用同一配对时，Lovász–Saks–Schrijver 理想的文献已研究素性和完全交向子图传递 [4，推论 1.2(2)]，也已用可容许零集给森林的分支编号 [5，定理 3.18、4.2]。本文允许图有环，配对随边改变，特别是对角配对奇异。第 2 节从射影方向出发，允许仿射理想可约。}
+
+\bi{Our earlier release [1, D111, D113, D114] contains the integral transfer argument, the full systems and the higher-order counts after deletion. We reproduce the necessary proofs here. The additions relative to that release are the reducible transfer argument, the order-three classification for arbitrary omissions and the explicit maps between affine labels. We make no claim of priority for the underlying equation, the zero-set method or the elementary counting consequences.}
+{本项目旧版 [1，D111、D113、D114] 已包含整方向空间的传递论证、完整方程的分类和高阶删格计数。下文重写所需证明。相对旧版，新增内容为可约方向空间的传递论证、三阶任意删格分类及仿射标签之间的显式映射。原方程、零集方法及初等计数推论均不主张首创。}

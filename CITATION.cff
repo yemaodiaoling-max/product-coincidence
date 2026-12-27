@@ -4,14 +4,14 @@ title: "Ordinary–Hadamard product coincidence"
 authors:
   - name: "yemaodiaoling-max"
 repository-code: "https://github.com/yemaodiaoling-max/product-coincidence"
-url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0"
-doi: "10.5281/zenodo.25675576"
-version: "1.1.0"
+url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0"
+version: "1.2.0"
 date-released: "2026-12-27"
-license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.1.0/LICENSE"
+license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.2.0/LICENSE"
 abstract: >-
   Classification of the irreducible components of the complex matrix equation
-  AB = A ∘ B, its weighted variants and related problems in matrix completion.
+  AB = A ∘ B, its weighted variants and arbitrary omissions of equations.
+  Includes the induced maps on irreducible components and their fiber sizes.
   English text and proofs with a parallel Chinese edition, scripts and certificates.
   AI-assisted working paper without independent peer review.
   Research text and figures are CC BY 4.0, code is MIT, and original CSV/JSON data
@@ -28,8 +28,7 @@ preferred-citation:
   title: "Ordinary–Hadamard product coincidence"
   year: 2026
   languages: ["en", "zh"]
-  doi: "10.5281/zenodo.25675576"
-  version: "1.1.0"
+  version: "1.2.0"
   date-released: "2026-12-27"
-  url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0"
-  notes: "Working paper v1.1.0. AI-assisted, without independent peer review"
+  url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0"
+  notes: "Working paper v1.2.0. AI-assisted, without independent peer review"

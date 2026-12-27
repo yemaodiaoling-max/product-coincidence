@@ -1,3 +1,35 @@
+# Review notes for v1.2.0
+
+[Core paper](paper/README.md) · [Results](docs/core/deletions.md) · [中文对照](docs-zh/core/deletions.md) · [Changes](CHANGELOG.md)
+
+## Proof review
+
+Two separate AI-assisted reviews of the unpublished D117 draft identified the same error. In the two-column rectangle, the off-diagonal shear acts on coordinate $j$ using coordinate $i$. For $u=(x,y,z)^T$ and $v=(s,t,w)^T$ the two affected entries are
+
+$$
+H_{12}v=(s,t-\lambda_{12}s,w)^T,\qquad H_{21}u=(x-\lambda_{21}y,y,z)^T.
+$$
+
+The previous table fails even for the identity pair. Section 3.1 recomputes the dependence loci. In particular, on the third graph the first degeneracy forces $\lambda_{32}z^2=0$ and then $xy=0$. The strict dimension inequalities survive. This error occurred before publication of D117. It does not affect the archived D114.
+
+A separate review of the higher-order induction suggested the argument now used in §4.7. Each projected kernel has dimension at least two, so it cannot fit in the kernel of the entire diagonal-plus-rank-one matrix. This simplifies the old final parameter count. The case of a one-dimensional kernel still requires §4.4.2. We added the explicit joining curve in §4.3 and Schur complement in §4.4.1. The original [D114](docs/core/classification.md) retains the longer proof for comparison.
+
+For Theorem B the point requiring extra care is an old zero label whose restriction becomes empty. A triangular target would force an opposite vertex onto a fixed coordinate axis. The nonconstant projection of the old rectangle excludes it. See [checks and limits](paper/README.md).
+
+## Literature search and priority
+
+Searches used the unweighted equation, Schur and Hadamard product coincidence, deletion of bilinear equations, LSS ideals, orthogonal representations, quiver Grassmannians and linear extensions. The [D117 comparison](docs/core/deletions.md) links the specific propositions checked. For the JHM paper we use the journal abstract to attribute the question. We cannot exclude further overlap solely from that source. The quiver description is immediate by taking column lines and row hyperplanes, and is not claimed as a discovery.
+
+The most specific candidate contributions beyond [v1.1.0](https://doi.org/10.5281/zenodo.25675576) are the weighted order-three survival rule for every mask and the induced affine label maps. The general support count, uniqueness from surviving differentials, binomial expectation and counting fibers once the maps are known are not presented as independent discoveries. No direct match to the two specific rules was identified in the material checked. This is a bounded comparison, not independent peer review or a certificate of priority.
+
+## 中文复核摘要
+
+两次独立的 AI 辅助复审都在未发表的 D117 草稿中找到两处剪切方向错误。代入单位矩阵对就能检出。第 3.1 节已重算退化轨迹，余维仍严格大于秩损失。已存档的 D114 不受影响。高阶归纳的第 4.7 节改用至少二维的投影不可能落入一维核，保留第 4.4.2 节对一维情形的处理。
+
+相对旧版，最值得进一步核查优先权的是三阶任意权重下的全序存活法则和仿射分支标签映射。原问题已有出处，支撑法有近邻文献，期望和原像计数是推论。复核范围及原文定位见 [D117](docs-zh/core/deletions.md)。没有查到直接相同的结论，并不保证全球首创。本稿未经独立同行评议。
+
+---
+
 # Review notes for v1.1.0
 
 [English manuscript](docs/README.md) · [中文对照](docs-zh/README.md) · [Change log](CHANGELOG.md) · [Earlier text](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0/docs)

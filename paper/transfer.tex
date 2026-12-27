@@ -1,0 +1,63 @@
+\parthead{2}{From directions to affine components}{由方向确定仿射分支}
+\bi{Use a bipartite graph $G\subseteq K_{n,n}$ with one vertex for each retained row $a_i$ or column $b_j$. We allow vertex deletions here. Put $N=n-1$. Give each edge an arbitrary matrix $H_{ij}$ and impose $a_iH_{ij}b_j=0$. Write $Y_G$ for the zero scheme in $(\PP^N)^{V(G)}$ and $\Gamma(G)$ for its affine counterpart, allowing zero vectors. Write $W=Y_{K_{n,n}}$ and}
+{取二分图 $G\subseteq K_{n,n}$，顶点对应保留的行 $a_i$ 和列 $b_j$，本节允许删顶点。令 $N=n-1$，每边给定任意矩阵 $H_{ij}$，要求 $a_iH_{ij}b_j=0$。记 $(\PP^N)^{V(G)}$ 中的零概形为 $Y_G$，允许出现零向量的仿射版本为 $\Gamma(G)$。写 $W=Y_{K_{n,n}}$，并记}
+\[
+ d_G=N|V(G)|-|E(G)|,\qquad f_G=n|V(G)|-|E(G)|.
+\]
+\bi{These are lower bounds on the dimensions of all components in the respective smooth ambient spaces. When attained on all components, the equations locally form a regular sequence. Such a complete intersection is Cohen–Macaulay and is reduced if it is generically reduced [3]. By integral we mean nonempty, irreducible and reduced.}
+{环境空间光滑，按等式条数计算，每个分支的维数至少分别为 $d_G,f_G$。各分支都取等时，等式局部组成正则序列。这样的完全交是 Cohen–Macaulay 的，泛约化即约化 [3]。整指非空、不可约且约化。}
+
+\sub{Transfer theorem}{传递定理}
+\bi{Suppose $W$ is irreducible of dimension $n(n-2)$ as a set. Then every $Y_G$ is integral of dimension $d_G$. More generally, suppose instead that}
+{若 $W$ 作为集合不可约且维数为 $n(n-2)$，则所有 $Y_G$ 均整且维数为 $d_G$。更一般地，可改用下列两个假设。}
+\itempara{(i)}{\bi{$W$ is nonempty, generically smooth and pure of dimension $n(n-2)$.}{$W$ 非空、泛光滑且纯维 $n(n-2)$。}}
+\itempara{(ii)}{\bi{For every graph missing a vertex, $Y_G$ is integral of dimension $d_G$ and each remaining vertex projection is nonconstant.}{只要缺少顶点，$Y_G$ 就整且维数为 $d_G$，各剩余顶点投影非常值。}}
+\bi{Then every $Y_G$ is a reduced complete intersection of dimension $d_G$. On a fixed vertex set, deleting edges gives a canonical surjection of component sets. In either version $\Gamma(G)$ is a reduced complete intersection of dimension $f_G$. If $r,s$ count vertices of degree $n$ on the two sides,}
+{则每个 $Y_G$ 都是维数为 $d_G$ 的约化完全交。在固定顶点集上，删边诱导分支集之间的自然满射。两种假设下 $\Gamma(G)$ 均为维数 $f_G$ 的约化完全交。两侧度数为 $n$ 的顶点数分别记为 $r,s$，则}
+\[
+ \#\Irr\Gamma(G)=\#\Irr Y_G+(2^r-1)+(2^s-1).
+\]
+
+\sub{2.1\quad Why the weaker set-theoretic test suffices}{2.1\quad 集合条件为何足够}
+\bi{First assume $W$ irreducible of the stated dimension. In the Chow ring of the product of projective spaces, with hyperplane classes $z_v$, the cycle of this proper intersection is}
+{先设 $W$ 不可约并达到预期维数。用 $z_v$ 表示各因子的超平面类。由射影空间乘积的 Chow 环中相交类乘法，得}
+\[
+ [W]=\prod_{uv\in E(K_{n,n})}(z_u+z_v),\qquad z_v^n=0.
+\]
+\bi{Each coefficient counts orientations with fixed indegrees. Two coefficients are 2 and 3. Indeed, choose two rows and $b=2$ or $3$ columns. Point all crossing edges into this rectangle and orient the exterior by a linear order. Inside, let each column send one edge to a row, exactly one column choosing the first row. Every vertex has an outgoing edge, so the monomial survives. Differences between orientations with the same indegrees decompose into directed cycles, all inside the rectangle. Hence exactly $b$ choices contribute.}
+{系数计数给定入度的定向。其中有系数 2 和 3。取两行和 $b=2$ 或 $3$ 列，跨界边都指向这个矩形，外围按全序定向。内部每列向某行发一条边，恰有一列选择第一行。每个顶点都有出边，故单项式保留。入度相同的两个定向，其差异边分解成有向环，只能落在矩形内部。因此恰有 $b$ 种选择。}
+
+\bi{The generic multiplicity divides both integers and is one. This proves (i) in characteristic zero. Each vertex projection is onto. Indeed, place that vertex first outside a two-by-two rectangle. Its indegree is zero. Intersecting with $N$ general hyperplanes there and $N$ minus the indegree at every other vertex gives a positive degree. The projection is closed. In particular no column direction can be killed by $N$ matrices in its column. Otherwise fixing that direction would cost $N$ parameters and remove at least $N$ equations, yielding a nonempty fiber of dimension at least $\dim W$. This contradicts irreducibility and surjectivity. The dual statement holds for a row.}
+{泛重数同时整除这两个数，故等于一。特征零下即得 (i)。各顶点投影满射。把指定顶点放在二乘二矩形外的首位，入度为零。在此处取 $N$ 个一般超平面，在其余顶点各取 $N$ 减其入度个，交数为正，且投影闭。特别地，同一列的 $N$ 个矩阵不能同时消去某列方向。否则固定该方向损失 $N$ 个参数，同时去掉至少 $N$ 条方程，非空纤维维数至少为 $\dim W$，与不可约和满射矛盾。行的情形对偶。}
+
+\bi{To descend through complete rectangles, delete a row leaving $K_{p,q}$. For any component $T$ of the smaller system, reinstating the free row direction and the $q$ equations must give a nonempty section. For $q<n$ this follows from linear algebra. For $q=n$ failure would make the determinant of the $n$ constraints nowhere zero on $T$. The column image then lies in the affine complement of a Segre hyperplane, and is a point since $T$ is projective and irreducible. Hence}
+{从完整矩形逐步删行，设删后为 $K_{p,q}$。较小系统的每个分支 $T$ 补回自由行方向及 $q$ 条等式后都必须有解。$q<n$ 时这是线性代数。$q=n$ 时若无解，约束行列式在 $T$ 上处处非零，列方向的像落在 Segre 超平面的仿射补集内。$T$ 射影且不可约，故像为一点。于是}
+\[
+ pN\ \ge\ \dim T\ \ge\ pN+n(N-p).
+\]
+\bi{This forces $p=N$ and all remaining rows free, contradicting the simultaneous-kernel exclusion. Once the section meets $T\times\PP^N$, it has at least the expected section dimension in that product. The section is integral of that dimension by induction, so each product contains the entire section and has the expected dimension. At a smooth point of the section the remaining differentials are independent, so only one component passes through it. This proves integrality by the complete intersection criterion. Column deletion is dual. The projections remain surjective by restriction from $W$.}
+{只能有 $p=N$ 且剩余行全自由，与刚才排除的公共核矛盾。截面与 $T\times\PP^N$ 相交时，交的维数至少为截面预期维数。归纳已知截面整且达到该维数，故每个乘积都包含整个截面且达到预期维数。截面的光滑点处，保留下来的微分独立，只能通过一个分支。完全交判据遂给出整性。删列对偶。由 $W$ 限制下来，顶点投影仍满射。}
+
+\sub{2.2\quad Deleting one edge}{2.2\quad 删去一条边}
+\bi{Let $G=F-uv$, with $Y_F$ generically smooth of pure expected dimension. Assume $Y_{G-u}$ integral of expected dimension with nonconstant $v$-projection. If a component $T$ of $Y_G$ misses $Y_F$, the same Segre argument for the two endpoints makes both constant. Forgetting $u$ then gives}
+{令 $G=F-uv$，设 $Y_F$ 泛光滑且纯维，维数达到预期。假设 $Y_{G-u}$ 整、达到预期维数且 $v$ 投影非常值。若 $Y_G$ 的分支 $T$ 与 $Y_F$ 不交，对两端点用同一个 Segre 论证，得两者均恒定。忘去 $u$ 后}
+\[
+ d_G\le\dim T\le\dim Y_{G-u}=d_G+\deg_G(u)-N\le d_G.
+\]
+\bi{Equality would fill $Y_{G-u}$, contradicting constancy at $v$. Thus $\dim T-1\le\dim(T\cap Y_F)\le d_F=d_G-1$. Every $T$ has the expected dimension and contains a component of $Y_F$. Each old component belongs to just one $T$, since at its general point the surviving differentials are independent. This proves surjectivity and generic smoothness of the new components, hence reducedness. Uniqueness gives compatibility with successive deletions.}
+{取等将填满 $Y_{G-u}$，与 $v$ 恒定矛盾。故 $\dim T-1\le\dim(T\cap Y_F)\le d_F=d_G-1$。每个 $T$ 维数达到预期并包含 $Y_F$ 的某个分支。每个旧分支的一般点处剩余微分独立，因而只属于一个 $T$。这给出满射及新分支的泛光滑性，从而得到约化性。唯一性保证逐步删边相容。}
+
+\bi{Under the first hypothesis, induct on the number of vertices and then on the number of missing edges, starting each vertex set at its complete rectangle. This proves (ii) and integrality for all graphs. Under (i) and (ii) alone, use the same step on the full vertex set.}
+{第一种假设下，先按顶点数、再按缺边数归纳，每个顶点集从完整矩形出发。这就证明了 (ii) 和所有图的整性。若只给定 (i)、(ii)，在完整顶点集上直接用这一步。}
+
+\sub{2.3\quad The zero-vector strata}{2.3\quad 零向量分层}
+\bi{Prescribe the exact set $Z$ of zero vertices. Nonzero representatives over $Y_{G-Z}$ restore one invertible scale per active vertex, locally a product with a torus. The dimension deficit is}
+{指定恰为零向量的顶点集 $Z$。在 $Y_{G-Z}$ 上给各活跃顶点恢复一个非零倍数，局部为环面乘积。因此维数损失为}
+\[
+ f_G-f_{G-Z}=\sum_{v\in Z}(n-\deg_G v)+|E(G[Z])|.
+\]
+\bi{It vanishes exactly for subsets of full-degree vertices on one side. For nonempty such $Z$, (ii) gives one irreducible stratum. These closures and the closures over the components for $Z=\varnothing$ exhaust the list by the dimension bound. The exact zero pattern on a dense open distinguishes the labels.}
+{损失为零恰好要求 $Z$ 取自同一侧的满度顶点。每个这样的非空 $Z$ 由 (ii) 得到一个不可约层。由维数下界，这些层的闭包与 $Z=\varnothing$ 时各分支的闭包已穷尽全部分支。稠密开集上的零模式区分相应标签。}
+
+\bi{For each $u\in Z$ restoring its direction adds $N$ parameters and $n$ equations. Its image in $Y_{G-Z}$ is therefore proper and closed. Off that image the constraints on the zero vector at $u$ form an invertible square block. By integrality we can arrange this simultaneously at a smooth active point. No two such vertices are adjacent. The Jacobian thus has independent blocks in addition to its active rows, proving generic smoothness and reducedness. This completes the transfer proof. \hfill$\square$}
+{逐一考虑补回 $u\in Z$ 的方向。参数增加 $N$，等式增加 $n$，投影到 $Y_{G-Z}$ 的像为真闭集。像外该零向量的约束组成可逆方块。由整性，所有方块可在活跃部分的同一个光滑点处同时可逆。这些顶点互不相邻，故在活跃部分之外，雅可比还有相互独立的方块，给出泛光滑性及约化性。传递定理得证。\hfill$\square$}

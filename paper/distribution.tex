@@ -1,0 +1,21 @@
+\Needspace{10\baselineskip}\sub{All 512 masks}{全部 512 种删法}
+\bi{A compatible order exists precisely for acyclic deletion patterns. They have zero, one, two or three arrows, respectively giving $1,6,12,6$ possibilities. Only these 25 masks contribute a correction. The affine counts have the following distribution.}
+{被删格组成的有向图无环时才存在相容全序。按箭头数为零、一、二、三分类，分别有 $1,6,12,6$ 种。只有这 25 种删法有额外贡献。仿射分支数的完整分布如下。}
+\begin{center}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\bi{Components}{分支数}&1&2&3&4&5&7&10&21\\
+\midrule
+\bi{Masks}{删法数}&265&150&51&18&12&9&6&1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{A sampling consequence}{一个抽样推论}
+\bi{If each equation is omitted independently with probability $p$, the expected affine component count for $n\ge3$ is}
+{若每一格的等式独立地以概率 $p$ 被删去，则 $n\ge3$ 时仿射分支数的期望为}
+\[
+ 2\big(1+(1-p)^n\big)^n-1+6\,\mathbf1_{\{n=3\}}(1-p)^6.
+\]
+\bi{Indeed $r,s$ are each binomial with parameters $n,(1-p)^n$. Each of the six orders permits arbitrary omissions above its diagonal and requires six specific cells to remain.}
+{因为 $r,s$ 各自服从参数为 $n,(1-p)^n$ 的二项分布。三阶时，每个全序只要求保留对角及下方的六格，其余三格任意。}
