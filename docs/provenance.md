@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Topic index](README.md) · [Comparison with the literature](references.md) · [Bibliography](bibliography.md) · [How to cite](../CITING.md) · [中文对照](../docs-zh/provenance.md)
 
+[D122](core/coupled-shifts.md) uses the unshifted classification to prove irreducibility. The permanent formula and elimination template are classical. The covering reduction adapts an earlier sensor-selection construction. See §§9–12 of the independent preprint.
+
 The [core paper](core/deletions.md) separates the results of the previous archive from the new deletion rules. AI-assisted reviews led to the corrected rectangle calculation and a shorter final step in the induction. See the [review record](../REVIEW.md).
 
 ## How to identify a contribution

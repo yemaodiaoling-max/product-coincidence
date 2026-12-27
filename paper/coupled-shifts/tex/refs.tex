@@ -1,0 +1,29 @@
+\parthead{12}{References and reproducibility}{参考文献与复现}
+\bi{The external input to §§3--5 is the unshifted classification in [PC]. AI tools were used extensively for derivation, verification and writing. The scripts check individual examples and identities, not the all-order induction.}
+{第 3 至 5 节调用的是 [PC] 的无平移分类，推导、核查与撰文大量使用了 AI 工具。配套程序核对具体算例和恒等式，不代替全阶归纳。}
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+\bi{Check}{核验}&\bi{Scope}{范围}\\\midrule
+\texttt{selection.py}&\bi{Symbolic path, coordinate subsets and cover instances}{符号路径、观测集合与覆盖实例}\\
+\texttt{sparse.py}&\bi{64 rational masks of order three and six examples mod 1009}{三阶 64 掩码的有理数核算与六个模 1009 算例}\\
+\texttt{coordinates.py}&\bi{384 coordinate polynomials in two weight families}{两组权重共 384 个坐标多项式}\\
+\texttt{star.py}&\bi{Identities on the test lines for $m=1,2,3,4$}{$m=1,2,3,4$ 的测试直线恒等式}\\
+\texttt{mep.py}, \texttt{pencil.py}&\bi{Elimination and the regular dense pencil}{消元和全满正则矩阵束}\\
+\bottomrule\end{tabular}
+\end{center}
+\bline{References and proof dependencies}{文献及证明依赖}
+{\small\raggedright\setlength{\parskip}{3pt}
+\href{https://arxiv.org/pdf/cs/0405021}{[B]} G. Malajovich and K. Meer. \textit{Computing Multi-Homogeneous Bézout Numbers is Hard}. arXiv:cs/0405021, pp. 3--4, for the coefficient formula.\par
+\href{https://doi.org/10.1017/S0013091500006659}{[BS]} P. J. Browne and B. D. Sleeman. \textit{Inverse multiparameter eigenvalue problems for matrices III}. Proc. Edinburgh Math. Soc. 31 (1988), 151--155, introduction.\par
+\href{https://doi.org/10.5642/jhummath.LUKM2785}{[CHS]} K. Copenhaver, J. Hiller and C. Sciortino. \textit{A Schur-fire Way to Make Matrix Products Coincide}. J. Humanistic Math. 16 (2026), 29--40.\par
+\href{https://arxiv.org/pdf/1511.05915}{[CK]} C. Cardona and C. Kalousios. \textit{Elimination and recursions in the scattering equations}. arXiv:1511.05915, §2.4, (24).\par
+\href{https://arxiv.org/abs/2001.04228}{[D]} T. Brysiewicz, J. I. Rodriguez, F. Sottile and T. Yahl. \textit{Solving Decomposable Sparse Systems}. arXiv:2001.04228. Background on decomposition.\par
+\href{https://arxiv.org/abs/1812.07912}{[E]} A. Esterov and L. Lang. \textit{Sparse polynomial equations and other enumerative problems whose Galois groups are wreath products}. arXiv:1812.07912.\par
+\href{https://doi.org/10.1007/978-1-4684-2001-2_9}{[K]} R. M. Karp. \textit{Reducibility among Combinatorial Problems}. Complexity of Computer Computations (1972), 85--103. Set Covering.\par
+\href{https://arxiv.org/abs/1806.10578}{[M]} J. I. Rodriguez, J.-H. Du, Y. You and L.-H. Lim. \textit{Fiber product homotopy method for multiparameter eigenvalue problems}. \href{https://doi.org/10.1007/s00211-021-01215-6}{Numer. Math. 148 (2021), 853--888}.\par
+\href{https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.40/no.2/6.html}{[Mc]} A. McLennan. \textit{The Maximum Number of Real Roots of a Multihomogeneous System of Polynomial Equations}. Beiträge zur Algebra und Geometrie 40 (1999), 343--350.\par
+\pc\ yemaodiaoling-max. \textit{Ordinary--Hadamard product coincidence}, v1.2.0, \href{https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0/paper}{core paper}, Theorem A and §§2.3, 3--4. Working paper, \href{https://doi.org/10.5281/zenodo.25676730}{doi:10.5281/zenodo.25676730}. Used only for the unshifted classification.\par
+\href{https://arxiv.org/pdf/1708.06987}{[PG]} A. Pons and S. Gutschmidt. \textit{Multiparameter spectral analysis for aeroelastic instability problems}. arXiv:1708.06987, §§5.2--5.3.\par
+\href{https://arxiv.org/pdf/math/0009163}{[RW]} J. Rosenthal and X. Wang. \textit{The Multiplicative Inverse Eigenvalue Problem over an Algebraically Closed Field}. \href{https://doi.org/10.1137/S0895479800378192}{SIAM J. Matrix Anal. Appl.}, preprint pp. 7--8.\par
+\href{https://doi.org/10.1006/jabr.1994.1007}{[S]} B. Sturmfels and A. V. Zelevinsky. \textit{Multigraded resultants of Sylvester type}. J. Algebra 163 (1994), 115--127.\par
+\href{https://arxiv.org/pdf/2307.08923v3}{[ZFD]} Y. Zhang, T. Fernando and M. Darouach. \textit{Functional Observability, Structural Functional Observability and Optimal Sensor Placement}. arXiv:2307.08923v3, Prop. 5 and Fig. 2.\par}

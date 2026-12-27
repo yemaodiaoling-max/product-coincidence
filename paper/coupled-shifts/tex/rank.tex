@@ -1,0 +1,34 @@
+\parthead{3}{A common point of the old components}{旧分支的一个公共点}
+\bi{To prove that the solutions form a single family we study the fiber at zero shift. The following dimension argument applies to algebraic varieties over $\CC$.}
+{为了证明各解属于同一族，我们考察零平移纤维。下述维数论证适用于复数域上的代数簇。}
+\bline{Lemma 2 \quad A common smooth point}{引理 2 \quad 公共光滑点}
+\bi{Let $V$ be cut out by $a$ equations in a smooth ambient variety of pure dimension $d+a+k$. Let $V_0$ be cut out in $V$ by $k$ more equations. Suppose each component of $V$ meets $V_0$, $\dim V_0=d$, and all components of $V_0$ contain a common point $o$ smooth on $V$. Then $V$ is irreducible of dimension $d+k$.}
+{在等维光滑的 $d+a+k$ 维环境空间中，以 $a$ 个方程定义 $V$，再加 $k$ 个方程定义 $V_0$。设 $V$ 的每一支都遇到 $V_0$，$\dim V_0=d$，且 $V_0$ 的所有分支都含同一个点 $o$，它在 $V$ 上光滑。则 $V$ 不可约且维数为 $d+k$。}
+\bi{For any component $T$ of $V$, the dimension bound for hypersurface sections gives}
+{任取 $V$ 的一个分支 $T$，由逐次超曲面截交的维数下界有}
+\[
+ d\ \ge\ \dim(T\cap V_0)\ \ge\ \dim T-k\ \ge\ d .
+\]
+\bi{Thus $T$ contains an entire component of $V_0$, hence $o$. A smooth point lies on only one component.}
+{故 $T$ 包含 $V_0$ 的一整个分支，从而含 $o$。光滑点只能属于一个分支。}\hfill$\square$
+
+\sub{The shifted incidence}{平移后的关联簇}
+\bi{In place of $\dg(t)C$ allow $R$ in any linear space $W$ on which taking the diagonal is an isomorphism onto $\CC^n$. Our shifts have this property by $c_{ii}\ne0$. Put}
+{把 $\dg(t)C$ 换成线性空间 $W$ 中的 $R$，只要求取对角映射为 $W$ 到 $\CC^n$ 的同构。原平移由 $c_{ii}\ne0$ 满足此条件。令}
+\[
+ V=\{(P,X,R):PX=(\Lambda\circ P+R)\circ X,\ R\in W,\ x_j\ne0\ \forall j\},
+ \qquad V_0=V\cap\{R=0\}.
+\]
+\bi{Here $a=d=n^2$ and $k=n$. Each component meets $V_0$. The image of $\CC^*\times T$ under $(s,P,X,R)\mapsto(sP,X,sR)$ has irreducible closure in $V$ containing $T$, so stays in $T$. Let $s\to0$. The columns of $X$ stay nonzero.}
+{此处 $a=d=n^2$，$k=n$。每支都与 $V_0$ 相交。$\CC^*\times T$ 经 $(s,P,X,R)\mapsto(sP,X,sR)$ 所得像在 $V$ 内的闭包不可约且含 $T$，故仍在 $T$ 内。令 $s\to0$ 即可，$X$ 各列始终非零。}
+\bi{At $o=(0,I_n,0)$ the residual differentials are $dP_{ij}$ for $i\ne j$ and $-dR_{ii}$ for $i=j$. They are independent by the hypothesis on $W$. Thus $o$ is smooth on $V$. We must check that $\dim V_0=n^2$ and every component of $V_0$ passes through $o$.}
+{在 $o=(0,I_n,0)$ 处，残差微分在 $i\ne j$ 时为 $dP_{ij}$，在 $i=j$ 时为 $-dR_{ii}$，依 $W$ 的条件彼此独立。因此 $o$ 在 $V$ 上光滑。还需证明 $\dim V_0=n^2$，且其每支都经过 $o$。}
+
+\sub{Orders one and two}{一阶和二阶}
+\bi{Order one gives $P$ arbitrary and $X\ne0$ in $V_0$. In order two put $X=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$, $P=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$. The old equations are}
+{一阶时 $V_0$ 中 $P$ 任意，$X\ne0$。二阶写 $X=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$，$P=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$。旧方程为}
+\[
+ bw=cv=0,\qquad av+b(z-\lambda_{12}v)=c(u-\lambda_{21}w)+dw=0 .
+\]
+\bi{If $vw\ne0$ then $P=0$. If $v=w=0$ then $P$ is diagonal. If $v=0,w\ne0$ then $b=0$, $d=-c(u-\lambda_{21}w)/w$, and $a,c$ are free. Interchange the indices for the fourth case. Each stratum is irreducible of dimension four. Take $P=0$, $u=z=1$ and let the nonzero off-diagonals tend to zero in each stratum.}
+{若 $vw\ne0$ 则 $P=0$。若 $v=w=0$ 则 $P$ 为对角阵。若 $v=0,w\ne0$，则 $b=0$，$d=-c(u-\lambda_{21}w)/w$，$a,c$ 自由。互换指标得第四种。各层均不可约且维数为四。每层取 $P=0$、$u=z=1$，让非零的非对角项趋于零即可。}

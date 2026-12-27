@@ -2,6 +2,12 @@
 
 [Home](README.md) · [Contributing](CONTRIBUTING.md) · [Release process](RELEASING.md) · [History](https://github.com/yemaodiaoling-max/product-coincidence/commits/main/)
 
+## Independent preprint · 2026-12-27
+
+[Coupled diagonal shifts](paper/coupled-shifts/README.md) adds an independent bilingual article and six exact checks. The classification, DOI and release files for the core project v1.2.0 are unchanged.
+
+[共享对角平移](paper/coupled-shifts/README.md)为独立论文，附中英文全文与六项核验。原项目 v1.2.0 的定理、DOI 和发行文件保持不变。
+
 ## v1.2.0 · 2026-12-27
 
 [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [Release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [Fixed source](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)

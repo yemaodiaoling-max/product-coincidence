@@ -1,0 +1,33 @@
+\parthead{7}{Exactly what one coordinate determines}{一个坐标恰能确定哪些量}
+\bi{Draw an arrow $i\to j$ if $c_{ij}\ne0$. Write $A_j$ for the vertices from which $j$ can be reached, including $j$. This set is closed under taking predecessors.}
+{若 $c_{ij}\ne0$，画箭头 $i\to j$。记 $A_j$ 为能走到 $j$ 的顶点集，包含 $j$。这个集合对取前驱封闭。}
+\bline{Theorem D \quad Coordinate fibers}{定理 D \quad 坐标纤维}
+\bi{For general $P$ and any two solutions $t,t'$, simultaneously for all $j$,}
+{对一般 $P$ 的任意两解 $t,t'$，下式对所有 $j$ 同时成立。}
+\[
+ \color{green}\boxed{\quad t_j=t'_j\quad\Longleftrightarrow\quad
+ t_{A_j}=t'_{A_j} .\quad} \tag{4}
+\]
+\bi{In particular $t_j$ has $\per M_{A_j,A_j}$ different values, each repeated $\per M_{A_j^c,A_j^c}$ times. Use the convention $\per\varnothing=1$. In a dense mask every coordinate separates all $n!$ solutions.}
+{因而 $t_j$ 恰有 $\per M_{A_j,A_j}$ 种取值，每种出现 $\per M_{A_j^c,A_j^c}$ 次。约定空永积为一。全满掩码下，任一坐标都能分开全部 $n!$ 个解。}
+\sub{Proof by induction}{归纳证明}
+\bi{The claim is clear at size one. First let $J=A_j$ be proper. Specialize $P_{J^c,J}=0$ and $P_{J^c,J^c}$ to an invertible diagonal. The $J$ equations reduce to the smaller problem times nonzero constants. Within $J$ every index reaches $j$. By induction, for general $P_{J,J}$ the subsystem is simple, affine and separated by $t_j$. These properties persist on a nonempty open by projectivity and the finite étale test for collisions below. Corollary B then gives (4) and the multiplicities.}
+{一阶显然。先设 $J=A_j$ 是真子集。特化 $P_{J^c,J}=0$，$P_{J^c,J^c}$ 取可逆对角阵。$J$ 的方程化成低阶同题乘非零常数。$J$ 内各点均可走到 $j$。由归纳，对一般 $P_{J,J}$，子系统只含仿射单根且 $t_j$ 分离它们。射影性及下页的有限无分歧碰撞检验保证这些性质在非空开集上持续。推论 B 遂给出式 (4) 和重数。}
+\bi{Now suppose every index reaches $j=n$. Set $s=t_{[n-1]}$, $d\ne0$, and take a general matrix $A$ of size $n-1$. Consider}
+{再设所有点均能走到 $j=n$。记 $s=t_{[n-1]}$，取 $d\ne0$ 与一般的 $n-1$ 阶矩阵 $A$。考虑}
+\[
+ P_\varepsilon=\begin{pmatrix} A&v\\ \varepsilon r^T&d\end{pmatrix},\qquad
+ t_n=\varepsilon y,\qquad
+ B_s=A-\dg_{i<n}(\lambda_{in}v_i+c_{in}s_i).
+\]
+\bi{At $\varepsilon=0$ the first $n-1$ equations become $d$ times the smaller system. The last equation, divided by $-\varepsilon$ before taking the limit, is}
+{当 $\varepsilon=0$，前 $n-1$ 式成为低阶系统的 $d$ 倍。末式先除以 $-\varepsilon$ 再取极限，得到}
+\[
+ c_{nn}y\det B_s+r^T\adj(B_s)v=0,\qquad
+ y_s=-r^TB_s^{-1}v/c_{nn}. \tag{5}
+\]
+\bi{For all finitely many candidates $s$ the matrices $B_s$ are invertible and all coordinates of $B_s^{-1}v$ are nonzero for general $v$. Indeed take $v=Ru$ with all $u_i\ne0$. As $R\to\infty$, these coordinates tend to $-1/\lambda_{in}$.}
+{对有限多个候选 $s$，一般 $v$ 同时保证 $B_s$ 可逆且 $B_s^{-1}v$ 各坐标非零。取 $v=Ru$，各 $u_i\ne0$，令 $R\to\infty$，这些坐标分别趋于 $-1/\lambda_{in}$。}
+
+\bi{Here the direction of the arrow matters. Row $i$ controls variable $t_i$, and column $j$ indexes equation $F_j$. Thus $A_j$ is the smallest index set containing $j$ whose equations involve no parameters outside the set.}
+{箭头的方向很重要。第 $i$ 行控制变量 $t_i$，第 $j$ 列对应方程 $F_j$。因此 $A_j$ 就是包含 $j$ 的最小指标集，使该组方程不涉及集合外的参数。}

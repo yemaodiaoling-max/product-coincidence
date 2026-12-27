@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=196mm,paperheight=266mm,left=20mm,right=20mm,top=20mm,bottom=21mm,headheight=15pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,Ligatures=TeX]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage{xcolor,fancyhdr,graphicx,booktabs,adjustbox,needspace,longtable,array}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132F42}
+\definecolor{green}{HTML}{006D6C}
+\definecolor{dim}{HTML}{466071}
+\definecolor{red}{HTML}{A43F28}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Perfect matchings and monodromy of coupled diagonal shifts},pdfauthor={yemaodiaoling-max}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\headrulewidth}{.35pt}
+\newif\ifzh
+\newcommand{\bi}[2]{\ifzh #2\else #1\fi}
+\colorlet{ocean}{green}\colorlet{muted}{dim}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{green}PRODUCT COINCIDENCE   /   122}
+\fancyhead[R]{\small\sffamily\color{dim}\bi{SHARED DIAGONAL SHIFTS}{共享对角平移}}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}\bi{Research draft}{研究稿} \quad / \quad \bi{Not peer reviewed}{尚未经同行评议}}
+\fancyfoot[R]{\small\bfseries\sffamily\color{green}\thepage}
+\newcommand{\parthead}[3]{\par\Needspace{7\baselineskip}\addvspace{12pt}\pdfbookmark[1]{#1\space\bi{#2}{#3}}{sec#1}{\sffamily\bfseries\fontsize{16}{19}\selectfont\raggedright\color{ink}\textcolor{red}{#1}\quad\bi{#2}{#3}\par}\nobreak}
+\newcommand{\sub}[2]{\par\Needspace{4\baselineskip}\addvspace{5pt}{\sffamily\bfseries\color{green}\bi{#1}{#2}}\quad\ignorespaces}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\defeq}{\mathrel{:=}}
+
+
+
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ER}{\exists\mathbb R}
+\newcommand{\coER}{\mathrm{co}\text{-}\exists\mathbb R}
+\newcommand{\Cmat}{\mathcal C}
+\newcommand{\ZZ}{\href{https://arxiv.org/pdf/2612.25845v1}{[ZZ]}}
+\newcommand{\aam}{\href{https://arxiv.org/pdf/1704.06969}{[AAM]}}
+\newcommand{\jia}{\href{https://arxiv.org/pdf/1810.05580}{[J]}}
+\newcommand{\pc}{\href{https://doi.org/10.5281/zenodo.25676730}{[PC]}}
+\newcommand{\dataref}{\href{https://arxiv.org/pdf/2610.38459v2}{[Z+]}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\bline}[2]{\par\smallskip{\sffamily\color{green}\bfseries\bi{#1}{#2}\par}\nobreak}
+\newcommand{\startpaper}[2]{{\sffamily\bfseries\fontsize{19.7}{24}\selectfont\raggedright\color{ink}\bi{#1}{#2}\par}
+\vskip 5pt{\sffamily\small\color{green}\href{https://github.com/yemaodiaoling-max/product-coincidence}{yemaodiaoling-max}\quad / \quad 2026-12-27\quad / \quad v1.0\quad / \quad \bi{AI-assisted preprint}{AI 辅助工作论文}}\par\smallskip}
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\ifzh\fontsize{11.5}{16.8}\selectfont\setlength{\parskip}{7pt}\else\setlength{\parskip}{6pt}\linespread{1.085}\selectfont\fi}

@@ -1,0 +1,34 @@
+\parthead{10}{A regular pencil of factorial size}{阶乘规模的正则矩阵束}
+\bi{Use the multiparameter eigenvalue formulation [M]. For the dense mask and $n\ge2$ the standard operator determinant $\Delta_0$ [PG, §§5.2--5.3] is diagonal. Its entry at a tuple $(i_1,\ldots,i_n)$ is the determinant of the matrix whose row $j$ has sole nonzero entry $c_{i_j j}$ in column $i_j$. Hence its rank is $n!$, while its order is $n^n$. The same argument for a sparse mask gives $\rk\Delta_0=\per M$. The standard nonsingular reduction does not apply.}
+{采用 [M] 的多参数特征值框架。掩码全满且 $n\ge2$ 时，标准算子行列式 $\Delta_0$ [PG，第 5.2 至 5.3 节] 为对角阵。其在 $(i_1,\ldots,i_n)$ 处的对角元是一个行列式，第 $j$ 行只在第 $i_j$ 列有非零元 $c_{i_j j}$。故秩为 $n!$，而阶数为 $n^n$，稀疏情形同理得 $\rk\Delta_0=\per M$。常规非奇异化简不适用。}
+
+\sub{Elimination}{消元}
+\bi{For the rest of this construction take a dense mask and $n\ge2$. Use the classical multigraded Sylvester matrix [S], also used in [CK, (24)]. Retain $z=t_n$. For each $F_j$ take the coefficients of all the products below as rows, in the indicated basis of the other variables.}
+{以下构造限于全满掩码及 $n\ge2$。使用经典多分次 Sylvester 矩阵 [S]，同样的映射见 [CK，式 (24)]。保留 $z=t_n$。每个 $F_j$ 分别乘以下列单项式，将结果在右侧基中的系数排成行。}
+\[
+ F_j\prod_{i=1}^{n-1}t_i^{a_i},\quad 0\le a_i\le i-1,
+ \qquad\qquad
+ \prod_{i=1}^{n-1}t_i^{b_i},\quad 0\le b_i\le i .
+\]
+\bi{This gives $L_0+zL_1$ with $n(n-1)!=n!$ rows and $n!$ columns. At a common zero, the evaluation vector belongs to the right kernel. Conversely, when the $n$ forms have no common zero in $(\PP^1)^{n-1}$, the matrix is invertible. To see this, twist the exact Koszul complex of the forms by $(1,2,\ldots,n-1)$. For wedge degree $q=2,\ldots,n$ the term has degree $-1$ in factor $q-1$, so all cohomology there vanishes. The last two terms have no higher cohomology. Taking sections gives exactly the displayed isomorphism, up to transpose.}
+{所得 $L_0+zL_1$ 有 $n(n-1)!=n!$ 行，$n!$ 列。公共零点的单项式取值向量在右核内。反之，若这 $n$ 个型在 $(\PP^1)^{n-1}$ 无公共零点，矩阵可逆。证明如下。将无公共零点的正合 Koszul 复形扭转 $(1,2,\ldots,n-1)$。外幂次数 $q=2,\ldots,n$ 的项在第 $q-1$ 个因子上次数为 $-1$，故各阶上同调全为零。末两项没有高阶上同调。取整体截面即得上述同构，至多相差转置。}
+
+\bi{At $z=\infty$ Lemma 1 therefore gives $L_1$ invertible for general $P$. Over $K=\CC(P)$, Theorems A and D give $[K(t_n):K]=n!$. Thus $\det(L_0+zL_1)/\det L_1$ is the monic minimal polynomial. For general complex $P$ its specialization has simple roots. At each root the matrix has corank one, since otherwise all cofactors and hence the derivative vanish. Dividing the degree-one entries of the kernel vector by its constant entry recovers the other coordinates.}
+{在 $z=\infty$ 由引理 1 得一般 $P$ 下 $L_1$ 可逆。令 $K=\CC(P)$，由定理 A、D 得 $[K(t_n):K]=n!$。故 $\det(L_0+zL_1)/\det L_1$ 是首一极小多项式。特化到一般复矩阵 $P$，各根均为单根。每根处矩阵余秩一，否则全部余子式为零，导数也为零。用核向量中一次项坐标除以常数项即可恢复其余变量。}
+
+\sub{Exact check}{精确核对}
+\bi{For all-one weights and $P$ filled by the first nine primes in row order, both a lexicographic Gröbner basis and the pencil give the following square-free polynomial up to scale. It has no real root.}
+{全一权且 $P$ 按行填入前九个素数，字典序 Gröbner 基和矩阵束独立给出同一个无重根多项式（相差常数倍）。它没有实根。}
+\[
+ 29z^6+748z^5+27487z^4+106108z^3+11622008z^2+14887640z+57460060 .
+\]
+
+\sub{A collision in a sparse example}{稀疏例中的投影重合}
+\bi{For the same prime matrix and $\Lambda$ all ones, put $C=\dg(J_2,1)$, where $J_2$ is all ones. A lexicographic basis gives}
+{沿用上述素数矩阵与全一 $\Lambda$，改取 $C=\dg(J_2,1)$，这里 $J_2$ 为二阶全一矩阵。字典序基给出}
+\[
+ 15t_3+2239=0,\qquad 295t_1+97t_2+2749=0,\qquad
+ 194t_2^2+4350t_2+119579=0 .
+\]
+\bi{Both solutions share $t_3$. Sparse counts are checked using the trace form on the quotient algebra, which does not require a separating coordinate.}
+{两解的 $t_3$ 相同。稀疏算例用商代数的迹型检验，不要求坐标能分离各解。}

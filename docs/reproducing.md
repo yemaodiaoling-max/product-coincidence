@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Research Guide](README.md) · [Data Dictionary](../data/README.md) · [中文对照](../docs-zh/reproducing.md)
 
+[D122](core/coupled-shifts.md) has [six separate checks](../paper/coupled-shifts/README.md) covering the symbolic path, coordinate readings, finite fields and discriminants. That page gives commands and scope.
+
 ## Installation and Execution
 
 Run the following commands from the repository root. A separate Python 3.11+ environment is recommended. Installation requires access to a package source. Verification itself only reads local files. Do not enable `-O` or `PYTHONOPTIMIZE`, since the scripts use assertions to check the results.

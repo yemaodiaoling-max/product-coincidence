@@ -2,6 +2,8 @@
 
 [首页](../README.zh-CN.md) · [专题目录](README.md) · [文献对照](references.md) · [引用书目](bibliography.md) · [引用方式](../CITING.md) · [English](../docs/provenance.md)
 
+[D122](core/coupled-shifts.md) 用完整方程的分类证明平移族不可约。永积计数公式与消元模板沿用已有文献。观测集合的覆盖归约改写了已有传感器选择构造。详见独立预印本第 9 至 12 节。
+
 [核心论文](core/deletions.md)区分旧版已有成果和新增删格法则。AI 辅助复核促成了矩形引理的修正与归纳最后一步的简化，详见[审校记录](../REVIEW.md)。
 
 ## 怎样辨认一项贡献

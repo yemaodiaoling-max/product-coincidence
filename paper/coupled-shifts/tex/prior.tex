@@ -1,0 +1,21 @@
+\parthead{11}{The role of the diagonal and the coefficients}{对角条件与系数耦合的作用}
+\bline{The diagonal assumption cannot simply be dropped}{对角前提不能直接删除}
+\bi{In order three let $c_{ij}=1$ for $i\ne j$ and $c_{ii}=0$. The permanent is two. Yet the $j$th diagonal element of $H_j$ vanishes, so the coefficient of the only possible quadratic monomial also vanishes. Direct expansion gives}
+{三阶取 $c_{ij}=1$（$i\ne j$），$c_{ii}=0$。永积为二。但 $H_j$ 第 $j$ 个对角元为零，唯一可能的二次项的系数也随之消失。直接展开得到}
+\[
+ \frac{\partial(F_1,F_2,F_3)}{\partial(t_1,t_2,t_3)}
+ =\begin{pmatrix}
+ 0&P_{13}P_{31}&P_{12}P_{21}\\
+ P_{23}P_{32}&0&P_{12}P_{21}\\
+ P_{23}P_{32}&P_{13}P_{31}&0
+ \end{pmatrix}.
+\]
+\bi{Its determinant is $2\prod_{i\ne j}P_{ij}$. Thus there is only one affine solution for general $P$. Conversely, even with dense all-one weights, $P=I_n$ allows two parameters equal to one and all others arbitrary. Finiteness can fail for special $P$ when $n\ge3$.}
+{其行列式为 $2\prod_{i\ne j}P_{ij}$。故一般 $P$ 只有一个仿射解。反过来，即使权重全一，取 $P=I_n$，也可让两个参数为一而其余任意。三阶起特殊矩阵上可以失去有限性。}
+\bline{Comparison with existing methods}{与已有方法的比较}
+\bi{The unshifted equation is a weighted form of the problem in [CHS]. The permanent in (2) belongs to classical multihomogeneous counting [B, Mc]. With independent coefficients the forms $\prod_{i\in S_j}(t_i-a_{ij})$ attain the bound as soon as each row has distinct $a_{ij}$. The Jacobian is a scaled permutation matrix at each matching. The coupled coefficients of (1) need not allow that specialization. Lemma 1 deals with them one projective face at a time.}
+{无平移时是 [CHS] 问题的加权形式。式 (2) 的永积属于经典多齐次计数 [B, Mc]。系数独立时取 $\prod_{i\in S_j}(t_i-a_{ij})$，每行 $a_{ij}$ 互异便达界。每个匹配处的雅可比是缩放后的置换阵。式 (1) 的系数限制未必容许这种特化，引理 1 为各射影面分别选取特化。}
+\bi{The multiplicative inverse eigenvalue problem [RW] also gives a factorial through a product of projective lines. The additive multiparameter problem recalled in [BS, (1.1)] seeks a common diagonal $D$ with $A+D+s_jB+t_jC$ singular at prescribed points. Our offsets are tied to the entries of $P$ itself. In particular they do not require the prescribed points to be ordered or separated. Our count is complex and generic. It does not imply existence of real parameters.}
+{乘性逆特征值问题 [RW] 也由射影直线的乘积得到阶乘。[BS，式 (1.1)] 回顾的加性多参数逆问题寻找同一个对角阵 $D$，使 $A+D+s_jB+t_jC$ 在指定点奇异。本文各偏移量直接由 $P$ 的元素给出，无须对指定点施加排序或间距条件。这里是复数域的一般计数，不保证实参数存在。}
+\bi{Triangular decomposition and wreath products have precedents [D, E]. Theorem C computes the group for a specific restricted coefficient family. We leave the full group for dense masks open. Theorem D shows how much one coordinate determines, even without knowing that group.}
+{三角分解和花环积已有先例 [D, E]。定理 C 在一个特定受限族内求出了实际的群。全满掩码的完整群仍待研究。即使不知道群，定理 D 也能判断单个坐标确定多少信息。}

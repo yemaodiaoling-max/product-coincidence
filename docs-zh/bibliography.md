@@ -8,7 +8,7 @@
 
 | 资料 | 引用位置 |
 |---|---|
-| Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [原刊](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md)、[D023](algebra/symmetries.md)、[D030](algebra/triangular-partners.md)、[D045](local/obstruction.md)、[D048](local/motion-algebra.md)、[D082](global/triangular.md)、[D114](core/classification.md)、[文献与结论边界](references.md)、[D117](core/deletions.md) |
+| Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [原刊](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md)、[D023](algebra/symmetries.md)、[D030](algebra/triangular-partners.md)、[D045](local/obstruction.md)、[D048](local/motion-algebra.md)、[D082](global/triangular.md)、[D114](core/classification.md)、[文献与结论边界](references.md)、[D117](core/deletions.md)、[D122](core/coupled-shifts.md) |
 | Moubinool Omarjee (2013). *Matrix Power Coefficients*. IMAGE 50, problem 50-4, p. 44 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44) | [文献与结论边界](references.md) |
 | Eugene A. Herman (2013). *Solution 50-4.1*. IMAGE 51, pp. 38–40 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38) | [文献与结论边界](references.md) |
 | Bojan Kuzma (2013). *Solution 50-4.2*. IMAGE 51, pp. 40–41 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=40) | [文献与结论边界](references.md) |
@@ -96,3 +96,21 @@
 | Guy Bresler, Dustin Cartwright, David Tse (2013). *Interference alignment for the MIMO interference channel* · [arXiv:1303.5678](https://arxiv.org/abs/1303.5678) | [D107](applications/alignment.md) |
 | Óscar González, Carlos Beltrán, Ignacio Santamaría (2013). *On the Number of Interference Alignment Solutions for the K-User MIMO Channel with Constant Coefficients* · [arXiv:1301.6196](https://arxiv.org/abs/1301.6196) | [D107](applications/alignment.md) |
 | Conggai Li, Chen He, Lingge Jiang (2016). *Robust beamforming with block diagonalisation for MIMO interference channels*. IET Communications 10(8), 945–949 · [DOI](https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-com.2015.0321) | [D108](applications/nine-solutions.md) |
+
+## 共享对角平移
+
+| 资料 | 引用位置 |
+|---|---|
+| G. Malajovich and K. Meer. *Computing Multi-Homogeneous Bézout Numbers is Hard* · [B](https://arxiv.org/pdf/cs/0405021) | [D122](core/coupled-shifts.md) |
+| P. J. Browne and B. D. Sleeman. *Inverse multiparameter eigenvalue problems for matrices III* · [BS](https://doi.org/10.1017/S0013091500006659) | [D122](core/coupled-shifts.md) |
+| C. Cardona and C. Kalousios. *Elimination and recursions in the scattering equations* · [CK](https://arxiv.org/pdf/1511.05915) | [D122](core/coupled-shifts.md) |
+| T. Brysiewicz, J. I. Rodriguez, F. Sottile and T. Yahl. *Solving Decomposable Sparse Systems* · [D](https://arxiv.org/abs/2001.04228) | [D122](core/coupled-shifts.md) |
+| A. Esterov and L. Lang. *Sparse polynomial equations and other enumerative problems whose Galois groups are wreath products* · [E](https://arxiv.org/abs/1812.07912) | [D122](core/coupled-shifts.md) |
+| R. M. Karp. *Reducibility among Combinatorial Problems* · [K](https://doi.org/10.1007/978-1-4684-2001-2_9) | [D122](core/coupled-shifts.md) |
+| J. I. Rodriguez, J.-H. Du, Y. You and L.-H. Lim. *Fiber product homotopy method for multiparameter eigenvalue problems* · [M](https://arxiv.org/abs/1806.10578) · [DOI](https://doi.org/10.1007/s00211-021-01215-6) | [D122](core/coupled-shifts.md) |
+| A. McLennan. *The Maximum Number of Real Roots of a Multihomogeneous System of Polynomial Equations* · [Mc](https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.40/no.2/6.html) | [D122](core/coupled-shifts.md) |
+| yemaodiaoling-max. *Ordinary–Hadamard product coincidence* · [PC](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0/paper) · [DOI](https://doi.org/10.5281/zenodo.25676730) | [D122](core/coupled-shifts.md) |
+| A. Pons and S. Gutschmidt. *Multiparameter spectral analysis for aeroelastic instability problems* · [PG](https://arxiv.org/pdf/1708.06987) | [D122](core/coupled-shifts.md) |
+| J. Rosenthal and X. Wang. *The Multiplicative Inverse Eigenvalue Problem over an Algebraically Closed Field* · [RW](https://arxiv.org/pdf/math/0009163) · [DOI](https://doi.org/10.1137/S0895479800378192) | [D122](core/coupled-shifts.md) |
+| B. Sturmfels and A. V. Zelevinsky. *Multigraded resultants of Sylvester type* · [S](https://doi.org/10.1006/jabr.1994.1007) | [D122](core/coupled-shifts.md) |
+| Y. Zhang, T. Fernando and M. Darouach. *Functional Observability, Structural Functional Observability and Optimal Sensor Placement* · [ZFD](https://arxiv.org/pdf/2307.08923v3) | [D122](core/coupled-shifts.md) |

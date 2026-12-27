@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Introduction](tour.md) · [Verification](reproducing.md) · [Literature and Scope](references.md) · [Bibliography](bibliography.md) · [Provenance of Results](provenance.md) · [Version to Cite](../CITING.md) · [Demonstrations](../demos/README.md) · [中文对照](../docs-zh/README.md)
 
+[Independent paper D122 · Perfect matchings and monodromy of coupled diagonal shifts](core/coupled-shifts.md)
+
 ## Proof Dependencies
 
 | Fact used | Source of the proof | Further consequences |

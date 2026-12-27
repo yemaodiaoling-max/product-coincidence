@@ -1,0 +1,33 @@
+\parthead{4}{The unshifted classification and order three}{无平移分类与三阶情形}
+\bi{For $n\ge3$ we invoke \pc, Theorem A for the full system, §§2.3, 3 and 4, with the same fixed weights. Restricting to the open set where no column of $X$ is zero, the fiber $V_0$ has pure dimension $n^2$. Its components are as follows.}
+{当 $n\ge3$，引用相同固定权重下 \pc\ 定理 A 的完整系统情形及其第 2.3、3、4 节。限制到 $X$ 各列均非零的开集后，纤维 $V_0$ 纯维 $n^2$，其分支如下。}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{3pt}
+\item \bi{One principal component, generically with no zero row of $P$.}{一个主支，一般点处 $P$ 无零行。}
+\item \bi{For each nonempty $I\subseteq[n]$, the closure of the stratum with zero rows of $P$ exactly $I$.}{每个非空 $I\subseteq[n]$ 对应一支，为 $P$ 零行集恰为 $I$ 的层的闭包。}
+\item \bi{Only in order three, six further components corresponding to simultaneous upper triangularity in a common order.}{仅在三阶，另有六支，分别对应在同一个次序下共同上三角。}
+\end{itemize}
+\bi{The exact zero-row stratum contains $X=I_n$, $P=\dg_i({\bf1}_{i\notin I})$. Scaling $P$ to zero gives $o$. For the triangular components and the principal component in orders at least four, start with $P=X=I_n$ and scale $P$ in the same way. The triangular charts in \pc, §3.2 contain the identity pair. In higher orders only the principal component can contain a pair with no zero vectors.}
+{在零行层中取 $X=I_n$，$P=\dg_i({\bf1}_{i\notin I})$，再把 $P$ 缩至零即得 $o$。三角支和四阶起的主支均可从 $P=X=I_n$ 出发同样缩放。见 \pc\ 第 3.2 节，三角图表含单位阵对。四阶起没有零向量的点对只可能在主支上。}
+
+\bline{A polynomial path in order three}{三阶主支趋向单位阵的多项式路径}
+\bi{Let $K_j(P)=P-\dg_i(\lambda_{ij}P_{ij})$. Write $\mathbf{1}$ for the column of ones. Choose}
+{令 $K_j(P)=P-\dg_i(\lambda_{ij}P_{ij})$，以 $\mathbf{1}$ 表示全一列。取}
+\[
+ P(s)=\begin{pmatrix}
+ x&s&s^2/2\\s^2/2&y&s\\s&s^2/2&z
+ \end{pmatrix},\qquad
+ g(s)=\begin{pmatrix}
+ \lambda_{21}s^2/2+\lambda_{31}s\\
+ \lambda_{12}s+\lambda_{32}s^2/2\\
+ \lambda_{13}s^2/2+\lambda_{23}s
+ \end{pmatrix}.
+\]
+\bi{Expanding the three determinants gives the identity}
+{展开三个行列式即得恒等式}
+\[
+ (\det K_j(P(s)))_{j=1}^3
+ =\frac{s^3}{2}\left[(2+s^3/4){\bf1}+g(s)
+ -({\bf1}{\bf1}^T-I_3)(x,y,z)^T\right].
+\]
+\bi{Set the bracket to zero. The constant matrix has eigenvalues $2,-1,-1$, so $x,y,z$ are polynomials tending to one. For sufficiently small $s\ne0$ each block has rank two by its complementary principal minor at $s=0$. Its kernel vector normalized in coordinate $j$ tends to $e_j$. All off-diagonal entries of $P(s)$ are nonzero, so these points lie on the principal component. It contains the limiting identity pair and hence $o$ by scaling. Lemma 2 now gives irreducibility of $V$.}
+{令方括号为零。常矩阵特征值为 $2,-1,-1$，故 $x,y,z$ 是趋于一的多项式。由 $s=0$ 时删去第 $j$ 行列的主子式可知，充分小的 $s\ne0$ 下各块秩二。把第 $j$ 个坐标归一到一，所得核向量趋向 $e_j$。因 $P(s)$ 的非对角元均非零，这些点属于主支。主支含极限单位阵对，缩放后也含 $o$。由引理 2 得 $V$ 不可约。}

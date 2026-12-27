@@ -1,0 +1,36 @@
+\startpaper{Perfect matchings and monodromy\\of coupled diagonal shifts}{共享对角平移的完美匹配与单值群}
+\bi{We ask when one set of row parameters makes several matrices singular simultaneously. The offsets in the determinant equations all come from the same matrix $P$. For every fixed admissible choice of weights, the generic number of distinct solutions equals the number of perfect matchings of the shift mask. We prove irreducibility of the total space and determine the monodromy for two families with the same degree. We characterize the solutions that share a coordinate by reachability in the directed mask. Choosing a minimum set of separating coordinates reduces to covering the nontrivial cycles and is NP-hard. In order four a single additional coefficient changes the group from the Klein four-group to the dihedral group of order eight.}
+{一组行参数何时能让若干矩阵同时奇异？各行列式方程的常数部分均来自同一个矩阵 $P$。对每组固定的容许权重，一般情形下互异解的个数恰为平移掩码的完美匹配数。本文证明总空间不可约，并求出两类同次数问题的单值群。由掩码图的可达性还可精确判定哪些解共用同一坐标值。选取能分开全部解的最小坐标集可化为覆盖非平凡环，是 NP 困难问题。四阶时，仅增加一个系数就能把克莱因四元群变成八阶二面体群。}
+\parthead{1}{The coupled problem}{耦合问题}
+\bi{Work over $\CC$. Fix $\lambda_{ii}=1$, all $\lambda_{ij}\ne0$, and a coefficient matrix $C=(c_{ij})$ with $c_{ii}\ne0$. Only $P$ is generic, meaning outside a proper algebraic subset of $M_n$. Put $M_{ij}={\bf1}_{c_{ij}\ne0}$. Define}
+{在复数域上固定 $\lambda_{ii}=1$，所有 $\lambda_{ij}\ne0$。系数矩阵 $C=(c_{ij})$ 只要求 $c_{ii}\ne0$。只有 $P$ 取一般值，即避开 $M_n$ 的某个真代数子集。记 $M_{ij}={\bf1}_{c_{ij}\ne0}$。令}
+\[
+ H_j=P-\dg_i(\lambda_{ij}P_{ij}+c_{ij}t_i),\quad F_j=\det H_j,\quad
+ \mathcal Z=\{(P,t):F_1=\cdots=F_n=0\}.
+\]
+\bi{Choosing a nonzero kernel vector $x_j$ in each block gives precisely the equation}
+{在每块中选一个非零核向量 $x_j$，拼合后恰得}
+\[
+ PX=(\Lambda\circ P+\dg(t)C)\circ X,\qquad X=[x_1\ \cdots\ x_n]. \tag{1}
+\]
+\bline{Theorem A \quad Degree and irreducibility}{定理 A \quad 次数与不可约性}
+\bi{For every $n\ge1$, $\mathcal Z$ is a reduced irreducible rational complete intersection of dimension $n^2$. Over a nonempty Zariski open set of $P$ it is a finite étale cover of degree}
+{任意 $n\ge1$ 时，$\mathcal Z$ 为维数 $n^2$ 的约化、不可约且有理的完全交。在 $P$ 的某个非空 Zariski 开集上，它是有限无分歧覆盖，次数为}
+\[
+ \color{green}\boxed{\quad \per M=\sum_{\sigma\in S_n}\prod_{j=1}^n M_{\sigma(j),j}.\quad}
+\]
+\bi{In this open set each kernel is one-dimensional. Analytic continuation along loops acts transitively on the solutions. A dense mask gives $n!$, a triangular mask gives one, and turning off just one off-diagonal entry of a dense mask gives $n!-(n-1)!$. The count is over $\CC$.}
+{一般纤维上各核均为一维，沿闭路解析延拓对解的作用传递。全满掩码给 $n!$，三角掩码给一个解，全满掩码关掉一个非对角位置给 $n!-(n-1)!$。这里数复解。}
+\bi{The proof separates three issues. Section 2 counts with multiplicity without using the classification of (1). Sections 3--5 use the unshifted classification to prove that the solutions form one family. Section 6 computes groups by varying just one entry of a test matrix and using transitivity over the full base.}
+{证明分三步。第 2 节不依赖式 (1) 的分类，直接计入重数。第 3 至 5 节用无平移分类证明各解组成同一族。第 6 节仅改变测试矩阵的一项，再配合整个底上的传递性求群。}
+\clearpage\input{count}
+\clearpage\input{rank}
+\clearpage\input{identity}
+\clearpage\input{cover}
+\clearpage\input{star}
+\clearpage\input{sep}
+\clearpage\input{sep2}
+\clearpage\input{readout}
+\clearpage\input{solver}
+\clearpage\input{prior}
+\clearpage\input{refs}

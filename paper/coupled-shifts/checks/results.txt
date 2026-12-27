@@ -1,0 +1,40 @@
+---- selection
+Three path identities with symbolic weights passed.
+Four vertices, mask and coordinate subset pairs: 65536
+Cover instances on three elements and three labeled sets: 343
+---- mep
+P = [[2, 3, 5], [7, 11, 13], [17, 19, 23]] weighted: False field: Q
+Shape basis, univariate square-free degree 6
+Last variable polynomial: 29*z2**6 + 748*z2**5 + 27487*z2**4 + 106108*z2**3 + 11622008*z2**2 + 14887640*z2 + 57460060
+Real tuples: 0
+P = [[2, 3, 5], [7, 11, 13], [17, 19, 23]] weighted: True field: Q
+Shape basis, univariate square-free degree 6
+Last variable polynomial: 34330474344600*z2**6 + 1454971223855520*z2**5 + 19331963168025897*z2**4 + 74271479248084977*z2**3 - 81866633608864404*z2**2 - 68716910942945940*z2 - 120206966450487280
+Real tuples: 4
+P = [[2, 3, 5, 7], [11, 13, 17, 19], [23, 29, 31, 37], [41, 43, 47, 53]] weighted: False field: 1009
+Shape basis, univariate square-free degree 24
+Start system at n = 7 : 5040 simple permutations
+---- sparse
+Exact over Q. The last coordinate below is constant for two distinct roots.
+110/110/001 degree = 2 trace determinant = -18467701/9409
+Lex basis: [t1 + 97*t2/295 + 2749/295, t2**2 + 2175*t2/97 + 119579/194, t3 + 2239/15]
+n = 3, number of masks by degree: {1: 25, 2: 23, 3: 9, 4: 6, 6: 1}
+Exact over F_1009. Counts refer to the algebraic closure.
+1111/0111/0011/0001 degree = 1 trace determinant = 1
+1100/0110/0011/1001 degree = 2 trace determinant = 972
+1100/1100/0011/0011 degree = 4 trace determinant = 678
+1110/1111/0111/1011 degree = 11 trace determinant = 185
+1011/1111/1111/1111 degree = 18 trace determinant = 963
+1111/1111/1111/1111 degree = 24 trace determinant = 756
+---- coordinates
+Weighted: False masks: 64, coordinate polynomials: 192
+Weighted: True masks: 64, coordinate polynomials: 192
+---- star
+m=1, order=4, 4 determinant identities, 4 distinct discriminant values, 2 isolated D=4 collisions
+m=2, order=6, 6 determinant identities, 8 distinct discriminant values, 4 isolated D=4 collisions
+m=3, order=8, 8 determinant identities, 16 distinct discriminant values, 8 isolated D=4 collisions
+m=4, order=10, 10 determinant identities, 32 distinct discriminant values, 16 isolated D=4 collisions
+---- pencil
+n = 3 matrix shape (6, 6) degree 6 real roots 0
+Matched the independent Groebner basis polynomial
+n = 4 matrix shape (24, 24) degree 24 real roots 0

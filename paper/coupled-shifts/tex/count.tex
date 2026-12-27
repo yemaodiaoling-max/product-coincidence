@@ -1,0 +1,24 @@
+\parthead{2}{Why the matching bound is attained}{为什么达到匹配上界}
+\bi{Give $t_i$ homogeneous coordinates $[u_i:v_i]$ with $t_i=u_i/v_i$. In equation $j$ homogenize precisely the rows $S_j=\{i:c_{ij}\ne0\}$. Multiply the constant part of each such row by $v_i$ and use $-c_{ij}u_i$ for its variable diagonal term. Homogenizing inactive rows as well would introduce spurious boundary factors.}
+{将 $t_i$ 写成齐次坐标 $[u_i:v_i]$，$t_i=u_i/v_i$。第 $j$ 式仅将 $S_j=\{i:c_{ij}\ne0\}$ 中的行齐次化。每个这样的行把常数部分乘 $v_i$，变量对角项写成 $-c_{ij}u_i$。若把未启用的行也齐次化，就会引入虚假的边界因子。}
+\bline{Lemma 1 \quad No solutions at infinity for general $P$}{引理 1 \quad 一般矩阵上无无穷远解}
+\bi{Induct on $n$, starting with $-c_{11}u_1$. Fix a nonempty set $U$ and the closed face $v_i=0$ for $i\in U$, leaving all $T=[n]\setminus U$ coordinates projective. In equation $j$ expand along rows $U\cap S_j$. This deletes the same rows and columns, up to a nonzero factor. To exclude this entire face it suffices to produce one $P$ for it, by properness. In order $T,U$ use}
+{对 $n$ 归纳，起点为 $-c_{11}u_1$。固定非空 $U$，取闭面 $v_i=0$（$i\in U$），其余 $T=[n]\setminus U$ 的坐标仍取射影值。第 $j$ 式沿 $U\cap S_j$ 的行展开，相差非零因子就是删去同指标行列。由于射影投影是闭映射，针对每个面构造一个排除此面的 $P$ 即可。按 $T,U$ 排列，取}
+\[
+ P=\begin{pmatrix}A&B\\0&D\end{pmatrix},\qquad
+ \bi{D\text{ invertible diagonal},\quad A\text{ general}.}{D\text{ 为可逆对角阵，}\quad A\text{ 一般。}}
+\]
+\bi{For $j\in T$ we obtain exactly the smaller system on $A$, up to nonzero diagonal factors from $D$. Its projective solutions are finite and affine by induction. For $j\in U$ the index $j$ itself has been removed, since $c_{jj}\ne0$. The remaining factors from $D$ are again nonzero. At each candidate, the determinant on $T$ now contains the distinct top monomial in the free entries of column $j$ of $B$,}
+{对 $j\in T$，除去 $D$ 的非零对角因子，正是 $A$ 上的低阶系统。由归纳，其射影解有限且都在仿射内。对 $j\in U$，因 $c_{jj}\ne0$，指标 $j$ 本身已删去。余下的 $D$ 因子再次非零。在每个候选点，$T$ 上的行列式含有关于 $B$ 第 $j$ 列自由元的唯一最高次项}
+\[
+ (-1)^{|T|}\prod_{i\in T}\lambda_{ij}B_{ij}.
+\]
+\bi{For $T=\varnothing$ the empty determinant is one. Otherwise choose $B$ to avoid the finite list of zeros. Intersect the resulting finitely many dense opens in $P$. A projective zero set contained in affine space is finite, completing the induction.}
+{$T$ 为空时空行列式为一。否则选 $B$ 避开有限个零集。将所得有限个稠密开集取交。射影闭集若含在仿射空间内便是有限集，归纳完成。}\hfill$\square$
+\bi{In the intersection ring of $(\PP^1)^n$, $h_i^2=0$ for the point class of each factor. The finite intersection has length [B]}
+{在 $(\PP^1)^n$ 的交环中，各因子的点类满足 $h_i^2=0$。由多齐次贝祖公式 [B]，有限交的长度为}
+\[
+ [h_1\cdots h_n]\prod_j\Big(\sum_{i\in S_j}h_i\Big)=\per M. \tag{2}
+\]
+\bi{This computation is classical. Lemma 1 is the step that uses the coupling. It gives length, leaving distinctness to §§3--5.}
+{这个计算本身是经典的。使用系数耦合的是引理 1。这里仅得到交长，互异性留给第 3 至 5 节。}

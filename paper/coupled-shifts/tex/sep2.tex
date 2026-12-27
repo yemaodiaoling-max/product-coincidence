@@ -1,0 +1,25 @@
+\parthead{8}{Excluding a second solution with the same value}{排除同值的第二个解}
+\bi{If $s\ne s'$, take $k$ with $s_k\ne s'_k$ and a simple path $k\to\cdots\to i\to n$. In the smaller graph $k$ still reaches $i$. Induction gives $s_i\ne s'_i$, and $c_{in}\ne0$. If $B_s^{-1}v=B_{s'}^{-1}v=x$, subtracting the two equations gives $c_{in}(s_i-s'_i)x_i=0$, impossible. Thus general $r$ separates all $y_s$.}
+{若 $s\ne s'$，选 $s_k\ne s'_k$，并取简单路径 $k\to\cdots\to i\to n$。在低阶图上 $k$ 仍可走到 $i$。由归纳 $s_i\ne s'_i$，且 $c_{in}\ne0$。若 $B_s^{-1}v=B_{s'}^{-1}v=x$，两式相减给出 $c_{in}(s_i-s'_i)x_i=0$，矛盾。因此一般 $r$ 分开全部 $y_s$。}
+\sub{Local uniqueness}{局部唯一性}
+\bi{At each limiting solution the rescaled Jacobian in $(s,y)$ is block triangular and invertible by (5) and induction. Fix a small closed disc around one $y_s$ containing no other limiting value. For small nonzero $\varepsilon$, exactly one solution has its rescaled last coordinate in the disc. Otherwise take a sequence of additional solutions and a convergent subsequence of the first coordinates in $(\PP^1)^{n-1}$. At the limit the first equations exclude infinity by Lemma 1 in smaller size. Equation (5) forces the same limiting root. The implicit function theorem gives uniqueness there.}
+{极限解处关于 $(s,y)$ 的重标雅可比为分块三角阵，由式 (5) 和归纳知可逆。围住一个 $y_s$ 取小闭圆盘，不含别的极限值。对充分小的非零 $\varepsilon$，重标末坐标落入该圆盘的解恰有一个。否则取一列多余的解，前面坐标在 $(\PP^1)^{n-1}$ 取收敛子列。极限处前几式由低阶引理 1 排除无穷点。式 (5) 强制极限为同一根，违背隐函数定理的局部唯一性。}
+\bi{The same compactness argument permits small changes to $A,v,r,d$. For fixed nonzero $\varepsilon$ these are full-dimensional variations of $P$. We can therefore choose $P$ in the finite étale open of Theorem A with at least one root having a unique last value. Other roots may have escaped to unbounded $y$ as $\varepsilon\to0$. No count of them is needed.}
+{同一紧性论证允许 $A,v,r,d$ 小幅变动。固定非零 $\varepsilon$ 后，它们给出 $P$ 的全维变动。因此可在定理 A 的有限无分歧开集内选到至少一个末坐标独有的根。其余根可能在 $\varepsilon\to0$ 时逃向无界 $y$，这里无须计数。}
+\sub{From one root to every generic root}{由一根推及一般纤维的全部根}
+\bi{Let $Y\to U$ be that finite étale cover. In $Y\times_UY$ the diagonal is open and closed. Intersect its complement with the equation $t_n=t'_n$, then project to the first factor. This is a closed subset of $Y$ by finiteness. It is proper by the preceding argument. Since $Y$ is irreducible, the subset has smaller dimension and its finite image cannot fill $U$. This proves (4).}
+{记此有限无分歧覆盖为 $Y\to U$。在 $Y\times_UY$ 中对角既开又闭。将对角的补与条件 $t_n=t'_n$ 取交，再投到第一因子。由有限性得到 $Y$ 的闭子集，前段证明它是真子集。因 $Y$ 不可约，它的维数更小，有限投影不能覆盖 $U$。式 (4) 得证。}\hfill$\square$
+\bi{In particular, for a dense mask and $n\ge2$ each coordinate has an irreducible minimal polynomial of degree $n!$ over $\CC(P)$. Section 10 constructs it.}
+{特别地，掩码全满且 $n\ge2$ 时，任意坐标在 $\CC(P)$ 上的极小多项式均不可约，次数为 $n!$。第 10 节给出构造。}
+
+\bline{Example \quad Four roots and two masks}{例子 \quad 四个解与两个掩码}
+\bi{For $m=1$ in Theorem C, the two masks and the numbers of distinct coordinate values are}
+{取定理 C 的 $m=1$。两个掩码与各坐标的互异取值数分别是}
+\[
+ \begin{pmatrix}1&1&0&0\\1&1&0&0\\0&0&1&1\\0&0&1&1\end{pmatrix}
+ \longmapsto(2,2,2,2),\qquad
+ \begin{pmatrix}1&1&1&0\\1&1&0&0\\0&0&1&1\\0&0&1&1\end{pmatrix}
+ \longmapsto(2,2,4,4).
+\]
+\bi{In the second mask, measuring either $t_3$ or $t_4$ identifies the full solution for general $P$. The added entry belongs to no perfect matching.}
+{第二个掩码中，当 $P$ 一般时，只测 $t_3$ 或只测 $t_4$ 都能识别整个解。新增位置不属于任何完美匹配。}

@@ -1,0 +1,30 @@
+\parthead{6}{Identical counts, different groups}{解数相同，单值群不同}
+\bline{Theorem C \quad A family with independent transpositions}{定理 C \quad 一族可独立进行的对换}
+\bi{Let $\Lambda$ be all ones, $n=2m+2$, $m\ge1$. Start $C$ with $m+1$ all-one $2\times2$ diagonal blocks, zero elsewhere. Then turn on $c_{2i-1,2m+1}=1$ for $1\le i\le m$. Both masks have $2^{m+1}$ solutions. Their monodromy groups, with $C_2$ cyclic of order two, are respectively}
+{令 $\Lambda$ 全一，$n=2m+2$，$m\ge1$。先取 $C$ 为 $m+1$ 个二阶全一块的直和，再增添 $c_{2i-1,2m+1}=1$（$1\le i\le m$）。两个掩码均有 $2^{m+1}$ 个解。记 $C_2$ 为二阶循环群，则两者单值群依次为}
+\[
+ \color{green}\boxed{\quad C_2^{\,m+1}\qquad\bi{\text{and}}{\text{与}}\qquad
+ C_2^{\,2^m}\rtimes C_2^{\,m} .\quad} \tag{3}
+\]
+\bi{The right factor acts by translations of the binary base choices. Indeed the first system splits into pairs. Transitivity forces the full translation group. In the second, the first $m$ pairs are still independent of the last pair and of one another. Corollary B gives two lifts of each base choice. Thus the second group is contained in the displayed group and maps onto the translation factor by transitivity.}
+{右因子按二进制底选择的平移作用。第一种系统各对分离，传递性迫使群为整个平移群。第二种的前 $m$ 对仍互不依赖，也不依赖末对。推论 B 给每个底选择两个提升。故第二个群包含于所示半直积，且因传递性满射到平移因子。}
+\sub{A line in the space of $P$}{在 $P$ 空间取一条直线}
+\bi{Use $m$ diagonal blocks $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ and a last block $\left(\begin{smallmatrix}e&1\\1&0\end{smallmatrix}\right)$. For $a_i=2^{i-1}$ set $P_{2i-1,2m+1}=1$ and $P_{2m+1,2i-1}=a_i$. All other cross entries are zero. In the first $2m$ equations expand along the last row and column. Each pair $(u,v)$ satisfies}
+{取前 $m$ 个对角块为 $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$，末块为 $\left(\begin{smallmatrix}e&1\\1&0\end{smallmatrix}\right)$。令 $a_i=2^{i-1}$，设 $P_{2i-1,2m+1}=1$ 和 $P_{2m+1,2i-1}=a_i$，其余跨块元为零。前 $2m$ 式沿末行末列展开，每对 $(u,v)$ 满足}
+\[
+ u(1-v)+1=v(1-u)+1=0,\quad u=v=s_i,\quad s_i^2-s_i-1=0 .
+\]
+\bi{For the last pair $(t,w)$ take Schur complements. The eliminated blocks have upper-left inverse entries $2/(1-2s_i)$ and $2/3$, respectively. Write}
+{末对 $(t,w)$ 用舒尔补。两式中被消去的各块逆矩阵左上元分别为 $2/(1-2s_i)$ 和 $2/3$。记}
+\[
+ Z=\sum_i\frac{2a_i}{1-2s_i},\quad W=\tfrac23\sum_i a_i,\quad
+ x=t+Z,\qquad D=e-1-W+Z .
+\]
+\[
+ x(1+w)=1,\quad (x-D)w=1\quad\Longrightarrow\quad x^2-Dx+D=0.
+\]
+\bi{The $2^m$ distinct signed binary sums $Z$ differ by nonzero rational multiples of $1/\sqrt5$, never by $4$. The branch values $D=0,4$ therefore never coincide between choices. Away from them the two equations have two simple affine solutions and no boundary roots, by homogenizing the displayed pairs. A small loop about each $D=4$, joined to one base point, interchanges only the corresponding two lifts. These independent transpositions generate the entire kernel, proving (3). For $m=1$ this gives $V_4$ and $D_4$ of orders four and eight.}
+{$2^m$ 个带符号二进制和 $Z$ 互异，差是 $1/\sqrt5$ 的非零有理倍，绝不等于 $4$。故不同选择的分歧值 $D=0,4$ 互不重合。避开它们后，将上式逐对齐次化可见各有两个仿射单解且无边界解。以路径接到同一基点，绕每个 $D=4$ 的小圈只交换对应两解。这些独立对换生成整个核，式 (3) 得证。$m=1$ 时为四阶的 $V_4$ 和八阶的 $D_4$。}\hfill$\square$
+
+\bi{To check the boundary, $u=\infty$ would force both $v=1$ and $v=0$, and similarly for $v=\infty$. In the final pair $x=\infty$ would force both $w=-1$ and $w=0$, while $w=\infty$ requires $x=D=0$. The punctured line therefore lies in the affine simple locus. Its base choices are stationary. It supplies the kernel of the action on those choices. Transitivity over the whole base supplies the quotient.}
+{检查边界时，$u=\infty$ 会同时迫使 $v=1$ 与 $v=0$，$v=\infty$ 同理。末对中 $x=\infty$ 会同时迫使 $w=-1$ 与 $w=0$，而 $w=\infty$ 要求 $x=D=0$。故删去判别值的直线落在仿射单根开集内。沿此线各底选择不动，直线给出作用在底选择上的核，整个参数空间上的传递性给出商群。}

@@ -2,6 +2,8 @@
 
 [首页](../README.zh-CN.md) · [研究目录](README.md) · [数据字典](../data/README.md) · [English](../docs/reproducing.md)
 
+[D122](core/coupled-shifts.md) 的[六项独立核验](../paper/coupled-shifts/README.md)包括符号路径、坐标读数、有限域计算和判别式。运行命令与有限检查范围见链接。
+
 ## 安装与运行
 
 从仓库根目录执行。建议使用独立的 Python 3.11+ 环境。安装时需要包源，核验本身只读本地文件。不要启用 `-O` 或 `PYTHONOPTIMIZE`，脚本用断言检验结果。

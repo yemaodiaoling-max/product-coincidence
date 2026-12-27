@@ -1,0 +1,19 @@
+\parthead{9}{Choosing a set of coordinates}{选择一组观测坐标}
+\bi{Suppose $P$ is known and general. We want to identify an unknown solution using exact readings of selected entries. For $J\subseteq[n]$ let $A=\bigcup_{j\in J} A_j$. Write $M[S]$ for the principal submatrix on $S$. All the following claims hold on one common nonempty Zariski open set, since there are finitely many choices.}
+{已知一般的 $P$，希望精确读取若干坐标来辨认一个未知解。给定 $J\subseteq[n]$，记 $A=\bigcup_{j\in J} A_j$，以 $M[S]$ 表示指标集 $S$ 上的主子阵。因选法只有有限种，以下结论在同一非空 Zariski 开集上成立。}
+
+\bline{Corollary E \quad Exact ambiguity}{推论 E \quad 剩余候选数}
+\bi{The projection to $t_J$ takes $\per M[A]$ distinct values, with exactly $\per M[A^c]$ solutions above each. Hence $J$ distinguishes all solutions if and only if every directed cycle of length at least two can reach a vertex of $J$.}
+{投影到 $t_J$ 后共有 $\per M[A]$ 种取值，每种恰对应 $\per M[A^c]$ 个解。故 $J$ 能分开全部解，当且仅当每个长度至少为二的有向环都能走到某个 $J$ 中的顶点。}
+\bi{Indeed equality on $J$ is equivalent to equality on $A$ by Theorem D. The latter projection is counted by Corollary B. The diagonal matching on $A^c$ is unique precisely when there is no nontrivial cycle there, by decomposing permutations into cycles. A cycle that reaches $J$ lies entirely in $A$.}
+{由定理 D，在 $J$ 上相等恰好等于在 $A$ 上相等。用推论 B 数后一个投影。将置换分解成环可知，$A^c$ 上对角匹配唯一恰好等于其中没有非平凡环。能走到 $J$ 的环整体都在 $A$ 内。}\hfill$\square$
+\bi{In particular $t_J$ determines $t_i$ precisely when $A_i\setminus A$ contains no nontrivial cycle. Indeed adding $i$ multiplies the number of observed values by $\per M[A_i\setminus A]$, by block triangularity. Thus even an index outside $A$ may be determined.}
+{特别地，$t_J$ 能确定 $t_i$ 当且仅当 $A_i\setminus A$ 不含非平凡环。由分块三角性，增加 $i$ 使观测值种数乘以 $\per M[A_i\setminus A]$。因此即使 $i$ 在 $A$ 外也可能被确定。}
+
+\bline{Corollary F \quad Minimum coordinate selection}{推论 F \quad 最少坐标选择}
+\bi{Given a Boolean mask with diagonal ones and an integer $k$, deciding whether some $k$ or fewer coordinates distinguish all generic solutions is NP-complete, even for $\Lambda$ all ones and $C=M$. A proposed set is checked by reachability and cycle detection after ignoring loops.}
+{输入对角全一的布尔掩码与整数 $k$，判定能否用至多 $k$ 个坐标分离一般纤维的全部解是 NP 完全问题，即便 $\Lambda$ 全一、$C=M$ 也成立。给定候选集合，忽略自环后用可达性与查环即可验证。}
+\bi{We adapt the sensor selection construction of [ZFD, Proposition 5] from Set Cover [K]. Suppose the given sets cover the universe. Make a two-cycle for each element, a sink for each set and an arrow from one vertex of each two-cycle to every set containing that element. Add loops everywhere. The only nontrivial cycles are the element pairs. Observing a sink covers exactly its elements. Observing a member of a pair can be replaced by observing any set containing that element. Thus the two minima coincide.}
+{改用 [ZFD，命题 5] 从集合覆盖 [K] 构造传感器选择问题的方法。设所给集合并起来为全集。每个元素画一个二环，每个集合画一个汇点，从各二环的一端向所有含此元素的集合连边，再给每点加自环。非平凡环只有元素二环。观测汇点恰覆盖对应集合的元素。观测二环一端可改为观测任一含此元素的集合。故两种最小值相等。}\hfill$\square$
+\bi{In [ZFD] targets are specified for a dynamical system. Here the cycle condition follows from the algebraic fiber sizes. If arbitrary linear combinations are allowed, a general single linear form separates a finite fiber by avoiding finitely many hyperplanes.}
+{[ZFD] 在动力系统中指定观测目标。此处的环条件由代数纤维大小推出。若允许任意线性组合，一个一般线性型避开有限多个超平面就能分开有限纤维。}
