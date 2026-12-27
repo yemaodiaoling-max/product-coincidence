@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "引用数学结果时请同时标注版本、文档路径与命题或章节。使用他人成果时请直接引用原文。"
+message: "Cite the working paper by version DOI, chapter and precise claim. Credit earlier results directly to their authors."
 title: "小代数 · 双积重合方程"
 authors:
   - name: "yemaodiaoling-max"
 repository-code: "https://github.com/yemaodiaoling-max/product-coincidence"
 url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0"
+doi: "10.5281/zenodo.25673502"
 version: "1.0.0"
 date-released: "2026-12-27"
 license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/LICENSE"
@@ -24,7 +25,11 @@ preferred-citation:
     - name: "yemaodiaoling-max"
   title: "小代数 · 双积重合方程"
   year: 2026
+  doi: "10.5281/zenodo.25673502"
+  publisher:
+    name: "Zenodo"
+  languages: ["zh"]
   version: "1.0.0"
   date-released: "2026-12-27"
   url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0"
-  notes: "研究工作稿 v1.0.0，AI 辅助，未经独立同行评议"
+  notes: "Working paper v1.0.0, archived at Zenodo. AI-assisted, without independent peer review"

@@ -1,25 +1,91 @@
-# Ordinary–Hadamard product coincidence
+# From linear fibers to irreducible components
 
-[Research draft v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [中文首页](README.md) · [Research index](docs/README.md) · [Verification](docs/reproducing.md) · [Changes](CHANGELOG.md) · [CI](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
+[Project overview](README.md) · [Working paper v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0) · [DOI 10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502) · [中文首页](README.zh-CN.md)
 
-This research draft studies pairs of complex square matrices satisfying $AB=A\circ B$, where $\circ$ denotes entrywise multiplication. Fixing $A$ makes the columns of $B$ independent kernel problems. Allowing both factors to vary leads to a bilinear incidence variety.
+This English guide follows [D114, §§1–9](docs/core/classification.md) and [D111, §1](docs/core/directions.md). It derives the fiber description, the count from the support classification and the dimension of the triangular families. The full induction proving that the list is exhaustive appears in D114. The archived manuscript is in Chinese.
 
-The [classification manuscript](docs/core/classification.md) treats $AB=\Lambda\circ A\circ B$ with unit diagonal weights and arbitrary nonzero off-diagonal weights. For $n\ge4$ it gives one full-support direction component and $2^{n+1}-1$ affine irreducible components of dimension $n^2$. At $n=3$ the affine count is 21. The [recognition algorithm](docs/core/recognition.md) produces a change-of-basis certificate for this family.
+## 1. One equation, two linear descriptions
 
-[Graph deletion](docs/core/graph-deletion.md) and [cycle geometry](docs/core/cycles.md) address more general bilinear systems. A [four-dimensional example](docs/core/hidden-singularity.md) passes every simple-cycle smoothness test and has a singularity in the full system. The exact integer example and the generic-family statement have different scopes.
+Write $a_i$ for row $i$ of $A$, $b_j$ for column $j$ of $B$, and $e_i$ for the standard coordinate vectors. Over $\mathbb C$, assume $\lambda_{ii}=1$ and $\lambda_{ij}\ne 0$ for $i\ne j$. The $(i,j)$ equation of $AB=\Lambda\circ A\circ B$ is
 
-The detailed proofs are in Chinese. From the repository root, use Python 3.11+ and run
+$$
+a_i H_{ij}b_j=0,\qquad H_{ij}=I-\lambda_{ij}e_je_i^T.
+$$
 
-```sh
-python -m pip install -r requirements.txt
-python -m checks
-python -m checks --all
-```
+Indeed, $a_i e_j=a_{ij}$ and $e_i^T b_j=b_{ij}$. Stack the $n$ equations involving $b_j$ and define
 
-The package uses exact arithmetic for branch membership and recognition. The checks include sample computations and numerical diagnostics. They do not constitute a formal verification of the general proofs. This is an AI-assisted research draft without independent peer review or a claim of priority.
+$$
+K_j(A)=A-\operatorname{diag}(\lambda_{1j}a_{1j},\ldots,\lambda_{nj}a_{nj}).
+$$
 
-## Citation and reuse
+Each column satisfies $K_j(A)b_j=0$. Once $A$ is fixed, its entire fiber is therefore
 
-Cite the [versioned draft](CITING.md) with the chapter and precise claim. See [CFF](CITATION.cff), [BibTeX](CITATION.bib), the [bibliography](docs/bibliography.md) and [provenance and AI disclosure](docs/provenance.md). Credit prior results directly to their authors.
+$$
+\prod_{j=1}^n \ker K_j(A),\qquad
+\dim \Gamma_A=\sum_{j=1}^n\bigl(n-\operatorname{rank}K_j(A)\bigr).
+$$
 
-Original prose and figures are licensed under CC BY 4.0, code under MIT, and project-generated numerical CSV and JSON files in `data/` under CC0 1.0. The [license map](LICENSE) explains the scope, including mixed HTML demos and third-party material.
+The same equations read by rows give $a_i N_i(B)=0$, where the $j$th column of $N_i(B)$ is $H_{ij}b_j$. Either factor can be fixed first. For example, at $A=I_n$ every column has one free coordinate. At $A=0$ all $n^2$ coordinates of $B$ are free.
+
+## 2. Counting the components
+
+Call a pair **full support** if no row of $A$ and no column of $B$ vanishes. Individual entries may vanish. Independent nonzero rescalings of the $n$ rows and $n$ columns preserve every equation. Removing these $2n$ scales gives the direction space $W$ in $(\mathbb P^{n-1})^{2n}$.
+
+The substantive input from [D114](docs/core/classification.md) is the following classification for $n\ge 3$.
+
+- Every irreducible component of $W$ gives a component of the affine variety by restoring the scales and taking the closure.
+- For every proper subset $S$ of $\{1,\ldots,n\}$, the closure of the locus with nonzero columns of $B$ indexed exactly by $S$ is one component. The same statement holds for nonzero rows of $A$.
+- These components are distinct and exhaust the list. Their closures can meet. A pair with zeros on both sides can thus lie on several components.
+
+Write $c(W)$ for the number of direction components. There are $2^n-1$ proper subsets on each side, including the empty set, so
+
+$$
+c(\Gamma)=c(W)+2(2^n-1).
+$$
+
+For $n\ge4$, the induction in D114 gives an irreducible $W$ of dimension $n(n-2)$. Restoring the scales yields $n(n-2)+2n=n^2$ dimensions. The count is $1+2(2^n-1)=2^{n+1}-1$. The other components also have dimension $n^2$ by the classification.
+
+## 3. Why order three stands out
+
+Fix an order of the coordinates and take $A$ upper triangular in that order. For a general such $A$, $K_j(A)$ is upper triangular with exactly one zero diagonal entry, at $j$. Its other diagonal entries are nonzero on an open set. Back substitution forces the entries of $b_j$ below $j$ to vanish, leaves its $j$th entry free and determines all the earlier entries. Thus $B$ is upper triangular in the same order.
+
+The independent parameters are the $n(n+1)/2$ entries of $A$ and one scale for each of the $n$ columns of $B$. The gap between the component dimension and this family dimension is
+
+$$
+n^2-\left(\frac{n(n+1)}2+n\right)=\frac{n(n-3)}2.
+$$
+
+At $n=3$ the gap vanishes. The six orders give six distinct triangular families. Together with the component obtained from the locus where all off-diagonal entries are nonzero, they give $c(W)=7$. Hence $c(\Gamma)=7+2(8-1)=21$.
+
+At $n=4$ the gap is two. These triangular families are now too small to be components. Ruling out other families of the full dimension is the hard part of the proof. D114, §§2–7 uses lower-order dimension bounds and the two descriptions in §1 to do so. This is why the parameter count alone cannot establish the general formula.
+
+## 4. The first two orders
+
+At order one the equation is an identity. At order two put
+
+$$
+A=\begin{pmatrix}x&a\\ b&y\end{pmatrix},\qquad
+B=\begin{pmatrix}u&c\\ d&v\end{pmatrix}.
+$$
+
+The equations reduce to
+
+$$
+ad=bc=0,\qquad xc+av=\lambda_{12}ac,\qquad bu+yd=\lambda_{21}bd.
+$$
+
+Setting $a=c=0$ leaves one irreducible quadratic equation in six variables. The change of variable $y'=y-\lambda_{21}b$ puts it in the form $bu+y'd=0$. Setting $b=d=0$ gives the other five-dimensional component by the same argument. In the two remaining choices forced by $ad=bc=0$, either the pair belongs to one of these components or the equations force $A=0$ or $B=0$. Each of these last two spaces has dimension four. See [D114, §9](docs/core/classification.md).
+
+## 5. Removing equations
+
+Use one vertex for each row and column, and an edge for each retained equation $a_iH_{ij}b_j=0$. The transfer theorem in [D111](docs/core/directions.md) applies to general bilinear pairings once the full direction space is irreducible of dimension $n(n-2)$ and $n\ge3$. If $r$ row vertices and $s$ column vertices retain all $n$ incident edges, the affine count becomes
+
+$$
+2^r+2^s-1.
+$$
+
+For example, removing one equation at order four changes $r=s=4$ to $r=s=3$, so the count drops from 31 to 15. The weighted classification supplies the hypothesis for this example. At order three the direction space splits, so the same inference fails.
+
+The [recognition algorithm](docs/core/recognition.md) tests for the weighted family up to the specified changes of basis. The chapters on [cycle geometry](docs/core/cycles.md) and [hidden singularities](docs/core/hidden-singularity.md) address properties the component count alone cannot detect.
+
+[How to cite the working paper](CITING.md) · [Literature and scope](docs/references.md) · [Bibliography](docs/bibliography.md) · [AI disclosure](docs/provenance.md) · [Licenses](LICENSE)

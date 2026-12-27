@@ -4,9 +4,13 @@
 
 记录影响阅读、引用和复现的变化。后续条目按日期倒序排列。
 
+## 待发布
+
+- GitHub 首页和引用说明改为英文优先，保留[中文首页](README.zh-CN.md)。扩充[英文导读](README.en.md)，说明分支计数与低阶例外。已归档的中文工作稿和版本标签保持原样。
+
 ## v1.0.0 · 2026-12-27
 
-[固定版本](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0) · [发布说明](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0)
+[DOI 10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502) · [固定版本](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0) · [发布说明](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0)
 
 - 首个编号版本。数学文字与图示、程序、原始数值分别采用 CC BY 4.0、MIT、CC0 1.0，范围见 [LICENSE](LICENSE)。
 - 增加 [CFF](CITATION.cff)、[BibTeX](CITATION.bib)、[来源与 AI 参与说明](docs/provenance.md)和[版本规则](RELEASING.md)。

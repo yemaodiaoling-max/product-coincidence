@@ -1,10 +1,30 @@
-# 引用与再使用
+# Citation and reuse
+
+[Overview](README.md) · [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Bibliography](docs/bibliography.md) · [中文引用说明](#引用与再使用)
+
+## Working paper v1.0.0
+
+> yemaodiaoling-max (2026). *小代数 · 双积重合方程* (Version 1.0.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502)
+
+The archived manuscript is in Chinese. *Ordinary–Hadamard product coincidence* is its English description. The citation retains the original title and the author's public name. AI assisted with derivations, writing and verification. The manuscript has not undergone independent peer review.
+
+| Material cited | Identifier and location |
+|---|---|
+| A result or computation from v1.0.0 | Use the **[version DOI](https://doi.org/10.5281/zenodo.25673502)** and name the chapter, theorem, equation or data file. For example, cite [D114, §8](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/docs/core/classification.md) for the dimension count of the triangular families. |
+| The project across releases | Use the **[all-versions DOI](https://doi.org/10.5281/zenodo.25673501)**. It resolves to the latest archived version. |
+| A subsequent change on GitHub | Link to the exact commit and file and include the access date. The English guide on the default branch was expanded after v1.0.0. |
+
+The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0) and Zenodo archive preserve the original release. The citation files linked above include the DOI assigned after release. For results used from prior work, cite the original authors directly. See the [provenance statement](docs/provenance.md) and the [license map](LICENSE).
+
+## 引用与再使用
 
 [首页](README.md) · [成果来源与 AI 参与](docs/provenance.md) · [引用书目](docs/bibliography.md) · [许可范围](LICENSE)
 
-## 引用这份工作稿
+### 引用这份工作稿
 
-> yemaodiaoling-max. 《小代数 · 双积重合方程》. 研究工作稿，v1.0.0，2026-12-27. [版本原文](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0).
+> yemaodiaoling-max. 《小代数 · 双积重合方程》. 研究工作稿，v1.0.0，2026-12-27. Zenodo. [DOI 10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502) · [版本原文](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0).
+
+引用具体结论时使用上面的版本 DOI。概述整个项目时可用[全版本 DOI](https://doi.org/10.5281/zenodo.25673501)，它始终指向最新归档版。
 
 署名沿用发布账号。AI 参与推导、写作与核验，文稿未经独立同行评议。可直接下载 [BibTeX](CITATION.bib) 或读取 [CITATION.cff](CITATION.cff)。研究正文是推荐引用对象。需要精确定位时请把下列信息附在版本之后。
 
@@ -17,7 +37,7 @@
 
 引述已有定理时请直接引用原作者及相应版本。若同时使用本项目的推导，再列本项目。D 编号是内部索引，章节移动或重编号时以所引版本中的文件为准。
 
-## 转载、翻译或改编
+### 转载、翻译或改编
 
 - **文字和原创图示**沿用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。例如视频简介可写“据 yemaodiaoling-max《[小代数 · 双积重合方程](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0)》D114 改编，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，图示重绘、证明节略”。修改说明按实际情况填写，保留适用的原始声明。
 - **程序**按 [MIT](LICENSES/MIT.txt) 保留版权与许可声明。整页复用离线演示时还要保留文稿与图示的署名。

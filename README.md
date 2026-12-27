@@ -1,54 +1,51 @@
-# 小代数 · 双积重合方程
+# Ordinary–Hadamard product coincidence
 
-**Product coincidence of ordinary and Hadamard multiplication**
+[Working paper v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [DOI 10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 
-[研究工作稿 v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs/provenance.md) · [引用书目](docs/bibliography.md) · [授权范围](LICENSE)
+We study complex matrices for which ordinary matrix multiplication agrees with entrywise multiplication.
 
 $$
 \Gamma_n=\{(A,B)\in M_n(\mathbb C)^2: AB=A\circ B\},
 \qquad (A\circ B)_{ij}=a_{ij}b_{ij}.
 $$
 
-固定 $A$ 时，找出全部 $B$ 只需要解 $n$ 个线性方程组。把两张矩阵一起当作未知量，解集会弯曲，也会分成多片。本项目研究这些分支从哪里来、如何相交，以及改变系数或删去部分方程后哪些性质仍然成立。
+Fix $A$. Each column $b_j$ of $B$ can be chosen independently from the kernel of $A-\operatorname{diag}(a_{1j},\ldots,a_{nj})$. The solutions form a linear space. When $A$ and $B$ vary together, those kernels change dimension and the solution set can split into several irreducible components.
 
-[从一个例子开始](docs/tour.md) · [全部专题](docs/README.md) · [交互演示](demos/README.md) · [复现指南](docs/reproducing.md) · [文献与边界](docs/references.md) · [English overview](README.en.md)
+[From linear fibers to components](README.en.md) gives the argument behind the count in English. The [full manuscript](docs/README.md), [proofs](docs/core/classification.md) and [interactive examples](demos/README.md) are in Chinese.
 
-## 一个贯穿全题的结果
+## Classification over the complex numbers
 
-把逐项乘积的每一格独立加权，研究 $AB=\Lambda\circ A\circ B$，要求 $\lambda_{ii}=1$ 且 $\lambda_{ij}\ne0$。取复数域，分支指代数不可约分支。若保留每个非零行 $a_i$ 和非零列 $b_j$ 的方向并分别除掉尺度，就得到方向空间。
+The working paper treats the weighted equation
 
-| 阶数 | 方向空间的分支数 | 完整仿射解集的分支数 | 仿射分支维数 |
+$$
+AB=\Lambda\circ A\circ B,\qquad \lambda_{ii}=1,\qquad \lambda_{ij}\ne 0\ \ (i\ne j).
+$$
+
+The original equation has every weight equal to one. For the **direction space**, require each row of $A$ and each column of $B$ to be nonzero, then identify independent rescalings of these rows and columns. The **affine solution set** keeps the scales and allows zeros.
+
+| Order | Direction components | Affine components | Dimensions of the affine components |
 |---|---:|---:|---|
 | 1 | 1 | 1 | 2 |
-| 2 | 2 | 4 | 两片 5 维、两片 4 维 |
-| 3 | 7 | 21 | 9 |
-| 4 | 1 | 31 | 16 |
-| 5 | 1 | 63 | 25 |
-| $n\ge4$ | 1 | $2^{n+1}-1$ | $n^2$ |
+| 2 | 2 | 4 | 5, 5, 4, 4 |
+| 3 | 7 | 21 | 9 each |
+| 4 | 1 | 31 | 16 each |
+| 5 | 1 | 63 | 25 each |
+| $n\ge 4$ | 1 | $2^{n+1}-1$ | $n^2$ each |
 
-三阶的额外六片来自六种同时三角化的坐标次序。四阶起，完整清单由一个主分支和两族真子集标号组成。参见[全阶分类的证明](docs/core/classification.md)及[单点分支归属](docs/global/membership.md)。
+For $n\ge 4$, one component is the closure of the locus where all the specified rows and columns are nonzero. Each proper subset of the row indices gives one more component by prescribing exactly which rows of $A$ are nonzero and taking the closure. The columns of $B$ give a second family. Thus the count is $1+2(2^n-1)$.
 
-## 研究路线
+At order three, six triangular families survive as separate components, one for each ordering of the coordinates. The [classification proof, D114](docs/core/classification.md) establishes completeness. The counts concern algebraic irreducibility over $\mathbb C$. Real connected components are a separate question.
 
-| 想知道什么 | 从哪里开始 | 接下来 |
-|---|---|---|
-| 固定一侧能解出什么 | [列核与最大秩](docs/algebra/partners.md) | [平方封闭](docs/algebra/squares.md) |
-| 为什么三阶和四阶不同 | [单位点的可实现速度](docs/local/velocities.md) | [同时三角族](docs/global/triangular.md) |
-| 哪些一般配对也有同样的分类 | [系数识别与换基证书](docs/core/recognition.md) | [全阶分类](docs/core/classification.md) |
-| 少验几格会怎样 | [方向空间与删格](docs/core/directions.md) | [一般图上的传递与计数](docs/core/graph-deletion.md) |
-| 分支数相同，还能区分什么 | [单环的谱与欧拉数](docs/core/cycles.md) | [所有简单环光滑的反例](docs/core/hidden-singularity.md) |
-| 方程能恢复多少数据 | [错位排列与补全](docs/completion/derangements.md) | [局部恢复](docs/applications/recovery.md) · [干扰对齐](docs/applications/alignment.md) |
+## A point on two components
 
-## 跑一个例子
+Set $A=I_4$ and $B=\operatorname{diag}(1,1,1,0)$. The fourth column of $B$ vanishes. Replacing the last diagonal entry by any nonzero number also gives a solution, so the original point lies in the closure of the full-support locus. The [membership criterion](docs/global/membership.md) counts exactly two components through this point.
 
-在仓库根目录使用 Python 3.11 或更高版本，建议先建虚拟环境。运行时无需联网。
+With Python 3.11 or later, run the following commands from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m checks
 ```
-
-下面这个四阶解恰好处在两个全局分支上。列核列表按 Python 从零索引，分支标号与正文一样从一开始。
 
 ```python
 from sympy import diag, eye
@@ -57,15 +54,30 @@ from coincidence import branch_info, kernels
 A = eye(4)
 B = diag(1, 1, 1, 0)
 print([len(K) for K in kernels(A)])  # [1, 1, 1, 1]
-print(branch_info(A, B)["number"])    # 2
+print(branch_info(A, B)["number"])  # 2
 ```
 
-运行 `python -m checks --all` 检查全部有限算例，或直接用浏览器打开下载后的 [demos/index.html](demos/index.html)。[复现指南](docs/reproducing.md) 解释了精确证书、浮点例子与一般性证明的区别。
+Run `python -m checks --all` for the full suite or open [demos/index.html](demos/index.html) locally. The [reproduction guide](docs/reproducing.md) distinguishes exact certificates, numerical diagnostics and general proofs.
 
-## 版本与使用范围
+## Further results
 
-本仓库是有人类参与选题和审阅、由多个 AI 模型辅助推导及整理的**研究工作稿**。文稿给出证明和可核验例子，尚未经独立同行评议。没有宣称所有结果首创。复代数分支数不能读成实点集连通分支数。识别算法覆盖指定加权家族，其他系数表仍需独立分析。
+| Topic | Chapters |
+|---|---|
+| Fixed factors and closure under squaring | [Column kernels](docs/algebra/partners.md) · [Squares](docs/algebra/squares.md) |
+| The change from order three to four | [Velocities at the identity](docs/local/velocities.md) · [Triangular families](docs/global/triangular.md) |
+| Recognizing the weighted family | [Change-of-basis certificates](docs/core/recognition.md) · [Classification](docs/core/classification.md) |
+| Removing equations | [Direction spaces](docs/core/directions.md) · [Graph deletion](docs/core/graph-deletion.md) |
+| Detecting singularities | [Cycle geometry](docs/core/cycles.md) · [A four-dimensional counterexample](docs/core/hidden-singularity.md) |
+| Recovering missing entries | [Matrix completion](docs/completion/derangements.md) · [Local recovery](docs/applications/recovery.md) · [Interference alignment](docs/applications/alignment.md) |
 
-数学正文在 `docs/`，可复用算法在 `coincidence/`，核验和标准数据分别在 `checks/` 与 `data/`。[更新记录](CHANGELOG.md) · [复核与维护流程](CONTRIBUTING.md) · [自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
+## Citation and scope
 
-数学文字与原创图示采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)，代码采用 [MIT](LICENSES/MIT.txt)，项目生成的原始数据采用 [CC0 1.0](LICENSES/CC0-1.0.txt)。完整边界见[分区授权](LICENSE)。引用定理时请标明版本、文档和命题位置。参见 [BibTeX](CITATION.bib) 及[版本管理](RELEASING.md)。
+> yemaodiaoling-max (2026). *小代数 · 双积重合方程* (Version 1.0.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25673502](https://doi.org/10.5281/zenodo.25673502)
+
+For a specific claim, give its chapter and theorem or section. Use the [all-versions DOI](https://doi.org/10.5281/zenodo.25673501) for the project as a whole. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
+
+The [provenance statement](docs/provenance.md) describes human and AI contributions to the derivations, writing and checks. This working paper has not undergone independent peer review. The [literature review](docs/references.md) and [bibliography](docs/bibliography.md) identify earlier work and the scope of each claim.
+
+Original prose and figures use [CC BY 4.0](LICENSES/CC-BY-4.0.txt), code uses [MIT](LICENSES/MIT.txt), and project-generated CSV and JSON data in `data/` use [CC0 1.0](LICENSES/CC0-1.0.txt). See the [license map](LICENSE) for boundaries and exceptions.
+
+[Change log](CHANGELOG.md) · [Review and contributions](CONTRIBUTING.md) · [Release process](RELEASING.md) · [Automated checks](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)

@@ -69,9 +69,23 @@ def main():
     for field, value in dict(author=author, title="{"+cff["title"]+"}", year=year,
                              version=version, date=date, note=preferred["notes"], url=cff["url"]).items():
         require(f"{field} = {{{value}}}" in bib, f"Check BibTeX {field}")
-    for page in ("README.md", "README.en.md", "CITING.md"):
+    doi = cff.get("doi")
+    require(doi == preferred.get("doi"), "Preferred citation DOI mismatch")
+    bib_dois = re.findall(r"^\s*doi\s*=\s*\{([^}]+)\}", bib, re.M | re.I)
+    require(bib_dois == ([doi] if doi else []), "BibTeX DOI mismatch")
+    if doi:
+        require(re.fullmatch(r"10\.5281/zenodo\.\d+", doi), "Expected a Zenodo DOI")
+        require(doi != "10.5281/zenodo.25673501", "Use a version DOI for the working paper")
+    entries = re.split(r"^## v\S+ · \d{4}-\d\d-\d\d$", read("CHANGELOG.md"), flags=re.M)
+    if doi:
+        require(f"https://doi.org/{doi})" in entries[1], "Check release DOI in change log")
+        require(all(doi not in entry for entry in entries[2:]), "Reused an older release DOI")
+    for page in ("README.md", "README.en.md", "README.zh-CN.md", "CITING.md"):
         text = read(page)
         require(f"{REPO}/releases/tag/{tag}" in text or cff["url"] in text, f"Stale version: {page}")
+        links = set(re.findall(r"\(https://doi\.org/(10\.5281/zenodo\.\d+)\)", text))
+        links.discard("10.5281/zenodo.25673501")
+        require(links == ({doi} if doi else set()), f"Check version DOI: {page}")
         if page == "CITING.md":
             require(date in text and cff["title"] in text, "Stale example")
             versions = re.findall(re.escape(REPO) + r"/(?:blob|tree)/(v[\d.]+)", text)
