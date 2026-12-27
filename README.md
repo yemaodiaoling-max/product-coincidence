@@ -2,7 +2,7 @@
 
 [Core paper](paper/README.md) · [English PDF · 19 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
 
-[Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf)
+[Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
 [Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 

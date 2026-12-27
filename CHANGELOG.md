@@ -4,6 +4,8 @@
 
 ## Independent preprint · 2026-12-27
 
+[Zenodo v1.0 · 10.5281/zenodo.25680364](https://doi.org/10.5281/zenodo.25680364) · [BibTeX](paper/coupled-shifts/CITATION.bib)
+
 [Coupled diagonal shifts](paper/coupled-shifts/README.md) adds an independent bilingual article and six exact checks. The classification, DOI and release files for the core project v1.2.0 are unchanged.
 
 [共享对角平移](paper/coupled-shifts/README.md)为独立论文，附中英文全文与六项核验。原项目 v1.2.0 的定理、DOI 和发行文件保持不变。

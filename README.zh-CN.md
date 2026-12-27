@@ -2,7 +2,7 @@
 
 **Ordinary–Hadamard product coincidence**
 
-[独立预印本 · 共享对角平移的完美匹配与单值群](paper/coupled-shifts/README.md) · [英文论文](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文论文](paper/coupled-shifts/coupled-shifts-zh.pdf)
+[独立预印本 · 共享对角平移的完美匹配与单值群](paper/coupled-shifts/README.md) · [英文论文](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文论文](paper/coupled-shifts/coupled-shifts-zh.pdf) · [论文DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
 [中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [本版勘误](REVIEW.md)
 

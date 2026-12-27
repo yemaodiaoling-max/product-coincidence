@@ -4,6 +4,8 @@
 
 yemaodiaoling-max · Version 1.0 · 27 December 2026 · Preprint, not peer reviewed
 
+[Zenodo DOI 10.5281/zenodo.25680364](https://doi.org/10.5281/zenodo.25680364) · [Article BibTeX](CITATION.bib) · [Source for the archived PDFs](https://github.com/yemaodiaoling-max/product-coincidence/tree/42e5e3144bd79026b9d173fa575c2e2b88968391/paper/coupled-shifts)
+
 A known matrix fixes the constant terms of several determinant equations. The unknowns are diagonal shifts shared across the equations. How many shifts make every matrix singular, and how many coordinates determine the whole shift?
 
 For any fixed admissible weights and a general complex matrix, the number of solutions is the permanent of the support mask. Two masks of order four both give four solutions. Adding one entry that belongs to no matching changes the monodromy group from order four to order eight. It also makes either of the last two coordinates sufficient to identify the solution.
@@ -33,6 +35,10 @@ In the checks directory use Python with SymPy 1.14 and assertions enabled. The t
 | [python -B pencil.py](checks/pencil.py) | Exact pencils of orders six and twenty-four |
 
 ## Attribution
+
+> yemaodiaoling-max (2026). *Perfect matchings and monodromy of coupled diagonal shifts* (Version 1.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25680364](https://doi.org/10.5281/zenodo.25680364)
+
+Use the version DOI above for either language. The [all-versions DOI](https://doi.org/10.5281/zenodo.25680363) tracks the latest version of the preprint.
 
 This article has its own citation, separate from the earlier classification. AI tools were used extensively in developing, checking and writing the arguments. Original text and figures are licensed under CC BY 4.0, scripts under MIT and project-generated numerical outputs under CC0 1.0. See the [license map](../../LICENSE).
 

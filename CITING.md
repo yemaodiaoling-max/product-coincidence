@@ -2,6 +2,8 @@
 
 [Overview](README.md) · [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Bibliography](docs/bibliography.md) · [中文引用说明](#引用与再使用)
 
+For *Perfect matchings and monodromy of coupled diagonal shifts*, use the [separate preprint citation](paper/coupled-shifts/README.md) and [article BibTeX](paper/coupled-shifts/CITATION.bib). 《共享对角平移的完美匹配与单值群》有独立的[论文 DOI](https://zenodo.org/records/25680364)。
+
 ## Working paper v1.2.0
 
 > yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.2.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730)
