@@ -9,3 +9,5 @@
 - [四用户九解](alignment.html)　切换参数，比较实解数量、直达增益与稳定性。 [数学说明](../docs/applications/nine-solutions.md)
 - [单矩阵的幂](powers.html)　用三条恒等式做初等演示。实数情形还能缩减为平方和立方。 [数学说明](../docs/algebra/power-test.md)
 - [骰子反演](dice.html)　比较模和与同点条件分布，观察相同输出的两组输入。 [数学说明](../docs/applications/inverse.md)
+
+演示实现采用 [MIT](../LICENSES/MIT.txt)，其中的原创说明与图示采用 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)。分享单页文件时请保留两类声明。详见[再使用示例](../CITING.md)。

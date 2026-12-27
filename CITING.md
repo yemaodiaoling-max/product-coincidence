@@ -1,0 +1,25 @@
+# 引用与再使用
+
+[首页](README.md) · [成果来源与 AI 参与](docs/provenance.md) · [引用书目](docs/bibliography.md) · [许可范围](LICENSE)
+
+## 引用这份工作稿
+
+> yemaodiaoling-max. 《小代数 · 双积重合方程》. 研究工作稿，v1.0.0，2026-12-27. [版本原文](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0).
+
+署名沿用发布账号。AI 参与推导、写作与核验，文稿未经独立同行评议。可直接下载 [BibTeX](CITATION.bib) 或读取 [CITATION.cff](CITATION.cff)。研究正文是推荐引用对象。需要精确定位时请把下列信息附在版本之后。
+
+| 使用对象 | 定位示例 |
+|---|---|
+| 一条定理 | [D114，全文开头的分类定理与 §8](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/docs/core/classification.md)，注明复数域及权重假设 |
+| 一个反例 | [D116 的整数例](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/docs/core/hidden-singularity.md)与 [核验程序](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/checks/hidden_singularity.py) |
+| 复算一张表 | [数据文件](https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/data/stability110.csv)、参数和 `python -m checks stability`，注明所用环境 |
+| 尚未发行的修订 | 给出完整提交号和该提交下的文件链接，注明引用日期 |
+
+引述已有定理时请直接引用原作者及相应版本。若同时使用本项目的推导，再列本项目。D 编号是内部索引，章节移动或重编号时以所引版本中的文件为准。
+
+## 转载、翻译或改编
+
+- **文字和原创图示**沿用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)。例如视频简介可写“据 yemaodiaoling-max《[小代数 · 双积重合方程](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0)》D114 改编，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，图示重绘、证明节略”。修改说明按实际情况填写，保留适用的原始声明。
+- **程序**按 [MIT](LICENSES/MIT.txt) 保留版权与许可声明。整页复用离线演示时还要保留文稿与图示的署名。
+- **原始数值**的范围见 [CC0 1.0](LICENSES/CC0-1.0.txt) 与[数据说明](data/README.md)。标出版本便于他人复算。
+- 引用建议服务于学术追溯。权利与义务以[分区授权说明](LICENSE)指向的协议为准。仓库之外的视频、声音和人物素材不在本次授权范围内。

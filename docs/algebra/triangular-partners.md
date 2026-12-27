@@ -2,7 +2,7 @@
 
 [研究目录](../README.md) · D030 · [适用范围与复现](../reproducing.md)
 
-参照 Copenhaver、Hiller、Sciortino 的 [A Schur-fire Way to Make Matrix Products Coincide](https://scholarship.claremont.edu/jhm/vol16/iss1/4/)，JHM 16(1)，2026 年，第 34–38 页。原文定理 1 限定求上三角搭档，第 36 页引入左右搭档，第 37–38 页讨论两者的交。下面给出与 [26](partners.md)、[27](squares.md) 的精确联系。
+参照 Copenhaver、Hiller、Sciortino 的 [A Schur-fire Way to Make Matrix Products Coincide](https://scholarship.claremont.edu/jhm/vol16/iss1/4/)，*Journal of Humanistic Mathematics* 16(1)，2026 年，第 29–40 页。下文主要对照第 34–38 页。原文定理 1 限定求上三角搭档，第 36 页引入左右搭档，第 37–38 页讨论两者的交。下面给出与 [26](partners.md)、[27](squares.md) 的精确联系。
 
 记 $R(A)=\{X:AX=A\circ X\}$，$L(A)=\{X:XA=A\circ X\}$。显然
 

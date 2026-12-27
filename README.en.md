@@ -1,6 +1,6 @@
 # Ordinary–Hadamard product coincidence
 
-[中文首页](README.md) · [Research index](docs/README.md) · [Verification](docs/reproducing.md) · [Changes](CHANGELOG.md) · [CI](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
+[Research draft v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [中文首页](README.md) · [Research index](docs/README.md) · [Verification](docs/reproducing.md) · [Changes](CHANGELOG.md) · [CI](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
 
 This research draft studies pairs of complex square matrices satisfying $AB=A\circ B$, where $\circ$ denotes entrywise multiplication. Fixing $A$ makes the columns of $B$ independent kernel problems. Allowing both factors to vary leads to a bilinear incidence variety.
 
@@ -17,3 +17,9 @@ python -m checks --all
 ```
 
 The package uses exact arithmetic for branch membership and recognition. The checks include sample computations and numerical diagnostics. They do not constitute a formal verification of the general proofs. This is an AI-assisted research draft without independent peer review or a claim of priority.
+
+## Citation and reuse
+
+Cite the [versioned draft](CITING.md) with the chapter and precise claim. See [CFF](CITATION.cff), [BibTeX](CITATION.bib), the [bibliography](docs/bibliography.md) and [provenance and AI disclosure](docs/provenance.md). Credit prior results directly to their authors.
+
+Original prose and figures are licensed under CC BY 4.0, code under MIT, and project-generated numerical CSV and JSON files in `data/` under CC0 1.0. The [license map](LICENSE) explains the scope, including mixed HTML demos and third-party material.

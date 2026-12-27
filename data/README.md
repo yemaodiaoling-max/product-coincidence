@@ -11,3 +11,5 @@
 | [brute.csv](brute.csv) | 用小阶二元矩阵相容族直接枚举作对照 | 同上，特征 0 表示整数运算 |
 
 常规核验不覆写文件。显式运行 `python -m checks.subalgebras --save` 会重建最后两份 CSV。文件名中的旧编号用于定位证书。
+
+本目录的 CSV 和 JSON 是项目计算数据，按 [CC0 1.0](../LICENSES/CC0-1.0.txt) 提供。表值的外部对照见[子代数计数](../docs/algebra/subalgebras.md)。说明文字适用 [CC BY 4.0](../LICENSES/CC-BY-4.0.txt)。

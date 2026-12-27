@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "引用数学结果时请同时标注版本、文档路径与命题或章节。使用他人成果时请直接引用原文。"
+title: "小代数 · 双积重合方程"
+authors:
+  - name: "yemaodiaoling-max"
+repository-code: "https://github.com/yemaodiaoling-max/product-coincidence"
+url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0"
+version: "1.0.0"
+date-released: "2026-12-27"
+license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.0.0/LICENSE"
+abstract: >-
+  AI-assisted mathematical research notes on ordinary and Hadamard matrix product
+  coincidence, with reproducible examples and scripts. Not independently peer reviewed.
+  Research text and figures are CC BY 4.0, code is MIT, and original CSV/JSON data
+  under data/ are CC0 1.0. See LICENSE for scope and exceptions.
+keywords:
+  - bilinear equations
+  - Hadamard product
+  - irreducible components
+  - matrix completion
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "yemaodiaoling-max"
+  title: "小代数 · 双积重合方程"
+  year: 2026
+  version: "1.0.0"
+  date-released: "2026-12-27"
+  url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0"
+  notes: "研究工作稿 v1.0.0，AI 辅助，未经独立同行评议"

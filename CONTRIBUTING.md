@@ -5,14 +5,14 @@
 - 修改定理时同步检查 [研究目录](docs/README.md) 与引用它的结论。明确区分一般点、全部输入、样本及特殊纤维。
 - 给出反例时优先保留整数或有理数矩阵，附最短的验证方法。若只能提供数值证据，记录精度和残差。
 - 添加核验程序时放在 `checks/`，使其能从根目录运行且默认不改写输入。将测试范围登记到 [复现说明](docs/reproducing.md)。
-- 新的过程记录、搜索缓存和媒体工程不进入研究正文。新引用应尽量标到原文中的定理或章节。
+- 新的过程记录、搜索缓存和媒体工程不进入研究正文。数学文献在使用处链接原文，尽量标到定理或章节，并同步[引用书目](docs/bibliography.md)的来源及反向链接。相同成果的预印本、期刊版合列。新增贡献要说明已有工作与本稿推导的分界。
 - 运行 `python tools/check_docs.py` 和 `python -m checks --all`。如果对某一结论提出异议，请保留旧命题的准确表述以便比较。
 
-本项目尚未选择公开分发许可。正式引用时请记录实际使用的版本、文档名和命题编号，勿将项目内复核标成同行评议。
+本项目采用[分区授权](LICENSE)。贡献前请确认有权按相应条款提供内容。第三方材料要保留原署名、来源和许可。正式引用时请记录实际使用的版本、文档名和命题编号，勿将项目内复核标成同行评议。
 
 ## 维护者的更新流程
 
-[项目首页](README.md) · [更新记录](CHANGELOG.md) · [自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
+[项目首页](README.md) · [更新记录](CHANGELOG.md) · [版本管理](RELEASING.md) · [自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
 
 ### 1. 同步工作区
 
@@ -42,6 +42,7 @@ cd product-coincidence
 
 ```sh
 python tools/check_docs.py
+python tools/check_references.py
 python -m checks --all
 git status --short
 git diff --check
@@ -68,3 +69,5 @@ git ls-remote origin refs/heads/main
 ```
 
 核对最后两条命令的提交编号，在[自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)确认同一提交通过。若推送被拒绝，先用 `git fetch origin` 查看远端变化，再合并或提交修正。引用某次结果时，在 GitHub 的文件页按 `y` 切换到固定版本，再复制地址。
+
+发布版本前另按[版本管理](RELEASING.md)核对 CFF、BibTeX、版本号与许可。日常修订保留上一发行版的固定引用链接，未发布稿按提交号引用。书目检查只比较 `docs/` 中普通 Markdown 外链与书目行的对应关系，作者、题名、版本、定理号和实际用途仍需逐项查原文。

@@ -4,6 +4,15 @@
 
 记录影响阅读、引用和复现的变化。后续条目按日期倒序排列。
 
+## v1.0.0 · 2026-12-27
+
+[固定版本](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.0.0) · [发布说明](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0)
+
+- 首个编号版本。数学文字与图示、程序、原始数值分别采用 CC BY 4.0、MIT、CC0 1.0，范围见 [LICENSE](LICENSE)。
+- 增加 [CFF](CITATION.cff)、[BibTeX](CITATION.bib)、[来源与 AI 参与说明](docs/provenance.md)和[版本规则](RELEASING.md)。
+- 补充同题论文的整篇页码与实际引用位置，补回错排、逆特征值、骰子反演、矩阵空间与干扰对齐等出处。列出[书目和使用位置](docs/bibliography.md)，说明逆特征值问题的计重依据。
+- 自动检查新增书目对应关系、引文格式和版本一致性。主分类的数学陈述及计算证书保持不变。
+
 ## 首次公开整理
 
 - [全阶分类](docs/core/classification.md)按阶数区分方向空间与仿射解集，保留低阶例外。[系数识别](docs/core/recognition.md)说明哪些输入能化到这类方程。

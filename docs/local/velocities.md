@@ -2,6 +2,8 @@
 
 [研究目录](../README.md) · D041 · [适用范围与复现](../reproducing.md)
 
+二次模型的已有理论见 [Bulois，定理 2.2](https://arxiv.org/pdf/1706.05456#page=7) 和[对角点分析](diagonal.md)。把满足初项方程的方向提升为原方程的解弧还需要另外论证。
+
 只研究
 $$
 \Gamma_0=\{(A,B):AB=A\circ B\}

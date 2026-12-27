@@ -1,6 +1,6 @@
 # 研究目录
 
-[首页](../README.md) · [入门](tour.md) · [核验](reproducing.md) · [文献与边界](references.md) · [演示](../demos/README.md)
+[首页](../README.md) · [入门](tour.md) · [核验](reproducing.md) · [文献与边界](references.md) · [引用书目](bibliography.md) · [成果来源](provenance.md) · [引用版本](../CITING.md) · [演示](../demos/README.md)
 
 ## 证明依赖
 

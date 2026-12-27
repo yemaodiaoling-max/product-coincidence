@@ -2,6 +2,8 @@
 
 **Product coincidence of ordinary and Hadamard multiplication**
 
+[研究工作稿 v1.0.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs/provenance.md) · [引用书目](docs/bibliography.md) · [授权范围](LICENSE)
+
 $$
 \Gamma_n=\{(A,B)\in M_n(\mathbb C)^2: AB=A\circ B\},
 \qquad (A\circ B)_{ij}=a_{ij}b_{ij}.
@@ -65,3 +67,5 @@ print(branch_info(A, B)["number"])    # 2
 本仓库是有人类参与选题和审阅、由多个 AI 模型辅助推导及整理的**研究工作稿**。文稿给出证明和可核验例子，尚未经独立同行评议。没有宣称所有结果首创。复代数分支数不能读成实点集连通分支数。识别算法覆盖指定加权家族，其他系数表仍需独立分析。
 
 数学正文在 `docs/`，可复用算法在 `coincidence/`，核验和标准数据分别在 `checks/` 与 `data/`。[更新记录](CHANGELOG.md) · [复核与维护流程](CONTRIBUTING.md) · [自动检查](https://github.com/yemaodiaoling-max/product-coincidence/actions/workflows/checks.yml)
+
+数学文字与原创图示采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)，代码采用 [MIT](LICENSES/MIT.txt)，项目生成的原始数据采用 [CC0 1.0](LICENSES/CC0-1.0.txt)。完整边界见[分区授权](LICENSE)。引用定理时请标明版本、文档和命题位置。参见 [BibTeX](CITATION.bib) 及[版本管理](RELEASING.md)。

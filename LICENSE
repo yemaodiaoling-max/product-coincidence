@@ -1,0 +1,46 @@
+小代数 · 双积重合方程  /  Ordinary–Hadamard product coincidence
+https://github.com/yemaodiaoling-max/product-coincidence
+
+本项目按内容分区授权。以下各项分别适用于所列材料，使用者不能为
+同一材料任选一种条款。授权以贡献者实际拥有并可授予的权利为限。
+
+1. 研究正文与图示  /  Research text and figures  ·  CC BY 4.0
+
+   项目原创的数学表述、证明文字、教学内容及图示，包括 Markdown
+   文件和演示页面中的相应内容，采用知识共享署名 4.0 国际许可协议。
+   署名可用 yemaodiaoling-max（小代数 · 双积重合方程）。
+   分享时请保留相应署名、来源及许可信息，并说明是否有修改。
+   Original prose, mathematical exposition, teaching materials and figures
+   (including those embedded in demos) are licensed under CC BY 4.0.
+   Credit yemaodiaoling-max, link the source and license, and indicate changes.
+   https://creativecommons.org/licenses/by/4.0/
+   LICENSES/CC-BY-4.0.txt
+
+2. 程序  /  Software  ·  MIT
+
+   项目原创的程序、脚本、自动化配置、文档中的示例代码和演示页面的
+   HTML、CSS、JavaScript 实现采用 MIT 许可。分发程序或其实质部分时
+   请保留版权和许可声明。页面中的文稿、图示仍适用第 1 项。
+   Original code in coincidence/, checks/, tools/, workflows, code examples
+   and demo implementations is distributed under the MIT License. Include
+   the copyright and permission notices in copies or substantial portions.
+   LICENSES/MIT.txt
+
+3. 数值材料  /  Numerical data  ·  CC0 1.0
+
+   data/ 下由项目计算产生的 CSV、JSON 数据及数值证书以 CC0 1.0
+   贡献至公共领域，范围以法律允许为限。建议注明数据版本以便复核。
+   Project-generated CSV and JSON data in data/ are dedicated to the public
+   domain under CC0 1.0 to the extent possible. Citation is appreciated.
+   https://creativecommons.org/publicdomain/zero/1.0/
+   LICENSES/CC0-1.0.txt
+
+4. 范围  /  Scope
+
+   第三方材料、引用、依赖和许可文本各依原有条款处理。本项目不对
+   数学事实、概念、方法或公式本身主张排他著作权。使用本许可不表示
+   项目认可某个衍生版本。示例和引文格式见 CITING.md。
+   Third-party material, quotations, dependencies and license texts retain
+   their own terms. No exclusive rights are claimed over mathematical facts,
+   concepts, methods or formulas as such. No endorsement is implied.
+   The full license texts above govern. See CITING.md for examples.

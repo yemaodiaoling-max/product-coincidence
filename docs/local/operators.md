@@ -198,7 +198,7 @@ for n in range(2, 6):
 
 ## 7　与已有理论的关系
 
-- **传递算子空间。** 传递性等价于零化空间没有秩一矩阵，这是 Azoff 判据的一阶情形，见 Davidson、Marcoux、Radjavi 的 [Transitive spaces of operators 第 2 页](https://arxiv.org/pdf/0706.2449#page=2)。本文用分块直接验证了这一方向。这里的工作量在于算出 (3) 的两个确切零化空间。
+- **传递算子空间。** 传递性等价于零化空间没有秩一矩阵，这是 [Azoff 判据](https://doi.org/10.1090/memo/0357)的一阶情形，本文据以下转述核对，见 Davidson、Marcoux、Radjavi 的 [Transitive spaces of operators 第 2 页](https://arxiv.org/pdf/0706.2449#page=2)。本文用分块直接验证了这一方向。这里的工作量在于算出 (3) 的两个确切零化空间。
 - **恰好长度的乘积张成。** Sanz、Pérez-García、Wolf、Cirac 的 [A quantum version of Wielandt’s inequality 第 1–2 页](https://arxiv.org/pdf/0909.5347#page=2) 区分了每个非零输入经过长度固定的作用能张成全空间，以及长度固定的乘积能张成全矩阵空间。两种步数的概念和可能不同的现象都已有先例。本文并未给算子组假设量子信道的归一化，不能直接套用它的信道结论。
 - **含恒等算子的情形。** 在复数域的列排列坐标中，$T_{E_{ij}}^*=T_{E_{ji}}$，故 $\mathbb C I_V+\mathcal S$ 是算子系统。其第 $m$ 次幂即 $\mathcal S^{\le m}$。Chávez-Domínguez 与 Swift 在 [Connectivity for quantum graphs，定义 3.1](https://arxiv.org/pdf/1911.00446#page=4) 用某次幂能否张成全矩阵空间定义连通性。本文证明这个系统连通，并算出最小长度。
 - **维数扩张。** Lubotzky、Zelmanov 的 [Dimension expanders](https://doi.org/10.1016/j.jalgebra.2005.12.033) 讨论小子空间在一组算子作用下的乘性扩张。第 2 节在一个特定模型中给出加性扩张的精确下界，条件是像空间尚未充满。

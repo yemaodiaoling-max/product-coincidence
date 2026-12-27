@@ -2,6 +2,8 @@
 
 [研究目录](../README.md) · D007 · [适用范围与复现](../reproducing.md)
 
+下文的组合数 $R(k,t)$ 是 [OEIS A047920](https://oeis.org/A047920) 中的 $T(k,t)$。第一条容斥式见条目中 Philippe Deléham 的公式，排列解释见 Robert Ferreol 的注释。这里要证明的是补全问题何时给出这些数。
+
 取 $n\ge3$，给定矩阵 $A$ 的所有非对角元。选两个指标集 $I,J\subseteq[n]$。
 
 - $I$ 指出可改的对角元，其他对角元预先写定。

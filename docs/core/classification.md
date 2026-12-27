@@ -2,6 +2,8 @@
 
 [研究目录](../README.md) · D114 · [适用范围与复现](../reproducing.md)
 
+原方程已见 [Copenhaver、Hiller、Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/)。本文的对象是两张矩阵同时变化时的复代数解集，逐格加权的假设见下文。已有工作的范围见[文献对照](../references.md)。
+
 全文在 $\mathbb C$ 上。保留对角格，允许每个非对角格独立改变，包括特殊取值。
 
 $$
