@@ -4,7 +4,7 @@
 
 [中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [本版勘误](REVIEW.md)
 
-[研究工作稿 v1.1.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
+[研究工作稿 v1.1.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [DOI 10.5281/zenodo.25675576](https://doi.org/10.5281/zenodo.25675576) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
 
 $$
 \Gamma_n=\{(A,B)\in M_n(\mathbb C)^2: AB=A\circ B\},

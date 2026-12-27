@@ -4,11 +4,11 @@
 
 ## v1.1.0 · 2026-12-27
 
-[Release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [Fixed source](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-zh.pdf)
+[DOI 10.5281/zenodo.25675576](https://doi.org/10.5281/zenodo.25675576) · [Release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.1.0) · [Fixed source](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-zh.pdf)
 
 The [English edition](docs/README.md) includes the full mathematical text, proofs and references. The [Chinese edition](docs-zh/README.md) follows the same chapter order. Both editions incorporate the [corrections to v1.0.0](REVIEW.md), including a sign in the rank-pair construction, a missing term in the three-cycle example, and hypotheses on low orders and degeneracy. The component counts in D114 are unchanged.
 
-The automated checks now compare both editions and their bibliographies. The geometry examples test the three-cycle arc and its tangent line symbolically. Use the fixed source link to cite this release. The previous [v1.0.0 release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) is unchanged.
+The automated checks now compare both editions and their bibliographies. The geometry examples test the three-cycle arc and its tangent line symbolically. Use the version DOI above to cite this release. The previous [v1.0.0 release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.0.0) is unchanged.
 
 本版新增完整英文数学正文及证明，中文对应稿同步修订。两版可逐篇切换。主要勘误、证明补充及适用范围见[复核说明](REVIEW.md)。D114 的全阶分支数不变。首版的归档和版本标签保留。
 

@@ -1,6 +1,6 @@
 # From linear fibers to irreducible components
 
-[Project overview](README.md) · [Working paper v1.1.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0) · [中文首页](README.zh-CN.md)
+[Project overview](README.md) · [Working paper v1.1.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.1.0) · [DOI 10.5281/zenodo.25675576](https://doi.org/10.5281/zenodo.25675576) · [中文首页](README.zh-CN.md)
 
 This English guide follows [D114, §§1–9](docs/core/classification.md) and [D111, §1](docs/core/directions.md). It derives the fiber description, the count from the support classification and the dimension of the triangular families. The full induction proving that the list is exhaustive appears in D114. [English text and proofs](docs/README.md) · [English PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.1.0/product-coincidence-1.1.0-en.pdf) · [中文全文](docs-zh/README.md)
 
