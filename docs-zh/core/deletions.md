@@ -24,6 +24,7 @@ $$
 ## 文献与结论边界
 
 - [Copenhaver、Hiller 和 Sciortino](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) 讨论无权情形两种乘积重合。期刊摘要可确认这一重叠，仅凭摘要无法断定原文没有更强结果。
+- 对森林，任意配对的根性已由 [Conca、De Negri 和 Gorla，定理 4.1](https://arxiv.org/abs/2203.08732) 推出。论文第 5 节比较四环 $K_{2,2}$ 上的标准配对，并将相容全序的存在性联系到删格辅助图上的正匹配。
 - [Conca 和 Welker，推论 1.2(2)](https://arxiv.org/abs/1801.07916) 对各边共用同一配对的理想给出素性或完全交性质向子图的传递。[Liwski，定理 3.18 和 4.2](https://arxiv.org/abs/2512.22954) 给出森林情形的零集分类与维数。这里配对随边改变，完整的图有环。支撑计数本身不主张首创。
 - [旧版](https://doi.org/10.5281/zenodo.25675576)已含[整方向空间传递论证](directions.md)、[图引理](graph-deletion.md)、[完整方程分类](classification.md)及高阶删格计数。本次新增可约情形的传递论证、三阶任意删格的全序存活判据和显式仿射映射。证明采用标准约化判据 [Stacks，Tag 031R](https://stacks.math.columbia.edu/tag/031R)。期望公式与纤维大小是直接推论。检索不足以证明优先权。
 

@@ -34,4 +34,11 @@
 \bi{The ideal is prime exactly when $D$ meets every row and column. Indeed the support count is one exactly then, and if every row is hit no index could come last in a compatible order. Theorem A gives reducedness.}
 {理想为素当且仅当 $D$ 触及每行和每列。恰在此时支撑项等于一，而每行都被触及时没有指标能排在相容全序的最后。约化性由定理 A 给出。}
 
+\sub{A four-cycle and a matching}{四环与匹配}
+\bi{Retain only the upper left two-by-two block in order three. The graph is $K_{2,2}$ with two isolated vertices. Our ideal is prime by the preceding criterion. The common dot-product ideal in dimension three on the same graph fails to be prime [4, Theorem 1.4(1)]. For a forest, even arbitrary edge forms generate a radical ideal by [6, Theorem 4.1], since a cycle with distinct edge labels would require a cycle in the forest.}
+{三阶只保留左上角二乘二子块，所得图为 $K_{2,2}$ 加两个孤立点。由上述判据，本方程的理想为素。同一张图改用三维标准点积，理想不为素 [4，定理 1.4(1)]。对森林，任意逐边双线性形式都生成根理想 [6，定理 4.1]，因为标签各异的环要求森林中有环。}
+
+\bi{For loopless $D$ form a different bipartite graph from $D$ and the diagonal matching. A matching is positive if vertex weights can make endpoint sums positive on the matching and negative on the remaining edges. Orient matching edges from rows to columns and the rest backwards. Contract the matching. The arrows become $j\to i$ for $(i,j)\in D$, and cycles lift and descend. By [4, Lemma 5.2(3)] the matching is positive exactly when this orientation is acyclic. In order three this decides whether any triangular component survives. Its exact count is the number of topological orders of the contracted graph, by reversing each order.}
+{若 $D$ 无自环，用删格和对角匹配另作二分图。正匹配指能给顶点赋权，使匹配边两端权重之和为正，其余边为负。匹配边由行指向列，其他边反向。收缩匹配边后，每个 $(i,j)\in D$ 给出 $j\to i$，有向环可双向对应。由 [4，引理 5.2(3)]，匹配为正恰在该定向无环时。三阶时这就判定了是否有三角分支存活。逐一反转全序，得到存活数恰为收缩图的拓扑排序数。}
+
 \input{distribution}

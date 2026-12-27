@@ -1,6 +1,6 @@
 # Ordinary–Hadamard product coincidence
 
-[Core paper](paper/README.md) · [English PDF · 18 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
+[Core paper](paper/README.md) · [English PDF · 19 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
 
 [Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 

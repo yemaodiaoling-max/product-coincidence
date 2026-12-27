@@ -36,6 +36,7 @@ The right column links each source to the chapters that cite it. Preprints are d
 | Philippe Caldero, Markus Reineke (2006). *On the quiver Grassmannian in the acyclic case* · [arXiv:math/0611074](https://arxiv.org/abs/math/0611074) | [D112](core/cycles.md), [Related work and scope](references.md) |
 | Oliver Lorscheid, Thorsten Weist (2017). *Representation type via Euler characteristics and singularities of quiver Grassmannians* · [arXiv:1706.00860](https://arxiv.org/abs/1706.00860) | [D112](core/cycles.md), [Related work and scope](references.md) |
 | Giovanni Cerulli Irelli, Francesco Esposito, Hans Franzen, Markus Reineke (2018). *Cell decompositions and algebraicity of cohomology for quiver Grassmannians* · [arXiv:1804.07736](https://arxiv.org/abs/1804.07736) | [Related work and scope](references.md) |
+| Aldo Conca, Emanuela De Negri, Elisa Gorla (2022). *Radical support for multigraded ideals* · [arXiv:2203.08732](https://arxiv.org/abs/2203.08732) | [D117](core/deletions.md) |
 | The Stacks Project Authors. *The Stacks Project*, Serre’s criterion for reducedness · [Tag 031R](https://stacks.math.columbia.edu/tag/031R) | [D117](core/deletions.md) |
 | yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence*, v1.1.0, D111, D113, D114 · [Zenodo](https://doi.org/10.5281/zenodo.25675576) | [D117](core/deletions.md) |
 | The Stacks Project Authors. *The Stacks Project*, Cohomology of projective space, Tag 01XS · [Source](https://stacks.math.columbia.edu/tag/01XS) | [D082](global/triangular.md) |
