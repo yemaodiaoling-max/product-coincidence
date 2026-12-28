@@ -1,5 +1,9 @@
 # Change log · 更新记录
 
+## Unreleased · 待发布
+
+Add a [six-topic reading guide](paper/guide/README.md) in English and Chinese. Its outlines of work in progress are separate from the archived papers. 新增双语六页导读和逐节证明索引。两篇存档论文与 DOI 保持不变。
+
 [Home](README.md) · [Contributing](CONTRIBUTING.md) · [Release process](RELEASING.md) · [History](https://github.com/yemaodiaoling-max/product-coincidence/commits/main/)
 
 ## Independent preprint · 2026-12-27

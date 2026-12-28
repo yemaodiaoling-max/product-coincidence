@@ -1,5 +1,7 @@
 # From linear fibers to irreducible components
 
+**[Start here · Six pages](paper/guide/digest.md)** · [中文六页精编](paper/guide/digest.zh.md) · [Bilingual PDF](paper/guide/coincidence.pdf) · [Choose a topic](paper/guide/README.md)
+
 [Project overview](README.md) · [Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [中文首页](README.zh-CN.md)
 
 [Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
