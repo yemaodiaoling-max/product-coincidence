@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper">
+<a class="back" href="{{ home }}">← {{ t("Project home","研究主页") }}</a>
+<div class="label">{{ t("Research note","研究札记") }} &nbsp; · &nbsp; v{{ edition.version }}</div>
+<h1>{{ t("The dual determinant of ordinary–Hadamard product coincidence","双积重合方程的对偶行列式") }}</h1>
+<p>{{ t("How far must the determinant expand before the first nonzero term appears? For an n × n complex matrix H, consider the linear operator", "行列式展开到第几次才会出现非零项？对 n 阶复矩阵 H，考虑线性算子") }}</p>
+<div class="math"><i>L</i><sub>H</sub>(<i>A</i>) = <i>A</i>ᵀ<i>H</i> − <i>A</i> ∘ <i>H</i></div>
+<p>{{ t("Write k for the dimension of its kernel. The Taylor expansion of det L at H starts no earlier than degree k. Pair the right and left kernels using the original product difference AB − A ∘ B. If every pair solves the original equation, the entire first compression vanishes and the determinant has order at least 2k.", "记核维数为 k。对偶行列式在 H 处的展开至少从 k 次开始。用原方程的差 AB − A ∘ B 配对左右核。若每一对都满足原方程，整个一阶压缩就会消失，行列式的重数至少为 2k。") }}</p>
+<div class="actions"><a class="btn" href="dual-{{ lang }}.pdf">{{ t("Two-page note","两页导读") }} · PDF ↗</a><a class="link" href="{{ docs }}dual/index.md">{{ t("All proofs","完整证明") }} ↗</a></div>
+<h2>{{ t("Two examples in order 41","两个四十一阶例子") }}</h2>
+<p><a href="{{ docs }}dual/extremum.md">{{ t("Maximum kernel dimension","核维数达到极值") }}</a> · {{ t("Add the identity to the all-ones matrix. The kernel has dimension 779 and the degree-779 term is nonzero.", "全一矩阵加上单位矩阵，核维数达到 779，行列式在第 779 次就出现了非零项。") }}</p>
+<p><a href="{{ docs }}dual/second-order.md">{{ t("Second-order cancellation","二阶拼接") }}</a> · {{ t("A different matrix with every entry nonzero has kernel dimension 81 and multiplicity 162. Its certificate checks the multiplicity at this particular matrix.", "另一张逐项非零矩阵的核维数为 81，直到第 162 次才出现非零项。计算证书核实的是这个具体例子的重数。") }}</p>
+<aside><h2>{{ t("What remains open","尚待解决") }}</h2><p>{{ t("Examples exist in every size from eight onward. They do not settle the general square-root lower bound for parametrizing the principal component.", "八阶起每一阶都有这类例子。主分支参数化的任意阶开方下界仍未解决。") }}</p></aside>
+<div class="links"><a href="{{ docs }}dual/quadrics.md">{{ t("Quadratic maps","二次映射判据") }}</a><a href="{{ docs }}dual/prior-art.md">{{ t("Prior work","文献比较") }}</a><a href="{{ docs }}reproducing.md">{{ t("Checks","复核程序") }}</a><a href="{{ home }}#cite">{{ t("Cite this note","引用本札记") }}</a></div>
+</article>
+{% endblock %}

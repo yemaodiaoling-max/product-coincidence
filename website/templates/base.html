@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ summary }}">
+<meta name="theme-color" content="#103e45">
+<link rel="canonical" href="{{ url }}">
+{% for alt, href in alternates.items() %}<link rel="alternate" hreflang="{{ alt }}" href="{{ href }}">
+{% endfor %}
+{% if google %}<meta name="google-site-verification" content="{{ google }}">{% endif %}
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ summary }}">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:type" content="{{ 'article' if item else 'website' }}">
+<link rel="icon" type="image/svg+xml" href="{{ root }}logo.svg">
+<link rel="stylesheet" href="{{ root }}site.css">
+{% if item %}
+<meta name="citation_title" content="{{ item.title }}">
+{% for author in authors %}<meta name="citation_author" content="{{ author }}">
+{% endfor %}<meta name="citation_publication_date" content="{{ date|replace('-','/') }}">
+<meta name="citation_language" content="{{ lang }}">
+<meta name="citation_pdf_url" content="{{ url }}{{ pdf }}">
+<meta name="citation_abstract_html_url" content="{{ url }}">
+{% if independent %}<meta name="citation_doi" content="{{ doi }}">{% endif %}
+{% endif %}
+<script type="application/ld+json">{{ schema|tojson }}</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a href="#main" class="skip">{{ t("Skip to content","跳至正文") }}</a>
+<header><div class="wrap top">
+  <a class="brand" href="{{ home }}"><img src="{{ root }}logo.svg" width="36" height="36" alt="">{{ t("Product coincidence","双积重合方程") }}</a>
+  <nav aria-label="{{ t('Main','主导航') }}">
+    <a href="{{ home }}#papers"{% if item %} aria-current="page"{% endif %}>{{ t("Papers","论文") }}</a>
+    <a href="{{ home }}components/"{% if slug=='components' %} aria-current="page"{% endif %}>{{ t("Explorer","分支实验") }}</a>
+    <a href="{{ home }}dual/"{% if slug=='dual' %} aria-current="page"{% endif %}>{{ t("Research note","研究札记") }}</a>
+    <a href="{{ home }}#cite">{{ t("Cite","引用") }}</a>
+  </nav>
+  <a class="language" id="lang" href="{{ other }}" hreflang="{{ t('zh-Hans','en') }}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+    {{ t("Chinese","英文版") }}</a>
+</div></header>
+<main class="wrap" id="main">{% block content %}{% endblock %}</main>
+<footer><div class="wrap foot"><div><strong>yemaodiaoling-max</strong><br>{{ t("AI assisted with the mathematics and writing. The manuscripts have not undergone independent peer review.","人工智能参与数学推导和写作。文稿尚未经过独立同行评议。") }}</div>
+<div class="links"><a href="{{ repo }}">GitHub</a><a href="https://doi.org/{{ series }}">Zenodo</a><a href="{{ source }}LICENSE">{{ t("Licenses","许可说明") }}</a></div></div></footer>
+</body></html>

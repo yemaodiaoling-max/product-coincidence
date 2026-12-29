@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper">
+<a class="back" href="{{ home }}#papers">← {{ t("All papers","论文目录") }}</a>
+<div class="label">{{ kind }} &nbsp; · &nbsp; v{{ version }}</div>
+<h1>{{ item.title }}</h1>
+<div class="byline">{{ authors|join(', ') }} &nbsp; · &nbsp; <time datetime="{{ date }}">{{ date }}</time></div>
+<section><h2>{{ t("Abstract","摘要") }}</h2><p>{{ item.abstract }}</p></section>
+<div class="actions"><a class="btn" href="{{ pdf }}">{{ t("Read full text","阅读论文全文") }} · PDF <span aria-hidden="true">↗</span></a>
+<a class="link" href="{{ materials }}">{{ t("Proofs and examples","证明与算例") }} ↗</a></div>
+<aside><h2>{{ t("A concrete case","一个具体的例子") }}</h2><p>{{ item.example }}</p>
+{% if not independent %}<a href="{{ home }}components/#d3-2">{{ t("Try deleting an equation","试着删去一条等式") }} →</a>{% endif %}</aside>
+<section class="ref"><h2>{{ t("Citation","引用") }}</h2>
+{% if independent %}<p>{{ t("Cite this preprint using its own DOI.", "引用这篇预印本时请使用其独立 DOI。") }}</p>
+{% else %}<p>{{ t("This paper appears in Ordinary–Hadamard product coincidence. Cite the collection DOI and specify Theorem A for the classification or Theorem B for the component maps.", "本文收录于《小代数 · 双积重合方程》。请引用所属工作稿的 DOI，分类注明定理 A，分支映射注明定理 B。") }}</p>{% endif %}
+<div class="links"><a href="https://doi.org/{{ doi }}">{{ doi }}</a><a href="citation.bib" download>{{ t("Download BibTeX","下载引文") }} ↓</a></div></section>
+</article>
+{% endblock %}

@@ -1,0 +1,177 @@
+"""Build the two static editions and verify them before deployment."""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import tempfile
+import time
+from pathlib import Path
+from urllib.request import urlopen
+from xml.etree import ElementTree as ET
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+from figure import draw
+from verify import check_site
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+PUBLIC = "https://yemaodiaoling-max.github.io/product-coincidence/"
+SERIES = "10.5281/zenodo.25673501"
+ED = json.loads((HERE / "edition.json").read_text("utf-8"))
+REPO = ED["repository-code"]
+assert REPO == "https://github.com/yemaodiaoling-max/product-coincidence"
+assert re.fullmatch(r"\d+\.\d+\.\d+", ED["version"])
+SOURCE = f"{REPO}/blob/v{ED['version']}/"
+ENV = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=True,
+                  undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+
+
+def read_asset(name, local):
+    if local:
+        data = (local / name).read_bytes()
+    else:
+        url = f"{REPO}/releases/download/v{ED['version']}/{name}"
+        for attempt in range(4):
+            try:
+                with urlopen(url, timeout=45) as response:
+                    data = response.read()
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+                time.sleep(2**attempt)
+    if not data.startswith(b"%PDF-") or hashlib.sha256(data).hexdigest() != ED["sha256"][name]:
+        raise ValueError(f"Wrong PDF for the pinned edition: {name}")
+    return data
+
+
+def papers():
+    entries = json.loads((HERE / "papers.json").read_text("utf-8"))
+    for entry in entries:
+        slug = entry["slug"]
+        if not re.fullmatch(r"[a-z0-9-]+", slug):
+            raise ValueError(f"Invalid slug: {slug}")
+        if slug == "classification":
+            entry.update(independent=False, date=ED["date-released"], version=ED["version"],
+                         authors=ED["authors"], doi=ED["doi"])
+            entry["bib"] = (f"@unpublished{{productCoincidence_v{ED['version'].replace('.', '_')},\n"
+                            + "  author = {" + " and ".join("{"+a+"}" for a in ED["authors"]) + "},\n"
+                            + "  title = {{" + ED["title"] + "}},\n"
+                            + f"  year = {{{entry['date'][:4]}}},\n  date = {{{entry['date']}}},\n"
+                            + f"  version = {{{entry['version']}}},\n  doi = {{{entry['doi']}}},\n"
+                            + f"  url = {{https://doi.org/{entry['doi']}}},\n"
+                            + "  note = {Working paper. Classification paper, Theorems A and B}\n}\n")
+        else:
+            key = entry["article"]
+            assert re.fullmatch(r"[a-z0-9-]+", key)
+            bib = (ROOT / "paper" / key / "CITATION.bib").read_text("utf-8")
+            fields = dict(re.findall(r"^\s*(\w+) = \{(.+)\},?$", bib, re.M))
+            assert fields["title"] == entry["en"]["title"]
+            entry.update(independent=True, date=fields["date"], version=fields["version"],
+                         authors=[author.strip("{} ") for author in fields["author"].split(" and ")],
+                         doi=fields["doi"], bib=bib)
+    return entries
+
+
+def render(output, local):
+    entries = papers()
+    full = {name: read_asset(name, local) for name in ED["sha256"]}
+    google_path = HERE / "google-verification.txt"
+    google = google_path.read_text("ascii").strip() if google_path.exists() else ""
+    if google and not re.fullmatch(r"[\w-]{10,160}", google, re.ASCII):
+        raise ValueError("Expected only the public Search Console HTML tag content")
+    for name in ("logo.svg", "site.css", "count.js"):
+        shutil.copyfile(HERE / name, output / name)
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    pages = ["", "components", "dual", *(p["slug"] for p in entries)]
+    urls = set()
+    for lang, locale in [("en", "en"), ("zh", "zh-Hans")]:
+        en = lang == "en"
+        def t(english, chinese):
+            return english if en else chinese
+        docs = SOURCE + t("docs/", "docs-zh/")
+        for p in entries:
+            p["kind"] = t("Preprint", "预印本") if p["independent"] else t("Core paper", "核心论文")
+        info = {
+            "": (t("Ordinary–Hadamard product coincidence | AB = A ∘ B", "小代数 · 双积重合方程 | AB = A ∘ B"),
+                 t("When does matrix multiplication equal the Hadamard product? Read the component classification, explore deletion of equations and study diagonal shifts.",
+                   "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类与对角平移论文，动手验证删去等式对解空间的影响。")),
+            "components": (t("Counting irreducible components of AB = A ∘ B", "双积重合方程的不可约分支计数"),
+                           t("Omit equations in orders three to six and see how the number of irreducible components changes.",
+                             "选择三至六阶方阵中的位置，查看删去等式后的不可约分支数、解空间维数与三阶修正项。")),
+            "dual": (t("The dual determinant of ordinary–Hadamard product coincidence", "双积重合方程的对偶行列式"),
+                     t("Two full-support matrices of order 41 illustrate the difference between kernel dimension and determinant multiplicity.",
+                       "两个四十一阶全非零矩阵揭示了核维数与行列式重数的关系。"))
+        }
+        for slug in pages:
+            path = (slug + "/") if slug else ""
+            dest = t("", "zh/") + path
+            page = output / dest
+            page.mkdir(exist_ok=True, parents=True)
+            url = PUBLIC + dest
+            assert url not in urls
+            urls.add(url)
+            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
+            alt = {"en": PUBLIC + path, "zh-Hans": PUBLIC + "zh/" + path, "x-default": PUBLIC + path}
+            root = "../" * dest.count("/") or "./"
+            home = "../" if slug else "./"
+            other = root + t("zh/", "") + path
+            pub = next((p for p in entries if p["slug"] == slug), None)
+            obj = pub[lang] if pub else None
+            title, summary = (obj["title"], obj["teaser"]) if obj else info[slug]
+            schema = {"@context": "https://schema.org", "@type": "ScholarlyArticle" if pub else "WebPage",
+                      "name": title, "url": url, "inLanguage": locale, "description": summary}
+            args = {}
+            if pub:
+                independent = pub["independent"]
+                fname = f"{slug}-{lang}.pdf"
+                if independent:
+                    key = pub["article"]
+                    data = (ROOT / "paper" / key / f"{key}-{lang}.pdf").read_bytes()
+                    materials = docs + pub["guide"]
+                else:
+                    data = full[f"product-coincidence-{ED['version']}-{lang}.pdf"]
+                    materials = docs + "core/deletions.md"
+                (page / fname).write_bytes(data)
+                (page / "citation.bib").write_text(pub["bib"], encoding="utf-8")
+                args = dict(pub, materials=materials, pdf=fname)
+                schema.update(headline=title, abstract=obj["abstract"], datePublished=pub["date"],
+                              author=[{"@type":"Person","name":name} for name in pub["authors"]],
+                              encoding={"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":url+fname})
+                uri = "https://doi.org/" + pub["doi"]
+                if independent:
+                    schema["identifier"] = uri
+                else:
+                    schema["isPartOf"] = {"@type":"CreativeWork", "url":uri, "name":t(ED["title"],"小代数 · 双积重合方程")}
+            if slug == "dual":
+                name = f"dual-{lang}.pdf"
+                (page / name).write_bytes(full[name])
+            args.update(title=title, summary=summary, schema=schema, edition=ED, lang=lang, locale=locale,
+                        t=t, en=en, root=root, slug=slug, home=home, url=url, other=other, alternates=alt,
+                        source=SOURCE, docs=docs, repo=REPO, series=SERIES, papers=entries, item=obj,
+                        google=google if not dest else "", figure=draw(t("The saddle z = xy with two straight lines through one point", "马鞍面上的两条直线交于一点")) if not slug else "")
+            name = "paper" if pub else (slug or "home")
+            html = ENV.get_template(name+".html").render(**args)
+            (page / "index.html").write_text(html, encoding="utf-8")
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    check_site(output, PUBLIC, urls)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf-dir", type=Path, help="Use a local GitHub Release asset folder")
+    opts = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Checks require assertions")
+    dest = ROOT / "build/pages"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.is_symlink() or dest.resolve() != ROOT / "build/pages":
+        raise SystemExit("Unexpected build destination")
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        render(Path(tmp), opts.pdf_dir)
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(tmp, dest)

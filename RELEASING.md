@@ -1,5 +1,7 @@
 # Release and citation workflow
 
+After verifying the new DOI and updating the citation files, [pin the academic site to the new release](website/README.md).
+
 [History](CHANGELOG.md) · [Citation guide](CITING.md) · [中文版本管理](#版本管理)
 
 Version the paper, software and certificates together. Increment the major version for a change that invalidates a main result, substantially restricts its scope or breaks a documented interface. Use a minor release for a new result, a language edition or a compatible feature. Use a patch for local corrections that leave the scope and conclusions intact.
@@ -12,6 +14,8 @@ Version the paper, software and certificates together. Increment the major versi
 ---
 
 # 版本管理
+
+新 DOI 验证通过、引用文件同步后，按[学术主页维护说明](website/README.zh-CN.md)切换网站版本。
 
 [更新流程](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [引用说明](CITING.md) · [版本列表](https://github.com/yemaodiaoling-max/product-coincidence/releases)
 

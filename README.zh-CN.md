@@ -1,5 +1,7 @@
 # 小代数 · 双积重合方程
 
+[学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/)
+
 [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
 
 这份工作稿研究复矩阵方程 $AB=A\circ B$，即普通矩阵乘法与逐项乘法（Hadamard 积或 Schur 积）何时相等。英文题名为 *Ordinary–Hadamard product coincidence*。

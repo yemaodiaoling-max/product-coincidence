@@ -1,5 +1,7 @@
 # Ordinary–Hadamard product coincidence
 
+[Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/)
+
 [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
 
 We classify the irreducible components of the matrix equation $AB=A\circ B$ over the complex numbers. It asks when ordinary matrix multiplication agrees with the Hadamard product, also called the entrywise or Schur product. Begin with [a single column](docs/algebra/partners.md), follow [the classification](docs/core/classification.md), or open the [Chinese edition · 小代数 · 双积重合方程](README.zh-CN.md).

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<div class="intro">
+ <div class="eyebrow">{{ t('Matrix equations & algebraic geometry','矩阵方程与代数几何') }}</div>
+ <h1>{% if en %}Ordinary–Hadamard<br>product coincidence{% else %}双积重合方程{% endif %}</h1>
+ <div class="equation"><i>AB</i> = <i>A</i> ∘ <i>B</i></div>
+ <p>{{ t('When does ordinary matrix multiplication agree with the Hadamard product? Fix one matrix and the partners form a linear space. Let both vary and the solutions split into irreducible components.', '普通矩阵乘积与逐项乘积何时相等？固定一张矩阵，它的所有搭档组成线性空间。让两张矩阵一起变化，解空间又会分成多少个不可约分支？') }}</p>
+ <div class="actions"><a class="btn" href="#papers">{{ t("Read the papers","阅读论文") }} <span aria-hidden="true">↓</span></a>
+ <a class="link" href="components/">{{ t("Explore the count","试算分支数") }} <span aria-hidden="true">→</span></a></div>
+</div>
+<figure>{{ figure|safe }}
+<figcaption><details><summary><span class="figid">{{ t("Fig. 1","图一") }}</span> {{ t("A saddle inside the solution space","解空间中的马鞍面") }}</summary>
+<p>{{ t("In two 3 × 3 matrices set A₁₂ = x, A₁₃ = −z, B₂₁ = y and B₃₁ = 1. Set every other entry to zero. Only one equation remains, z = xy. Fixing either x or y traces a straight line on the saddle.", "取两张三阶矩阵，令 A₁₂ = x，A₁₃ = −z，B₂₁ = y，B₃₁ = 1，其余元素全为零。方程只剩 z = xy。固定 x 或 y，都能在马鞍面上画出一条直线。") }}</p>
+</details></figcaption>
+</figure></section>
+<section id="papers" class="ruled">
+<div class="between"><h2>{{ t("Papers","论文") }}</h2>
+<a class="fine" href="{{ source }}paper/guide/{{ t('digest.md','digest.zh.md') }}">{{ t('Six-page introduction','六页导读') }} ↗</a></div>
+{% for paper in papers %}
+<article class="entry">
+ <div class="number">{{ '%02d'|format(loop.index) }}</div>
+ <div><div class="label">{{ paper.kind }} <span>·</span> {{ paper.date }}</div>
+ <h3><a href="{{ paper.slug }}/">{{ paper[lang].title }}</a></h3>
+ <p>{{ paper[lang].teaser }}</p></div>
+ <div class="entrylinks"><a href="{{ paper.slug }}/">{{ t("Abstract","摘要") }} →</a><a href="{{ paper.slug }}/{{ paper.slug }}-{{ lang }}.pdf">{{ t("Full text","全文") }} · PDF</a></div>
+</article>
+{% endfor %}
+</section>
+<section class="feature">
+<div><div class="eyebrow">{{ t("Research note","研究札记") }} &nbsp; {{ 'v' + edition.version }}</div>
+<h2>{{ t("When the first determinant term vanishes","当行列式的首项整体消失") }}</h2>
+<p>{{ t("Two matrices of order 41 show how far the first nonzero term can lie beyond the degree predicted by the kernel.", "同为四十一阶，核的维数给出的起点，与行列式真正出现首项的位置可以相差多远？") }}</p>
+<a href="dual/">{{ t("See both constructions","查看两种构造") }} →</a></div>
+<table><thead><tr><th>{{ t("Kernel dimension","核维数") }}</th><th>{{ t("Multiplicity","重数") }}</th></tr></thead>
+<tbody><tr><td>779</td><td>779</td></tr><tr><td>81</td><td>162</td></tr></tbody></table>
+</section>
+<section id="cite" class="ruled cite">
+<h2>{{ t("Cite this work","引用说明") }}</h2>
+<p>{{ t("For the classification and the dual determinant, cite the working paper and specify the chapter or theorem. The paper on diagonal shifts has its own DOI.", "引用分类定理和对偶行列式的结果时，请注明工作稿版本及相应章节或定理。对角平移论文有单独的 DOI。") }}</p>
+{% for paper in papers %}<div class="citeRow"><strong>{{ t("Working paper","研究工作稿") if not paper.independent else paper.label[lang] }} <small>v{{ paper.version }}</small></strong><a href="https://doi.org/{{ paper.doi }}">{{ paper.doi }}</a><a href="{{ paper.slug }}/citation.bib" download>{{ t("BibTeX","下载引文") }} ↓</a></div>{% endfor %}
+</section>
+{% endblock %}

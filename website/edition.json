@@ -1,0 +1,16 @@
+{
+  "title": "Ordinary–Hadamard product coincidence",
+  "version": "1.3.0",
+  "date-released": "2026-12-29",
+  "doi": "10.5281/zenodo.25747940",
+  "repository-code": "https://github.com/yemaodiaoling-max/product-coincidence",
+  "authors": [
+    "yemaodiaoling-max"
+  ],
+  "sha256": {
+    "product-coincidence-1.3.0-en.pdf": "ca00a40929c6d0b30aeb6d57a01d3e034840b43be317c9299d1938108f56d0a2",
+    "product-coincidence-1.3.0-zh.pdf": "0722279b66b37b9193bdc2e54163720ce2b3be8c03a74423d1715da33c4c1b96",
+    "dual-en.pdf": "21ee982007d63eb116ae63abbf1f1a0c5da675a418601c62795b2b02d6ebdf8c",
+    "dual-zh.pdf": "d27ca4d5bf7a57668d072a8b4ee073c0d57c531a6397bf7cb98f43bfade59626"
+  }
+}

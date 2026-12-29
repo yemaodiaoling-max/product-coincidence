@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block head %}<script defer src="{{ root }}count.js"></script>{% endblock %}
+{% block content %}
+<div class="lab"><div class="eyebrow">{{ t("Theorem A · Interactive example","定理 A · 交互算例") }}</div>
+<h1>{{ t("Counting irreducible components","计算不可约分支数") }}</h1>
+<p class="deck">{{ t("Each cell stands for one equation in AB = A ∘ B. Select a cell to omit that equation. Every matrix entry remains a variable. Select it again to restore the equation.", "每格代表 AB = A ∘ B 中的一条等式。点击格子可删去该等式，矩阵中的元素仍是变量。再点一次就能恢复。") }}</p>
+<noscript>{{ t("Enable JavaScript to change the grid. The formula and proof are below.", "启用脚本即可操作方格。下方给出了公式与证明入口。") }}</noscript>
+<div class="bench">
+ <div class="controls">
+ <div class="between"><label for="order">{{ t("Matrix size","矩阵阶数") }}</label>
+ <select id="order">{% for n in [3,4,5,6] %}<option value="{{ n }}"{% if n==4 %} selected{% endif %}>{{ n }} × {{ n }}</option>{% endfor %}</select></div>
+ <div id="matrix" role="group" aria-label="{{ t('Equations to omit','选择要删去的等式') }}"></div>
+ <div class="presets"><button id="diagonal">{{ t("Omit (1,1)","删去 (1,1)") }}</button><button id="offdiag">{{ t("Omit (1,2)","删去 (1,2)") }}</button><button id="reset">{{ t("Reset","重置") }}</button></div>
+ </div>
+ <div class="readout" aria-live="polite" aria-atomic="true">
+ <div class="label">{{ t("Irreducible components","不可约分支数") }}</div>
+ <div id="total">31</div><div id="formula">2⁴ + 2⁴ − 1</div>
+ <dl>{% for key, name, val in [('removed',t('Equations omitted','删去等式数'),0),('rows',t('Untouched rows','未受影响的行数'),4),('cols',t('Untouched columns','未受影响的列数'),4),('extra',t('Compatible orders','相容全序数'),0),('dimension',t('Complex dimension','复维数'),16)] %}<div{% if key=='extra' %} id="extraNote" hidden{% endif %}><dt>{{ name }}</dt><dd id="{{ key }}">{{ val }}</dd></div>{% endfor %}</dl>
+ </div>
+</div>
+<h2>{{ t("How the count works","计算原理") }}</h2>
+<p>{{ t("Work over the complex numbers. If r rows and s columns contain no omissions, the count in size four and higher is", "在复数域上，设有 r 行和 s 列没有删去任何等式。从四阶起，分支总数为") }}</p>
+<div class="math">2<sup>r</sup> + 2<sup>s</sup> − 1</div>
+<p>{{ t("In size three, also count the orders of 1, 2, 3 in which i precedes j for every omitted cell (i,j). A diagonal omission makes this impossible. A single off-diagonal omission allows three orders.", "三阶还要加上满足下列限制的全序数。对每个删去的格子 (i,j)，要求 i 排在 j 前面。若删去对角格，便没有相容全序。若只删去一个非对角格，则有三种。") }}</p>
+<a class="link" href="{{ home }}classification/">{{ t("Read the classification theorem","阅读分类定理") }} →</a></div>
+{% endblock %}

@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "classification",
+    "en": {
+      "title": "Irreducible components of ordinary–Hadamard product coincidence under deletion of equations",
+      "abstract": "Two complex square matrices vary together. We impose equality of their ordinary and weighted entrywise products at an arbitrary set of positions. We classify the irreducible components, prove reducedness and determine which components merge as equations are removed. In orders at least four the answer depends only on the untouched rows and columns. In order three a further term counts linear extensions. The proof separates a general result for bilinear incidence schemes from a two-sided induction for the given coefficients.",
+      "teaser": "The classification tracks how the irreducible components of AB = A ∘ B merge when individual equations are dropped.",
+      "example": "In order three, dropping a diagonal equation leaves seven components and dropping an off-diagonal one leaves ten. In order four, either deletion leaves fifteen."
+    },
+    "zh": {
+      "title": "普通乘积与 Hadamard 乘积重合方程删格后的不可约分支",
+      "abstract": "两张复方阵同时变化，在任选的格子上要求普通乘积与加权逐项乘积相等。本文分类全部不可约分支，证明解概形约化，并给出删去更多等式时每个分支的归宿。四阶起只需记录哪些行和列未受影响。三阶还须计算一个偏序的线性扩张数。证明分为一般双线性关联概形的判据与针对本方程系数的双侧降阶。",
+      "teaser": "逐条删去 AB = A ∘ B 中的等式，可以追踪原先的不可约分支怎样合并。",
+      "example": "三阶时，删去对角线上的一条等式剩 7 个分支，删去对角线外的一条则剩 10 个。四阶时，任删一条都剩 15 个。"
+    }
+  },
+  {
+    "slug": "shifts",
+    "article": "coupled-shifts",
+    "guide": "core/coupled-shifts.md",
+    "label": {"en": "Diagonal shifts", "zh": "对角平移论文"},
+    "en": {
+      "title": "Perfect matchings and monodromy of coupled diagonal shifts",
+      "abstract": "We ask when one set of row parameters makes several matrices singular simultaneously. The offsets in the determinant equations all come from the same matrix P. For every fixed admissible choice of weights, the generic number of distinct solutions equals the number of perfect matchings of the shift mask. We prove irreducibility of the total space and determine the monodromy for two families with the same degree. We characterize the solutions that share a coordinate by reachability in the directed mask. Choosing a minimum set of separating coordinates reduces to covering the nontrivial cycles and is NP-hard. In order four a single additional coefficient changes the group from the Klein four-group to the dihedral group of order eight.",
+      "teaser": "Perfect matchings count the generic solutions, while directed paths determine which coordinates distinguish them.",
+      "example": "In a four-by-four example, adding one coefficient keeps the generic solution count at four and doubles the order of the monodromy group from four to eight."
+    },
+    "zh": {
+      "title": "共享对角平移的完美匹配与单值群",
+      "abstract": "一组行参数何时能让若干矩阵同时奇异？各行列式方程的常数部分均来自同一个矩阵 P。对每组固定的容许权重，一般情形下互异解的个数恰为平移掩码的完美匹配数。本文证明总空间不可约，并求出两类同次数问题的单值群。由掩码图的可达性还可精确判定哪些解共用同一坐标值。选取能分开全部解的最小坐标集可化为覆盖非平凡环，是 NP 困难问题。四阶时，仅增加一个系数就能把克莱因四元群变成八阶二面体群。",
+      "teaser": "一般情形下，数完美匹配就能得到解数，沿有向路径则能判断哪些坐标足以区分各解。",
+      "example": "在一组四阶例子中，增加一个非零系数后，解数仍为 4，单值群的阶却从 4 增至 8。"
+    }
+  }
+]
