@@ -1,6 +1,10 @@
 # 小代数 · 双积重合方程
 
-从一张矩阵求搭档，读[按列解方程](docs-zh/algebra/partners.md)。让两张矩阵一起变化，读[全阶分类](docs-zh/core/classification.md)和[删格定理](docs-zh/core/deletions.md)。想从自己的问题找到方法，读[六个专题推导](docs-zh/dual/landscape.md)。
+[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+
+这份工作稿研究复矩阵方程 $AB=A\circ B$，即普通矩阵乘法与逐项乘法（Hadamard 积或 Schur 积）何时相等。英文题名为 *Ordinary–Hadamard product coincidence*。
+
+从一张矩阵求搭档，读[按列解方程](docs-zh/algebra/partners.md)。让两张矩阵一起变化，读[不可约分支分类](docs-zh/core/classification.md)和[删格定理](docs-zh/core/deletions.md)。想从自己的问题找到方法，读[六个专题推导](docs-zh/dual/landscape.md)。
 
 **新版重点**　四十一阶有一张全非零矩阵，核的维数为 81，行列式到 162 次才出现非零项。由此进入[两页简介](paper/dual/dual-zh.pdf)、[四篇证明](docs-zh/dual/index.md)、[二次映射判据](docs-zh/dual/quadrics.md)和[文献比对](docs-zh/dual/prior-art.md)。
 

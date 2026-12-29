@@ -4,6 +4,7 @@ title: "Ordinary–Hadamard product coincidence"
 authors:
   - name: "yemaodiaoling-max"
 repository-code: "https://github.com/yemaodiaoling-max/product-coincidence"
+doi: "10.5281/zenodo.25747940"
 url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0"
 version: "1.3.0"
 date-released: "2026-12-29"
@@ -21,6 +22,13 @@ abstract: >-
 keywords:
   - bilinear equations
   - Hadamard product
+  - entrywise product
+  - Schur product
+  - matrix equations
+  - quadratic maps
+  - 双积重合方程
+  - 矩阵方程
+  - 不可约分支
   - irreducible components
   - matrix completion
   - symmetric determinantal hypersurfaces
@@ -35,5 +43,6 @@ preferred-citation:
   languages: ["en", "zh"]
   version: "1.3.0"
   date-released: "2026-12-29"
+  doi: "10.5281/zenodo.25747940"
   url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0"
   notes: "Working paper v1.3.0. AI-assisted, without independent peer review"

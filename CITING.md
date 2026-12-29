@@ -6,7 +6,7 @@ For *Perfect matchings and monodromy of coupled diagonal shifts*, use the [separ
 
 ## Working paper v1.3.0
 
-> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [GitHub · v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0)
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
 
 For the [standalone paper](paper/README.md) cite “Irreducible components of ordinary–Hadamard product coincidence under deletion of equations”, Theorem A (classification) or Theorem B (deletion maps), in the release above.
 
@@ -18,7 +18,7 @@ The English and Chinese editions are parallel texts of one working paper. Use th
 | The project across releases | Use the **[all-versions DOI](https://doi.org/10.5281/zenodo.25673501)**. It resolves to the latest archived version. |
 | A subsequent change on GitHub | Link to the exact commit and file and include the access date. |
 
-The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0) preserves the source cited here. The [release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) also provides both PDFs.  Use the [BibTeX](CITATION.bib) or [CFF](CITATION.cff) on the default branch for current citation metadata. For results used from prior work, cite the original authors directly. See the [provenance statement](docs/provenance.md) and the [license map](LICENSE).
+The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0) preserves the source cited here. The [release](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) also provides both PDFs. The tag and the deposited source predate DOI registration. Use the [BibTeX](CITATION.bib) or [CFF](CITATION.cff) on the default branch for current citation metadata. For results used from prior work, cite the original authors directly. See the [provenance statement](docs/provenance.md) and the [license map](LICENSE).
 
 ## 引用与再使用
 
@@ -26,9 +26,9 @@ The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/
 
 ### 引用这份工作稿
 
-> yemaodiaoling-max. *Ordinary–Hadamard product coincidence*（《小代数 · 双积重合方程》）. 研究工作稿，v1.3.0，2026-12-29. [GitHub · v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0)
+> yemaodiaoling-max. *Ordinary–Hadamard product coincidence*（《小代数 · 双积重合方程》）. 研究工作稿，v1.3.0，2026-12-29. [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
 
-引用具体结论时使用上面的版本链接，并标明篇号和定理或章节。概述整个项目时可用[全版本 DOI](https://doi.org/10.5281/zenodo.25673501)，它始终指向最新归档版。
+引用具体结论时使用上面的版本 DOI，并标明篇号和定理或章节。概述整个项目时可用[全版本 DOI](https://doi.org/10.5281/zenodo.25673501)，它始终指向最新归档版。
 
 引用[核心论文](paper/README.md)时，分类请注明定理 A，分支映射请注明定理 B，并保留本版题名和版本号。
 

@@ -2,6 +2,8 @@
 
 ## v1.3.0 · 2026-12-29
 
+[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
+
 [Dual determinants](docs/dual/index.md) · [中文对照](docs-zh/dual/index.md) · [Reproduce](docs/reproducing.md) · [Search](tools/find.py)
 
 Prove an extremal corank bound, a degree criterion for symmetric determinants, a second-order cancellation theorem and a gluing result across a zero rectangle. Add a bilingual subject guide, exact checks and a searchable edition. The classification and deletion proofs are unchanged. The new examples do not prove the unrestricted square-root lower bound.

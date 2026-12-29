@@ -1,5 +1,7 @@
 # From linear fibers to irreducible components
 
+[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+
 [Dual determinants and cancellation](docs/dual/index.md) · [Two-page summary](paper/dual/dual-en.pdf) · [Read by problem](docs/dual/landscape.md)
 
 **[Start here · Six pages](paper/guide/digest.md)** · [中文六页精编](paper/guide/digest.zh.md) · [Bilingual PDF](paper/guide/coincidence.pdf) · [Choose a topic](paper/guide/README.md)

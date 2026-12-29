@@ -1,6 +1,8 @@
 # Ordinary–Hadamard product coincidence
 
-**Two matrices, two products.** We study $AB=A\circ B$ over the complex numbers. Begin with [a single column](docs/algebra/partners.md), follow [the global classification](docs/core/classification.md), or open the [Chinese edition](README.zh-CN.md).
+[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+
+We classify the irreducible components of the matrix equation $AB=A\circ B$ over the complex numbers. It asks when ordinary matrix multiplication agrees with the Hadamard product, also called the entrywise or Schur product. Begin with [a single column](docs/algebra/partners.md), follow [the classification](docs/core/classification.md), or open the [Chinese edition · 小代数 · 双积重合方程](README.zh-CN.md).
 
 | Starting point | What you can determine | Where to go |
 |---|---|---|
@@ -96,9 +98,9 @@ Run `python -m checks --all` for the full suite or open [demos/index.html](demos
 
 ## Citation and scope
 
-> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [GitHub · v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0)
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
 
-For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Use the versioned source for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
+For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Cite the version DOI above for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
 
 The [review notes](REVIEW.md) list the corrections in this edition. The [provenance statement](docs/provenance.md) describes human and AI contributions to the derivations, writing and checks. This working paper has not undergone independent peer review. The [literature review](docs/references.md) and [bibliography](docs/bibliography.md) identify earlier work and the scope of each claim.
 
