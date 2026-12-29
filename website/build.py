@@ -82,8 +82,13 @@ def render(output, local):
     google = google_path.read_text("ascii").strip() if google_path.exists() else ""
     if google and not re.fullmatch(r"[\w-]{10,160}", google, re.ASCII):
         raise ValueError("Expected only the public Search Console HTML tag content")
+    # Fingerprint the actual bytes so cached assets never mask a new layout or formula.
+    assets = {}
     for name in ("logo.svg", "site.css", "count.js"):
-        shutil.copyfile(HERE / name, output / name)
+        src = HERE / name
+        digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
+        assets[name] = f"{src.stem}-{digest}{src.suffix}"
+        shutil.copyfile(src, output / assets[name])
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     pages = ["", "components", "dual", *(p["slug"] for p in entries)]
     urls = set()
@@ -148,7 +153,7 @@ def render(output, local):
             if slug == "dual":
                 name = f"dual-{lang}.pdf"
                 (page / name).write_bytes(full[name])
-            args.update(title=title, summary=summary, schema=schema, edition=ED, lang=lang, locale=locale,
+            args.update(title=title, summary=summary, schema=schema, edition=ED, lang=lang, locale=locale, assets=assets,
                         t=t, en=en, root=root, slug=slug, home=home, url=url, other=other, alternates=alt,
                         source=SOURCE, docs=docs, repo=REPO, series=SERIES, papers=entries, item=obj,
                         google=google if not dest else "", figure=draw(t("The saddle z = xy with two straight lines through one point", "马鞍面上的两条直线交于一点")) if not slug else "")

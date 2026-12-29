@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block head %}<script defer src="{{ root }}count.js"></script>{% endblock %}
+{% block head %}<script defer src="{{ root }}{{ assets['count.js'] }}"></script>{% endblock %}
 {% block content %}
 <div class="lab"><div class="eyebrow">{{ t("Theorem A · Interactive example","定理 A · 交互算例") }}</div>
 <h1>{{ t("Counting irreducible components","计算不可约分支数") }}</h1>

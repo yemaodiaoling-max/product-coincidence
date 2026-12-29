@@ -14,8 +14,8 @@
 <meta property="og:description" content="{{ summary }}">
 <meta property="og:url" content="{{ url }}">
 <meta property="og:type" content="{{ 'article' if item else 'website' }}">
-<link rel="icon" type="image/svg+xml" href="{{ root }}logo.svg">
-<link rel="stylesheet" href="{{ root }}site.css">
+<link rel="icon" type="image/svg+xml" href="{{ root }}{{ assets['logo.svg'] }}">
+<link rel="stylesheet" href="{{ root }}{{ assets['site.css'] }}">
 {% if item %}
 <meta name="citation_title" content="{{ item.title }}">
 {% for author in authors %}<meta name="citation_author" content="{{ author }}">
@@ -31,7 +31,7 @@
 <body>
 <a href="#main" class="skip">{{ t("Skip to content","跳至正文") }}</a>
 <header><div class="wrap top">
-  <a class="brand" href="{{ home }}"><img src="{{ root }}logo.svg" width="36" height="36" alt="">{{ t("Product coincidence","双积重合方程") }}</a>
+  <a class="brand" href="{{ home }}"><img src="{{ root }}{{ assets['logo.svg'] }}" width="36" height="36" alt="">{{ t("Product coincidence","双积重合方程") }}</a>
   <nav aria-label="{{ t('Main','主导航') }}">
     <a href="{{ home }}#papers"{% if item %} aria-current="page"{% endif %}>{{ t("Papers","论文") }}</a>
     <a href="{{ home }}components/"{% if slug=='components' %} aria-current="page"{% endif %}>{{ t("Explorer","分支实验") }}</a>
