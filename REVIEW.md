@@ -1,4 +1,15 @@
-# Review notes for v1.2.0
+# Review notes for v1.3.0
+
+[Proofs by topic](docs/dual/index.md) · [Sources and limits](docs/dual/prior-art.md) · [Checks](docs/reproducing.md) · [中文导读](docs-zh/dual/index.md)
+
+The new chapter underwent separate AI-assisted checks of the Schur blocks, the extremal argument, the quadratic-map criterion and the zero-rectangle reduction. It has not received independent human peer review. An implementation can reproduce a rank witness but cannot certify a statement about every complex matrix.
+
+* **Second order.** The output basis is paired directly with the transposed input. The two scalar coupling blocks carry the factor four in the orthonormal rectangular basis. The order-41 calculation checks multiplicity only.
+* **Maximum corank.** The bound starts in order six. Uniqueness up to diagonal scalings and the uniform gap start in order seven. The hypotheses concern every entry of the normal.
+* **Symmetric pencils.** Absence of projective base points is a hypothesis. The application to the extremal block has explicit finite certificates in sizes six and seven. Those certificates do not propagate automatically.
+* **Gluing.** The larger germ is controlled near a zero block. On a fixed line finitely many nonzero parameters may be exceptional. This statement does not cover arbitrary points on the line.
+
+## Earlier review · v1.2.0
 
 [Core paper](paper/README.md) · [Results](docs/core/deletions.md) · [中文对照](docs-zh/core/deletions.md) · [Changes](CHANGELOG.md)
 

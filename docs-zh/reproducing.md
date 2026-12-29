@@ -1,5 +1,28 @@
 # 复现与证书
 
+## 对偶行列式与检索
+
+复算[这组证明](dual/index.md)的例子时，沿用仓库依赖，在根目录执行下列命令。请保留断言。第一组的最后一条指令单独核算四十一阶实例，可能需要几分钟。
+
+```sh
+python -B checks/dual/blocks.py
+python -B checks/dual/corank.py
+python -B checks/dual/doubling.py
+python -B checks/dual/join.py
+python -B checks/dual/quadratic.py
+python -B checks/dual/self_pair.py
+python -B checks/dual/qmap.py
+python -B checks/dual/qmap7.py
+python -B -c "import sys; sys.path.insert(0, 'checks/dual'); from quadratic import check; check(20,1)"
+```
+
+前五个脚本检查压缩、低阶例子和重数见证。后三个脚本检查极化零对、射影基点和单点纤维。用[检索程序](../tools/find.py)搜索英中正文，也可以生成独立的离线网页。检索本身不需要服务器，点击结果可在 GitHub 查看对应版本的源码。
+
+```sh
+python tools/find.py "corank"
+python tools/find.py --html find-1.3.0.html
+```
+
 [首页](../README.zh-CN.md) · [研究目录](README.md) · [数据字典](../data/README.md) · [English](../docs/reproducing.md)
 
 [D122](core/coupled-shifts.md) 的[六项独立核验](../paper/coupled-shifts/README.md)包括符号路径、坐标读数、有限域计算和判别式。运行命令与有限检查范围见链接。

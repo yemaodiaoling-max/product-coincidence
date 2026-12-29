@@ -1,0 +1,140 @@
+% Compile each wrapper with XeLaTeX in this directory. No external assets.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=196mm,paperheight=266mm,left=19mm,right=19mm,
+  top=21mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,Ligatures=TeX]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=.94]
+\ifzh
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\fi
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{ocean}{HTML}{006964}
+\definecolor{muted}{HTML}{48616E}
+\newcommand{\bi}[2]{\ifzh #2\else #1\fi}
+\newcommand{\repo}{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0}
+\newcommand{\folder}{\ifzh docs-zh\else docs\fi}
+\newcommand{\paperlink}[2]{\href{\repo/\folder/dual/#1.md}{#2}}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,
+   pdfauthor={yemaodiaoling-max},pdftitle={\bi{The dual determinant of ordinary–Hadamard product coincidence}{双积重合方程的对偶行列式}},
+   pdfsubject={AI-assisted working paper, no independent peer review},
+   pdfkeywords={matrix pencils, corank, determinant, tangent cone, canonical singularities}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.4pt}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{ocean}
+  \bi{ORDINARY–HADAMARD PRODUCT COINCIDENCE}{双积重合方程\quad ORDINARY–HADAMARD PRODUCT COINCIDENCE}}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}v1.3.0\quad 2026-12-29}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}yemaodiaoling-max\quad\textbar\quad AI-assisted working paper, no independent peer review}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{ocean}\thepage\ / 2}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\head}[2]{\par\addvspace{10pt}{\sffamily\bfseries\fontsize{13}{16}\selectfont
+    \textcolor{ocean}{#1}\hspace{.65em}#2\par}}
+\newcommand{\more}[1]{\par\vfill{\color{muted}\hrule height .35pt}\vspace{2pt}
+   {\small\sffamily\bfseries #1\par}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\ifzh\linespread{1.16}\selectfont\else\linespread{1.03}\selectfont\fi
+\titleline{\bi{The dual determinant}{双积重合方程的对偶行列式}}
+\bi{For complex square matrices, pair entries without conjugation. Testing the discrepancy between ordinary and entrywise multiplication against a matrix $H$ gives}
+   {在复方阵空间中，取逐项相乘再求和的双线性配对，不取共轭。用矩阵 $H$ 检验普通乘积与逐项乘积之差，得到}
+\[
+   \langle H,AB-A\circ B\rangle
+     =\langle L_H(A),B\rangle,\qquad L_H(A)=A^T H-A\circ H .
+\]
+\bi{Put $D_n(H)=\det L_H$ and $k=\dim\ker L_H$. An invertible block of size $n^2-k$ leaves a $k$-square Schur complement with zero constant term. Thus $D_n$ vanishes to order at least $k$. The size of the kernel and the degree of the first surviving term can differ substantially.}
+   {记 $D_n(H)=\det L_H$，$k=\dim\ker L_H$。消去一个 $n^2-k$ 阶的可逆块，剩下的舒尔补为 $k$ 阶，常数项为零。因此 $D_n$ 的消失阶至少为 $k$。核的维数和真正首项的次数可以相差很大。}
+
+\head{01}{\bi{The sharp corank bound}{余秩的精确上界}}
+\bi{Assume every entry of $H$ is nonzero. Write $J=\one\one^T$. Then}
+   {假设 $H$ 的每个元素都非零。令 $J=\one\one^T$，则}
+\[
+ \color{ocean}\dim\ker L_H\ \le\ \frac{n(n-3)}{2}\qquad(n\ge6).
+\]
+\bi{For $n\ge7$ only $J+I$ and its invertible diagonal row and column scalings attain equality. Every other matrix in this open set falls short by at least $n-6$.}
+   {从七阶起，只有 $J+I$ 及其经非零行列缩放得到的矩阵能取等号。对其余全非零矩阵，核维数至少比上界小 $n-6$。}
+
+\bi{At $J+I$ the kernel consists of symmetric matrices with zero diagonal and zero row sums. There are $\binom n2$ edge weights on the complete graph and $n$ independent vertex sums. For the upper bound, eliminating labels reduces the count to a principal block $K$ subject to $A_{K,K}^T H_{K,K^c}=0$. A nonzero two-by-two minor with disjoint row and column labels gives two external constraints. The four-label Plücker relation limits the remaining freedom. If all such minors vanish, one can scale the off-diagonal entries to one and count reciprocal pairs of diagonal increments.}
+   {在 $J+I$ 处，核由对称、对角元为零且各行和为零的矩阵组成。完全图上共有 $\binom n2$ 个边权，顶点处有 $n$ 条独立的求和约束。证明上界时，逐个消元后只需计数满足 $A_{K,K}^T H_{K,K^c}=0$ 的主块。若有行列指标不相交的非零二阶子式，就能用两条独立的外部约束和四个指标上的 Plücker 关系推出缺口。若这些子式全为零，则可将非对角元缩放为一，再统计对角增量中的倒数对。}
+
+\head{02}{\bi{A sufficient test for symmetric pencils}{对称矩阵族的一个充分判据}}
+\bi{For a linear family of symmetric matrices $M(s)$ on $V$, consider the quadratic map}
+   {给定作用在 $V$ 上的线性对称矩阵族 $M(s)$，考虑二次映射}
+\[
+    q(v)(s)=v^T M(s)v,\qquad [v]\longmapsto[q(v)] .
+\]
+\bi{If $q(v)\ne0$ for every $v\ne0$ and the projective map is generically one-to-one onto its image, then $\det M$ is irreducible and its hypersurface has canonical singularities.}
+   {若每个 $v\ne0$ 都有 $q(v)\ne0$，且射影映射在像上一般一对一，则 $\det M$ 不可约，所定义的超曲面只有典范奇点。}
+
+\bi{The key is to count projective pairs with $v^T M(s)w=0$ for every $s$. They give two equal outputs $q(v+tw)=q(v-tw)$. Generic injectivity bounds this family, giving codimension at least $h+1$ at corank $h\ge2$. At each further order the absence of a common projective zero supplies at least one condition per remaining kernel dimension. The extra first condition yields the strict dimension bound required by the jet criterion.}
+   {关键是统计对所有 $s$ 均有 $v^TM(s)w=0$ 的射影向量对。此时 $q(v+tw)=q(v-tw)$。一般单射性限制了这类向量对的维数，从而余秩 $h\ge2$ 的层余维至少为 $h+1$。逐次提高截断阶数时，无公共射影零点保证剩余核的每一维至少带来一个条件。第一层多出的那个条件给出了截断解判据所需的严格维数界。}
+
+\bi{At the extremal matrix $J+I$, restricting the first compression to symmetric perturbations gives the specific test}
+   {在极值矩阵 $J+I$ 处，把一阶压缩限制在对称扰动上，得到具体的二次映射}
+\[
+   q(X)=X^2-X\circ X,\qquad X=X^T,\quad X_{ii}=0,\quad X\one=0 .
+\]
+\bi{The two hypotheses must be checked on this space over $\CC$. The corank bound by itself gives neither of them.}
+   {必须在 $\CC$ 上对这个空间检验两项假设。单凭余秩上界无法推出其中任何一项。}
+\more{\paperlink{index}{\bi{Proofs and reading guide}{完整证明与阅读指南}}\hfill
+      \paperlink{foundations}{\bi{Singularity criteria and sources}{奇点判据与参考文献}}}
+\newpage
+\titleline{\bi{When the first compression vanishes}{当一阶压缩全部消失}}
+\bi{For $A_i$ and $B_j$ in bases of the right and left kernels of $L_H$, the linear part of the Schur complement in direction $Z$ is}
+   {取 $L_H$ 的右核基 $A_i$ 和左核基 $B_j$，舒尔补沿 $Z$ 方向的一次项为}
+\[
+       T_{ji}(Z)=\langle Z,A_i B_j-A_i\circ B_j\rangle .
+\]
+\bi{When the entire matrix $T(Z)$ vanishes for every $Z$, each entry of the complement starts at degree two or higher. The first possible degree of the determinant rises to $2k$.}
+   {如果每个方向 $Z$ 上整张矩阵 $T(Z)$ 都为零，舒尔补各项的次数都至少为二。行列式最早只能从 $2k$ 次开始。}
+
+\head{03}{\bi{Second-order cancellation in every size from eight on}{八阶起每一阶都能实现的二阶拼接}}
+\bi{For each $n\ge8$, take $m=\lfloor n/2\rfloor$, $a=\lceil m/2\rceil$, $b=\lfloor m/2\rfloor$. There are invertible matrices $H$ with all entries nonzero for which}
+   {对每个 $n\ge8$，取 $m=\lfloor n/2\rfloor$，$a=\lceil m/2\rceil$，$b=\lfloor m/2\rfloor$。存在每个元素都非零的可逆矩阵 $H$，满足}
+\[
+ \color{ocean}
+ k=(a-1)(b-1),\qquad T\equiv0,\qquad \mult_H D_n=2k .
+\]
+\bi{Moreover the true initial form of degree $2k$ defines an integral hypersurface with canonical singularities. The determinant germ inherits this property by deformation.}
+   {而且真正的 $2k$ 次首项定义了一个只有典范奇点的整超曲面。由形变定理，原行列式的局部胚也具有这一性质。}
+
+\bi{Start with $Q=J_m+\diag(2I_a,\frac12 I_b)$. Solving $L_Q(A)=0$ gives}
+   {从 $Q=J_m+\diag(2I_a,\frac12 I_b)$ 出发。解 $L_Q(A)=0$ 得}
+\[
+      A=\begin{pmatrix}0&C\\ 2C^T&0\end{pmatrix},
+       \qquad C\in\CC^{a\times b},\quad C\one=C^T\one=0.
+\]
+\bi{In even size use $H=\left(\begin{smallmatrix}Q&\tau J\\ Q&Q\end{smallmatrix}\right)$ with general parameter $\tau$. In odd size border the first diagonal block by $\eta\one,\eta\one^T,1$ with small nonzero real $\eta$ and add a column of ones below it. Extend the top-right block by a row filled with $\tau$. The right and left kernels occupy opposite diagonal blocks. Both products of any such pair vanish.}
+   {偶数阶取 $H=\left(\begin{smallmatrix}Q&\tau J\\ Q&Q\end{smallmatrix}\right)$，其中 $\tau$ 取一般值。奇数阶给第一个对角块补边 $\eta\one,\eta\one^T,1$，实数 $\eta$ 取充分小的非零值，左下块补一列全一，右上块补一行 $\tau$。右核和左核分居两个对角块，任意一对核向量的两种乘积都为零。}
+
+\bi{On a linear section, a second elimination and rescaling give the limiting equation}
+   {取一个线性截面，再次消元并缩放，得到极限方程}
+\[
+ \det\!\big(M(Y)M(X)-16z^2 I_k\big)=0,\qquad
+ M(X)_{ij}=-2\sum_{u,v}X_{uv}(C_i)_{uv}(C_j)_{uv}.
+\]
+\bi{Here $C_i$ form a real orthonormal basis of the rectangular space above. Cauchy–Binet gives the complements of spanning trees of $K_{a,b}$ as the monomials of $\det M(X)$. This irreducible multiaffine polynomial has rational singularities. At $z=0$ two independent copies meet. The coupling in $z^2$ makes the transverse Hessian have rank three at a general crossing. Counting truncated solutions on the section $z=0$ then yields the strict dimension bound. Deformation lifts this to the full cone.}
+   {这里 $C_i$ 是上述矩形空间的实正交归一基。由柯西–比内公式，$\det M(X)$ 的单项式恰对应完全二分图 $K_{a,b}$ 的生成树的补集。这个不可约的多仿射多项式只有有理奇点。令 $z=0$ 就得到两份独立的因子。二次耦合项使一般交点处的横向黑塞矩阵秩为三。在 $z=0$ 上统计截断解便得到严格维数界，再由形变推至整个切锥。}
+
+\head{$n=41$}{\bi{A multiplicity certificate}{一份具体的重数证书}}
+\bi{Here $a=b=10$. Taking $\eta=3$, $\tau=2$ and reducing modulo $1009$ verifies corank $81$ and an invertible second compression along the identity. Consequently the multiplicity is \textbf{162}. Canonicity is proved for general parameters. Whether the principal component requires a square root for dense parametrization remains open from order $41$.}
+   {这里 $a=b=10$。取 $\eta=3$、$\tau=2$，模 $1009$ 的消元验证了余秩为 $81$，沿单位阵方向的二阶压缩可逆，故重数恰为 \textbf{162}。典范性的证明针对一般参数。从四十一阶起，主分支的参数化是否一定需要开方仍未解决。}
+\more{\paperlink{second-order}{\bi{Second-order proof}{二阶拼接证明}}\hfill
+      \href{\repo/checks/dual/quadratic.py}{\bi{Exact computation}{精确计算程序}}\hfill
+      \paperlink{foundations}{\bi{References}{参考文献}}}
+\end{document}

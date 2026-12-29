@@ -1,5 +1,7 @@
 # Guide to the manuscript
 
+[Read by problem](dual/landscape.md) · [Dual determinants](dual/index.md) · [Priority and scope](dual/prior-art.md) · [Two-page PDF](../paper/dual/dual-en.pdf) · [Chinese PDF](../paper/dual/dual-zh.pdf)
+
 [Home](../README.md) · [Introduction](tour.md) · [Verification](reproducing.md) · [Literature and Scope](references.md) · [Bibliography](bibliography.md) · [Provenance of Results](provenance.md) · [Version to Cite](../CITING.md) · [Demonstrations](../demos/README.md) · [中文对照](../docs-zh/README.md)
 
 [Independent paper D122 · Perfect matchings and monodromy of coupled diagonal shifts](core/coupled-shifts.md)

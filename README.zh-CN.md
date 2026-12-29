@@ -1,5 +1,11 @@
 # 小代数 · 双积重合方程
 
+从一张矩阵求搭档，读[按列解方程](docs-zh/algebra/partners.md)。让两张矩阵一起变化，读[全阶分类](docs-zh/core/classification.md)和[删格定理](docs-zh/core/deletions.md)。想从自己的问题找到方法，读[六个专题推导](docs-zh/dual/landscape.md)。
+
+**新版重点**　四十一阶有一张全非零矩阵，核的维数为 81，行列式到 162 次才出现非零项。由此进入[两页简介](paper/dual/dual-zh.pdf)、[四篇证明](docs-zh/dual/index.md)、[二次映射判据](docs-zh/dual/quadrics.md)和[文献比对](docs-zh/dual/prior-art.md)。
+
+[下载中英双语离线检索页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/find-1.3.0.html)，用浏览器打开即可搜索。也可在仓库根目录执行 `python tools/find.py "余秩"`。结果直接指向正文。研究稿由 AI 协助推导和撰写，未经独立同行评议。
+
 **[先读六页精编](paper/guide/digest.zh.md)** · [English](paper/guide/digest.md) · [双语 PDF](paper/guide/coincidence.pdf) · [按问题选读](paper/guide/README.md)
 
 第一至三节讲搭档、分支和截面。第四节对照两种补全计数。第五、六节讲留空位置怎样影响求解难度。[证明与范围](paper/guide/sources.md)标明哪些已有公开证明，哪些只列摘要。
@@ -8,9 +14,9 @@
 
 [独立预印本 · 共享对角平移的完美匹配与单值群](paper/coupled-shifts/README.md) · [英文论文](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文论文](paper/coupled-shifts/coupled-shifts-zh.pdf) · [论文DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
-[中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [本版勘误](REVIEW.md)
+[中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-en.pdf) · [本版勘误](REVIEW.md)
 
-[研究工作稿 v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
+[研究工作稿 v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
 
 **分类证明见[核心论文](paper/README.md)。** 英文 19 页，中文 15 页。定理 A 给出任意删格的分类，[定理 B](docs-zh/core/deletions.md) 给出每个旧分支的去向。完整的高阶证明已收入正文。
 

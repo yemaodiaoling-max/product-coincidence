@@ -1,5 +1,7 @@
 # 研究目录
 
+[按问题读](dual/landscape.md) · [对偶行列式](dual/index.md) · [文献与归属](dual/prior-art.md) · [两页简介](../paper/dual/dual-zh.pdf) · [English PDF](../paper/dual/dual-en.pdf)
+
 [首页](../README.zh-CN.md) · [入门](tour.md) · [核验](reproducing.md) · [文献与边界](references.md) · [引用书目](bibliography.md) · [成果来源](provenance.md) · [引用版本](../CITING.md) · [演示](../demos/README.md) · [English](../docs/README.md)
 
 [独立论文 D122 · 共享对角平移的完美匹配与单值群](core/coupled-shifts.md)

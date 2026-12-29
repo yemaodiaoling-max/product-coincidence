@@ -1,5 +1,28 @@
 # Reproducing the computations
 
+## Dual determinants and search
+
+For [these proofs](dual/index.md), use the following commands from the repository root with the normal requirements installed. Run without disabling assertions. The last command in the first block checks the larger order-41 example separately and may take several minutes.
+
+```sh
+python -B checks/dual/blocks.py
+python -B checks/dual/corank.py
+python -B checks/dual/doubling.py
+python -B checks/dual/join.py
+python -B checks/dual/quadratic.py
+python -B checks/dual/self_pair.py
+python -B checks/dual/qmap.py
+python -B checks/dual/qmap7.py
+python -B -c "import sys; sys.path.insert(0, 'checks/dual'); from quadratic import check; check(20,1)"
+```
+
+The first five check compressions, small examples, and multiplicity witnesses. The last three address polar pairs and the projective base and fiber tests. To search both languages or build the offline HTML, use the [search script](../tools/find.py). The offline text index requires no server. Its links open the corresponding version of the source on GitHub.
+
+```sh
+python tools/find.py "corank"
+python tools/find.py --html find-1.3.0.html
+```
+
 [Home](../README.md) · [Research Guide](README.md) · [Data Dictionary](../data/README.md) · [中文对照](../docs-zh/reproducing.md)
 
 [D122](core/coupled-shifts.md) has [six separate checks](../paper/coupled-shifts/README.md) covering the symbolic path, coordinate readings, finite fields and discriminants. That page gives commands and scope.

@@ -1,14 +1,28 @@
 # Ordinary–Hadamard product coincidence
 
+**Two matrices, two products.** We study $AB=A\circ B$ over the complex numbers. Begin with [a single column](docs/algebra/partners.md), follow [the global classification](docs/core/classification.md), or open the [Chinese edition](README.zh-CN.md).
+
+| Starting point | What you can determine | Where to go |
+|---|---|---|
+| One matrix is fixed | Find all partners by solving independent linear systems | [Worked examples and six related questions](docs/dual/landscape.md) |
+| Both matrices move | Count components and track them as equations disappear | [Core paper](paper/README.md) · [Theorems A and B](docs/core/deletions.md) |
+| A determinant loses rank | Compare kernel dimension with vanishing order, including an order-41 example of multiplicity 162 | [Two-page PDF](paper/dual/dual-en.pdf) · [Four proofs](docs/dual/index.md) |
+| You study symmetric matrix spaces | Relate the generic degree of a quadratic map to rational singularities | [Degree criterion](docs/dual/quadrics.md) · [Prior results](docs/dual/prior-art.md) |
+| You want to check a claim | Run an exact certificate or trace a citation | [Reproduction guide](docs/reproducing.md) · [Bibliography](docs/bibliography.md) |
+
+**Search across both languages** with the [downloadable offline finder](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/find-1.3.0.html) or run `python tools/find.py "corank"` in a checkout. Every result points to its source. This is an AI-assisted working paper without independent peer review.
+
+## The original equation
+
 **[Start here · Six pages](paper/guide/digest.md)** · [中文六页精编](paper/guide/digest.zh.md) · [Bilingual PDF](paper/guide/coincidence.pdf) · [Choose a topic](paper/guide/README.md)
 
 For the geometry, read §§1–3. For the two counting problems, go to §4. For the complexity of filling missing entries, see §§5–6. The [source guide](paper/guide/sources.md) marks which proofs are public and which results are still outlines.
 
-[Core paper](paper/README.md) · [English PDF · 19 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.2.0/product-coincidence-1.2.0-zh.pdf)
+[Core paper](paper/README.md) · [English PDF · 19 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-zh.pdf)
 
 [Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
-[Working paper v1.2.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.2.0) · [DOI 10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
+[Working paper v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 
 **For the classification proof, read the [standalone paper](paper/README.md).** Both the classification and its proof are in one place. [Theorem B](docs/core/deletions.md) tracks each component as equations are removed. The full collection remains available in [English](docs/README.md) and [Chinese](docs-zh/README.md).
 
@@ -82,9 +96,9 @@ Run `python -m checks --all` for the full suite or open [demos/index.html](demos
 
 ## Citation and scope
 
-> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.2.0) [Working paper]. Zenodo. [https://doi.org/10.5281/zenodo.25676730](https://doi.org/10.5281/zenodo.25676730)
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [GitHub · v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0)
 
-For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Use the version DOI above for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
+For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Use the versioned source for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
 
 The [review notes](REVIEW.md) list the corrections in this edition. The [provenance statement](docs/provenance.md) describes human and AI contributions to the derivations, writing and checks. This working paper has not undergone independent peer review. The [literature review](docs/references.md) and [bibliography](docs/bibliography.md) identify earlier work and the scope of each claim.
 

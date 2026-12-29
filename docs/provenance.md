@@ -1,5 +1,7 @@
 # Provenance and authorship
 
+The [new proofs](dual/index.md) use established results on jet schemes, deformation and configuration polynomials. [Prior work](dual/prior-art.md) separates those results from the new calculations. AI systems contributed to both discovery and review. No independent human peer review is claimed.
+
 [Home](../README.md) · [Topic index](README.md) · [Comparison with the literature](references.md) · [Bibliography](bibliography.md) · [How to cite](../CITING.md) · [中文对照](../docs-zh/provenance.md)
 
 [D122](core/coupled-shifts.md) uses the unshifted classification to prove irreducibility. The permanent formula and elimination template are classical. The covering reduction adapts an earlier sensor-selection construction. See §§9–12 of the independent preprint.

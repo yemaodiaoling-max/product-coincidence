@@ -1,5 +1,7 @@
 # 成果来源与研究说明
 
+[本版证明](dual/index.md)用到截断解、形变和配置多项式的已有定理。[文献比对](dual/prior-art.md)逐项区分所用工具和本文推导。AI 参与了发现与复核，文稿尚未经独立同行评议。
+
 [首页](../README.zh-CN.md) · [专题目录](README.md) · [文献对照](references.md) · [引用书目](bibliography.md) · [引用方式](../CITING.md) · [English](../docs/provenance.md)
 
 [D122](core/coupled-shifts.md) 用完整方程的分类证明平移族不可约。永积计数公式与消元模板沿用已有文献。观测集合的覆盖归约改写了已有传感器选择构造。详见独立预印本第 9 至 12 节。
