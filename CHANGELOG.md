@@ -1,5 +1,13 @@
 # Change log · 更新记录
 
+## v1.4.0 · 2026-12-30
+
+[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [Quadratic coordinates](paper/coordinates.md) · [中文论文](paper/coordinates-zh.pdf)
+
+Add an explicit two-sheeted entry projection, rank-two differences and an infinite-order product of root exchanges. The paper includes the order-four example and a genus-one specialization. The earlier classification, dual papers and search index retain their v1.3.0 filenames.
+
+新增双积重合方程的二次坐标、换根对合与椭圆曲线证明，附可复算的四阶例子和源文件。
+
 ## v1.3.0 · 2026-12-29
 
 [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
