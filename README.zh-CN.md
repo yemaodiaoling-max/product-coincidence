@@ -2,7 +2,11 @@
 
 [学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/)
 
-[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+**新论文 · [双积重合方程的二次坐标](paper/coordinates-zh.pdf)**  · [英文对照](paper/coordinates-en.pdf) · [复算脚本](paper/check_chart.py)
+
+从四阶起，按定理 1 选取两张矩阵中的 $n^2$ 个格子，只需开一次平方就能得到两组一般解。换根后，两张矩阵的差各为秩二。第 2 节给出四阶算例，第 7 节说明两种换根操作的乘积可以具有无限阶。
+
+[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [上版 GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
 
 这份工作稿研究复矩阵方程 $AB=A\circ B$，即普通矩阵乘法与逐项乘法（Hadamard 积或 Schur 积）何时相等。英文题名为 *Ordinary–Hadamard product coincidence*。
 
@@ -22,7 +26,7 @@
 
 [中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-en.pdf) · [本版勘误](REVIEW.md)
 
-[研究工作稿 v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
+[上版研究工作稿 v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
 
 **分类证明见[核心论文](paper/README.md)。** 英文 19 页，中文 15 页。定理 A 给出任意删格的分类，[定理 B](docs-zh/core/deletions.md) 给出每个旧分支的去向。完整的高阶证明已收入正文。
 
