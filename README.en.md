@@ -2,13 +2,13 @@
 
 [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/)
 
-[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
 [Dual determinants and cancellation](docs/dual/index.md) · [Two-page summary](paper/dual/dual-en.pdf) · [Read by problem](docs/dual/landscape.md)
 
 **[Start here · Six pages](paper/guide/digest.md)** · [中文六页精编](paper/guide/digest.zh.md) · [Bilingual PDF](paper/guide/coincidence.pdf) · [Choose a topic](paper/guide/README.md)
 
-[Project overview](README.md) · [Working paper v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0) · [中文首页](README.zh-CN.md)
+[Quadratic coordinates and exact checks](paper/coordinates.md) · [Project overview](README.md) · [Working paper v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.4.0) · [中文首页](README.zh-CN.md)
 
 [Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
