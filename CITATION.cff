@@ -4,17 +4,19 @@ title: "Ordinary–Hadamard product coincidence"
 authors:
   - name: "yemaodiaoling-max"
 repository-code: "https://github.com/yemaodiaoling-max/product-coincidence"
-doi: "10.5281/zenodo.25747940"
-url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0"
-version: "1.3.0"
-date-released: "2026-12-29"
-license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0/LICENSE"
+doi: "10.5281/zenodo.25780381"
+url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.4.0"
+version: "1.4.0"
+date-released: "2026-12-30"
+license-url: "https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.4.0/LICENSE"
 abstract: >-
   Classification of the irreducible components of the complex matrix equation
   AB = A ∘ B, its weighted variants and arbitrary omissions of equations.
   Includes the induced maps on irreducible components and their fiber sizes.
   Includes sharp corank bounds, a criterion for symmetric determinants, and
   second-order cancellation for the dual operator in every size from eight.
+  Version 1.4.0 adds quadratic coordinates for the principal component,
+  rank-two differences and a pair of root exchanges with infinite-order product.
   English text and proofs with a parallel Chinese edition, scripts and certificates.
   AI-assisted working paper without independent peer review.
   Research text and figures are CC BY 4.0, code is MIT, and original CSV/JSON data
@@ -41,8 +43,8 @@ preferred-citation:
   title: "Ordinary–Hadamard product coincidence"
   year: 2026
   languages: ["en", "zh"]
-  version: "1.3.0"
-  date-released: "2026-12-29"
-  doi: "10.5281/zenodo.25747940"
-  url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.3.0"
-  notes: "Working paper v1.3.0. AI-assisted, without independent peer review"
+  version: "1.4.0"
+  date-released: "2026-12-30"
+  doi: "10.5281/zenodo.25780381"
+  url: "https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.4.0"
+  notes: "Working paper v1.4.0. AI-assisted, without independent peer review"
