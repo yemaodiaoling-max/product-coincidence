@@ -2,7 +2,7 @@
 
 [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/)
 
-[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [Earlier release v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
 **New paper · [Quadratic coordinates for ordinary–Hadamard product coincidence](paper/coordinates.md)**
 
