@@ -2,7 +2,13 @@
 
 [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/)
 
-[Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940) · [GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [Earlier release v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+
+**New paper · [Quadratic coordinates for ordinary–Hadamard product coincidence](paper/coordinates.md)**
+
+[English PDF · 9 pages](paper/coordinates-en.pdf) · [中文论文](paper/coordinates-zh.pdf) · [Exact checks](paper/check_chart.py) · [Zenodo v1.4.0](https://doi.org/10.5281/zenodo.25780381)
+
+Prescribe $n^2$ entries across both matrices. For the patterns in Theorem 1, a single square root gives two general completions when $n\ge 4$. The differences have rank two. Two suitable root exchanges compose to a map of infinite order.
 
 We classify the irreducible components of the matrix equation $AB=A\circ B$ over the complex numbers. It asks when ordinary matrix multiplication agrees with the Hadamard product, also called the entrywise or Schur product. Begin with [a single column](docs/algebra/partners.md), follow [the classification](docs/core/classification.md), or open the [Chinese edition · 小代数 · 双积重合方程](README.zh-CN.md).
 
@@ -26,7 +32,7 @@ For the geometry, read §§1–3. For the two counting problems, go to §4. For 
 
 [Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
-[Working paper v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
+[Earlier collection v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 
 **For the classification proof, read the [standalone paper](paper/README.md).** Both the classification and its proof are in one place. [Theorem B](docs/core/deletions.md) tracks each component as equations are removed. The full collection remains available in [English](docs/README.md) and [Chinese](docs-zh/README.md).
 
@@ -100,7 +106,7 @@ Run `python -m checks --all` for the full suite or open [demos/index.html](demos
 
 ## Citation and scope
 
-> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
+> yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.4.0) [Working paper]. [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381)
 
 For a specific claim, give its chapter and theorem or section. The [Zenodo series](https://doi.org/10.5281/zenodo.25673501) points to the latest archived version. Cite the version DOI above for this edition. [BibTeX](CITATION.bib) · [CFF](CITATION.cff) · [Citation guide](CITING.md)
 
