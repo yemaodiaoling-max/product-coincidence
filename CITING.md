@@ -4,6 +4,14 @@
 
 For *Perfect matchings and monodromy of coupled diagonal shifts*, use the [separate preprint citation](paper/coupled-shifts/README.md) and [article BibTeX](paper/coupled-shifts/CITATION.bib). 《共享对角平移的完美匹配与单值群》有独立的[论文 DOI](https://zenodo.org/records/25680364)。
 
+## Working paper v1.4.0
+
+> yemaodiaoling-max (2026). *Quadratic coordinates for ordinary–Hadamard product coincidence*. In *Ordinary–Hadamard product coincidence*, v1.4.0. [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381)
+
+[English](paper/coordinates-en.pdf) · [中文对照](paper/coordinates-zh.pdf) · [Source and verification](paper/coordinates.md)
+
+Use Theorem 1 for the coordinate projections and Theorem 2 for infinite order and density. The DOI identifies the collection. 论文《双积重合方程的二次坐标》请引用 v1.4.0 并标明定理号。
+
 ## Working paper v1.3.0
 
 > yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.3.0) [Working paper]. [Zenodo · 10.5281/zenodo.25747940](https://doi.org/10.5281/zenodo.25747940)
