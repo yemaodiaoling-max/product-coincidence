@@ -6,7 +6,7 @@
 
 从四阶起，按定理 1 选取两张矩阵中的 $n^2$ 个格子，只需开一次平方就能得到两组一般解。换根后，两张矩阵的差各为秩二。第 2 节给出四阶算例，第 7 节说明两种换根操作的乘积可以具有无限阶。
 
-[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [上版 GitHub v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0)
+[Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
 这份工作稿研究复矩阵方程 $AB=A\circ B$，即普通矩阵乘法与逐项乘法（Hadamard 积或 Schur 积）何时相等。英文题名为 *Ordinary–Hadamard product coincidence*。
 
