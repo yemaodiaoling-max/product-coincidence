@@ -11,6 +11,8 @@ The root always serves English. The language switch goes to the matching page un
 - Edit [problems.json](problems.json) once for both indexes and both detail pages. Keep IDs stable when revising or resolving a question. Review the question status, cited sections and reading guide at each release.
 - After deployment verify the DOI landing page, citation download, PDFs, translations and sitemap. The workflow does not publish to Zenodo or create new DOIs.
 
+During a release, update the three root README files and CITING.md in the same commit as the citation files. The builder checks the collection DOI, article record, article DOI label and BibTeX path, plus the localized article and problems links on each overview. A failed check prevents deployment.
+
 ## Preview an edit
 
 Use Python 3.11 or newer at the repository root.
@@ -43,4 +45,4 @@ Review [edition.json](edition.json), both abstracts, the numerical examples, the
 
 The [Pages workflow](../.github/workflows/pages.yml) builds selected changes on `main` or runs on demand. In GitHub Actions check **Academic site** for the exact commit. After deployment run `python -B website/check_live.py` against a fresh build of that commit. This compares the public files, PDF types and indexing headers. A stale CDN response can take time to refresh. To roll back, revert the site changes in a new commit and verify again.
 
-Keep the URL-prefix property matching the [root](https://yemaodiaoling-max.github.io/product-coincidence/) in [Search Console](https://search.google.com/search-console/). For HTML-tag verification store only the public verification meta tag's content in `website/google-verification.txt` and leave it in place. Never store account credentials. Submit the [sitemap](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml) and inspect the two paper URLs. Preserve the full visible abstracts, one article per URL, citation tags and direct local PDF links described in the [Scholar inclusion guidelines](https://scholar.google.com/intl/en/scholar/inclusion.html). Site checks cannot establish indexing.
+Keep the URL-prefix property matching the [root](https://yemaodiaoling-max.github.io/product-coincidence/) in [Search Console](https://search.google.com/search-console/). For HTML-tag verification store only the public verification meta tag's content in `website/google-verification.txt` and leave it in place. Never store account credentials. Submit the [sitemap](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml) and inspect each article URL listed in the sitemap. Preserve the full visible abstracts, one article per URL, citation tags and direct local PDF links described in the [Scholar inclusion guidelines](https://scholar.google.com/intl/en/scholar/inclusion.html). Site checks cannot establish indexing.
