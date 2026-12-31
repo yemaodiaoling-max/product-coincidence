@@ -2,7 +2,9 @@
 
 [学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/) · [开放问题](https://yemaodiaoling-max.github.io/product-coincidence/zh/problems/)
 
-**新论文 · [双积重合方程的二次坐标](paper/coordinates-zh.pdf)**  · [英文对照](paper/coordinates-en.pdf) · [复算脚本](paper/check_chart.py)
+[不可约分支分类](paper/classification.md) · [实矩阵的平方、立方判据](paper/powers.md) · [幂判据中文 PDF](paper/powers-zh.pdf) · [三个问题的区别](https://yemaodiaoling-max.github.io/product-coincidence/zh/#equations)
+
+**[双积重合方程的二次坐标](paper/coordinates-zh.pdf)**  · [英文对照](paper/coordinates-en.pdf) · [复算脚本](paper/check_chart.py)
 
 [论文导读](https://yemaodiaoling-max.github.io/product-coincidence/zh/coordinates/) · [独立论文 DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
 
@@ -26,11 +28,11 @@
 
 [独立预印本 · 共享对角平移的完美匹配与单值群](paper/coupled-shifts/README.md) · [英文论文](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文论文](paper/coupled-shifts/coupled-shifts-zh.pdf) · [论文DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
-[中文全文](docs-zh/README.md) · [中文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-en.pdf) · [本版勘误](REVIEW.md)
+[中文全文](docs-zh/README.md) · [中文 PDF](paper/classification-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](paper/classification-en.pdf) · [本版勘误](REVIEW.md)
 
 [上版研究工作稿 v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [如何引用](CITING.md) · [成果来源与 AI 参与](docs-zh/provenance.md) · [引用书目](docs-zh/bibliography.md) · [授权范围](LICENSE)
 
-**分类证明见[核心论文](paper/README.md)。** 英文 19 页，中文 15 页。定理 A 给出任意删格的分类，[定理 B](docs-zh/core/deletions.md) 给出每个旧分支的去向。完整的高阶证明已收入正文。
+**分类证明见[核心论文](paper/classification.md)。** 英文 19 页，中文 15 页。定理 A 给出任意删格的分类，[定理 B](docs-zh/core/deletions.md) 给出每个旧分支的去向。完整的高阶证明已收入正文。
 
 $$
 \Gamma_n=\{(A,B)\in M_n(\mathbb C)^2: AB=A\circ B\},
