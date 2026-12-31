@@ -1,5 +1,7 @@
 # 小代数 · 双积重合方程
 
+普通矩阵乘法何时等于逐元素乘法（哈达玛积、舒尔积）？本项目研究矩阵方程 $AB=A\circ B$。
+
 [学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/) · [开放问题](https://yemaodiaoling-max.github.io/product-coincidence/zh/problems/)
 
 [不可约分支分类](paper/classification.md) · [实矩阵的平方、立方判据](paper/powers.md) · [幂判据中文 PDF](paper/powers-zh.pdf) · [三个问题的区别](https://yemaodiaoling-max.github.io/product-coincidence/zh/#equations)

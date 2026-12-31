@@ -164,7 +164,7 @@ def render(output, local):
         for p in entries:
             p["kind"] = t("Preprint", "预印本") if p["independent"] else t("Core paper", "核心论文")
         info = {
-            "": (t("Ordinary–Hadamard product coincidence | AB = A ∘ B", "小代数 · 双积重合方程 | AB = A ∘ B"),
+            "": (t("When does matrix multiplication equal the Hadamard product? | AB = A ∘ B", "普通矩阵乘法何时等于哈达玛积？ | 双积重合方程"),
                  t("When does matrix multiplication equal the Hadamard product? Read the component classification, quadratic coordinates and the real square and cube test for all Hadamard powers.",
                    "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类、二次坐标与实矩阵普通幂和哈达玛幂的平方立方判据。")),
             "problems": (t("Open problems in ordinary–Hadamard product coincidence", "双积重合方程的开放问题"),

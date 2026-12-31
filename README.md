@@ -1,5 +1,7 @@
 # Ordinary–Hadamard product coincidence
 
+When does ordinary matrix multiplication equal the Hadamard product (also called the Schur or entrywise product)? This project studies the matrix equation $AB=A\circ B$.
+
 [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
 
 [Irreducible components](paper/classification.md) · [Squares and cubes](paper/powers.md) · [Power test PDF](paper/powers-en.pdf) · [Three distinct equations](https://yemaodiaoling-max.github.io/product-coincidence/#equations)
