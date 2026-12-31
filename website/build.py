@@ -230,6 +230,10 @@ def render(output, local):
             (page / "index.html").write_text(html, encoding="utf-8")
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    # Keep a plain-text fallback for crawlers that cannot process the XML feed.
+    text_map = output / "sitemap.txt"
+    text_map.write_text("".join(u + "\n" for u in sorted(urls)), encoding="utf-8")
+    assert text_map.read_text("utf-8").splitlines() == sorted(urls)
     check_site(output, PUBLIC, urls)
 
 
