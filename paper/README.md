@@ -1,6 +1,10 @@
 # Irreducible components of ordinary–Hadamard product coincidence under deletion of equations
 
-[English paper](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-en.pdf) · [中文对照](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-zh.pdf) · [Results and prior work](../docs/core/deletions.md) · [中文提要与文献边界](../docs-zh/core/deletions.md) · [Citation](../CITING.md)
+[English paper](classification-en.pdf) · [中文对照](classification-zh.pdf) · [Results and prior work](../docs/core/deletions.md) · [中文提要与文献边界](../docs-zh/core/deletions.md) · [Citation](../CITING.md)
+
+[Standalone classification and BibTeX](classification.md) · [Squares and cubes](powers.md) · [Quadratic coordinates](coordinates.md) · [Coupled shifts](coupled-shifts/README.md)
+
+The linked classification PDFs use the independent preprint DOI. The source instructions below reproduce the original collection edition. The standalone source archive is linked from the article guide.
 
 The two PDFs present the same paper. Theorems A and B are on the first page. All proofs, including the higher-order induction, are in the paper. The [English research collection](../docs/README.md) and [Chinese collection](../docs-zh/README.md) give background and further results.
 
