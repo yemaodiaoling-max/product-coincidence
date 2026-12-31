@@ -6,6 +6,8 @@ on:
       - 'website/**'
       - '.github/workflows/pages.yml'
       - 'CITATION.cff'
+      - 'CITING.md'
+      - 'README*.md'
       - 'paper/*.bib'
       - 'paper/*.pdf'
       - 'paper/coordinates.tex'
