@@ -4,6 +4,22 @@
 
 For *Perfect matchings and monodromy of coupled diagonal shifts*, use the [separate preprint citation](paper/coupled-shifts/README.md) and [article BibTeX](paper/coupled-shifts/CITATION.bib). 《共享对角平移的完美匹配与单值群》有独立的[论文 DOI](https://zenodo.org/records/25680364)。
 
+## Classification under deletion
+
+> yemaodiaoling-max (2026). *Irreducible components of ordinary–Hadamard product coincidence under deletion of equations*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25817716](https://zenodo.org/records/25817716)
+
+[Article and sources](paper/classification.md) · [English PDF](paper/classification-en.pdf) · [中文 PDF](paper/classification-zh.pdf) · [BibTeX](paper/classification.bib)
+
+Cite Theorem A for the classification and Theorem B for maps between components. 分类请注明定理 A，分支映射请注明定理 B。
+
+## Square and cube test
+
+> yemaodiaoling-max (2026). *Squares and cubes determine coincidence of ordinary and Hadamard powers over the reals*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25817718](https://zenodo.org/records/25817718)
+
+[Article and sources](paper/powers.md) · [English PDF](paper/powers-en.pdf) · [中文 PDF](paper/powers-zh.pdf) · [BibTeX](paper/powers.bib)
+
+Cite Theorem 1 for the real test and Theorem 2 for the complex family. The older all-powers characterization is credited in the paper. 实数判据见定理 1，复数反例族见定理 2。
+
 ## Quadratic coordinates
 
 > yemaodiaoling-max (2026). *Quadratic coordinates for ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
@@ -18,7 +34,7 @@ Use Theorem 1 for the coordinate projections and Theorem 2 for infinite order an
 
 > yemaodiaoling-max (2026). *Ordinary–Hadamard product coincidence* (Version 1.4.0) [Working paper]. [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381)
 
-For the [standalone paper](paper/README.md) cite “Irreducible components of ordinary–Hadamard product coincidence under deletion of equations”, Theorem A (classification) or Theorem B (deletion maps), in the release above.
+Use the article citations above for individual preprints. For a chapter as printed in the archived collection, give its collection version and section.
 
 The English and Chinese editions are parallel texts of one working paper. Use the title and version above for either language. AI assisted with the mathematics, translation and verification. The paper has not undergone independent peer review.
 
@@ -40,7 +56,7 @@ The [version tag](https://github.com/yemaodiaoling-max/product-coincidence/tree/
 
 引用具体结论时使用上面的版本 DOI，并标明篇号和定理或章节。概述整个项目时可用[全版本 DOI](https://doi.org/10.5281/zenodo.25673501)，它始终指向最新归档版。
 
-引用[核心论文](paper/README.md)时，分类请注明定理 A，分支映射请注明定理 B，并保留本版题名和版本号。
+各独立论文的中英文版共用对应论文的 DOI。若引用合集中的原始章节，请注明合集版本及章节。
 
 署名沿用发布账号。AI 参与推导、写作与核验，文稿未经独立同行评议。可直接下载 [BibTeX](CITATION.bib) 或读取 [CITATION.cff](CITATION.cff)。研究正文是推荐引用对象。需要精确定位时请把下列信息附在版本之后。
 
