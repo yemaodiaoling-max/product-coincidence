@@ -10,7 +10,12 @@
 <a class="link" href="{{ materials }}">{{ t("Proofs and examples","证明与算例") }} ↗</a></div>
 <aside><h2>{{ t("A concrete case","一个具体的例子") }}</h2><p>{{ item.example }}</p>
 {% if slug == 'classification' %}<a href="{{ home }}components/#d3-2">{{ t("Try deleting an equation","试着删去一条等式") }} →</a>{% endif %}</aside>
-{% if slug == 'powers' %}
+{% if slug == 'strata' %}
+<section><h2>{{ t("Reading guide","阅读路线") }}</h2>
+<p>{{ t("The count concerns global components through the point. Local analytic branches can give a different number.", "文中的计数针对经过一点的全局不可约分支，局部解析分支数可能不同。") }}</p>
+<div class="links"><a href="{{ pdf }}#page=2">{{ t("All strata","分层总表") }} →</a><a href="{{ pdf }}#page=8">{{ t("Two examples","两组算例") }} →</a><a href="{{ pdf }}#page=10">{{ t("General bilinear systems","一般双线性方程") }} →</a></div>
+<div class="links"><a href="{{ repo }}/blob/main/paper/strata.md">{{ t("Sources and prior work","源码与文献对照") }} ↗</a><a href="{{ repo }}/raw/main/paper/strata-source-{{ version }}.zip">{{ t("Source archive","源码包") }} ↓</a></div></section>
+{% elif slug == 'powers' %}
 <section><h2>{{ t("From all powers to two tests","从全幂刻画到两个指数") }}</h2>
 <p>{{ t("Herman and Kuzma described the matrices satisfying all positive powers in","全幂解的结构见") }} <a href="https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38">{{ t("IMAGE 51 (2013)","2013 年的两份解答") }}</a>. <a href="https://doi.org/10.1515/spma-2015-0002">{{ t("Drnovšek (2015)","2015 年的有限判据") }}</a> {{ t("gave a finite test through n + 1. Here the real test stops at 3. For general complex matrices of size n ≥ 3 the least sufficient cut-off lies between n and n + 1.","给出检验到 n + 1 次的上界。本文将实数情形降至三次。对一般 n ≥ 3 阶复方阵，最小检验上限在 n 与 n + 1 之间。") }}</p>
 <div class="links"><a href="{{ pdf }}#page=2">{{ t("Real proof","实数证明") }} →</a><a href="{{ pdf }}#page=4">{{ t("Complex counterexamples","复数反例") }} →</a><a href="{{ repo }}/blob/main/paper/powers.md">{{ t("Source and checks","源稿与复算") }} ↗</a></div></section>
@@ -28,6 +33,7 @@
 <p>{{ t("Degree two for these entries leaves the rationality question open in general.", "这些读数给出二次投影。能否用其他参数在任意阶消掉平方根，仍待研究。") }}</p>
 <div class="links"><a href="{{ home }}problems/">{{ t("Open problems","开放问题") }} →</a><a href="{{ repo }}/blob/main/paper/coordinates.md">{{ t("Source and exact tests","源码与精确检验") }} ↗</a></div></section>
 {% endif %}
+{% if slug in ['classification', 'coordinates'] %}<p><a href="{{ home }}strata/">{{ t("Read about component strata","延伸阅读 · 分支关联与参数化") }} →</a></p>{% endif %}
 <section class="ref"><h2>{{ t("Citation","引用") }}</h2>
 {% if independent %}<p>{{ t("Cite this preprint using its own DOI.", "引用这篇预印本时请使用其独立 DOI。") }}</p>
 {% else %}<p>{{ t("This paper appears in Ordinary–Hadamard product coincidence. Cite the collection DOI and specify Theorem A for the classification or Theorem B for the component maps.", "本文收录于《小代数 · 双积重合方程》。请引用所属工作稿的 DOI，分类注明定理 A，分支映射注明定理 B。") }}</p>{% endif %}

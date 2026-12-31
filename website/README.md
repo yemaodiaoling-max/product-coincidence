@@ -9,9 +9,9 @@ The root always serves English. The language switch goes to the matching page un
 The classification, coordinates and powers articles have independent DOIs. CITATION.cff identifies the collection. The dual note and historical guides use edition.json. Do not change the collection DOI when only an article changes.
 
 1. Start a new version of the existing Zenodo article and reserve its version DOI. Verify author, titles, date, languages and relation to the source collection.
-2. Update its paper/ BibTeX, guide and typesetting sources. Build both PDFs. Keep the two classification and powers archives named SLUG-source-VERSION.zip. Review the abstracts and titles in papers.json.
+2. Update its paper/ BibTeX, guide and typesetting sources. Build both PDFs. Keep the classification, strata and powers archives named SLUG-source-VERSION.zip. Review the abstracts and titles in papers.json.
 3. Compare the deposited files, record the version, date, DOI and SHA-256 values in archive.json, and update CITING.md. All three overview files use stable guide paths. Review any explicit identifiers in those files. Commit related edits together.
-4. Build before deployment. The site checks citation links, PDF hashes and both new source archives against the confirmed manifest. It does not sign in to Zenodo. Verify both live language downloads and DOI resolution after publishing.
+4. Build before deployment. The site checks citation links, PDF hashes and the versioned source archives against the confirmed manifest. It does not sign in to Zenodo. Verify both live language downloads and DOI resolution after publishing.
 5. Maintain stable article and problem URLs. Check the sitemap in Search Console and check OpenAlex, Semantic Scholar and Google Scholar by DOI and title separately for each article and for the collection.
 
 ## Preview an edit
@@ -47,3 +47,5 @@ Review [edition.json](edition.json), both abstracts, the numerical examples, the
 The [Pages workflow](../.github/workflows/pages.yml) builds selected changes on `main` or runs on demand. In GitHub Actions check **Academic site** for the exact commit. After deployment run `python -B website/check_live.py` against a fresh build of that commit. This compares the public files, PDF types and indexing headers. A stale CDN response can take time to refresh. To roll back, revert the site changes in a new commit and verify again.
 
 Keep the URL-prefix property matching the [root](https://yemaodiaoling-max.github.io/product-coincidence/) in [Search Console](https://search.google.com/search-console/). For HTML-tag verification store only the public verification meta tag's content in `website/google-verification.txt` and leave it in place. Never store account credentials. Submit the [sitemap](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml) and inspect all article URLs. Preserve the full visible abstracts, one article per URL, citation tags and direct local PDF links described in the [Scholar inclusion guidelines](https://scholar.google.com/intl/en/scholar/inclusion.html). Site checks cannot establish indexing.
+
+For the strata paper run python -B paper/check_strata.py. Keep both Python files, TeX and BibTeX synchronized in the source ZIP. The build checks these files and the PDF and ZIP digests.

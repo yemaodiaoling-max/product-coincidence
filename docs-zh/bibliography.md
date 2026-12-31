@@ -8,6 +8,9 @@
 
 | 资料 | 引用位置 |
 |---|---|
+| C. R. Laumann, R. Moessner, A. Scardicchio, S. L. Sondhi (2010). *Phase transitions and random quantum satisfiability* · [Link](https://arxiv.org/pdf/0903.1904) | [成果来源](provenance.md) |
+| C. R. Laumann, A. M. Läuchli, R. Moessner, A. Scardicchio, S. L. Sondhi (2010). *Product, generic, and random generic quantum satisfiability* · [Link](https://arxiv.org/pdf/0910.2058) | [成果来源](provenance.md) |
+| B. Benedetti, M. Varbaro (2015). *On the dual graphs of Cohen–Macaulay algebras* · [Link](https://doi.org/10.1093/imrn/rnu191) | [成果来源](provenance.md) |
 | Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [原刊](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md)、[D023](algebra/symmetries.md)、[D030](algebra/triangular-partners.md)、[D045](local/obstruction.md)、[D048](local/motion-algebra.md)、[D082](global/triangular.md)、[D114](core/classification.md)、[文献与结论边界](references.md)、[D117](core/deletions.md)、[D122](core/coupled-shifts.md), [Dual](dual/prior-art.md) |
 | Moubinool Omarjee (2013). *Matrix Power Coefficients*. IMAGE 50, problem 50-4, p. 44 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44) | [文献与结论边界](references.md) |
 | Eugene A. Herman (2013). *Solution 50-4.1*. IMAGE 51, pp. 38–40 · [原文](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38) | [文献与结论边界](references.md) |

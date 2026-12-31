@@ -1,5 +1,7 @@
 # 成果来源与研究说明
 
+[分支关联与参数化](../paper/strata.md) 推广 D076、D101 的完整无权交集与归属结论，并使用 D106、D111。闭环传递见 [Laumann 等](https://arxiv.org/pdf/0903.1904)，匹配保证存在性见[定理 1](https://arxiv.org/pdf/0910.2058)，对偶图定义参见 [Benedetti 与 Varbaro](https://doi.org/10.1093/imrn/rnu191)。
+
 [本版证明](dual/index.md)用到截断解、形变和配置多项式的已有定理。[文献比对](dual/prior-art.md)逐项区分所用工具和本文推导。AI 参与了发现与复核，文稿尚未经独立同行评议。
 
 [首页](../README.zh-CN.md) · [专题目录](README.md) · [文献对照](references.md) · [引用书目](bibliography.md) · [引用方式](../CITING.md) · [English](../docs/provenance.md)

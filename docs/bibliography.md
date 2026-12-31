@@ -8,6 +8,9 @@ The right column links each source to the chapters that cite it. Preprints are d
 
 | Source | Cited in |
 |---|---|
+| C. R. Laumann, R. Moessner, A. Scardicchio, S. L. Sondhi (2010). *Phase transitions and random quantum satisfiability* · [Link](https://arxiv.org/pdf/0903.1904) | [Provenance](provenance.md) |
+| C. R. Laumann, A. M. Läuchli, R. Moessner, A. Scardicchio, S. L. Sondhi (2010). *Product, generic, and random generic quantum satisfiability* · [Link](https://arxiv.org/pdf/0910.2058) | [Provenance](provenance.md) |
+| B. Benedetti, M. Varbaro (2015). *On the dual graphs of Cohen–Macaulay algebras* · [Link](https://doi.org/10.1093/imrn/rnu191) | [Provenance](provenance.md) |
 | Keith Copenhaver, Josh Hiller, Christopher Sciortino (2026). *A Schur-fire Way to Make Matrix Products Coincide*. Journal of Humanistic Mathematics 16(1), 29–40 · [DOI](https://doi.org/10.5642/jhummath.LUKM2785) · [Journal](https://scholarship.claremont.edu/jhm/vol16/iss1/4/) | [D022](algebra/reconstruction.md), [D023](algebra/symmetries.md), [D030](algebra/triangular-partners.md), [D045](local/obstruction.md), [D048](local/motion-algebra.md), [D082](global/triangular.md), [D114](core/classification.md), [Related work and scope](references.md), [D117](core/deletions.md), [D122](core/coupled-shifts.md), [Dual](dual/prior-art.md) |
 | Moubinool Omarjee (2013). *Matrix Power Coefficients*. IMAGE 50, problem 50-4, p. 44 · [Source](https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf#page=44) | [Related work and scope](references.md) |
 | Eugene A. Herman (2013). *Solution 50-4.1*. IMAGE 51, pp. 38–40 · [Source](https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38) | [Related work and scope](references.md) |

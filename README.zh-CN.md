@@ -4,6 +4,8 @@
 
 [不可约分支分类](paper/classification.md) · [实矩阵的平方、立方判据](paper/powers.md) · [幂判据中文 PDF](paper/powers-zh.pdf) · [三个问题的区别](https://yemaodiaoling-max.github.io/product-coincidence/zh/#equations)
 
+[分支关联与参数化](paper/strata.md) · [中文全文](paper/strata-zh.pdf) · [四阶算例](https://yemaodiaoling-max.github.io/product-coincidence/zh/strata/)
+
 **[双积重合方程的二次坐标](paper/coordinates-zh.pdf)**  · [英文对照](paper/coordinates-en.pdf) · [复算脚本](paper/check_chart.py)
 
 [论文导读](https://yemaodiaoling-max.github.io/product-coincidence/zh/coordinates/) · [独立论文 DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)

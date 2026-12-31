@@ -4,6 +4,8 @@
 
 [Irreducible components](paper/classification.md) · [Squares and cubes](paper/powers.md) · [Power test PDF](paper/powers-en.pdf) · [Three distinct equations](https://yemaodiaoling-max.github.io/product-coincidence/#equations)
 
+[Parametrizing component strata](paper/strata.md) · [English PDF](paper/strata-en.pdf) · [Order-four examples](https://yemaodiaoling-max.github.io/product-coincidence/strata/)
+
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
 [Dual determinants and cancellation](docs/dual/index.md) · [Two-page summary](paper/dual/dual-en.pdf) · [Read by problem](docs/dual/landscape.md)
