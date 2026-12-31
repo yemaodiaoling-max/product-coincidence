@@ -4,6 +4,13 @@
 
 首页固定为英文。切换语言后进入同一篇文章的中文页，所有中文页都在 `zh/` 下。无需根据浏览器语言跳转。关掉脚本也能阅读摘要、下载全文和切换语言。
 
+## 保持三处一致
+
+- 当前合集从根目录 CITATION.cff 自动读取，两处引文须一致。分类与对偶札记使用 edition.json 锁定的历史版本。仅更新合集时无需重新锁定四份旧 PDF。
+- 独立二次坐标论文先预留版本 DOI，再一起更新 paper/coordinates.bib、源稿、导读与两份 PDF。将两份全文上传至同一 Zenodo 记录并关联所属合集。逐份比对存档原件后，把核验过的版本、日期、DOI 和 PDF 的 SHA-256 写入 archive.json。构建离线核对上次确认的存档，不能仅为通过检查重填哈希。
+- 编辑 [problems.json](problems.json) 即可同时维护两种语言的目录与详情。保留问题编号对应的链接标识。每次发布复查问题状态、章节与阅读路线。
+- 部署后检查 DOI 落地页、引文、两种语言的全文与站点地图。工作流不会自行发布 Zenodo 或签发 DOI。
+
 ## 日常改动
 
 - 修改标题、摘要、例子时，只改 [papers.json](papers.json) 中的相应条目，核对两种语言与原文。保留已有网址。
@@ -36,4 +43,4 @@ python -B website/build.py --pdf-dir 正式发布附件目录
 
 推送相关改动到主分支后，[部署流程](../.github/workflows/pages.yml)自动运行。也可以在 GitHub Actions 手动启动。按提交号确认部署成功，再用同一提交构建并执行 `python -B website/check_live.py`，逐份比对公网文件、下载类型和索引限制。缓存尚未更新时稍后重试。回退时用新提交撤销对应的网站改动。
 
-在 [Search Console](https://search.google.com/search-console/) 选择与英文主页完全相同的网址前缀。用 HTML 标记验证时，只把公开验证标签的 content 值保存在 `website/google-verification.txt`，验证完成后保留。不要放账号凭据。提交[站点地图](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml)，再检查英文首页和两篇论文的网址。按 [Google 学术收录规范](https://scholar.google.com/intl/en/scholar/inclusion.html)保留独立网页、完整摘要、引文标签和同目录 PDF。上线检查无法证明已被收录。
+在 [Search Console](https://search.google.com/search-console/) 选择与英文主页完全相同的网址前缀。用 HTML 标记验证时，只把公开验证标签的 content 值保存在 `website/google-verification.txt`，验证完成后保留。不要放账号凭据。提交[站点地图](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml)，再检查英文首页和各篇论文的网址。按 [Google 学术收录规范](https://scholar.google.com/intl/en/scholar/inclusion.html)保留独立网页、完整摘要、引文标签和同目录 PDF。上线检查无法证明已被收录。

@@ -1,0 +1,11 @@
+{
+  "coordinates": {
+    "doi": "10.5281/zenodo.25817068",
+    "version": "1.0.0",
+    "date": "2026-12-30",
+    "sha256": {
+      "coordinates-en.pdf": "79174fdba0abb15ef5117232640cc404c259a767b09baa8d6f27329279580655",
+      "coordinates-zh.pdf": "cd9c5691ff54b7fd3c0bcaf476ba4c1be9867b2b6f76d9137c29aec76c3138dd"
+    }
+  }
+}

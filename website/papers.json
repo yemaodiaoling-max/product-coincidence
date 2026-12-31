@@ -15,10 +15,35 @@
     }
   },
   {
+    "slug": "coordinates",
+    "article": "coordinates",
+    "flat": true,
+    "guide": "applications/recovery.md",
+    "label": {
+      "en": "Quadratic coordinates",
+      "zh": "二次坐标论文"
+    },
+    "en": {
+      "title": "Quadratic coordinates for ordinary–Hadamard product coincidence",
+      "teaser": "Which n² entries determine a pair of matrices up to two choices? One square root produces both completions. Switching the root changes each matrix by rank two.",
+      "abstract": "We prescribe n² entries of two complex n × n matrices with AB = A ∘ B. For n ≥ 4 a family of coordinate projections has degree two on the principal component. Four two-dimensional directions account for the single square root. The two completions differ by rank two in each matrix. We exhibit two root exchanges whose product has infinite order in every n ≥ 4, using a smooth curve of bidegree (2, 2) and an explicit specialization in order four.",
+      "example": "For n = 4, read the first two columns of B, the upper right 2 × 2 block of A and the last two diagonal entries of each matrix. This gives 8 + 4 + 4 = 16 entries. For generic input, the two completions agree on all sixteen."
+    },
+    "zh": {
+      "title": "双积重合方程的二次坐标",
+      "teaser": "读出 n² 个格子，用同一个平方根补全两张矩阵。换根后，两张矩阵各自的改变量恰好都是秩二。",
+      "abstract": "设两张复方阵满足 AB = A ∘ B。从四阶起，选定两张矩阵中的 n² 个格子，可以得到主分支上的一族二次投影。四个二维向量的方向由同一个平方根确定。两组补全中，两张矩阵的差各为秩二。借助一条双次数为 (2, 2) 的光滑曲线与四阶特化，我们证明每一阶 n ≥ 4 都有两个换根对合，其乘积具有无限阶。",
+      "example": "四阶时，读出 B 的前两列、A 右上角的 2 × 2 方块，再读出每张矩阵最后两个对角元，合计 8 + 4 + 4 = 16 个格子。对一般输入，恰有两组补全，这十六个格子的值完全一样。"
+    }
+  },
+  {
     "slug": "shifts",
     "article": "coupled-shifts",
     "guide": "core/coupled-shifts.md",
-    "label": {"en": "Diagonal shifts", "zh": "对角平移论文"},
+    "label": {
+      "en": "Diagonal shifts",
+      "zh": "对角平移论文"
+    },
     "en": {
       "title": "Perfect matchings and monodromy of coupled diagonal shifts",
       "abstract": "We ask when one set of row parameters makes several matrices singular simultaneously. The offsets in the determinant equations all come from the same matrix P. For every fixed admissible choice of weights, the generic number of distinct solutions equals the number of perfect matchings of the shift mask. We prove irreducibility of the total space and determine the monodromy for two families with the same degree. We characterize the solutions that share a coordinate by reachability in the directed mask. Choosing a minimum set of separating coordinates reduces to covering the nontrivial cycles and is NP-hard. In order four a single additional coefficient changes the group from the Klein four-group to the dihedral group of order eight.",

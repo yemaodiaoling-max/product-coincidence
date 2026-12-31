@@ -1,0 +1,66 @@
+[
+  {
+    "id": "rationality",
+    "sections": "1–4, 8",
+    "en": {
+      "title": "Is the square root unavoidable in all orders?",
+      "known": "For every n ≥ 4, the projections in Theorem 1 have degree two. The other components admit rational charts. A degree-two map alone cannot settle rationality. Even the line admits t ↦ t².",
+      "problem": "Over ℂ, is the principal component Pₙ nonrational for every n ≥ 4? Equivalently, can one rule out a birational parametrization by n² independent parameters uniformly in n?",
+      "step": "Separate the 2n row and column scales. Any obstruction on the space of directions must survive adjoining these free variables."
+    },
+    "zh": {
+      "title": "任意阶都绕不开开方吗？",
+      "known": "从四阶起，定理 1 选取的投影次数恰为二。其他分支有有理坐标。仅凭投影次数无法断定主分支是否有理，直线上也有二次映射 t ↦ t²。",
+      "problem": "在复数域上，能否对所有 n ≥ 4 统一证明主分支 Pₙ 非有理，即排除用 n² 个独立参数作双有理参数化的可能？",
+      "step": "先分离行和列的 2n 个缩放参数。若在方向空间上找到障碍，还需证明添回这些自由变量以后障碍依然存在。"
+    }
+  },
+  {
+    "id": "patterns",
+    "sections": "1–4",
+    "en": {
+      "title": "Which observations give exactly two completions?",
+      "known": "Theorem 1 hides two rows of A and two columns of B. Its proof reduces the remaining choices to four directions in two-dimensional spaces.",
+      "problem": "Classify the sets of n² observed entries for which projection of Pₙ is dominant and generically of degree two. Must every such pattern arise from the construction in Theorem 1 up to symmetry?",
+      "step": "First discard patterns whose generic differential has deficient rank. For the survivors count completions on Pₙ, excluding solutions contributed only by other components."
+    },
+    "zh": {
+      "title": "哪些读数恰好对应两组补全？",
+      "known": "定理 1 隐藏 A 的两行和 B 的两列，把剩余选择归结为四个二维空间中的方向。",
+      "problem": "在全部 n² 格读数中，哪些从 Pₙ 出发的投影占优且一般次数为二？它们是否都能由定理 1 的构造经过对称变换得到？",
+      "step": "先用一般点处的微分排除秩不足的读法，再对余下的读法计算主分支上的补全数，剔除只落在其他分支上的解。"
+    }
+  },
+  {
+    "id": "relations",
+    "sections": "5–7",
+    "en": {
+      "title": "What relations hold among root exchanges?",
+      "known": "Each degree-two chart induces an involution. The pair in Theorem 2 has a product of infinite order, so those two generate an infinite dihedral group.",
+      "problem": "On the direction variety W, determine the relations among the involutions coming from all choices of two hidden rows and two hidden columns.",
+      "step": "Start with three involutions in order four. Compare triples whose hidden index sets overlap in different ways and test proposed identities on the common domain of definition."
+    },
+    "zh": {
+      "title": "换根对合之间有哪些关系？",
+      "known": "每张二次坐标图给出一个对合。定理 2 找到两个乘积为无限阶的对合，因此这两个对合生成无限二面体群。",
+      "problem": "在方向空间 W 上，遍历所有隐藏两行和两列的选法，所得对合满足哪些关系？",
+      "step": "从四阶的三个对合入手，按隐藏指标的交叠方式分类，在共同定义域上检验候选恒等式。"
+    }
+  },
+  {
+    "id": "orbit",
+    "sections": "5–7",
+    "en": {
+      "title": "How much of W can one orbit reach?",
+      "known": "The two exchanges in the curve construction preserve a genus-one fiber and produce an infinite orbit there. Density of rational points in W uses a family of fibers.",
+      "problem": "For a very general complex point of W, is the orbit under all root exchanges Zariski dense in W? Density on one curve alone does not give this.",
+      "step": "Test whether exchanges with different hidden indices preserve a common nonconstant rational function. Such an invariant would confine a general orbit to a level set."
+    },
+    "zh": {
+      "title": "从一个点换根能走多远？",
+      "known": "曲线构造中的两个对合保持同一条亏格一纤维，在上面产生无限轨道。证明 W 的有理点稠密时用到了一族纤维。",
+      "problem": "从 W 上一个很一般的复点出发，允许所有换根对合，所得单条轨道是否在 W 中扎里斯基稠密？",
+      "step": "先查不同隐藏指标的对合是否保持某个共同的非常数有理函数。如果有，一般轨道就只能落在它的一个等值集上。"
+    }
+  }
+]

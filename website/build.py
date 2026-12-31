@@ -1,5 +1,6 @@
 """Build the two static editions and verify them before deployment."""
 import argparse
+import yaml
 import hashlib
 import json
 import re
@@ -47,8 +48,25 @@ def read_asset(name, local):
     return data
 
 
+def catalog():
+    c = yaml.safe_load((ROOT / "CITATION.cff").read_text("utf-8"))
+    for field in ("doi", "version", "date-released"):
+        assert c[field] == c["preferred-citation"][field], field
+    assert re.fullmatch(r"10\.5281/zenodo\.\d+", c["doi"])
+    questions = json.loads((HERE / "problems.json").read_text("utf-8"))
+    assert len({q["id"] for q in questions}) == len(questions) > 0
+    for q in questions:
+        assert re.fullmatch(r"[a-z0-9-]+", q["id"])
+        for lang in ("en", "zh"):
+            assert all(q[lang][k].strip() for k in ("title","known","problem","step"))
+    return c, questions
+
+
 def papers():
     entries = json.loads((HERE / "papers.json").read_text("utf-8"))
+    lock = json.loads((HERE / "archive.json").read_text("utf-8"))
+    assert set(lock) == {e["article"] for e in entries if e.get("flat")}
+    assert any(e["slug"] == "coordinates" for e in entries)
     for entry in entries:
         slug = entry["slug"]
         if not re.fullmatch(r"[a-z0-9-]+", slug):
@@ -66,9 +84,20 @@ def papers():
         else:
             key = entry["article"]
             assert re.fullmatch(r"[a-z0-9-]+", key)
-            bib = (ROOT / "paper" / key / "CITATION.bib").read_text("utf-8")
+            base = ROOT / "paper"
+            flat = entry.get("flat", False)
+            bib = (base / (key+".bib" if flat else key+"/CITATION.bib")).read_text("utf-8")
             fields = dict(re.findall(r"^\s*(\w+) = \{(.+)\},?$", bib, re.M))
             assert fields["title"] == entry["en"]["title"]
+            if flat:
+                rec = lock[key]
+                assert all(rec[f] == fields[f] for f in ("doi", "date", "version")), key
+                assert fields["url"] == "https://doi.org/" + fields["doi"]
+                for suffix in ("tex", "md"):
+                    assert fields["doi"] in (base / f"{key}.{suffix}").read_text("utf-8")
+                for lang in ("en","zh"):
+                    name = f"{key}-{lang}.pdf"
+                    assert hashlib.sha256((base / name).read_bytes()).hexdigest() == rec["sha256"][name], name
             entry.update(independent=True, date=fields["date"], version=fields["version"],
                          authors=[author.strip("{} ") for author in fields["author"].split(" and ")],
                          doi=fields["doi"], bib=bib)
@@ -77,6 +106,7 @@ def papers():
 
 def render(output, local):
     entries = papers()
+    collection, questions = catalog()
     full = {name: read_asset(name, local) for name in ED["sha256"]}
     google_path = HERE / "google-verification.txt"
     google = google_path.read_text("ascii").strip() if google_path.exists() else ""
@@ -90,7 +120,7 @@ def render(output, local):
         assets[name] = f"{src.stem}-{digest}{src.suffix}"
         shutil.copyfile(src, output / assets[name])
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    pages = ["", "components", "dual", *(p["slug"] for p in entries)]
+    pages = ["", "components", "dual", "problems", *(p["slug"] for p in entries)]
     urls = set()
     for lang, locale in [("en", "en"), ("zh", "zh-Hans")]:
         en = lang == "en"
@@ -101,8 +131,11 @@ def render(output, local):
             p["kind"] = t("Preprint", "预印本") if p["independent"] else t("Core paper", "核心论文")
         info = {
             "": (t("Ordinary–Hadamard product coincidence | AB = A ∘ B", "小代数 · 双积重合方程 | AB = A ∘ B"),
-                 t("When does matrix multiplication equal the Hadamard product? Read the component classification, explore deletion of equations and study diagonal shifts.",
-                   "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类与对角平移论文，动手验证删去等式对解空间的影响。")),
+                 t("When does matrix multiplication equal the Hadamard product? Read the component classification, study quadratic coordinates and explore open problems.",
+                   "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类和二次坐标论文，查看开放问题。")),
+            "problems": (t("Open problems in ordinary–Hadamard product coincidence", "双积重合方程的开放问题"),
+                         t("Research questions on rationality, matrix completion, root exchanges and orbit closures for AB = A ∘ B.",
+                           "从双积重合方程的二次坐标出发，研究有理性、矩阵补全、换根群与轨道闭包。")),
             "components": (t("Counting irreducible components of AB = A ∘ B", "双积重合方程的不可约分支计数"),
                            t("Omit equations in orders three to six and see how the number of irreducible components changes.",
                              "选择三至六阶方阵中的位置，查看删去等式后的不可约分支数、解空间维数与三阶修正项。")),
@@ -134,7 +167,7 @@ def render(output, local):
                 fname = f"{slug}-{lang}.pdf"
                 if independent:
                     key = pub["article"]
-                    data = (ROOT / "paper" / key / f"{key}-{lang}.pdf").read_bytes()
+                    data = (ROOT / "paper" / ("" if pub.get("flat") else key) / f"{key}-{lang}.pdf").read_bytes()
                     materials = docs + pub["guide"]
                 else:
                     data = full[f"product-coincidence-{ED['version']}-{lang}.pdf"]
@@ -153,7 +186,7 @@ def render(output, local):
             if slug == "dual":
                 name = f"dual-{lang}.pdf"
                 (page / name).write_bytes(full[name])
-            args.update(title=title, summary=summary, schema=schema, edition=ED, lang=lang, locale=locale, assets=assets,
+            args.update(collection=collection, questions=questions, title=title, summary=summary, schema=schema, edition=ED, lang=lang, locale=locale, assets=assets,
                         t=t, en=en, root=root, slug=slug, home=home, url=url, other=other, alternates=alt,
                         source=SOURCE, docs=docs, repo=REPO, series=SERIES, papers=entries, item=obj,
                         google=google if not dest else "", figure=draw(t("The saddle z = xy with two straight lines through one point", "马鞍面上的两条直线交于一点")) if not slug else "")
