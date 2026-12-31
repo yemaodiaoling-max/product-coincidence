@@ -1,6 +1,6 @@
 # From linear fibers to irreducible components
 
-[Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/)
+[Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
 
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
@@ -9,6 +9,8 @@
 **[Start here · Six pages](paper/guide/digest.md)** · [中文六页精编](paper/guide/digest.zh.md) · [Bilingual PDF](paper/guide/coincidence.pdf) · [Choose a topic](paper/guide/README.md)
 
 [Quadratic coordinates and exact checks](paper/coordinates.md) · [Project overview](README.md) · [Working paper v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/tree/v1.4.0) · [中文首页](README.zh-CN.md)
+
+[Article guide](https://yemaodiaoling-max.github.io/product-coincidence/coordinates/) · [Preprint DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
 
 [Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
