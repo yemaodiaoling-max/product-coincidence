@@ -1,0 +1,428 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=196mm,paperheight=266mm,left=20mm,right=20mm,top=20mm,bottom=21mm,headheight=15pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,Ligatures=TeX]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usepackage{xcolor,fancyhdr,graphicx,booktabs,adjustbox,needspace,longtable,array}
+\usepackage{tikz,hyperref}
+\definecolor{ink}{HTML}{132F42}
+\definecolor{green}{HTML}{006D6C}
+\definecolor{dim}{HTML}{466071}
+\definecolor{red}{HTML}{A43F28}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Parametrizing the component strata of ordinary–Hadamard product coincidence},pdfauthor={yemaodiaoling-max}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\headrulewidth}{.35pt}
+\newif\ifzh
+\newcommand{\bi}[2]{\ifzh #2\else #1\fi}
+\colorlet{ocean}{green}\colorlet{muted}{dim}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{green}ORDINARY–HADAMARD PRODUCT COINCIDENCE}
+\fancyhead[R]{\small\sffamily\color{dim}\bi{INCIDENCE STRATA}{分支关联与参数化}}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}yemaodiaoling-max \quad / \quad v1.0.0 \qquad \bi{Preprint}{预印本}}
+\fancyfoot[R]{\small\bfseries\sffamily\color{green}\thepage}
+\newcommand{\parthead}[3]{\par\Needspace{7\baselineskip}\addvspace{12pt}\pdfbookmark[1]{#1\space\bi{#2}{#3}}{sec#1}{\sffamily\bfseries\fontsize{16}{19}\selectfont\raggedright\color{ink}\textcolor{red}{#1}\quad\bi{#2}{#3}\par}\nobreak}
+\newcommand{\sub}[2]{\par\Needspace{4\baselineskip}\addvspace{5pt}{\sffamily\bfseries\color{green}\bi{#1}{#2}}\quad\ignorespaces}
+\newcommand{\topsec}[1]{\par\Needspace{5\baselineskip}\addvspace{1.1em}{\sffamily\color{ocean}\bfseries\fontsize{13.3}{16}\selectfont\raggedright #1\par}\nobreak\vskip .15em\nobreak}
+\newcommand{\minorsec}[1]{\par\Needspace{4\baselineskip}\addvspace{.6em}{\sffamily\bfseries\color{ink}\fontsize{11.1}{13.4}\selectfont\raggedright #1\par}\nobreak}
+\newcommand{\formula}[2]{\par\penalty5000\vspace{.4pt}\bgroup\noindent\hbox to\linewidth{\hfil\adjustbox{max width=\dimexpr\linewidth-29pt\relax}{$\displaystyle #1$}\hfil\llap{\small\color{muted}#2}}\par\egroup\penalty1000\vspace{.6pt}}
+\newcommand{\itempara}[2]{\par\begingroup\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\color{ocean}\sffamily\bfseries\small #1}#2\par\endgroup}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\defeq}{\mathrel{:=}}
+
+
+
+\ifdefined\Chinese\zhtrue\else\zhfalse\fi
+\ifzh\linespread{1.37}\hypersetup{pdftitle={双积重合方程的分支关联与参数化}}\else\linespread{1.1}\fi
+\newcommand{\pg}[3]{\clearpage\parthead{#1}{#2}{#3}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\tor}{\mathbb G_m}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\doi}[1]{\href{https://doi.org/10.5281/zenodo.#1}{10.5281/zenodo.#1}}
+\newcommand{\proofdone}{\hfill\textcolor{green}{$\square$}}
+\newcommand{\id}{\mathrm{Id}}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+{\raggedright\sffamily\bfseries\fontsize{20}{24}\selectfont
+\bi{Parametrizing the component strata of\\ordinary–Hadamard product coincidence}{双积重合方程的分支关联与参数化}\par}
+{\sffamily\color{green}yemaodiaoling-max\qquad\bi{Preprint}{预印本} v1.0.0\quad 2026-12-31\quad\href{https://doi.org/10.5281/zenodo.25819259}{10.5281/zenodo.25819259}\par}
+\medskip
+\bi{\textbf{Abstract.} We group solutions of $AB=A\circ B$ according to the exact set of irreducible components containing them. For complex matrices of order at least four, each such stratum is irreducible. The number of components through a point determines both the codimension of its stratum and the induced adjacency graph. We give birational coordinates or a specified quadratic projection for every stratum. Removing any one scalar equation makes every stratum of the resulting variety rational. The results allow arbitrary nonzero off-diagonal weights.}
+{\textbf{摘要}\quad 将 $AB=A\circ B$ 的解按经过它的全部不可约分支分层。对四阶及以上复方阵，每层不可约。只需知道经过一点的分支数，就能确定该层的余维和这些分支的邻接图。本文为每层给出双有理坐标或指定的二次投影。任删一条标量等式，所得解空间的每一层都有有理参数化。非对角位置允许任意非零权重。}
+
+\parthead{1}{From a general solution to a boundary point}{从一般解到边界点}
+\bi{In order four the full unweighted equation has 31 components. Exactly five can pass through a point. Exactly six cannot. In the five-component case the point varies in a family of dimension 13, and the five labels fit together in only one graph up to isomorphism. We describe how the parameters change as rows and columns vanish.}
+{四阶方程有 31 个不可约分支。可以恰有五个分支经过一点，却不可能恰有六个。恰有五个时，这样的点组成若干个 13 维的族，五个分支的邻接图在同构意义下也只有一种。我们从允许整行、整列消失的参数化出发推导这些结论。}
+
+\bi{Write $a_i^t$ for row $i$ of $A$ and $b_j$ for column $j$ of $B$. Take $n\ge4$, $N=[n]$, $E\subseteq N^2$, $\lambda_{ii}=1$ and $\lambda_{ij}\in\CC^*$ for $i\ne j$. All entries remain variables. Set}
+{记 $a_i^t$ 为 $A$ 的第 $i$ 行，$b_j$ 为 $B$ 的第 $j$ 列。取 $n\ge4$，$N=[n]$，$E\subseteq N^2$，$\lambda_{ii}=1$，$i\ne j$ 时 $\lambda_{ij}\in\CC^*$。保留全部矩阵元素作变量。令}
+\[
+ H_{ij}=\id_n-\lambda_{ij}e_j e_i^t,\qquad
+ \Gamma_E=\{(A,B)\in M_n(\CC)^2:a_i^tH_{ij}b_j=0\ \ ((i,j)\in E)\}.
+\]
+\bi{For $x\in\Gamma_E$ let $\LL(x)$ be the set of global components containing $x$. Put $S_L=\{x:\LL(x)=L\}$ and call a realized $L$ a profile. We use reduced locally closed strata, without any smoothness assumption. We do not count analytic branches of a germ.}
+{令 $\LL(x)$ 为所有经过 $x\in\Gamma_E$ 的全局不可约分支组成的集合。记 $S_L=\{x:\LL(x)=L\}$。下文称确实出现的 $L$ 为关联型。各层取约化局部闭结构，不要求光滑。这里不计局部解析分支。}
+
+\sub{Theorem A}{定理 A}
+\bi{Let $r,c$ count the full rows and columns of $E$. The possible values of $|\LL(x)|$ and the corresponding codimensions are exactly}
+{记 $E$ 中保留了全部等式的行、列数为 $r,c$。经过一点的分支数与相应层的余维恰为}
+\[
+\color{green}\boxed{\quad |L|=2^a+2^b-1,\qquad \cod_{\Gamma_E}S_L=\max(a+b,ab),
+\quad 0\le a\le r,\ 0\le b\le c.\quad}
+\]
+\bi{The exponents are nonnegative integers, unique up to interchange. Sections 2–6 classify and parametrize the strata. Section 7 recovers the graph. Section 8 gives exact examples.}
+{指数为非负整数，无序对 $\{a,b\}$ 唯一。第 2 至 6 节给出分层与参数化，第 7 节恢复邻接图，第 8 节给出精确算例。}
+
+\pg{2}{The atlas at a glance}{参数化总表}
+\bi{Let $R,C$ be the full row and column sets. We use one classification input [2, Theorem A]. The scheme $\Gamma_E$ is reduced, equidimensional of dimension $h=2n^2-|E|$, with the following components. Each is the closure of the locus specified by its generic zero vectors.}
+{用 $R,C$ 表示保留全部等式的行集、列集。本文采用分类结果 [2，定理 A]。概形 $\Gamma_E$ 约化、等维，维数为 $h=2n^2-|E|$。各分支是由下表所列一般零向量条件确定的轨迹的闭包。}
+\begin{center}
+\begin{tabular}{lll}\toprule
+\bi{Label}{标签}&\bi{Zero rows of $A$}{零行集}&\bi{Zero columns of $B$}{零列集}\\\midrule
+$P$&$\varnothing$&$\varnothing$\\
+$X_U$, $\varnothing\ne U\subseteq C$&$\varnothing$&$U$\\
+$Y_V$, $\varnothing\ne V\subseteq R$&$V$&$\varnothing$\\\bottomrule
+\end{tabular}
+\end{center}
+\bi{For $I\subseteq R$, $J\subseteq C$ put $p=|I|$, $q=|J|$. Define the following sets of labels. In $D_X$ take $\varnothing\ne F\subseteq J$ and $d=|J\setminus F|$. The row interval $D_Y$ is obtained by transposition and interchange of the two matrices and transposition of the data.}
+{给定 $I\subseteq R$、$J\subseteq C$，记 $p=|I|$、$q=|J|$。定义以下标签集。列区间 $D_X$ 中 $\varnothing\ne F\subseteq J$，$d=|J\setminus F|$。行区间 $D_Y$ 由交换两矩阵并同时转置矩阵及数据得到。}
+\[
+\begin{aligned}
+ B(I,J)&=\{X_U:\varnothing\ne U\subseteq J\}\cup\{Y_V:\varnothing\ne V\subseteq I\},\\
+ M(I,J)&=B(I,J)\cup\{P\},\qquad
+ D_X(F,J)=\{X_U:F\subseteq U\subseteq J\}.
+\end{aligned}
+\]
+\sub{Theorem B}{定理 B}
+\bi{The following list is disjoint and exhaustive. Each listed stratum is nonempty and irreducible. Its closure is the intersection of all components in its profile. Let $W_E$ denote the solution variety of directions $([a_i],[b_j])$ in $(\PP^{n-1})^{2n}$ and $\tor=\CC^*$. Models are birational.}
+{下表恰好列出全部关联型，互不重复。每层非空、不可约，其闭包等于所列分支的公共交集。令 $W_E$ 表示 $(\PP^{n-1})^{2n}$ 中方向 $([a_i],[b_j])$ 的解集，$\tor=\CC^*$。末栏给出双有理模型。}
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+\bi{Profile}{关联型}&\bi{Range}{范围}&$|L|$&\bi{Codim.}{余维}&\bi{Model}{模型}\\\midrule
+$M(I,J)$&$\min(p,q)\le1$&$2^p+2^q-1$&$p+q$&$W_E\times\tor^{2n-p-q}$\\
+$M(I,J)$&$\min(p,q)\ge2$&$2^p+2^q-1$&$pq$&$\CC^{h-pq}$\\
+$B(I,J)$&$\min(p,q)=1$&$2^{\max(p,q)}$&$pq$&$\CC^{h-pq}$\\
+$D_X,D_Y$&$F\ne\varnothing$&$2^d$&$d$&$\CC^{h-d}$\\\bottomrule
+\end{tabular}
+\end{center}
+\bi{If $E\ne N^2$, $W_E$ is rational. For $E=N^2$, hiding any two row directions and any two column directions gives $W_E$ a degree-two map to a rational base. Thus only the first line uses a square root in this construction. This does not establish an obstruction to other coordinates.}
+{当 $E\ne N^2$ 时，$W_E$ 有理。当 $E=N^2$ 时，任藏两个行方向和两个列方向，都得到从 $W_E$ 到有理底空间的二次映射。因此在这套构造中，只有首行会用到开方。这没有排除其他坐标的可能性。}
+
+\bi{The input [2] is needed for all edge sets. To identify the closures above, remove the prescribed zero vertices. The all-nonzero locus on the remaining graph is irreducible by the next lemma and has dimension $h$ after restoring scales, since each removed vertex removed $n$ equations.}
+{这里需对所有边集使用 [2]。为确认表首各分支的闭包，移去指定零向量的顶点。由下节引理，余图的全非零轨迹不可约。每移去一个指定顶点恰少 $n$ 条等式，故计入尺度后该轨迹仍有 $h$ 维。}
+
+
+
+
+
+
+
+\pg{3}{Linear coordinates and the four remaining directions}{线性坐标与最后四个方向}
+\sub{Lemma 1. Direction spaces}{引理 1\quad 方向空间}
+\bi{For a bipartite subgraph $G$ of $K_{n,n}$ with $v$ vertices and $m$ retained edges, the direction scheme $W_G$ is integral of dimension $v(n-1)-m$. Indeed, pad with isolated vertices and apply [2] to this edge set. On the open set where all vectors are nonzero only $P$ remains. It is nonempty, as the identity pair shows. On projective coordinate charts the affine open is a product with a torus of scales. Dropping these factors and the isolated directions gives the assertion.}
+{设 $G$ 是完全二部图 $K_{n,n}$ 的子图，有 $v$ 个顶点、$m$ 条边。其方向概形 $W_G$ 整，维数为 $v(n-1)-m$。补上孤立顶点，对此边集应用 [2]。全部向量非零的开集只剩 $P$，单位矩阵对说明它非空。在各射影坐标图上，仿射开集分解成方向与尺度环面的乘积。去掉尺度和补入的孤立方向即得。}\proofdone
+
+\sub{Algorithm 1. Proper subgraphs}{算法 1\quad 真子图}
+\bi{Following [3, D111, §5], if $G\ne K_{n,n}$, repeatedly remove a vertex of degree at most $n-1$. This always works since a nonempty subgraph of minimum degree $n$ would be the entire graph. Insert the vertices in reverse order. For a new vector $x$ with $k$ earlier neighbors, stack the known rows $(H_{ij}b_j)^t$ or $a_i^t H_{ij}$ in a matrix $M$. Choose $k$ pivot columns $T$ and set}
+{沿用 [3，D111 第 5 节]，当 $G\ne K_{n,n}$ 时，反复移去度至多为 $n-1$ 的顶点。非空子图若最小度为 $n$，就只能是原来的完全图，所以总能继续。逆序放回顶点。对有 $k$ 个先前邻居的新向量 $x$，将已知的 $(H_{ij}b_j)^t$ 或 $a_i^t H_{ij}$ 叠成矩阵 $M$。选择 $k$ 个主元列 $T$，令}
+\[
+\color{green}
+ x_{\bar T}=u,\qquad x_T=-M_T^{-1}M_{\bar T}u,\qquad
+ \bar T=N\setminus T .
+\]
+\bi{For a direction fix one free entry at 1. Every insertion projects onto the preceding space since $k<n$. Lemma 1 gives general fiber dimension $n-1-k$, so some $k$-minor works generically. The inverse reads the free entries in that normalization. This gives $v(n-1)-m$ independent parameters, plus one scale for each affine vector retained. At a special point use the actual rank and a basis of the full kernel.}
+{若只要方向，就固定一个自由坐标为 1。因为 $k<n$，每次都能补入非零向量。由引理 1，一般纤维维数为 $n-1-k$，故在一般点上有可用的 $k$ 阶子式。逆映射直接读出归一后的自由坐标。共有 $v(n-1)-m$ 个独立参数，每保留一个仿射向量再加一个尺度。遇到特殊点，按实际秩求整个核的基。}
+
+\sub{Algorithm 2. Completing a rectangle}{算法 2\quad 矩形补全}
+\bi{Suppose at least two directions on each side are missing and the visible data satisfy all their equations. Fill rows until two are missing, then columns until two are missing. Each step has at most $n-2$ constraints. In the four remaining kernels against visible neighbors choose two-planes with basis matrices $U_i,V_j$. If all four mutual edges are present, the remaining equations are}
+{若两侧各至少缺两个方向，已有数据满足它们之间的等式，先补行至只缺两行，再补列至只缺两列。每步约束至多 $n-2$ 个。在最后四个向量相对于可见邻居的核中各取一个二维平面，基矩阵为 $U_i,V_j$。若四条内部边都在，剩下}
+\[
+ a_i=U_i u_i,\quad b_j=V_j v_j,\qquad
+ u_i^t M_{ij}v_j=0,\qquad M_{ij}=U_i^t H_{ij} V_j,\quad [u_i],[v_j]\in\PP^1 .
+\]
+\bi{As in [5], on a nonsingular edge the direction propagates by $v_j\sim J_0 M_{ij}^t u_i$, where $J_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. In reverse use $J_0 M_{ij}$. With four nonsingular edges, one circuit gives a return matrix $T$. Start at any eigenline of $T$ and propagate. Such a line always exists over $\CC$.}
+{如 [5]，非奇异边上，方向按 $v_j\sim J_0 M_{ij}^t u_i$ 传递，其中 $J_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$。逆向用 $J_0 M_{ij}$。四条边都非奇异时，走完一圈得到返回矩阵 $T$，从任一特征线出发即可。在 $\CC$ 上这样的线总存在。}
+
+\bi{For instance, order the hidden indices as $i,k$ and $j,l$. The circuit $i\to j\to k\to l\to i$ gives the product, with the first step on the right,}
+{例如设隐藏行指标为 $i,k$，列指标为 $j,l$。沿 $i\to j\to k\to l\to i$ 绕行，第一步写在最右边，得到}
+\[
+ T=(J_0M_{il})(J_0M_{kl}^t)(J_0M_{kj})(J_0M_{ij}^t).
+\]
+\pg{4}{The degree of the projection}{投影的次数}
+\sub{Broken cycles}{断开的四环}
+\bi{A missing or zero edge imposes nothing. A rank-one edge factors as $\ell(u)m(v)=0$. Orient the cycle. At every singular edge set its head factor to zero if rank one, or choose its head freely if absent or zero. Propagate along invertible runs. This gives a completion without conflicts. Reversal realizes the other factor at every rank-one edge.}
+{缺边或零矩阵没有约束。秩一边分解为 $\ell(u)m(v)=0$。取绕环的一个方向，遇到秩一边就令终点对应的因子为零，遇到缺边或零矩阵就任选终点方向。沿随后连续的可逆边传递，各段互不冲突。反向绕环便可实现每条秩一边的另一种选择。故任意相容的可见数据都能补全。}
+
+\bi{For all solutions vary earlier choices and planes. Try both factors at each rank-one edge. Transport assigned lines to one vertex per path, rejecting conflicts. Unassigned paths and scalar returns allow any starting line.}
+{若要求全部解，允许前面补入的向量和二维平面任取。对每条秩一边枚举两种因子选择。在剩下的每条路径上，将已指定的方向传到同一个顶点，排除不相容的选择。没有指定方向的路径可任选一个起始方向。若可逆四环的返回矩阵为标量阵，则所有方向均可。}
+
+\sub{Lemma 2. The complete graph}{引理 2\quad 完全图}
+\bi{For the degree statement cf. [3, D106, §1]. For $E=N^2$ forget the four directions above. This gives a surjection $W_E\to W_0$ onto the visible space. Both dimensions are $n(n-2)$ by Lemma 1. Algorithm 1 parametrizes $W_0$ and shows that the four external kernels generically have dimension two.}
+{次数结论见 [3，D106 第 1 节]。当 $E=N^2$ 时，忘掉上述四个方向，得到 $W_E$ 到可见方向空间 $W_0$ 的满射。由引理 1，两者维数都是 $n(n-2)$。算法 1 参数化 $W_0$。由单顶点插入论证，每个待补向量相对于外部的核一般恰为二维。}
+
+\bi{Over $K=\CC(W_0)$ the generic fiber is integral of dimension zero, hence the spectrum of a finite field extension of $K$. It is geometrically reduced in characteristic zero. It is cut out on $(\PP^1)^4$ by the four edge equations using bases over $K$. A zero edge is impossible by dimension. If an edge has rank one, its factors are defined over $K$. Each factor vanishes somewhere geometrically by the two orientations. Each therefore defines a nonempty closed subset of the spectrum of a field, hence vanishes on the whole fiber.}
+{在 $K=\CC(W_0)$ 上，一般纤维整且零维，故为 $K$ 的某有限扩域的谱。特征零保证它几何约化。选取 $K$ 上的基后，该纤维由 $(\PP^1)^4$ 中四条边方程截出。维数排除了零边。若有秩一边，其两因子都定义在 $K$ 上。由两种绕行方向，每个因子在某个几何点为零。因此每个因子的零集都是域的谱中的非空闭集，只能是整个纤维。}
+
+\bi{Then the differential of their product vanishes at every geometric point. Three remaining equations cannot cut out a zero tangent space in dimension four. This contradicts geometric reducedness in dimension zero. Thus the four edges are invertible. Their graphs identify the fiber scheme with the fixed scheme of the return transformation. A scalar return contradicts finiteness, a double fixed point contradicts reducedness. Writing $T=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&\delta\end{smallmatrix}\right)$ and using $(z,1)^t$ gives}
+{于是乘积的微分在所有几何点为零。四维空间中其余三个方程无法截出零切空间，与零维几何约化矛盾。故四边均可逆。沿映射的图消元，纤维概形就是返回变换的不动点概形。标量阵与有限性矛盾，二重不动点与约化性矛盾。写 $T=\left(\begin{smallmatrix}\alpha&\beta\\ \gamma&\delta\end{smallmatrix}\right)$，取 $(z,1)^t$，则}
+\[
+ \gamma z^2+(\delta-\alpha)z-\beta=0,\qquad
+ \Delta=(\operatorname{tr}T)^2-4\det T.
+\]
+\bi{There are two geometric points. Integrality excludes a $K$-rational fixed line, including infinity. Thus $\gamma\ne0$ and $\Delta$ is nonsquare in $K$.}
+{有两个几何点。整性排除了 $K$ 上的有理不动直线，包括无穷远点。因此 $\gamma\ne0$ 且 $\Delta$ 在 $K$ 内不是平方。}\proofdone
+
+
+
+\begingroup\small\sub{Affine reconstruction}{仿射恢复}
+\bi{Propagate one root around the cycle. Normalize each direction, multiply by independent scales and erase the prescribed vectors. For the first model in Theorem B, }
+{沿环始终取同一根。每个方向选一个非零坐标归一，再乘独立尺度，指定抹去的向量置零。对定理 B 首行，这给出}
+\[
+ z_\pm=\frac{\alpha-\delta\pm\sqrt{\Delta}}{2\gamma},\qquad
+ (A_\pm,B_\pm)=(A_0,B_0)\pm\sqrt{\Delta}\,(A_1,B_1).
+\]
+\bi{Quadratic reduction gives rational coefficients. Section 6 recovers the parameters.}
+{系数是可见方向参数及所保留尺度的有理函数，因为二次扩域中的元素都可化为这种形式。第 6 节证明可恢复性。}
+\endgroup
+
+\pg{5}{Identifying the stratum of a given pair}{从给定矩阵对识别所在层}
+\bi{Extending [3, D101], given $x=(A,B)\in\Gamma_E$, record only the zero vectors at full vertices. Write}
+{推广 [3，D101] 的判据。给定 $x=(A,B)\in\Gamma_E$，只记录保留了全部等式的顶点中的零向量。记}
+\[
+ I=\{i\in R:a_i=0\},\quad J=\{j\in C:b_j=0\},\quad
+ K_j(A)=A-\dg(\lambda_{1j} A_{1j},\ldots,\lambda_{nj} A_{nj}).
+\]
+\bi{Row $k$ of $K_j$ is $a_k^t H_{kj}$. Set $F=\{j\in J:\det K_j(A)\ne0\}$. Define $F'$ on the row side by the transpose interchange.}
+{$K_j$ 的第 $k$ 行为 $a_k^t H_{kj}$。置 $F=\{j\in J:\det K_j(A)\ne0\}$。交换转置后在行侧定义 $F'$。}
+\[
+\color{green}
+ x\in X_U\iff F\subseteq U\subseteq J,\quad U\ne\varnothing;
+ \qquad x\in Y_V\iff F'\subseteq V\subseteq I,\quad V\ne\varnothing .
+\]
+\bi{Necessity follows by closure since $K_j$ is singular for every full $j\notin U$ on $X_U$. Conversely, fill $J\setminus U$ by nonzero kernel vectors. Since $U$ stays zero, every missing full row also has at most $n-1$ active constraints. Fill these rows, then all remaining zeros outside the full vertices in any order. Each such vertex has degree below $n$. Scaling the restored vectors back to zero proves membership.}
+{必要性来自闭性。$X_U$ 上每个完整列 $j\notin U$ 的 $K_j$ 都奇异。反过来，用非零核向量补上 $J\setminus U$。由于 $U\ne\varnothing$，仍缺失的每个完整行至多受 $n-1$ 条有效约束，可以依次补入。其余未补的零向量所在顶点度数都小于 $n$，可任意顺序补入。将这些向量的尺度趋于零即得结论。}
+
+\sub{Testing $P$}{检验 $P$}
+\bi{Membership means precisely that all zero vectors can be assigned compatible nonzero directions. Indeed the pairs together with a point of $W_E$ whose lines contain their vectors form a closed incidence set. Its projection is closed by projectivity and contains the all-nonzero locus. The converse follows by scaling. Vertices of degree below $n$ may always be filled last.}
+{属于 $P$ 当且仅当能为所有零向量同时补上相容的非零方向。取所有矩阵对及 $W_E$ 中包含其各向量的方向，所得关联集闭。射影性保证投影闭，且投影包含全非零轨迹。反向只需缩放。度小于 $n$ 的顶点总可留在最后。}
+
+\bi{If $p=0$, the test is $F=\varnothing$, and dually if $q=0$. For $p,q>0$ both $F,F'$ are empty, since each relevant kernel matrix has a zero row. If $p,q\ge2$, Algorithm 2 gives membership. It remains to test $I=\{i\}$, $q\ge1$, or its dual.}
+{当 $p=0$ 时只需检验 $F=\varnothing$，$q=0$ 时对偶。若 $p,q>0$，因相应核矩阵都有零行，$F,F'$ 均为空。若 $p,q\ge2$，算法 2 保证属于 $P$。只剩 $I=\{i\}$、$q\ge1$ 及其对偶。}
+
+\bi{For $j\in J$ delete row $i$ from $K_j$ and let $d_j$ be the column of alternating maximal minors. Elsewhere set $d_j=b_j$. Then}
+{对 $j\in J$，从 $K_j$ 删去第 $i$ 行，令 $d_j$ 为交错带符号的极大子式列向量。其余列取 $d_j=b_j$。则}
+\[
+\boxed{\quad x\in P\iff\det[\,H_{i1}d_1\ \cdots\ H_{in}d_n\,]=0 .\quad}
+\]
+\bi{A nonzero cofactor vector spans the forced line. A zero cofactor vector leaves a kernel of dimension at least two, which can absorb one further linear constraint from the new row. Thus a nonzero left null vector of the displayed matrix is exactly what is required. This proves the test and exhausts the possibilities in Theorem B.}
+{非零余子式向量张成唯一可能的方向。余子式向量为零时，核至少二维，足以容纳新行带来的一条线性约束。故上式矩阵存在非零左核向量恰好是所需条件。这也穷尽了定理 B 的可能情形。}\proofdone
+
+\sub{Reading the output}{判定结果}
+\bi{If the test succeeds, return $M(I,J)$. If it fails with both sets nonempty, return $B(I,J)$. Otherwise return $D_X(F,J)$ for $I=\varnothing$ and $D_Y(F',I)$ for $J=\varnothing$. In particular, membership can be computed without finding either of the two algebraic completions.}
+{检验通过即为 $M(I,J)$。未通过且两集均非空即为 $B(I,J)$。其余情形，若 $I=\varnothing$ 则为 $D_X(F,J)$，若 $J=\varnothing$ 则为 $D_Y(F',I)$。因此判定关联型时，无需求出两组代数补全。}
+
+\pg{6}{Recovering the erased parameters}{恢复被抹去的参数}
+\bi{As in [3, D076], let $Z_{I,J}$ set the indicated vectors to zero in $\Gamma_E$ and let $\rho_{I,J}$ erase those vectors. Erasure preserves every component by independent scaling and closure. For any profile $L$, its exact locus is open in the intersection of its labels. We prove irreducibility and exhibit a dense open set in each proposed intersection.}
+{沿用 [3，D076] 的做法。记 $Z_{I,J}$ 为 $\Gamma_E$ 中指定向量为零的子集，$\rho_{I,J}$ 表示将它们置零。由独立缩放和闭性，置零保持每个分支。每个精确关联型在其标签的交集中是开集。下面证明各候选交集不可约，并验证所需开集非空。}
+
+\sub{Both sides missing}{两侧均有缺失}
+\bi{For $p,q>0$ the intersection for $B(I,J)$ is exactly $Z_{I,J}$ by Section 5. The remaining graph has all degrees below $n$, so its nonzero locus is dense by filling and scaling. By Lemma 1 and Algorithm 1 it is irreducible and rational of dimension}
+{若 $p,q>0$，由第 5 节，$B(I,J)$ 所列分支的交集正是 $Z_{I,J}$。余图各顶点度均小于 $n$，补入再缩放表明全非零轨迹稠密。由引理 1 和算法 1，交集不可约且有理，维数为}
+\[
+ n(2n-p-q)-\bigl(|E|-n(p+q)+pq\bigr)=h-pq.
+\]
+\bi{For $M(I,J)$ the intersection is $P\cap Z_{I,J}=\rho_{I,J}(P)$, hence irreducible. Erasing from the identity pair realizes exactly $M(I,J)$. For $p,q\ge2$ this intersection is all of $Z_{I,J}$ by Algorithm 2.}
+{对 $M(I,J)$，交集为 $P\cap Z_{I,J}=\rho_{I,J}(P)$，故不可约。将单位矩阵对按指定位置置零恰好实现 $M(I,J)$。当 $p,q\ge2$ 时，由算法 2，交集就是 $Z_{I,J}$。}
+
+\sub{At most one on one side}{一侧至多缺一个}
+\bi{Suppose $p=0$. Generically each erased column direction is recovered from $K_j$ of rank $n-1$, witnessed by the identity pair. If $I=\{i\}$, recover each erased column first from $K_j$ without row $i$. Full row rank there is witnessed for $j=i$ by the identities and for $j\ne i$ by}
+{设 $p=0$。每个被抹去的列方向一般可由秩为 $n-1$ 的 $K_j$ 恢复，单位矩阵对即为见证。若 $I=\{i\}$，先用去掉第 $i$ 行的 $K_j$ 恢复各列方向。$j=i$ 时单位矩阵对说明其可满行秩。$j\ne i$ 时取}
+\[
+ A=\id_n+s E_{ji},\quad B=\id_n-\frac{s}{1-\lambda_{ji}s}E_{ji},
+ \qquad s(1-\lambda_{ji}s)\ne0 .
+\]
+\bi{Here $E_{ji}$ is a matrix unit. Row $j$ of $K_j$ becomes $s e_i^t$ and the other retained rows are coordinate rows. Recover the missing row from all column directions by the dual rank test at the identities. The finitely many opens intersect in $P$. Rescaling recovered columns does not change the row kernel. Thus precisely $p+q$ scales are lost, giving the first model. The dual case follows. For $\min(p,q)=1$ the dimension is one less than that of $Z_{I,J}$, so its general point has exactly profile $B(I,J)$.}
+{这里 $E_{ji}$ 是矩阵单位。$K_j$ 的第 $j$ 行变为 $s e_i^t$，其余保留行是坐标行。再由全部列方向恢复缺行，对偶秩条件仍由单位阵见证。有限个非空开集在 $P$ 中有公共点。恢复的列方向取哪个非零倍数都不改变行核。故恰失去 $p+q$ 个尺度，得到首行模型。另一侧同理。若 $\min(p,q)=1$，所得维数比 $Z_{I,J}$ 少一，故 $Z_{I,J}$ 的一般点恰属 $B(I,J)$。}
+
+\sub{Intervals}{区间}
+\bi{For $D_X$ the intersection is $X_F\cap Z_{\varnothing,J}=\rho_{\varnothing,J}(X_F)$ by Section 5. On $X_F$, $K_j$ is generically invertible for $j\in F$. Otherwise adding that column from its kernel gives dimension at least $h+1$, since erasure recovers the initial point. For $j\in J\setminus F$ generic rank is $n-1$ by erasing $F$ at the identities. Erasure thus realizes exactly $D_X$ generically. Use Algorithm 1 off $F$ and omit precisely the $d$ optional scales. Kernel recovery gives the inverse. Duality finishes Theorem B.}
+{由第 5 节，$D_X$ 的交集是 $X_F\cap Z_{\varnothing,J}=\rho_{\varnothing,J}(X_F)$。在 $X_F$ 上，$j\in F$ 时 $K_j$ 一般可逆，否则可从核中增添一列，置零能恢复出发点，故维数至少为 $h+1$，矛盾。$j\in J\setminus F$ 时，一般秩为 $n-1$，见证为单位阵对抹去 $F$。故置零后一般恰得 $D_X$。在去掉 $F$ 的图上用算法 1，省去 $d$ 个可选尺度，由核恢复逆映射。对偶即证定理 B。}\proofdone
+
+
+
+\pg{7}{Reading geometry from the count}{由分支数读出几何}
+\sub{Proof of Theorem A}{定理 A 的证明}
+\bi{For $M$ take $(a,b)=(p,q)$. For an interval take $(0,d)$ or $(d,0)$ on the appropriate side. For $B$ replace a side of size one by zero. The table gives both formulas. Every pair occurs via $M$. Binary expansion of $|L|+1$ recovers the two exponents, with a single bit in position $k$ meaning $a=b=k-1$. Thus for $l=\min(r,c)$ and $u=\max(r,c)$ the number of distinct counts is}
+{对 $M$ 取 $(a,b)=(p,q)$。对区间按所在侧取 $(0,d)$ 或 $(d,0)$。对 $B$ 把大小为一的一侧换成零。由总表得两个公式。每对指数都可由 $M$ 实现。将 $|L|+1$ 写成二进制即可读出两指数。若只有第 $k$ 位为一，则 $a=b=k-1$，位次从零起算。令 $l=\min(r,c)$、$u=\max(r,c)$，不同计数共有}
+\[
+ \sum_{a=0}^l(u-a+1)=(l+1)(u+1)-l(l+1)/2 .
+\]
+\bi{For the full equation this is $\binom{n+2}{2}$. The number of distinct profiles, retaining the labels, is}
+{对完整方程，此数为 $\binom{n+2}{2}$。若保留分支标签，不同关联型的总数为}
+\[
+\color{green}
+ 2^{r+c}+(3^r-2^r)+(3^c-2^c)+r(2^c-1)+c(2^r-1)-rc .
+\]
+\bi{Indeed, each interval uses three states per index, excluding the choices with empty $F$. For $B$ subtract the double count at $(1,1)$. By Theorem B the closure relation is $\overline{S_L}\supseteq S_{L'}$ exactly when $L\subseteq L'$.}
+{区间的每个指标有三种状态，需减去 $F$ 为空的选择。对 $B$ 扣除 $(1,1)$ 的重复计数。由定理 B，$\overline{S_L}\supseteq S_{L'}$ 当且仅当 $L\subseteq L'$。}\proofdone
+
+\sub{Theorem C. Adjacency}{定理 C\quad 邻接}
+\bi{Following the dual graph convention [8], join two global components if their intersection has dimension $h-1$. The subgraph induced on $L$ depends only on $|L|$. Take cubes of dimensions $a,b$ (vertices are subsets, edges change one index), identify their empty vertices, and join every singleton on one side to every singleton on the other. A zero-dimensional cube contributes just the common vertex.}
+{按对偶图的惯例 [8]，若两个全局分支相交于维数 $h-1$ 的集合，就连一条边。$L$ 所诱导的子图只由 $|L|$ 决定。取 $a,b$ 维超立方体，顶点为子集，相差一个指标即连边。把两个空集顶点合并，再将两侧的单元素子集两两跨侧相连。零维立方体只贡献公共顶点。}
+
+\bi{Indeed, intersections are finite unions of strata. The codimension-one profiles are exactly $M$ of sizes $(1,0),(0,1)$, intervals with $d=1$, and $B$ of sizes $(1,1)$. Each has two labels. These give precisely the claimed global edges, with $P$ at the common vertex. Restriction to $M$ gives the two cubes, and an interval gives a single cube. In $B$, the lone singleton on one side replaces the empty vertex of the opposite cube with exactly the required neighbors.}
+{分支交集是有限多个层的并。余维一的关联型恰为大小 $(1,0),(0,1)$ 的 $M$、$d=1$ 的区间和大小 $(1,1)$ 的 $B$。它们各有两个标签，恰给出上述全局边，公共顶点为 $P$。限制到 $M$ 就得到两个立方体，区间给出一个立方体。在 $B$ 中，一侧唯一的单元素标签替换对面立方体的空顶点，邻居恰好相同。}\proofdone
+
+\bi{The graph records global divisorial adjacency. It does not assert that each intersection is smooth or that the components cross transversely at $x$.}
+{此图记录全局分支之间的余维一邻接。它不保证交集光滑，也不保证各分支在 $x$ 处横截相交。}
+
+\sub{A consequence}{推论}
+\bi{The number of edges in the induced graph is therefore $a2^{a-1}+b2^{b-1}+ab$, with zero contribution from a cube of dimension zero. A larger count need not mean higher codimension. In order four, fifteen labels force codimension nine, but sixteen force only four.}
+{因此诱导图的边数为 $a2^{a-1}+b2^{b-1}+ab$，零维立方体贡献零。经过的分支越多，余维未必越大。四阶时十五个标签对应余维九，十六个标签却只对应余维四。}
+
+\pg{8}{Two pairs with the same missing vectors}{缺少相同行列的两组解}
+\bi{Take $n=4$ with all equations and unit weights. The first pair is $A_+=\dg(0,1,1,1)$, $B_+=\dg(0,0,1,1)$. The identity directions give a simultaneous completion. Compare it with}
+{取四阶完整方程，权重全为一。第一组为 $A_+=\dg(0,1,1,1)$、$B_+=\dg(0,0,1,1)$。单位矩阵方向给出同时补全。再看第二组}
+\[
+ A_-=\begin{pmatrix}0&0&0&0\\1&0&1&0\\0&0&0&1\\0&1&0&0\end{pmatrix},\quad
+ B_-=\begin{pmatrix}0&0&-1&-1\\0&0&0&0\\0&0&1&1\\0&0&0&1\end{pmatrix}.
+\]
+\bi{Direct multiplication gives $A_-B_-=A_-\circ B_-$. Deleting row one from $K_1,K_2$ gives rank three in each case. Both kernel lines are spanned by $w=(-1,0,1,0)^t$. With $d_1=d_2=w$ the determinant of Section 5 is}
+{直接相乘得 $A_-B_-=A_-\circ B_-$。从 $K_1,K_2$ 删掉第一行后，秩均为三。两个核都由 $w=(-1,0,1,0)^t$ 张成。取 $d_1=d_2=w$，第 5 节的行列式为}
+\[
+ \det[H_{11}w\ H_{12}w\ H_{13}b_3\ H_{14}b_4]
+ =\det\begin{pmatrix}0&-1&-1&-1\\0&1&0&0\\1&1&2&1\\0&0&0&2\end{pmatrix}=2 .
+\]
+\bi{Each missing vector can be supplied individually, yet the three cannot be supplied together. The graphs show exactly which component disappears. Subscripts stand for zero sets.}
+{缺失的三个向量单独都能补，合起来却不能补。下图显示因此少了哪个分支。下标表示零向量的指标集。}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.85cm, every node/.style={font=\small},
+v/.style={draw=green,fill=white,rounded corners=3pt,inner sep=3pt,minimum width=9mm},e/.style={draw=green,thick}]
+\foreach \s in {0,6.6}{
+\begin{scope}[xshift=\s cm]
+\draw[e] (0,0)--(1.6,1)--(3.2,0)--(1.6,-1)--cycle;
+\node[v] at (1.6,1) {$X_1$};\node[v] at (1.6,-1) {$X_2$};\node[v] at (3.2,0) {$X_{12}$};
+\end{scope}}
+\draw[red,thick] (-1.6,0)--(0,0) (-1.6,0)--(1.6,1) (-1.6,0)--(1.6,-1);
+\node[v] at (-1.6,0) {$Y_1$};\node[v,fill=ink,text=white,draw=ink] at (0,0) {$P$};
+\node[v] at (6.6cm,0) {$Y_1$};
+\node at (.8,-1.88) {$M(\{1\},\{1,2\})\quad\dim=13$};
+\node at (7.9,-1.88) {$B(\{1\},\{1,2\})\quad\dim=14$};
+\end{tikzpicture}
+\end{center}
+\bi{Of 490 profiles in order four, 135 use the first model in Theorem B. The entire list of counts and codimensions is short enough to display.}
+{四阶共 490 种关联型，其中 135 种使用定理 B 的第一种模型。全部可能的分支数和余维如下。}
+\begin{center}\small
+\begin{tabular}{@{}l*{15}{c}@{}}\toprule
+$|L|$&1&2&3&4&5&7&8&9&11&15&16&17&19&23&31\\
+$\cod S_L$&0&1&2&2&3&4&3&4&6&9&4&5&8&12&16\\\bottomrule
+\end{tabular}
+\end{center}
+\bi{Deleting one equation changes $(r,c)$ to $(3,3)$. The new variety has dimension 17, fifteen components and 135 profiles, all rational. These are strata of the new variety, not a relabelling of the 135 strata above.}
+{删一条等式后，$(r,c)$ 变为 $(3,3)$。新的解空间有 17 维、15 个分支和 135 个关联型，每层都有理。这是新空间的分层，与上文 135 层的计数巧合。}
+
+
+
+\pg{9}{Explicit coordinates in three regimes}{三种情形下的显式坐标}
+\sub{One missing equation, $n\ge4$}{四阶起，缺一条等式}
+\bi{For $E=N^2\setminus\{(i_0,j_0)\}$ the principal component has a particularly simple chart. Write $\nu(M)$ for the vector of alternating maximal minors of an $(n-1)\times n$ matrix. Prescribe the $n-1$ columns $b_j$, $j\ne j_0$, freely. Take $n+1$ independent scalars $s_1,\ldots,s_n,t$ and put}
+{当 $E=N^2\setminus\{(i_0,j_0)\}$ 时，主分支有一个很简短的公式。用 $\nu(M)$ 表示 $(n-1)\times n$ 矩阵的交错带符号极大子式向量。先自由指定 $j\ne j_0$ 的 $n-1$ 列 $b_j$。再取 $n+1$ 个独立标量 $s_1,\ldots,s_n,t$，令}
+\[
+\color{green}
+ \boxed{\ a_i=s_i\,\nu\bigl([(H_{ij}b_j)^t]_{j\ne j_0}\bigr),\qquad
+ b_{j_0}=t\,\nu\bigl([a_i^t H_{i j_0}]_{i\ne i_0}\bigr).\ }
+\]
+\bi{Brackets stack rows in index order. This insertion order in Algorithm 1 proves that both steps have full generic rank and the scalars are recoverable by coordinate ratios. There are $n(n-1)+n+1=n^2+1$ parameters. Restoring the last equation may make the last kernel trivial. The four-direction construction changes the choice of inputs to avoid that problem.}
+{方括号按指标递增次序叠放各行。由算法 1 按此顺序插入，两步在一般点都满行秩，标量可由坐标比值读回。参数共 $n(n-1)+n+1=n^2+1$ 个。把最后一条等式放回来，最后的核就可能只剩零向量。四方向构造改换输入，避开了这个问题。}
+
+\sub{Full unweighted system, $n=3$}{无权完整方程，三阶}
+\bi{Here [2, §3] gives seven full-support components. On the dense off-diagonal locus normalize cyclically, with indices modulo three. The diagonal equations give $t_i^\vee=-1/t_i$. Set}
+{此时 [2，第 3 节] 给出七个全支撑分支。在非对角元素全非零的轨迹上，按模三循环归一。对角等式给出 $t_i^\vee=-1/t_i$。令}
+\[
+\begin{aligned}
+ f_i(t)&=\tfrac12(1+t_i)(1+t_{i+1}+1/t_{i-1}-t_{i+1}/t_{i-1}),\\
+ a_i&=f_i(t)e_i+e_{i+1}+t_i e_{i-1},\qquad
+ b_i=f_i(t^\vee)e_i+e_{i+1}+t_i^\vee e_{i-1}.
+\end{aligned}
+\]
+\bi{Indeed the unknown diagonal entries $d_i,g_i$ satisfy}
+{事实上，设归一后的对角元为 $d_i,g_i$，则}
+\[
+ d_i-t_{i+1}g_{i+1}=1+t_it_{i+1},\qquad
+ d_i+t_i g_{i-1}=t_i+1/t_{i-1}.
+\]
+\bi{Substitution verifies the formulas. Eliminating $g$ gives left sides $d_i+(t_i/t_{i-1})d_{i+1}$, of determinant two. The three ratios and six scales are free. The fourteen proper-support components use Algorithm 1 by the rectangle lemma [2, §3.1].}
+{代入验证公式。消去 $g$ 后左端为 $d_i+(t_i/t_{i-1})d_{i+1}$，系数行列式为二。三组比值和六个尺度可自由指定。十四个真支撑分支由 [2，第 3.1 节] 的矩形引理使用算法 1。}
+
+\sub{Triangular components and smaller orders}{三角分支与更低阶}
+\bi{For each of the six total orders choose upper triangular $A$ and the diagonal of upper triangular $B$ freely. In descending row order solve}
+{对六种排列中的每一种，自由选上三角 $A$ 和上三角 $B$ 的对角元。按行号从大到小求}
+\[
+ B_{ij}=-\sum_{k=i+1}^j A_{ik}B_{kj}/(A_{ii}-A_{ij}),\qquad i<j .
+\]
+\bi{The pivots can be nonzero simultaneously, for example at $A=\id_n$. For $n=2$ the two triangular charts and $A=0$ and $B=0$ exhaust the components. Indeed $A_{12}B_{21}=A_{21}B_{12}=0$ forces a common triangular order or one diagonal matrix. The latter case is detailed below. At $n=1$ both entries are free.}
+{各主元可同时非零，例如取 $A=\id_n$。二阶有两个三角坐标图以及 $A=0$、$B=0$ 两个分支。由 $A_{12}B_{21}=A_{21}B_{12}=0$，两矩阵在同一指标次序下都为上三角阵，或有一张为对角阵。后一情形见下页。一阶两元素任取。}
+
+\pg{10}{Which coefficients matter?}{哪些结论依赖系数？}
+\sub{The order-two check}{二阶核对}
+\bi{If the off-diagonal entries of $A$ are both nonzero, $B$ is diagonal and the two off-diagonal equations force $B=0$. The dual argument gives $A=0$ when both off-diagonal entries of $B$ are nonzero. Otherwise the two product constraints on page 9 force a common triangular order. In upper triangular order the sole equation is}
+{若 $A$ 的两个非对角元都非零，则 $B$ 为对角阵，且两条非对角等式迫使 $B=0$。对偶地，若 $B$ 的两个非对角元都非零，则 $A=0$。否则第 9 页的两个乘积约束保证存在共同三角次序。取上三角次序，仅剩}
+\[
+ (A_{11}-A_{12})B_{12}+A_{12}B_{22}=0.
+\]
+\bi{It is irreducible by primitivity and linearity in $B_{12}$. Thus both triangular hypersurfaces have dimension five. Neither contains a general point of either four-dimensional coordinate space. This proves the list. For the given coefficients, Sections 1–8 require $n\ge4$.}
+{视为 $B_{12}$ 的本原一次多项式，它不可约。故两个三角超曲面各五维，都不含任一四维坐标空间的一般点。分类得证。对原系数，第 1 至 8 节的关联定理要求 $n\ge4$。}
+
+\sub{Proposition D. Transfer to bilinear equations}{命题 D\quad 推广到双线性方程}
+\bi{Take $n\ge3$ and arbitrary fixed complex $n\times n$ matrices $H_{ij}$. Suppose the direction set for the complete system is irreducible of dimension $n(n-2)$. Then Theorems A–C hold for every edge set. Use $K_j$ with rows $a_k^t H_{kj}$ throughout, transposing the forms when interchanging the sides.}
+{取 $n\ge3$，固定任意复矩阵 $H_{ij}\in M_n(\CC)$。若完整系统的方向解集不可约且维数为 $n(n-2)$，则定理 A 至 C 对所有边集成立。此时 $K_j$ 的行用 $a_k^t H_{kj}$ 定义，交换两侧时也须将双线性型转置。}
+
+\bi{Indeed, [3, D111, §§1–5] gives the component list, equidimensionality and integrality of all direction schemes with the dimensions used here. Its independence assertion says that at a general directional solution on each subgraph, any at most $n-1$ incident equations impose independent conditions on the vector at their common vertex. These are precisely the inputs needed in place of the special examples.}
+{由 [3，D111 第 1 至 5 节] 得到分支清单、等维性及所有子图的方向概形的整性与所需维数。该文的独立性结论指出，在每个子图的一般方向解上，同一顶点处任取至多 $n-1$ 条关联等式，它们对该顶点的向量给出独立约束。这就可以替代前文的特定矩阵见证。}
+
+\bi{In Section 6 erase from a general all-nonzero pair to realize each $M$. To recover an erased column when at most one row is missing, apply independence to $n-1$ retained rows at that column. Once the column lines are known, the dual statement restores a missing row. For intervals apply independence on the graph with $F$ removed to recover each optional line. The dimension argument for invertibility at $F$ is unchanged.}
+{在第 6 节，从一般的全非零向量解出发置零即可实现每个 $M$。若至多缺一行，利用待恢复列上 $n-1$ 个保留行的约束独立性恢复列方向。得到列方向后对偶地恢复缺行。区间情形则在去掉 $F$ 的子图上用独立性恢复各可选方向。证明 $F$ 处可逆的维数论证不变。}
+
+\bi{The remaining arguments use only dimension, bilinearity and the two-dimensional cycle computation. In particular Section 4 does not assume that compressed forms are independently generic. This proves the transfer.}
+{其余论证只用到维数、双线性和二维四环计算。尤其第 4 节无需假定压缩后的双线性型彼此独立且一般。推广得证。}\proofdone
+
+\bi{For ordinary–Hadamard coincidence, verifying the hypothesis is the coefficient-specific part of [2]. It fails in order three because seven direction components survive. No minimal degree over arbitrary reparametrizations follows from Proposition D.}
+{对双积重合方程，验证前提正是 [2] 中依赖具体系数的部分。三阶有七个方向分支，故前提失效。命题 D 不给出任意换参下的最小次数。}
+
+\pg{11}{Prior work and references}{已有结果与参考文献}
+\bi{The matrix problem appears in [1]. We use [2] for classification. For the full unweighted system [3, D076, D101] already give intersections, membership and the global dual graph. Their support indices are complementary to ours. D106 gives the two-directional-completion count, D111 the rational charts for proper subgraphs, and [4] the entry projections. Here we determine exactly which sets of labels occur together, their models under deletion, and how their cardinalities recover codimension and the induced graph.}
+{矩阵问题见 [1]，分类采用 [2]。完整无权方程的交集、分支归属及全局对偶图已有 [3，D076、D101]，其支撑下标与本文互补。方向补全的二解计数、真子图的有理坐标及矩阵元素投影分别见 D106、D111 和 [4]。本文确定哪些标签能恰好同时出现，给出删格后各层的模型，并从标签数恢复余维和诱导图。}
+
+\bi{A single cycle of two-dimensional constraints already admits the transfer description [5]. Existence also follows from [6, Theorem 1] by matching each nonzero edge to its head. A bilinear equation is the vanishing of a linear functional on a tensor product. The forest result [7] treats a common orthogonality form, whereas our edge forms may differ. We use the established graph notion [8].}
+{二维约束的单环传递法已有 [5]。将各非零边匹配给其终点，由 [6，定理 1] 也可得存在性，因为双线性等式就是张量积上的线性泛函为零。森林上的结果 [7] 使用同一正交型，而本稿各边的型可以不同。图的定义沿用 [8]。}
+
+{\small\raggedright\setlength{\parskip}{3pt}
+[1] K. Copenhaver, J. Hiller and C. Sciortino. \href{https://doi.org/10.5642/jhummath.LUKM2785}{A Schur-fire Way to Make Matrix Products Coincide}. \textit{Journal of Humanistic Mathematics} 16(1) (2026), 29–40.
+
+[2] yemaodiaoling-max. \textit{Irreducible components of ordinary–Hadamard product coincidence under deletion of equations}. Preprint v1.0.0 (2026). \doi{25817716}.
+
+[3] yemaodiaoling-max. \textit{Ordinary–Hadamard product coincidence}. Archive v1.3.0 (2026). \doi{25747940}. \href{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0/docs/global/intersections.md}{D076, §§1–3} and \href{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0/docs/global/membership.md}{D101, §§1–2}. \href{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0/docs/applications/recovery.md}{D106, §1}. \href{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0/docs/core/directions.md}{D111, §§1–5}.
+
+[4] yemaodiaoling-max. \textit{Quadratic coordinates for ordinary–Hadamard product coincidence}. Preprint v1.0.0 (2026). \doi{25817068}.
+
+[5] C. R. Laumann, R. Moessner, A. Scardicchio and S. L. Sondhi. \href{https://arxiv.org/pdf/0903.1904\#page=4}{Phase transitions and random quantum satisfiability}. \textit{Quantum Inf. Comput.} 10 (2010), 1–15. See preprint p. 4.
+
+[6] C. R. Laumann, A. M. Läuchli, R. Moessner, A. Scardicchio and S. L. Sondhi. \href{https://doi.org/10.1103/PhysRevA.81.062345}{Product, generic, and random generic quantum satisfiability}. \textit{Phys. Rev. A} 81 (2010), 062345. \href{https://arxiv.org/pdf/0910.2058}{Preprint, Thm. 1}.
+
+[7] E. Liwski. \href{https://arxiv.org/abs/2512.22954}{Lovász–Saks–Schrijver ideals and the irreducible components of the variety of orthogonal representations of a graph}. Preprint (2025), Thms. 3.18 and 4.2.
+
+[8] B. Benedetti and M. Varbaro. \href{https://doi.org/10.1093/imrn/rnu191}{On the dual graphs of Cohen–Macaulay algebras}. \textit{Int. Math. Res. Not.} 2015 (17), 8085–8115.\par}
+\smallskip
+{\small\bi{AI-assisted preprint. No independent peer review or claim of priority. Text and figures CC BY 4.0. Code MIT.}{AI 辅助预印本，未经独立同行评审，不主张首创。正文和图采用 CC BY 4.0，代码采用 MIT。}}
+\end{document}

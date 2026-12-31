@@ -27,5 +27,15 @@
       "powers-zh.pdf": "7b5d067ca577ec63c34a4cb2864c4a0a73b50e7b8912773e6d29a38889689cff",
       "powers-source-1.0.0.zip": "939739ac73e78688e78a7666b25ebfec478fbbb888423eed07cc85de3043a14e"
     }
+  },
+  "strata": {
+    "doi": "10.5281/zenodo.25819259",
+    "version": "1.0.0",
+    "date": "2026-12-31",
+    "sha256": {
+      "strata-en.pdf": "9e4670b42d2e02f3b5876c6a47f8e81c220c68edbc51dd8edb3667f84223efef",
+      "strata-zh.pdf": "268466e0aa5a5e9305d9afbee20c6154252f876407f5409552e315e0ef09cc77",
+      "strata-source-1.0.0.zip": "2529bda1dabb439c39507bc8f3ef59483fb47b0ca19e3d8a44353d260df9e819"
+    }
   }
 }

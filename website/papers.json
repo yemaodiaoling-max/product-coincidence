@@ -44,6 +44,28 @@
     }
   },
   {
+    "slug": "strata",
+    "article": "strata",
+    "flat": true,
+    "guide": "global/membership.md",
+    "label": {
+      "en": "Component strata",
+      "zh": "分支关联与参数化"
+    },
+    "en": {
+      "title": "Parametrizing the component strata of ordinary–Hadamard product coincidence",
+      "teaser": "In order four a point can lie on exactly five components but never on six. The count determines the codimension of its stratum.",
+      "abstract": "For AB = A ∘ B over the complex numbers in orders n ≥ 4, we classify the sets of global irreducible components through individual solutions. We allow nonzero off-diagonal weights and arbitrary omissions of scalar equations. Each exact stratum is irreducible. Its component count determines its codimension and induced dual graph. We supply birational coordinates or a specified degree-two projection. After any nonempty deletion every stratum is rational.",
+      "example": "Two pairs with the same missing row and two missing columns can lie on five or four components. The determinant on page 8 distinguishes them. The strata have dimensions 13 and 14."
+    },
+    "zh": {
+      "title": "双积重合方程的分支关联与参数化",
+      "teaser": "四阶可以恰有五个分支经过一点，却不可能恰有六个。分支数决定该层的余维。",
+      "abstract": "对四阶及以上的复方阵，按经过每个解的全局不可约分支集合给 AB = A ∘ B 分层。允许非对角位置取非零权重并任意删去标量等式。每层不可约，分支数决定该层的余维和诱导的对偶图。每层有双有理坐标或指定的二次投影。只要删去至少一条等式，所得解空间的每一层都有理。",
+      "example": "两组四阶解都缺第一行和前两列，一组经过五个分支，另一组只经过四个。第 8 页用一个行列式区分这两组解，对应层的维数分别为 13 和 14。"
+    }
+  },
+  {
     "slug": "powers",
     "article": "powers",
     "flat": true,

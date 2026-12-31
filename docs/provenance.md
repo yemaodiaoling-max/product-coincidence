@@ -1,5 +1,7 @@
 # Provenance and authorship
 
+[Component strata](../paper/strata.md) extends the full unweighted results of D076 and D101, using D106 and D111. See [Laumann et al.](https://arxiv.org/pdf/0903.1904) on cycle transfer, [Theorem 1](https://arxiv.org/pdf/0910.2058) on existence via matching, and [Benedetti and Varbaro](https://doi.org/10.1093/imrn/rnu191) on dual graphs.
+
 The [new proofs](dual/index.md) use established results on jet schemes, deformation and configuration polynomials. [Prior work](dual/prior-art.md) separates those results from the new calculations. AI systems contributed to both discovery and review. No independent human peer review is claimed.
 
 [Home](../README.md) · [Topic index](README.md) · [Comparison with the literature](references.md) · [Bibliography](bibliography.md) · [How to cite](../CITING.md) · [中文对照](../docs-zh/provenance.md)

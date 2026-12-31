@@ -6,12 +6,12 @@
 
 ## 保持三处一致
 
-分类、二次坐标和幂判据各有独立 DOI。合集版本只读根目录 CITATION.cff。旧版对偶札记和文献背景仍由 edition.json 锁定。不要因为独立预印本升级就更改合集 DOI。
+分类、二次坐标、分支关联和幂判据各有独立 DOI。合集版本只读根目录 CITATION.cff。旧版对偶札记和文献背景仍由 edition.json 锁定。不要因为独立预印本升级就更改合集 DOI。
 
 1. 在 Zenodo 对既有预印本创建新版本，先预留版本 DOI。核对日期、标题、作者、双语文件和来源关系。保留单篇版本记录与项目合集的区别。
-2. 同步修改 paper/ 下对应的 .bib、导读和排版源稿，生成两份 PDF 和相应源码包。论文摘要和译名在 papers.json 中。分类与幂判据的源码包命名为文章简称加 -source-版本号.zip，保留旧版存档。
+2. 同步修改 paper/ 下对应的 .bib、导读和排版源稿，生成两份 PDF 和相应源码包。论文摘要和译名在 papers.json 中。分类、分支关联与幂判据的源码包命名为文章简称加 -source-版本号.zip，保留旧版存档。
 3. 核对 Zenodo 原件后，更新 archive.json 内的版本、日期、DOI 和 SHA-256。更新根目录 CITING.md。三份根目录 README 指向固定导读，若其中显示版本信息也要更新。将关联改动作为一次发布核对。
-4. 构建会检查所有独立论文元数据、入口、PDF、两篇新论文的源码包及对应引文。构建只比较已确认的存档清单，不自动登录 Zenodo。发布后用 DOI 解析器和网站的中英文下载逐项复核。
+4. 构建会检查所有独立论文元数据、入口、PDF、各独立论文的源码包及对应引文。构建只比较已确认的存档清单，不自动登录 Zenodo。发布后用 DOI 解析器和网站的中英文下载逐项复核。
 5. 导读与开放问题保持原有网址。检查 Google Search Console 中的站点地图。定期按 DOI 和题名检查 OpenAlex、Semantic Scholar 与 Google Scholar，把合集和每篇文章分开记录。
 
 ## 日常改动
@@ -47,3 +47,5 @@ python -B website/build.py --pdf-dir 正式发布附件目录
 推送相关改动到主分支后，[部署流程](../.github/workflows/pages.yml)自动运行。也可以在 GitHub Actions 手动启动。按提交号确认部署成功，再用同一提交构建并执行 `python -B website/check_live.py`，逐份比对公网文件、下载类型和索引限制。缓存尚未更新时稍后重试。回退时用新提交撤销对应的网站改动。
 
 在 [Search Console](https://search.google.com/search-console/) 选择与英文主页完全相同的网址前缀。用 HTML 标记验证时，只把公开验证标签的 content 值保存在 `website/google-verification.txt`，验证完成后保留。不要放账号凭据。提交[站点地图](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml)，再检查英文首页和各篇论文的网址。按 [Google 学术收录规范](https://scholar.google.com/intl/en/scholar/inclusion.html)保留独立网页、完整摘要、引文标签和同目录 PDF。上线检查无法证明已被收录。
+
+更新分支关联论文时，运行 python -B paper/check_strata.py。同步更新 ZIP 内的两个 Python 文件、TeX 和 BibTeX。构建会校对这些文件、两个 PDF 与存档清单。

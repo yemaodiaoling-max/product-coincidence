@@ -1,5 +1,9 @@
 # Change log · 更新记录
 
+## Independent preprint · 2026-12-31
+
+[Parametrizing the component strata](paper/strata.md) v1.0.0 adds an incidence atlas and exact examples. The collection release and its DOI are unchanged.
+
 ## v1.4.0 · 2026-12-30
 
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [Quadratic coordinates](paper/coordinates.md) · [中文论文](paper/coordinates-zh.pdf)

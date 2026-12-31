@@ -20,6 +20,14 @@ Cite Theorem A for the classification and Theorem B for maps between components.
 
 Cite Theorem 1 for the real test and Theorem 2 for the complex family. The older all-powers characterization is credited in the paper. 实数判据见定理 1，复数反例族见定理 2。
 
+## Component strata and parametrizations
+
+> yemaodiaoling-max (2026). *Parametrizing the component strata of ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25819259](https://zenodo.org/records/25819259)
+
+[Article and checks](paper/strata.md) · [English PDF](paper/strata-en.pdf) · [中文 PDF](paper/strata-zh.pdf) · [BibTeX](paper/strata.bib)
+
+Cite Theorem B for the exact profiles, Theorems A and C for cardinality, and Proposition D for transfer. 精确关联型见定理 B，计数与几何见定理 A、C，推广见命题 D。
+
 ## Quadratic coordinates
 
 > yemaodiaoling-max (2026). *Quadratic coordinates for ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
