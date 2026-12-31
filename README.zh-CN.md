@@ -1,8 +1,10 @@
 # 小代数 · 双积重合方程
 
-[学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/)
+[学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/) · [开放问题](https://yemaodiaoling-max.github.io/product-coincidence/zh/problems/)
 
 **新论文 · [双积重合方程的二次坐标](paper/coordinates-zh.pdf)**  · [英文对照](paper/coordinates-en.pdf) · [复算脚本](paper/check_chart.py)
+
+[论文导读](https://yemaodiaoling-max.github.io/product-coincidence/zh/coordinates/) · [独立论文 DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
 
 从四阶起，按定理 1 选取两张矩阵中的 $n^2$ 个格子，只需开一次平方就能得到两组一般解。换根后，两张矩阵的差各为秩二。第 2 节给出四阶算例，第 7 节说明两种换根操作的乘积可以具有无限阶。
 
