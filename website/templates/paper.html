@@ -9,7 +9,15 @@
 <div class="actions"><a class="btn" href="{{ pdf }}">{{ t("Read full text","阅读论文全文") }} · PDF <span aria-hidden="true">↗</span></a>
 <a class="link" href="{{ materials }}">{{ t("Proofs and examples","证明与算例") }} ↗</a></div>
 <aside><h2>{{ t("A concrete case","一个具体的例子") }}</h2><p>{{ item.example }}</p>
-{% if not independent %}<a href="{{ home }}components/#d3-2">{{ t("Try deleting an equation","试着删去一条等式") }} →</a>{% endif %}</aside>
+{% if slug == 'classification' %}<a href="{{ home }}components/#d3-2">{{ t("Try deleting an equation","试着删去一条等式") }} →</a>{% endif %}</aside>
+{% if slug == 'powers' %}
+<section><h2>{{ t("From all powers to two tests","从全幂刻画到两个指数") }}</h2>
+<p>{{ t("Herman and Kuzma described the matrices satisfying all positive powers in","全幂解的结构见") }} <a href="https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf#page=38">{{ t("IMAGE 51 (2013)","2013 年的两份解答") }}</a>. <a href="https://doi.org/10.1515/spma-2015-0002">{{ t("Drnovšek (2015)","2015 年的有限判据") }}</a> {{ t("gave a finite test through n + 1. Here the real test stops at 3. For general complex matrices of size n ≥ 3 the least sufficient cut-off lies between n and n + 1.","给出检验到 n + 1 次的上界。本文将实数情形降至三次。对一般 n ≥ 3 阶复方阵，最小检验上限在 n 与 n + 1 之间。") }}</p>
+<div class="links"><a href="{{ pdf }}#page=2">{{ t("Real proof","实数证明") }} →</a><a href="{{ pdf }}#page=4">{{ t("Complex counterexamples","复数反例") }} →</a><a href="{{ repo }}/blob/main/paper/powers.md">{{ t("Source and checks","源稿与复算") }} ↗</a></div></section>
+{% elif slug == 'classification' and independent %}
+<section><h2>{{ t("Two theorems","两条主定理") }}</h2><p>{{ t("Theorem A counts the components. Theorem B tracks their images when further equations are dropped. For the full complex system the count is 21 in order three and 2ⁿ⁺¹ − 1 from order four on.","定理 A 计算分支数，定理 B 追踪继续删格时各分支的去向。复数域上保留全部等式时，三阶有 21 个不可约分支，四阶起有 2ⁿ⁺¹ − 1 个。") }}</p>
+<div class="links"><a href="{{ repo }}/blob/main/paper/classification.md">{{ t("Source and checks","源稿与复算") }} ↗</a><a href="{{ home }}coordinates/">{{ t("Quadratic coordinates","二次坐标") }} →</a></div></section>
+{% endif %}
 {% if slug == 'coordinates' %}
 <section id="route"><h2>{{ t("Reading guide","阅读路线") }}</h2>
 <p>{{ t("Start with the principal component Pₙ in the","先从") }} <a href="{{ home }}classification/">{{ t("classification paper","分类论文") }}</a>{{ t(". The quadratic chart describes a dense open subset of Pₙ.", "了解主分支 Pₙ。二次坐标描述的是它的一个稠密开集。") }}</p>

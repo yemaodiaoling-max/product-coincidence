@@ -5,8 +5,9 @@
  <div class="eyebrow">{{ t('Matrix equations & algebraic geometry','矩阵方程与代数几何') }}</div>
  <h1>{% if en %}Ordinary–Hadamard<br>product coincidence{% else %}双积重合方程{% endif %}</h1>
  <div class="equation"><i>AB</i> = <i>A</i> ∘ <i>B</i></div>
- <p>{{ t('When does ordinary matrix multiplication agree with the Hadamard product? Fix one matrix and the partners form a linear space. Let both vary and the solutions split into irreducible components.', '普通矩阵乘积与逐项乘积何时相等？固定一张矩阵，它的所有搭档组成线性空间。让两张矩阵一起变化，解空间又会分成多少个不可约分支？') }}</p>
+ <p>{{ t('When does ordinary matrix multiplication equal the Hadamard product (also called the Schur or entrywise product)? Fix one matrix and the partners form a linear space. Let both vary and the solutions split into irreducible components.', '普通矩阵乘法何时等于逐元素乘法（哈达玛积，也称舒尔积）？固定一张矩阵，它的所有搭档组成线性空间。让两张矩阵一起变化，解空间又会分成多少个不可约分支？') }}</p>
  <div class="actions"><a class="btn" href="#papers">{{ t("Read the papers","阅读论文") }} <span aria-hidden="true">↓</span></a>
+ <a class="link" href="#equations">{{ t("Which equation?","区分三个问题") }} ↓</a>
  <a class="link" href="components/">{{ t("Explore the count","试算分支数") }} <span aria-hidden="true">→</span></a></div>
 </div>
 <figure>{{ figure|safe }}
@@ -26,6 +27,33 @@
  <div class="entrylinks"><a href="{{ paper.slug }}/">{{ t("Abstract","摘要") }} →</a><a href="{{ paper.slug }}/{{ paper.slug }}-{{ lang }}.pdf">{{ t("Full text","全文") }} · PDF</a></div>
 </article>
 {% endfor %}
+</section>
+<section class="ruled" id="equations">
+<h2>{{ t("Matrix products, squares and higher powers","矩阵乘积、平方与高次幂") }}</h2>
+<p>{{ t("The symbol ∘ denotes entrywise multiplication. The choice of variables matters.", "符号 ∘ 表示逐项乘法。先看哪些矩阵可以自由变化。") }}</p>
+<article class="entry" id="matrix-product">
+<div class="number">AB</div>
+<div><h3>{{ t("When do the matrix product and the Schur product coincide?","普通矩阵乘积与逐项乘积何时相等？") }}</h3>
+<p><strong>AB = A ∘ B</strong> &nbsp; ⇔ &nbsp; ∑ₖ aᵢₖ bₖⱼ = aᵢⱼ bᵢⱼ &nbsp; {{ t("for all i, j.","对所有 i, j 成立。") }}</p>
+<p>{{ t("Copenhaver, Hiller and Sciortino studied this equality in","前人的研究见") }} <a href="https://scholarship.claremont.edu/jhm/vol16/iss1/4/">{{ t("A Schur-fire Way to Make Matrix Products Coincide (2026)","2026 年的期刊论文") }}</a>{{ t(". With A fixed, column j of B belongs to the kernel of A − diag(A₁ⱼ, …, Aₙⱼ).","。固定 A，B 的第 j 列恰好可以在 A − diag(A₁ⱼ, …, Aₙⱼ) 的核中任取。") }}</p>
+<p>{{ t("Let both complex n × n matrices vary. The project classifies the irreducible components of the full solution set. There are 21 for n = 3 and 2ⁿ⁺¹ − 1 for every n ≥ 4. These count algebraic components, not individual solutions.","让两张 n 阶复方阵一起变化，本项目对整个解集的不可约分支作了分类。三阶有 21 个，四阶起有 2ⁿ⁺¹ − 1 个。这里数的是代数分支，每个分支都包含无穷多组解。") }}</p></div>
+<div class="entrylinks"><a href="classification/">{{ t("Classification","分类论文") }} →</a><a href="{{ docs }}algebra/triangular-partners.md">{{ t("Earlier results","搭档与前人工作") }} ↗</a></div>
+</article>
+<article class="entry" id="square">
+<div class="number">A²</div>
+<div><h3>{{ t("When does the matrix square equal the entrywise square?","矩阵平方何时等于逐项平方？") }}</h3>
+<p><strong>A² = A ∘ A</strong> &nbsp; ⇔ &nbsp; (A²)ᵢⱼ = (aᵢⱼ)².</p>
+<p>{{ t("Set B = A. The solutions form the diagonal section of the two-matrix problem. Its components cannot simply be counted by the formula above.","令 B = A，得到双矩阵解集的对角截面。上面的分支计数公式不能直接套用到这个截面上。") }}</p>
+<p>{{ t("Take A = I + 2E₁₂, where E₁₂ has its only nonzero entry, a one, at (1, 2). Then (Aᵐ)₁₂ = 2m while (a₁₂)ᵐ = 2ᵐ. They agree at m = 2, but at m = 3 they give 6 and 8.","取 A = I + 2E₁₂，其中 E₁₂ 只有第 1 行第 2 列是 1，其余为零。普通幂在这一格是 2m，逐项幂是 2ᵐ。平方时都是 4，立方时分别是 6 和 8。") }}</p></div>
+<div class="entrylinks"><a href="{{ docs }}algebra/power-test.md">{{ t("Example and proof","算例与证明") }} ↗</a></div>
+</article>
+<article class="entry" id="powers">
+<div class="number">Aᵐ</div>
+<div><h3>{{ t("When do all matrix powers coincide with Hadamard powers?","普通幂何时与哈达玛幂恒等？") }}</h3>
+<p><strong>(Aᵐ)ᵢⱼ = (aᵢⱼ)ᵐ</strong> &nbsp; {{ t("for every i, j and integer m ≥ 1.","对所有 i, j 和正整数 m 成立。") }}</p>
+<p>{{ t("For prior characterizations see","已有刻画见") }} <a href="https://arxiv.org/abs/1509.00241">{{ t("Drnovšek (2015)","2015 年的论文") }}</a> {{ t("and the","和") }} <a href="{{ docs }}references.md">{{ t("earlier problem and solutions","更早的问题与解答") }}</a>{{ t(". The project studies how many powers need checking. For real square matrices, checking both m = 2 and m = 3 suffices. Over ℂ there is no uniform upper cut-off independent of n.","。本项目进一步研究需要验证多少次幂。实方阵只需同时检验平方和立方。复方阵则没有与阶数无关的统一检验上限。") }}</p></div>
+<div class="entrylinks"><a href="{% if 'powers' in papers|map(attribute='slug')|list %}powers/{% else %}{{ docs }}algebra/power-test.md{% endif %}">{{ t("Real and complex tests","实数与复数判据") }} →</a><a href="{{ docs }}algebra/powers.md">{{ t("All-powers locus","全幂解集") }} ↗</a></div>
+</article>
 </section>
 {% if questions is defined %}
 <section class="ruled topics">
@@ -47,7 +75,8 @@
 {% if collection is defined %}
 <div class="citeRow"><strong>{{ t("Current collection","当前合集") }} <small>v{{ collection.version }}</small></strong><a href="https://doi.org/{{ collection.doi }}">{{ collection.doi }}</a><a href="{{ repo }}/releases/tag/v{{ collection.version }}">{{ t("Release files","发布文件") }} ↗</a></div>
 {% endif %}
-<p>{{ t("For the classification and dual determinant PDFs on this site, cite the edition below and give the theorem or section. Each standalone preprint has its own DOI.", "本站分类和对偶行列式的 PDF 对应下列工作稿版本，引用时请注明定理或章节。独立预印本请使用各自的 DOI。") }}</p>
+<p>{{ t("Cite each preprint using the DOI beside its title. The dual determinant note belongs to the earlier collection linked below.", "独立预印本请使用各自的 DOI。对偶行列式札记请引用下列早期合集版本。") }}</p>
+<div class="citeRow"><strong>{{ t("Dual determinant","对偶行列式札记") }} <small>v{{ edition.version }}</small></strong><a href="https://doi.org/{{ edition.doi }}">{{ edition.doi }}</a><a href="dual/">{{ t("Note","阅读札记") }} →</a></div>
 {% for paper in papers %}<div class="citeRow"><strong>{{ t("Working paper","研究工作稿") if not paper.independent else paper.label[lang] }} <small>v{{ paper.version }}</small></strong><a href="https://doi.org/{{ paper.doi }}">{{ paper.doi }}</a><a href="{{ paper.slug }}/citation.bib" download>{{ t("BibTeX","下载引文") }} ↓</a></div>{% endfor %}
 </section>
 {% endblock %}
