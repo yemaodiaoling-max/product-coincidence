@@ -6,19 +6,20 @@
 
 ## 保持三处一致
 
-- 当前合集从根目录 CITATION.cff 自动读取，两处引文须一致。分类与对偶札记使用 edition.json 锁定的历史版本。仅更新合集时无需重新锁定四份旧 PDF。
-- 独立二次坐标论文先预留版本 DOI，再一起更新 paper/coordinates.bib、源稿、导读与两份 PDF。将两份全文上传至同一 Zenodo 记录并关联所属合集。逐份比对存档原件后，把核验过的版本、日期、DOI 和 PDF 的 SHA-256 写入 archive.json。构建离线核对上次确认的存档，不能仅为通过检查重填哈希。
-- 编辑 [problems.json](problems.json) 即可同时维护两种语言的目录与详情。保留问题编号对应的链接标识。每次发布复查问题状态、章节与阅读路线。
-- 部署后检查 DOI 落地页、引文、两种语言的全文与站点地图。工作流不会自行发布 Zenodo 或签发 DOI。
+分类、二次坐标和幂判据各有独立 DOI。合集版本只读根目录 CITATION.cff。旧版对偶札记和文献背景仍由 edition.json 锁定。不要因为独立预印本升级就更改合集 DOI。
 
-换版时将根目录三份 README、CITING.md 和引文文件一起提交。构建程序逐项检查合集 DOI、单篇存档链接、论文 DOI 和 BibTeX 路径，也检查导读页的论文与问题目录是否指向对应语种。校验失败会停止部署。
+1. 在 Zenodo 对既有预印本创建新版本，先预留版本 DOI。核对日期、标题、作者、双语文件和来源关系。保留单篇版本记录与项目合集的区别。
+2. 同步修改 paper/ 下对应的 .bib、导读和排版源稿，生成两份 PDF 和相应源码包。论文摘要和译名在 papers.json 中。分类与幂判据的源码包命名为文章简称加 -source-版本号.zip，保留旧版存档。
+3. 核对 Zenodo 原件后，更新 archive.json 内的版本、日期、DOI 和 SHA-256。更新根目录 CITING.md。三份根目录 README 指向固定导读，若其中显示版本信息也要更新。将关联改动作为一次发布核对。
+4. 构建会检查所有独立论文元数据、入口、PDF、两篇新论文的源码包及对应引文。构建只比较已确认的存档清单，不自动登录 Zenodo。发布后用 DOI 解析器和网站的中英文下载逐项复核。
+5. 导读与开放问题保持原有网址。检查 Google Search Console 中的站点地图。定期按 DOI 和题名检查 OpenAlex、Semantic Scholar 与 Google Scholar，把合集和每篇文章分开记录。
 
 ## 日常改动
 
 - 修改标题、摘要、例子时，只改 [papers.json](papers.json) 中的相应条目，核对两种语言与原文。保留已有网址。
 - 新增独立预印本时，照着 `shifts` 添加条目。另取网址简称，填好两种语言的简称、标题、摘要和算例。`article` 对应 `paper/` 下的文件夹名，其中放同名的 `-en.pdf` 和 `-zh.pdf` 以及现行格式的 `CITATION.bib`。`guide` 指向正式标签中两种语言文档目录下相同的相对路径。核对作者顺序和 DOI。首页、论文页、引用和站点地图一起生成。
 - 导航、首页与札记在[模板](templates/)中，样式见 [site.css](site.css)，交互逻辑见 [count.js](count.js)。改动公式后检查三阶、四阶的完整方程和删去对角、非对角一格的结果。
-- 核心分类论文随工作稿引用。具有独立 DOI 的论文使用自己的引文。
+- 具有独立 DOI 的论文使用自己的引文。
 
 在仓库根目录用 Python 3.11 或更新版本执行以下命令。
 
@@ -32,7 +33,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory build/pages
 
 ## 切换到新的正式版
 
-等 GitHub 发布完成、Zenodo 版本 DOI 验证通过且 `CITATION.cff` 两处 DOI 已同步，再执行以下命令。附件目录需包含发布的四份 PDF 和 `SHA256SUMS.txt`。
+等 GitHub 发布完成、Zenodo 版本 DOI 验证通过且 `CITATION.cff` 两处 DOI 已同步，再执行以下命令。附件目录需包含发布的对偶札记和随附的 PDF 和 `SHA256SUMS.txt`。
 
 ```sh
 python -B website/pin.py 正式发布附件目录

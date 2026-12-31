@@ -12,6 +12,13 @@
       "abstract": "两张复方阵同时变化，在任选的格子上要求普通乘积与加权逐项乘积相等。本文分类全部不可约分支，证明解概形约化，并给出删去更多等式时每个分支的归宿。四阶起只需记录哪些行和列未受影响。三阶还须计算一个偏序的线性扩张数。证明分为一般双线性关联概形的判据与针对本方程系数的双侧降阶。",
       "teaser": "逐条删去 AB = A ∘ B 中的等式，可以追踪原先的不可约分支怎样合并。",
       "example": "三阶时，删去对角线上的一条等式剩 7 个分支，删去对角线外的一条则剩 10 个。四阶时，任删一条都剩 15 个。"
+    },
+    "article": "classification",
+    "flat": true,
+    "guide": "core/deletions.md",
+    "label": {
+      "en": "Classification",
+      "zh": "分支分类论文"
     }
   },
   {
@@ -34,6 +41,28 @@
       "teaser": "读出 n² 个格子，用同一个平方根补全两张矩阵。换根后，两张矩阵各自的改变量恰好都是秩二。",
       "abstract": "设两张复方阵满足 AB = A ∘ B。从四阶起，选定两张矩阵中的 n² 个格子，可以得到主分支上的一族二次投影。四个二维向量的方向由同一个平方根确定。两组补全中，两张矩阵的差各为秩二。借助一条双次数为 (2, 2) 的光滑曲线与四阶特化，我们证明每一阶 n ≥ 4 都有两个换根对合，其乘积具有无限阶。",
       "example": "四阶时，读出 B 的前两列、A 右上角的 2 × 2 方块，再读出每张矩阵最后两个对角元，合计 8 + 4 + 4 = 16 个格子。对一般输入，恰有两组补全，这十六个格子的值完全一样。"
+    }
+  },
+  {
+    "slug": "powers",
+    "article": "powers",
+    "flat": true,
+    "guide": "algebra/power-test.md",
+    "label": {
+      "en": "Squares and cubes",
+      "zh": "平方与立方判据"
+    },
+    "en": {
+      "title": "Squares and cubes determine coincidence of ordinary and Hadamard powers over the reals",
+      "teaser": "A real matrix passes every positive power test if it passes the square and cube tests. Over the complex numbers the required range grows with matrix size.",
+      "abstract": "For a real square matrix, equality between ordinary and entrywise powers at exponents two and three forces equality at every positive exponent. We prove this by combining a Perron eigenvector argument with induction on intervals in the support graph. Over the complex numbers, for each n ≥ 3 we construct an n × n matrix that passes all tests through n − 1 and fails at n.",
+      "example": "Let A = I + 2E₁₂. The (1, 2) entries of the ordinary and entrywise powers are 2r and 2ʳ. The squares agree but the cubes give 6 and 8. Replacing 2 by √3 gives a matrix that passes the cube test alone."
+    },
+    "zh": {
+      "title": "实矩阵普通幂与哈达玛幂重合的平方、立方判据",
+      "teaser": "实方阵只需检验平方和立方，就能判定全部正整数次幂是否重合。复方阵需要检验的范围随阶数增大。",
+      "abstract": "实方阵的普通幂与逐项幂若在平方、立方时分别相等，就在全部正整数次幂上相等。证明先用佩龙特征向量排除非平凡有向圈，再对支撑图的区间归纳。在复数域上，每个 n ≥ 3 都有 n 阶矩阵通过直到 n − 1 次的全部检验，却在第 n 次失效。",
+      "example": "取 A = I + 2E₁₂。普通幂与逐项幂的第 (1, 2) 格分别是 2r 和 2ʳ。平方时相同，立方时分别为 6 和 8。把 2 换成 √3，矩阵便通过立方检验而通不过平方检验。"
     }
   },
   {

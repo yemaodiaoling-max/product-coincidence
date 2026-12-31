@@ -71,36 +71,38 @@ def papers():
         slug = entry["slug"]
         if not re.fullmatch(r"[a-z0-9-]+", slug):
             raise ValueError(f"Invalid slug: {slug}")
-        if slug == "classification":
-            entry.update(independent=False, date=ED["date-released"], version=ED["version"],
-                         authors=ED["authors"], doi=ED["doi"])
-            entry["bib"] = (f"@unpublished{{productCoincidence_v{ED['version'].replace('.', '_')},\n"
-                            + "  author = {" + " and ".join("{"+a+"}" for a in ED["authors"]) + "},\n"
-                            + "  title = {{" + ED["title"] + "}},\n"
-                            + f"  year = {{{entry['date'][:4]}}},\n  date = {{{entry['date']}}},\n"
-                            + f"  version = {{{entry['version']}}},\n  doi = {{{entry['doi']}}},\n"
-                            + f"  url = {{https://doi.org/{entry['doi']}}},\n"
-                            + "  note = {Working paper. Classification paper, Theorems A and B}\n}\n")
-        else:
-            key = entry["article"]
-            assert re.fullmatch(r"[a-z0-9-]+", key)
-            base = ROOT / "paper"
-            flat = entry.get("flat", False)
-            bib = (base / (key+".bib" if flat else key+"/CITATION.bib")).read_text("utf-8")
-            fields = dict(re.findall(r"^\s*(\w+) = \{(.+)\},?$", bib, re.M))
-            assert fields["title"] == entry["en"]["title"]
-            if flat:
-                rec = lock[key]
-                assert all(rec[f] == fields[f] for f in ("doi", "date", "version")), key
-                assert fields["url"] == "https://doi.org/" + fields["doi"]
-                for suffix in ("tex", "md"):
-                    assert fields["doi"] in (base / f"{key}.{suffix}").read_text("utf-8")
-                for lang in ("en","zh"):
-                    name = f"{key}-{lang}.pdf"
-                    assert hashlib.sha256((base / name).read_bytes()).hexdigest() == rec["sha256"][name], name
-            entry.update(independent=True, date=fields["date"], version=fields["version"],
-                         authors=[author.strip("{} ") for author in fields["author"].split(" and ")],
-                         doi=fields["doi"], bib=bib)
+        key = entry["article"]
+        assert re.fullmatch(r"[a-z0-9-]+", key)
+        base = ROOT / "paper"
+        flat = entry.get("flat", False)
+        bib = (base / (key+".bib" if flat else key+"/CITATION.bib")).read_text("utf-8")
+        fields = dict(re.findall(r"^\s*(\w+) = \{(.+)\},?$", bib, re.M))
+        assert fields["title"] == entry["en"]["title"]
+        if flat:
+            rec = lock[key]
+            assert all(rec[f] == fields[f] for f in ("doi", "date", "version")), key
+            assert fields["url"] == "https://doi.org/" + fields["doi"]
+            for suffix in ("md",) if key == "classification" else ("tex", "md"):
+                assert fields["doi"] in (base / f"{key}.{suffix}").read_text("utf-8")
+            expected = {f"{key}-{lang}.pdf" for lang in ("en","zh")}
+            if key in {"powers", "classification"}:
+                expected.add(f"{key}-source-{fields['version']}.zip")
+            assert set(rec["sha256"]) == expected, key
+            for name, digest in rec["sha256"].items():
+                assert hashlib.sha256((base / name).read_bytes()).hexdigest() == digest, name
+            if key == "powers":
+                from zipfile import ZipFile
+                with ZipFile(base / f"{key}-source-{fields['version']}.zip") as archive:
+                    for name in ("powers.bib", "powers.tex", "check_powers.py"):
+                        assert archive.read(name).decode().splitlines() == (base / name).read_text('utf8').splitlines(), name
+            if key == "classification":
+                from zipfile import ZipFile
+                with ZipFile(base / f"{key}-source-{fields['version']}.zip") as archive:
+                    assert archive.read("classification.bib").decode().splitlines() == (base / "classification.bib").read_text('utf8').splitlines()
+                    assert fields["doi"] in archive.read("core/opening.tex").decode("utf8")
+        entry.update(independent=True, date=fields["date"], version=fields["version"],
+                     authors=[author.strip("{} ") for author in fields["author"].split(" and ")],
+                     doi=fields["doi"], bib=bib)
     return entries
 
 
@@ -121,12 +123,25 @@ def check_reading_links(collection, entries):
         if article["doi"] not in text:
             raise ValueError(f"{name} needs the current preprint DOI in the link label")
 
+        for pub in entries:
+            if pub["slug"] not in {"classification", "powers"}:
+                continue
+            key = pub["article"]
+            if f"](paper/{key}.md)" not in text:
+                raise ValueError(f"{name} needs the stable guide for {key}")
+            if name == "CITING.md":
+                record = pub["doi"].split("zenodo.")[-1]
+                assert f"](https://zenodo.org/records/{record})" in text and pub["doi"] in text, key
+                assert f"](paper/{key}.bib)" in text, key
+    assert len({p["doi"] for p in entries}) == len(entries)
+    assert all(p["doi"] != collection["doi"] for p in entries)
+
 
 def render(output, local):
     entries = papers()
     collection, questions = catalog()
     check_reading_links(collection, entries)
-    full = {name: read_asset(name, local) for name in ED["sha256"]}
+    full = {name: read_asset(name, local) for name in ED["sha256"] if name.startswith("dual-")}
     google_path = HERE / "google-verification.txt"
     google = google_path.read_text("ascii").strip() if google_path.exists() else ""
     if google and not re.fullmatch(r"[\w-]{10,160}", google, re.ASCII):
@@ -150,8 +165,8 @@ def render(output, local):
             p["kind"] = t("Preprint", "预印本") if p["independent"] else t("Core paper", "核心论文")
         info = {
             "": (t("Ordinary–Hadamard product coincidence | AB = A ∘ B", "小代数 · 双积重合方程 | AB = A ∘ B"),
-                 t("When does matrix multiplication equal the Hadamard product? Read the component classification, study quadratic coordinates and explore open problems.",
-                   "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类和二次坐标论文，查看开放问题。")),
+                 t("When does matrix multiplication equal the Hadamard product? Read the component classification, quadratic coordinates and the real square and cube test for all Hadamard powers.",
+                   "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类、二次坐标与实矩阵普通幂和哈达玛幂的平方立方判据。")),
             "problems": (t("Open problems in ordinary–Hadamard product coincidence", "双积重合方程的开放问题"),
                          t("Research questions on rationality, matrix completion, root exchanges and orbit closures for AB = A ∘ B.",
                            "从双积重合方程的二次坐标出发，研究有理性、矩阵补全、换根群与轨道闭包。")),
@@ -200,6 +215,7 @@ def render(output, local):
                 uri = "https://doi.org/" + pub["doi"]
                 if independent:
                     schema["identifier"] = uri
+                    schema["version"] = pub["version"]
                 else:
                     schema["isPartOf"] = {"@type":"CreativeWork", "url":uri, "name":t(ED["title"],"小代数 · 双积重合方程")}
             if slug == "dual":

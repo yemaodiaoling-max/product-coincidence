@@ -7,5 +7,25 @@
       "coordinates-en.pdf": "79174fdba0abb15ef5117232640cc404c259a767b09baa8d6f27329279580655",
       "coordinates-zh.pdf": "cd9c5691ff54b7fd3c0bcaf476ba4c1be9867b2b6f76d9137c29aec76c3138dd"
     }
+  },
+  "classification": {
+    "doi": "10.5281/zenodo.25817716",
+    "version": "1.0.0",
+    "date": "2026-12-29",
+    "sha256": {
+      "classification-en.pdf": "1de5ed1c8de6471d7811acb0946bb48e743d98184ff3840ee06dff7ff95fbc64",
+      "classification-zh.pdf": "9a5a3abf98ab280c143d446ebd1ed36b90c5cd255469aafa6539dd18cca04bf6",
+      "classification-source-1.0.0.zip": "56841d5939a070a61c4ba07ae1b3d60b64f219748a2469ca47544be7e61cd0d0"
+    }
+  },
+  "powers": {
+    "doi": "10.5281/zenodo.25817718",
+    "version": "1.0.0",
+    "date": "2026-12-31",
+    "sha256": {
+      "powers-en.pdf": "bacace0417749e21bceca3e33b578d3ad4b23a7b80e44909c5ef584d2888ed54",
+      "powers-zh.pdf": "7b5d067ca577ec63c34a4cb2864c4a0a73b50e7b8912773e6d29a38889689cff",
+      "powers-source-1.0.0.zip": "939739ac73e78688e78a7666b25ebfec478fbbb888423eed07cc85de3043a14e"
+    }
   }
 }
