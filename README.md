@@ -2,9 +2,11 @@
 
 [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
 
+[Irreducible components](paper/classification.md) · [Squares and cubes](paper/powers.md) · [Power test PDF](paper/powers-en.pdf) · [Three distinct equations](https://yemaodiaoling-max.github.io/product-coincidence/#equations)
+
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
-**New paper · [Quadratic coordinates for ordinary–Hadamard product coincidence](paper/coordinates.md)**
+**[Quadratic coordinates for ordinary–Hadamard product coincidence](paper/coordinates.md)**
 
 [Article guide](https://yemaodiaoling-max.github.io/product-coincidence/coordinates/) · [Preprint DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
 
@@ -17,7 +19,7 @@ We classify the irreducible components of the matrix equation $AB=A\circ B$ over
 | Starting point | What you can determine | Where to go |
 |---|---|---|
 | One matrix is fixed | Find all partners by solving independent linear systems | [Worked examples and six related questions](docs/dual/landscape.md) |
-| Both matrices move | Count components and track them as equations disappear | [Core paper](paper/README.md) · [Theorems A and B](docs/core/deletions.md) |
+| Both matrices move | Count components and track them as equations disappear | [Core paper](paper/classification.md) · [Theorems A and B](docs/core/deletions.md) |
 | A determinant loses rank | Compare kernel dimension with vanishing order, including an order-41 example of multiplicity 162 | [Two-page PDF](paper/dual/dual-en.pdf) · [Four proofs](docs/dual/index.md) |
 | You study symmetric matrix spaces | Relate the generic degree of a quadratic map to rational singularities | [Degree criterion](docs/dual/quadrics.md) · [Prior results](docs/dual/prior-art.md) |
 | You want to check a claim | Run an exact certificate or trace a citation | [Reproduction guide](docs/reproducing.md) · [Bibliography](docs/bibliography.md) |
@@ -30,13 +32,13 @@ We classify the irreducible components of the matrix equation $AB=A\circ B$ over
 
 For the geometry, read §§1–3. For the two counting problems, go to §4. For the complexity of filling missing entries, see §§5–6. The [source guide](paper/guide/sources.md) marks which proofs are public and which results are still outlines.
 
-[Core paper](paper/README.md) · [English PDF · 19 pages](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/product-coincidence-1.3.0-zh.pdf)
+[Core paper](paper/classification.md) · [English PDF · 19 pages](paper/classification-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](paper/classification-zh.pdf)
 
 [Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
 [Earlier collection v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 
-**For the classification proof, read the [standalone paper](paper/README.md).** Both the classification and its proof are in one place. [Theorem B](docs/core/deletions.md) tracks each component as equations are removed. The full collection remains available in [English](docs/README.md) and [Chinese](docs-zh/README.md).
+**For the classification proof, read the [standalone paper](paper/classification.md).** Both the classification and its proof are in one place. [Theorem B](docs/core/deletions.md) tracks each component as equations are removed. The full collection remains available in [English](docs/README.md) and [Chinese](docs-zh/README.md).
 
 We study complex matrices for which ordinary matrix multiplication agrees with entrywise multiplication.
 
