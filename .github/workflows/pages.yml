@@ -10,8 +10,10 @@ on:
       - 'README*.md'
       - 'paper/*.bib'
       - 'paper/*.pdf'
-      - 'paper/coordinates.tex'
-      - 'paper/coordinates.md'
+      - 'paper/*.tex'
+      - 'paper/*.md'
+      - 'paper/*-source-*.zip'
+      - 'paper/check_powers.py'
       - 'paper/*/*.pdf'
       - 'paper/*/CITATION.bib'
   workflow_dispatch:
@@ -36,7 +38,9 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r website/requirements.txt
       - name: Build and verify both editions
-        run: python -B website/build.py
+        run: |
+          python -B paper/check_powers.py
+          python -B website/build.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/pages
