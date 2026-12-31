@@ -104,9 +104,28 @@ def papers():
     return entries
 
 
+def check_reading_links(collection, entries):
+    """Check repository entry points against the two independent citation sources."""
+    article = next(p for p in entries if p["slug"] == "coordinates")
+    record = article["doi"].split("zenodo.")[-1]
+    for name in ("README.md", "README.en.md", "README.zh-CN.md", "CITING.md"):
+        text = (ROOT / name).read_text("utf-8")
+        expected = ["https://doi.org/" + collection["doi"],
+                    "https://zenodo.org/records/" + record, "paper/coordinates.bib"]
+        if name != "CITING.md":
+            prefix = PUBLIC + ("zh/" if name == "README.zh-CN.md" else "")
+            expected.extend([prefix + "coordinates/", prefix + "problems/"])
+        for link in expected:
+            if f"]({link})" not in text:
+                raise ValueError(f"{name} needs the current link {link}")
+        if article["doi"] not in text:
+            raise ValueError(f"{name} needs the current preprint DOI in the link label")
+
+
 def render(output, local):
     entries = papers()
     collection, questions = catalog()
+    check_reading_links(collection, entries)
     full = {name: read_asset(name, local) for name in ED["sha256"]}
     google_path = HERE / "google-verification.txt"
     google = google_path.read_text("ascii").strip() if google_path.exists() else ""
