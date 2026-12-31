@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=196mm,paperheight=266mm,left=20mm,right=20mm,top=20mm,bottom=21mm,headheight=15pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,Ligatures=TeX]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usepackage{xcolor,fancyhdr,graphicx,booktabs,adjustbox,needspace,longtable,array}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132F42}
+\definecolor{green}{HTML}{006D6C}
+\definecolor{dim}{HTML}{466071}
+\definecolor{red}{HTML}{A43F28}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdfauthor={yemaodiaoling-max}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\headrulewidth}{.35pt}
+\newif\ifzh
+\newcommand{\bi}[2]{\ifzh #2\else #1\fi}
+\colorlet{ocean}{green}\colorlet{muted}{dim}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{green}ORDINARY–HADAMARD PRODUCT COINCIDENCE}
+\fancyhead[R]{\small\sffamily\color{dim}\bi{COMPONENTS UNDER DELETION}{删格与不可约分支}}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}yemaodiaoling-max \quad / \quad v1.0.0 \qquad \bi{Preprint}{预印本}}
+\fancyfoot[R]{\small\bfseries\sffamily\color{green}\thepage}
+\newcommand{\parthead}[3]{\par\Needspace{7\baselineskip}\addvspace{12pt}\pdfbookmark[1]{#1\space\bi{#2}{#3}}{sec#1}{\sffamily\bfseries\fontsize{16}{19}\selectfont\raggedright\color{ink}\textcolor{red}{#1}\quad\bi{#2}{#3}\par}\nobreak}
+\newcommand{\sub}[2]{\par\Needspace{4\baselineskip}\addvspace{5pt}{\sffamily\bfseries\color{green}\bi{#1}{#2}}\quad\ignorespaces}
+\newcommand{\topsec}[1]{\par\Needspace{5\baselineskip}\addvspace{1.1em}{\sffamily\color{ocean}\bfseries\fontsize{13.3}{16}\selectfont\raggedright #1\par}\nobreak\vskip .15em\nobreak}
+\newcommand{\minorsec}[1]{\par\Needspace{4\baselineskip}\addvspace{.6em}{\sffamily\bfseries\color{ink}\fontsize{11.1}{13.4}\selectfont\raggedright #1\par}\nobreak}
+\newcommand{\formula}[2]{\par\penalty5000\vspace{.4pt}\bgroup\noindent\hbox to\linewidth{\hfil\adjustbox{max width=\dimexpr\linewidth-29pt\relax}{$\displaystyle #1$}\hfil\llap{\small\color{muted}#2}}\par\egroup\penalty1000\vspace{.6pt}}
+\newcommand{\itempara}[2]{\par\begingroup\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\color{ocean}\sffamily\bfseries\small #1}#2\par\endgroup}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\defeq}{\mathrel{:=}}
+
+\ifdefined\Chinese\zhtrue\else\zhfalse\fi
+\newcommand{\ttl}{\bi{Squares and cubes determine coincidence of ordinary and Hadamard powers over the reals}{实矩阵普通幂与哈达玛幂重合的平方、立方判据}}
+\hypersetup{pdftitle={\ttl},pdfauthor={yemaodiaoling-max}}
+\fancyhead[L]{\sffamily\small\bfseries\color{green}\bi{ORDINARY AND HADAMARD POWERS}{普通幂与哈达玛幂}}
+\fancyhead[R]{\sffamily\small\color{dim}\bi{FINITE TESTS}{有限次检验}}
+\newcommand{\pow}[1]{A^{\circ #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+\newcommand{\eqn}[1]{\mathcal E_{#1}}
+\newcommand{\lead}[2]{\par{\color{green}\sffamily\bfseries\bi{#1}{#2}}\quad}
+\newcommand{\partp}[3]{\clearpage\parthead{#1}{#2}{#3}}
+\begin{document}
+\color{ink}
+\ifzh\linespread{1.19}\selectfont\else\linespread{1.055}\selectfont\fi
+{\sffamily\raggedright\bfseries\fontsize{19}{23}\selectfont\ttl\par}
+\smallskip
+{\sffamily\color{green}yemaodiaoling-max\par}
+{\sffamily\small\color{dim}\bi{Preprint}{预印本} v1.0.0\quad 2026-12-31\quad \doi{10.5281/zenodo.25817718}\par}
+\medskip
+\lead{Abstract.}{摘要}
+\bi{For a real square matrix, equality between ordinary and entrywise powers at exponents two and three forces equality at every positive exponent. We prove this by combining a Perron eigenvector argument with induction on intervals in the support graph. Over the complex numbers, for each $n\ge3$ we construct an $n\times n$ matrix that passes all tests through $n-1$ and fails at $n$.}
+{实方阵的普通幂与逐项幂若在平方、立方时分别相等，就在全部正整数次幂上相等。证明先用佩龙特征向量排除非平凡有向圈，再对支撑图的区间归纳。在复数域上，每个 $n\ge3$ 都有 $n$ 阶矩阵通过直到 $n-1$ 次的全部检验，却在第 $n$ 次失效。}
+
+\parthead{1}{A two-exponent test}{两个指数的检验}
+\bi{For $A=(a_{ij})\in M_n(F)$ and an integer $r\ge1$, write}
+{对 $A=(a_{ij})\in M_n(F)$ 和正整数 $r$，记}
+\[
+  \pow r=(a_{ij}^{\,r})_{ij},\qquad
+  \eqn r:\quad A^r=\pow r .
+\]
+\bi{The left side of $\eqn r$ uses matrix multiplication. Omarjee [1] asked for all matrices satisfying every $\eqn r$. Herman [2] and Kuzma [3] gave structural descriptions. Drnov\v{s}ek [4, Theorem 1] proved over a field that it suffices to test $2\le r\le n+1$. Here we ask how far the test range can be shortened.}
+{等式左侧用普通矩阵乘法。Omarjee [1] 提出刻画满足全部 $\eqn r$ 的矩阵。Herman [2] 与 Kuzma [3] 给出了结构描述。Drnov\v{s}ek [4，定理 1] 证明，在一般域上检验 $2\le r\le n+1$ 即可。本文研究能把这个检验范围缩短到什么程度。}
+
+\lead{Theorem 1.}{定理 1}
+\bi{For every $A\in M_n(\mathbb R)$, with no sign restriction,}
+{对任意实方阵 $A$，无需限制元素的正负，均有}
+\[
+\boxed{\quad \eqn 2\ \land\ \eqn 3
+    \quad\Longleftrightarrow\quad \eqn r\ \ \text{\bi{for all}{对所有}}\ r\ge1 .\quad}
+\]
+\bi{Both hypotheses matter in order two. For $A=I+2E_{12}$, the exceptional entries are $2r$ and $2^r$, so $\eqn2$ holds but $\eqn3$ fails. For $A=I+\sqrt3 E_{12}$ the entries are $r\sqrt3$ and $(\sqrt3)^r$, so only the cube test passes among these two. Here $E_{12}$ is the matrix unit. Direct sum with a zero block preserves each example.}
+{二阶时两个条件都不能删。取矩阵单位 $E_{12}$。若 $A=I+2E_{12}$，两种幂在第 $(1,2)$ 格分别为 $2r$ 与 $2^r$，平方相等而立方不等。若 $A=I+\sqrt3 E_{12}$，该格分别为 $r\sqrt3$ 与 $(\sqrt3)^r$，立方相等而平方不等。与零块作直和即可升阶。}
+
+\lead{Theorem 2.}{定理 2}
+\bi{For every $n\ge3$ there exists $A\in M_n(\mathbb C)$ satisfying $\eqn2,\ldots,\eqn{n-1}$ but failing $\eqn n$. Thus no fixed finite test set works for all complex matrix sizes.}
+{每个 $n\ge3$ 都存在满足 $\eqn2,\ldots,\eqn{n-1}$ 而不满足 $\eqn n$ 的 $n$ 阶复矩阵。因此不存在适用于所有阶数复方阵的固定有限检验集。}
+
+\partp{2}{Eliminating directed cycles}{排除非平凡有向圈}
+\bi{Assume the two real identities. Draw $i\to j$ when $a_{ij}\ne0$, with weight $a_{ij}$. A loop is allowed. We will obtain the following form of the two-step structure in [2,3] directly from the two tests.}
+{假设实矩阵满足两条等式。每当 $a_{ij}\ne0$ 就画一条权为 $a_{ij}$ 的边 $i\to j$，允许自环。下面直接从两条等式推出 [2,3] 中两步结构的一种表述。}
+
+\lead{Claim.}{断言}
+\bi{If $a_{ij}=0$ there are no two-step walks $i\to k\to j$. If $a_{ij}\ne0$ there is exactly one, and its intermediate vertex $k$ satisfies}
+{若 $a_{ij}=0$，就没有两步游走 $i\to k\to j$。若 $a_{ij}\ne0$，则恰有一条，且其中间点 $k$ 满足}
+\[
+ a_{ik}=a_{kk}=a_{kj}=a_{ij}.
+\]
+\bi{Indeed this claim suffices. Given $\eqn r$, we get}
+{该断言足以推出结论。若 $\eqn r$ 成立，就有}
+\[
+ (A^{r+1})_{ij}=\sum_k a_{ik}^r a_{kj}=a_{ij}^{\,r+1}.
+\]
+\bi{Induction starts at $r=1$. We first show that the graph becomes acyclic on removing loops.}
+{从 $r=1$ 即可归纳。先证明去掉自环后图中没有有向圈。}
+
+\lead{Reduction to one component.}{限制到强连通分量}
+\bi{Suppose that a strongly connected component has at least two vertices. Any walk between its vertices stays in that component, since each visited vertex can reach the starting vertex. The corresponding principal submatrix therefore inherits both identities. Write $A$ for this submatrix.}
+{假设有一个强连通分量至少含两个顶点。两端都在该分量内的游走不会离开它，因为途经的每个顶点都能回到起点。因此相应主子矩阵继承两条等式，仍记为 $A$。}
+
+\bi{The nonnegative matrix $B=A^2=\pow2$ has the same support as $A$ and is irreducible. By Perron--Frobenius [5] there is a vector $w>0$ with $Bw=\rho w$, where $\rho>0$ has a one-dimensional eigenspace. As $AB=BA$, we have $Aw=\mu w$ with $\mu\in\mathbb R$ and $\mu^2=\rho$. Replace $A$ by $A/\mu$. This preserves both identities and the support even when $\mu<0$. We now have}
+{非负矩阵 $B=A^2=\pow2$ 与 $A$ 的支撑相同，故不可约。由佩龙–弗罗贝尼乌斯定理 [5]，存在 $w>0$ 使 $Bw=\rho w$，其中 $\rho>0$ 的特征空间为一维。由 $AB=BA$，有 $Aw=\mu w$，其中 $\mu$ 为实数且 $\mu^2=\rho$。把 $A$ 换成 $A/\mu$。即使 $\mu<0$，两条等式与支撑也保持不变。现在}
+\[
+ \sum_j a_{ij}^2 w_j=w_i=\sum_j a_{ij}^3 w_j .
+\]
+\bi{Choose $i$ with $w_i$ minimal. Then $a_{ij}^2w_j\le w_i\le w_j$, so $|a_{ij}|\le1$ and}
+{取 $w_i$ 最小的 $i$。由 $a_{ij}^2w_j\le w_i\le w_j$ 得 $|a_{ij}|\le1$，于是}
+\[
+ \sum_j a_{ij}^2(1-a_{ij})w_j=0 .
+\]
+\bi{All terms are nonnegative. Each nonzero entry in row $i$ equals one. Exactly one such entry occurs and its column index is again a minimum of $w$. The set of minima is closed under outgoing edges, hence contains all vertices by strong connectivity. The matrix is therefore the permutation matrix of a single cycle. But $A^2=\pow2=A$ forces this invertible matrix to be the identity, a contradiction.}
+{每项非负，所以第 $i$ 行每个非零元都等于一。由平方等式，恰有一个这样的元，且其列指标仍使 $w$ 取最小值。最小值点集对出边封闭，由强连通性知它包含全部顶点。于是 $A$ 是单个圈的置换矩阵。可是 $A^2=\pow2=A$ 迫使可逆矩阵 $A$ 为单位矩阵，矛盾。}
+
+\partp{3}{The interval induction}{区间归纳}
+\bi{After removing loops, let $s<t$ mean that $t$ is reachable from $s$ by a nonempty path. This gives a strict partial order. The claim holds on the diagonal and for unreachable pairs. For $s<t$ induct on the number of vertices strictly between them. Put}
+{去掉自环后，用 $s<t$ 表示从 $s$ 经非空路径可达 $t$。这给出严格偏序。对角点对与不可达点对显然满足断言。对 $s<t$，按严格居中的顶点数归纳。记}
+\[
+ a=a_{st},\quad u=a_{ss},\quad v=a_{tt},\qquad
+ K=\{k:s<k<t,\ a_{sk}a_{kt}\ne0\}.
+\]
+\bi{On every proper subinterval we may use the full claim, including the loop at the unique intermediate vertex. Thus any two-step walk on such an interval implies a direct edge. Two distinct looped vertices cannot be joined by a direct edge there, since either endpoint would serve as intermediate vertex. Splitting $A^2$ and $A^3=A^2 A$ at the endpoints gives}
+{在每个真子区间上均可使用完整断言，包括唯一中间点带自环这一条。故真子区间上的两步游走蕴含直接边。两个不同的带环点之间不能有直接边，否则两个端点都可作中间点。由 $A^2$ 与 $A^3=A^2 A$，分离端点得}
+\begin{align*}
+ a^2&=(u+v)a+\sum_{k\in K}a_{sk}a_{kt},\\
+ a^3&=u^2a+va^2+\sum_{k\in K}a_{sk}^2a_{kt}.
+\end{align*}
+\lead{Both endpoints loop.}{两端带环}
+\bi{For $k\in K$, the walk $s\to s\to k$ forces $a_{sk}=u$ and similarly $a_{kt}=v$. With $b=|K|$, subtract the second identity from $a$ times the first and substitute the first once more. This yields}
+{对 $k\in K$，由 $s\to s\to k$ 得 $a_{sk}=u$，同理 $a_{kt}=v$。令 $b=|K|$。用第一式乘 $a$ 再减第二式，代回第一式，得}
+\[
+ 0=ua^2-u^2a+buv(a-u)=(1+b)auv.
+\]
+\bi{Thus $a=0$, then $b=0$. No two-step walk remains.}
+{故 $a=0$，再得 $b=0$。不存在两步游走。}
+
+\lead{Only one endpoint loops.}{仅一端带环}
+\bi{Transpose if needed so $u\ne0=v$. If $k\in K$, it has no loop by the proper interval $[s,k]$. The edge $k\to t$ therefore has a looped intermediate vertex $h$ with $k<h<t$. Then $s\to k\to h$ gives $s\to h$ on a proper interval, impossible since $s,h$ both loop. Thus $K$ is empty and $a^2=ua$. If $a=u$, the unique intermediate vertex is $s$ itself. If $a=0$, there is none.}
+{必要时转置，设 $u\ne0=v$。若 $k\in K$，由真子区间 $[s,k]$ 知 $k$ 无环。边 $k\to t$ 因而有带环中间点 $h$，满足 $k<h<t$。由真子区间上的 $s\to k\to h$ 得 $s\to h$，但 $s,h$ 都带环，矛盾。故 $K$ 为空，$a^2=ua$。若 $a=u$，唯一中间点就是 $s$ 自己。若 $a=0$，则无中间点。}
+
+\lead{Neither endpoint loops.}{两端均无环}
+\bi{Every $k\in K$ must loop. Otherwise the two edges have looped intermediate vertices $s<h<k<h'<t$. The walk $h\to k\to h'$ forces an edge between two looped vertices on a proper interval. Hence $a_{sk}=a_{kk}=a_{kt}=x_k$ and}
+{每个 $k\in K$ 必有环。否则两条边分别有带环中间点 $s<h<k<h'<t$。由 $h\to k\to h'$ 得真子区间上两带环点间有边，矛盾。故 $a_{sk}=a_{kk}=a_{kt}=x_k$，且}
+\[
+ a^2=\sum x_k^2,\qquad a^3=\sum x_k^3 .
+\]
+\bi{If $a=0$, then $K$ is empty. Otherwise $z_k=x_k/a$ satisfies $\sum z_k^2=\sum z_k^3=1$. Thus $|z_k|\le1$ and $\sum z_k^2(1-z_k)=0$. Each $z_k$ is nonzero, so all equal one and $|K|=1$. This also covers empty intervals and completes the induction. \hfill$\square$}
+{若 $a=0$，则 $K$ 为空。否则令 $z_k=x_k/a$，则 $\sum z_k^2=\sum z_k^3=1$。故 $|z_k|\le1$ 且 $\sum z_k^2(1-z_k)=0$。各 $z_k$ 均非零，所以全等于一且 $|K|=1$。以上也涵盖空区间，归纳完成。\hfill$\square$}
+
+
+\partp{4}{A delayed failure over the complex numbers}{复数域上推迟出现的反例}
+\bi{Write $m=n-2\ge1$. Choose complex numbers $x_1,\ldots,x_m$ and put $D=\operatorname{diag}(x_1,\ldots,x_m)$, with $\mathbf1$ the column of $m$ ones. The following block matrix has only one entry to test. For $r\ge2$,}
+{令 $m=n-2\ge1$。取复数 $x_1,\ldots,x_m$，记 $D=\operatorname{diag}(x_1,\ldots,x_m)$，$\mathbf1$ 为全一列向量。下面的分块矩阵只有一格需要检验。对 $r\ge2$，}
+\[
+ A=\begin{pmatrix}0&\mathbf1^tD&1\\0&D&D\mathbf1\\0&0&0\end{pmatrix},
+\quad
+ A^r=\begin{pmatrix}0&\mathbf1^tD^r&p_r\\0&D^r&D^r\mathbf1\\0&0&0\end{pmatrix},
+\quad p_r=\sum_{k=1}^m x_k^r.
+\]
+\bi{Block multiplication proves the formula by induction. Hence $\eqn r$ holds exactly when $p_r=1$. Work in formal power series and let}
+{分块相乘归纳即得上式。故 $\eqn r$ 等价于 $p_r=1$。在形式幂级数环中，取}
+\[
+ u=-(m+1),\qquad F(t)=(1+t)e^{ut},\qquad
+ P(t)=\sum_{j=0}^m [t^j]F(t)\,t^j.
+\]
+\bi{Since $P(0)=1$, factor $P(t)=\prod_{k=1}^m(1+x_kt)$ over $\mathbb C$, padding with zeros if necessary. For $j\ge1$,}
+{因 $P(0)=1$，在复数域上分解 $P(t)=\prod_{k=1}^m(1+x_kt)$，必要时用零补足。对 $j\ge1$，}
+\[
+ [t^j]F(t)=\frac{u^{j-1}(u+j)}{j!}.
+\]
+\bi{The coefficient for $j=m+1$ vanishes. Therefore}
+{当 $j=m+1$ 时系数为零，故}
+\[
+ \log P-\log F=\log(P/F)
+   =-\frac{u^{m+1}}{(m+2)!}t^{m+2}+O(t^{m+3}).
+\]
+\bi{On the other hand, the coefficient of $t^r$ on the left is $(-1)^{r-1}(p_r-1)/r$ for $r\ge2$. It follows that}
+{另一方面，对 $r\ge2$，左边 $t^r$ 的系数为 $(-1)^{r-1}(p_r-1)/r$。因此}
+\[
+ p_2=\cdots=p_{m+1}=1,\qquad
+ \boxed{\ p_{m+2}=1-\frac{(m+1)^{m+1}}{(m+1)!}\ne1\ } .
+\]
+\bi{This proves Theorem 2. For any prescribed finite set, take $n$ larger than every tested exponent. \hfill$\square$}
+{定理 2 得证。对任一预先给定的有限检验集，只要取 $n$ 大于集合中每个指数即可。\hfill$\square$}
+
+\lead{Order four.}{四阶算例}
+\bi{Taking $m=2$ gives $P(t)=1-2t+\tfrac32t^2$. Thus $x_1,x_2=-1\pm i/\sqrt2$, and}
+{取 $m=2$ 得 $P(t)=1-2t+\tfrac32t^2$。于是 $x_1,x_2=-1\pm i/\sqrt2$，且}
+\[
+ p_2=p_3=1,\qquad p_4=-\tfrac72 .
+\]
+\bi{In particular the complex analogue of Theorem 1 already fails in order four.}
+{特别地，定理 1 的复数版本在四阶就失效。}
+
+\partp{5}{Scope and references}{适用范围与文献}
+\bi{Let $d_F(n)$ be the least integer $d\ge1$ such that the tests with $2\le r\le d$ imply every $\eqn r$ on $M_n(F)$. Combining the two theorems with [4] yields}
+{设 $d_F(n)$ 为满足如下条件的最小整数 $d\ge1$，即对 $M_n(F)$ 中的矩阵，检验 $2\le r\le d$ 即能推出全部 $\eqn r$。两条定理结合 [4] 得}
+\[
+\begin{array}{c|ccc}
+ & n=1 & n=2 & n\ge3\\ \hline
+ d_{\mathbb R}(n)&1&3&3\\
+ d_{\mathbb C}(n)&1&3& n\le d_{\mathbb C}(n)\le n+1
+\end{array}
+\]
+\bi{For order two use the square-only example in §1 and the upper bound in [4]. Our argument does not decide between the two complex bounds for general $n$. The interval induction concerns ordinary powers of one matrix. It does not classify pairs of independent matrices with $AB=A\circ B$.}
+{二阶情形用第 1 节中只通过平方检验的例子及 [4] 的上界。本文的论证未在一般阶数下区分复数域上的两个候选值。区间归纳研究单个矩阵的幂，不能由此推出独立变化的矩阵对 $AB=A\circ B$ 的分类。}
+
+\lead{Prior work and provenance.}{前人工作与来源}
+\bi{The support description is classical in this problem [2,3]. The points addressed here are its deduction from just two exponents over the reals and a size-dependent obstruction over the complex numbers. Both arguments appeared in project notes [6]. We have strengthened the induction statement and made the first discrepancy explicit. We make no claim of priority for the structural description or of an exhaustive literature search.}
+{支撑结构已有刻画 [2,3]。本文研究的是如何在实数域仅从两个指数推出该结构，以及在复数域构造随阶数变化的检验障碍。两个论证的早期版本见本项目笔记 [6]。本版加强了归纳命题，并显式算出首次失效的差值。本文不主张支撑结构的优先权，也未穷尽全部文献。}
+
+{\small\raggedright
+[1] M. Omarjee (2013). \href{https://ilasic.org/wp-content/uploads/IMAGE/image50.pdf\#page=44}{Problem 50-4, Matrix Power Coefficients}. \textit{IMAGE} 50, p. 44. See the correction in \textit{IMAGE} 51, p. 38.\par
+[2] E. A. Herman (2013). \href{https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf\#page=38}{Solution 50-4.1}. \textit{IMAGE} 51, pp. 38--40.\par
+[3] B. Kuzma (2013). \href{https://ilasic.org/wp-content/uploads/IMAGE/image51.pdf\#page=40}{Solution 50-4.2}. \textit{IMAGE} 51, pp. 40--41.\par
+[4] R. Drnov\v{s}ek (2015). When powers of a matrix coincide with its Hadamard powers. \textit{Special Matrices} 3, 18--21, Theorem 1. \doi{10.1515/spma-2015-0002}.\par
+[5] R. A. Horn and C. R. Johnson. \textit{Matrix Analysis}, 2nd ed., Cambridge University Press, \S8.4.\par
+[6] yemaodiaoling-max (2026). \href{https://github.com/yemaodiaoling-max/product-coincidence/blob/v1.3.0/docs/algebra/power-test.md}{Squares and cubes suffice for all powers over the reals}. In \textit{Ordinary--Hadamard product coincidence}, v1.3.0. \doi{10.5281/zenodo.25747940}.\par}
+\medskip
+{\small\color{dim}\bi{AI systems assisted with the mathematics, writing, translation and checks. This preprint has not undergone independent peer review. Text under CC BY 4.0. Verification code under MIT.}{人工智能参与数学推导、写作、翻译与核验。预印本未经独立同行评议。正文采用 CC BY 4.0 许可，核验代码采用 MIT 许可。}\par}
+\end{document}
