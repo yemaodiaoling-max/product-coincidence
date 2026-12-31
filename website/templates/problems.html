@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper questions">
+<a class="back" href="{{ home }}coordinates/">← {{ t("Quadratic coordinates","二次坐标论文") }}</a>
+<div class="label">{{ t("Research questions","研究方向") }} &nbsp; · &nbsp; AB = A ∘ B</div>
+<h1>{{ t("Open problems","开放问题") }}</h1>
+<p>{{ t("For n ≥ 4, let Pₙ be the closure of the solutions with no zero row of A and no zero column of B. Quotienting the open locus by independent row and column scalings gives the direction space W.", "取 n ≥ 4。令 Pₙ 为 A 无零行、B 无零列的解的闭包。在这个开集上，分别略去 A 各行与 B 各列的独立缩放，得到方向空间 W。") }}</p>
+<p class="fine">{{ t("These questions are unresolved in the cited work. No claim of priority or exhaustive literature review is intended.", "这里列出引文尚未解决的方向，不主张这些问题均为首次提出，也未排除已有其他文献解答的可能。") }}</p>
+<ol class="index">{% for q in questions %}<li><a href="#{{ q.id }}">{{ q[lang].title }}</a></li>{% endfor %}</ol>
+{% for q in questions %}{% set o = q[lang] %}
+<section id="{{ q.id }}"><div class="label">{{ '%02d'|format(loop.index) }} &nbsp; · &nbsp; <a href="{{ home }}coordinates/#route">{{ t("Quadratic coordinates","二次坐标") }} §{{ q.sections }}</a></div>
+<h2><a href="#{{ q.id }}">{{ o.title }}</a></h2>
+<p><strong>{{ t("Known","已知") }}</strong> {{ o.known }}</p>
+<p class="ask"><strong>{{ t("Question","问题") }}</strong> {{ o.problem }}</p>
+<p><strong>{{ t("Next step","切入点") }}</strong> {{ o.step }}</p></section>
+{% endfor %}
+<div class="links"><a href="{{ home }}classification/">{{ t("Classification","分支分类") }}</a><a href="{{ home }}coordinates/">{{ t("Quadratic coordinates","二次坐标") }}</a><a href="{{ home }}dual/">{{ t("Dual determinant","对偶行列式") }}</a></div>
+</article>
+{% endblock %}

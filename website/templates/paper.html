@@ -10,6 +10,16 @@
 <a class="link" href="{{ materials }}">{{ t("Proofs and examples","证明与算例") }} ↗</a></div>
 <aside><h2>{{ t("A concrete case","一个具体的例子") }}</h2><p>{{ item.example }}</p>
 {% if not independent %}<a href="{{ home }}components/#d3-2">{{ t("Try deleting an equation","试着删去一条等式") }} →</a>{% endif %}</aside>
+{% if slug == 'coordinates' %}
+<section id="route"><h2>{{ t("Reading guide","阅读路线") }}</h2>
+<p>{{ t("Start with the principal component Pₙ in the","先从") }} <a href="{{ home }}classification/">{{ t("classification paper","分类论文") }}</a>{{ t(". The quadratic chart describes a dense open subset of Pₙ.", "了解主分支 Pₙ。二次坐标描述的是它的一个稠密开集。") }}</p>
+<ol class="route">
+{% for page,span,topic in [(2,'2–3',t('Construct both completions','构造两组补全')),(4,'4–5',t('Prove the degree and the two ranks','证明投影次数与两个秩')),(6,'6–8',t('Follow the exchanges on a genus-one curve','沿亏格一曲线研究换根对合')),(9,'9',t('Compare the remaining components','比较其余分支'))] %}
+<li><a href="{{ pdf }}#page={{ page }}"><span>{{ span }}</span>{{ topic }}</a></li>
+{% endfor %}</ol>
+<p>{{ t("Degree two for these entries leaves the rationality question open in general.", "这些读数给出二次投影。能否用其他参数在任意阶消掉平方根，仍待研究。") }}</p>
+<div class="links"><a href="{{ home }}problems/">{{ t("Open problems","开放问题") }} →</a><a href="{{ repo }}/blob/main/paper/coordinates.md">{{ t("Source and exact tests","源码与精确检验") }} ↗</a></div></section>
+{% endif %}
 <section class="ref"><h2>{{ t("Citation","引用") }}</h2>
 {% if independent %}<p>{{ t("Cite this preprint using its own DOI.", "引用这篇预印本时请使用其独立 DOI。") }}</p>
 {% else %}<p>{{ t("This paper appears in Ordinary–Hadamard product coincidence. Cite the collection DOI and specify Theorem A for the classification or Theorem B for the component maps.", "本文收录于《小代数 · 双积重合方程》。请引用所属工作稿的 DOI，分类注明定理 A，分支映射注明定理 B。") }}</p>{% endif %}

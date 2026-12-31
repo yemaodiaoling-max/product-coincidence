@@ -27,6 +27,13 @@
 </article>
 {% endfor %}
 </section>
+{% if questions is defined %}
+<section class="ruled topics">
+<div class="between"><h2><a href="problems/">{{ t("Open problems","开放问题") }} →</a></h2>
+<a class="fine" href="coordinates/#route">{{ t("Reading guide","论文导读") }}</a></div>
+<ol>{% for q in questions %}<li><a href="problems/#{{ q.id }}">{{ q[lang].title }}</a></li>{% endfor %}</ol>
+</section>
+{% endif %}
 <section class="feature">
 <div><div class="eyebrow">{{ t("Research note","研究札记") }} &nbsp; {{ 'v' + edition.version }}</div>
 <h2>{{ t("When the first determinant term vanishes","当行列式的首项整体消失") }}</h2>
@@ -37,7 +44,10 @@
 </section>
 <section id="cite" class="ruled cite">
 <h2>{{ t("Cite this work","引用说明") }}</h2>
-<p>{{ t("For the classification and the dual determinant, cite the working paper and specify the chapter or theorem. The paper on diagonal shifts has its own DOI.", "引用分类定理和对偶行列式的结果时，请注明工作稿版本及相应章节或定理。对角平移论文有单独的 DOI。") }}</p>
+{% if collection is defined %}
+<div class="citeRow"><strong>{{ t("Current collection","当前合集") }} <small>v{{ collection.version }}</small></strong><a href="https://doi.org/{{ collection.doi }}">{{ collection.doi }}</a><a href="{{ repo }}/releases/tag/v{{ collection.version }}">{{ t("Release files","发布文件") }} ↗</a></div>
+{% endif %}
+<p>{{ t("For the classification and dual determinant PDFs on this site, cite the edition below and give the theorem or section. Each standalone preprint has its own DOI.", "本站分类和对偶行列式的 PDF 对应下列工作稿版本，引用时请注明定理或章节。独立预印本请使用各自的 DOI。") }}</p>
 {% for paper in papers %}<div class="citeRow"><strong>{{ t("Working paper","研究工作稿") if not paper.independent else paper.label[lang] }} <small>v{{ paper.version }}</small></strong><a href="https://doi.org/{{ paper.doi }}">{{ paper.doi }}</a><a href="{{ paper.slug }}/citation.bib" download>{{ t("BibTeX","下载引文") }} ↓</a></div>{% endfor %}
 </section>
 {% endblock %}

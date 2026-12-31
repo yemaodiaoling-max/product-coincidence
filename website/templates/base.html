@@ -36,6 +36,9 @@
     <a href="{{ home }}#papers"{% if item %} aria-current="page"{% endif %}>{{ t("Papers","论文") }}</a>
     <a href="{{ home }}components/"{% if slug=='components' %} aria-current="page"{% endif %}>{{ t("Explorer","分支实验") }}</a>
     <a href="{{ home }}dual/"{% if slug=='dual' %} aria-current="page"{% endif %}>{{ t("Research note","研究札记") }}</a>
+{% if questions is defined %}
+    <a href="{{ home }}problems/"{% if slug=='problems' %} aria-current="page"{% endif %}>{{ t("Open problems","开放问题") }}</a>
+{% endif %}
     <a href="{{ home }}#cite">{{ t("Cite","引用") }}</a>
   </nav>
   <a class="language" id="lang" href="{{ other }}" hreflang="{{ t('zh-Hans','en') }}">
