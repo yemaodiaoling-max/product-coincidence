@@ -1,12 +1,14 @@
 # Ordinary–Hadamard product coincidence
 
-[Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/)
+[Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
 
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
 **New paper · [Quadratic coordinates for ordinary–Hadamard product coincidence](paper/coordinates.md)**
 
-[English PDF · 9 pages](paper/coordinates-en.pdf) · [中文论文](paper/coordinates-zh.pdf) · [Exact checks](paper/check_chart.py) · [Zenodo v1.4.0](https://doi.org/10.5281/zenodo.25780381)
+[Article guide](https://yemaodiaoling-max.github.io/product-coincidence/coordinates/) · [Preprint DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
+
+[English PDF · 9 pages](paper/coordinates-en.pdf) · [中文论文](paper/coordinates-zh.pdf) · [Exact checks](paper/check_chart.py)
 
 Prescribe $n^2$ entries across both matrices. For the patterns in Theorem 1, a single square root gives two general completions when $n\ge 4$. The differences have rank two. Two suitable root exchanges compose to a map of infinite order.
 
