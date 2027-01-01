@@ -2,23 +2,27 @@
 
 When does ordinary matrix multiplication equal the Hadamard product (also called the Schur or entrywise product)? This project studies the matrix equation $AB=A\circ B$.
 
-[Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
+[中文首页](README.zh-CN.md) · [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
 
-[Irreducible components](paper/classification.md) · [Squares and cubes](paper/powers.md) · [Power test PDF](paper/powers-en.pdf) · [Three distinct equations](https://yemaodiaoling-max.github.io/product-coincidence/#equations)
+## Five independent preprints
 
-[Parametrizing component strata](paper/strata.md) · [English PDF](paper/strata-en.pdf) · [Order-four examples](https://yemaodiaoling-max.github.io/product-coincidence/strata/)
+Start with the classification, then use the strata paper to locate a particular solution. Each title opens a guide to the proofs and checks. Cite the DOI in the same row as the paper.
+
+| Paper | Question | PDF | Citation |
+|---|---|---|---|
+| [Irreducible components](paper/classification.md) | How do components change as equations are removed? | [EN](paper/classification-en.pdf) · [中文](paper/classification-zh.pdf) | [10.5281/zenodo.25817716](https://zenodo.org/records/25817716) · [BibTeX](paper/classification.bib) |
+| [Component strata](paper/strata.md) | Which components pass through a given solution? | [EN](paper/strata-en.pdf) · [中文](paper/strata-zh.pdf) | [10.5281/zenodo.25819259](https://zenodo.org/records/25819259) · [BibTeX](paper/strata.bib) |
+| [Quadratic coordinates](paper/coordinates.md) | Which entries determine two completions with one square root? | [EN](paper/coordinates-en.pdf) · [中文](paper/coordinates-zh.pdf) | [10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib) |
+| [Squares and cubes](paper/powers.md) | Why do two tests suffice for all positive powers over the reals? | [EN](paper/powers-en.pdf) · [中文](paper/powers-zh.pdf) | [10.5281/zenodo.25817718](https://zenodo.org/records/25817718) · [BibTeX](paper/powers.bib) |
+| [Coupled diagonal shifts](paper/coupled-shifts/README.md) | How do perfect matchings count simultaneous singular shifts? | [EN](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文](paper/coupled-shifts/coupled-shifts-zh.pdf) | [10.5281/zenodo.25680364](https://zenodo.org/records/25680364) · [BibTeX](paper/coupled-shifts/CITATION.bib) |
+
+[Three distinct equations](https://yemaodiaoling-max.github.io/product-coincidence/#equations) · [Order-four examples](https://yemaodiaoling-max.github.io/product-coincidence/strata/) · [Coordinate guide](https://yemaodiaoling-max.github.io/product-coincidence/coordinates/) · [Exact checks](paper/check_chart.py)
+
+## Research collection
+
+The collection and individual papers have separate versions. Release v1.4.0 adds quadratic coordinates to the v1.3.0 material. Cite the [series DOI](https://doi.org/10.5281/zenodo.25673501) for the project as a whole or the version DOI below for this snapshot.
 
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
-
-**[Quadratic coordinates for ordinary–Hadamard product coincidence](paper/coordinates.md)**
-
-[Article guide](https://yemaodiaoling-max.github.io/product-coincidence/coordinates/) · [Preprint DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
-
-[English PDF · 9 pages](paper/coordinates-en.pdf) · [中文论文](paper/coordinates-zh.pdf) · [Exact checks](paper/check_chart.py)
-
-Prescribe $n^2$ entries across both matrices. For the patterns in Theorem 1, a single square root gives two general completions when $n\ge 4$. The differences have rank two. Two suitable root exchanges compose to a map of infinite order.
-
-We classify the irreducible components of the matrix equation $AB=A\circ B$ over the complex numbers. It asks when ordinary matrix multiplication agrees with the Hadamard product, also called the entrywise or Schur product. Begin with [a single column](docs/algebra/partners.md), follow [the classification](docs/core/classification.md), or open the [Chinese edition · 小代数 · 双积重合方程](README.zh-CN.md).
 
 | Starting point | What you can determine | Where to go |
 |---|---|---|
@@ -35,10 +39,6 @@ We classify the irreducible components of the matrix equation $AB=A\circ B$ over
 **[Start here · Six pages](paper/guide/digest.md)** · [中文六页精编](paper/guide/digest.zh.md) · [Bilingual PDF](paper/guide/coincidence.pdf) · [Choose a topic](paper/guide/README.md)
 
 For the geometry, read §§1–3. For the two counting problems, go to §4. For the complexity of filling missing entries, see §§5–6. The [source guide](paper/guide/sources.md) marks which proofs are public and which results are still outlines.
-
-[Core paper](paper/classification.md) · [English PDF · 19 pages](paper/classification-en.pdf) · [中文全文](docs-zh/README.md) · [中文 PDF · 15 页](paper/classification-zh.pdf)
-
-[Independent preprint · Perfect matchings and monodromy of coupled diagonal shifts](paper/coupled-shifts/README.md) · [English PDF](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文 PDF](paper/coupled-shifts/coupled-shifts-zh.pdf) · [Article DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
 [Earlier collection v1.3.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.3.0) · [Cite this work](CITING.md) · [中文首页](README.zh-CN.md)
 

@@ -2,35 +2,37 @@
 
 普通矩阵乘法何时等于逐元素乘法（哈达玛积、舒尔积）？本项目研究矩阵方程 $AB=A\circ B$。
 
-[学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/) · [开放问题](https://yemaodiaoling-max.github.io/product-coincidence/zh/problems/)
+[English](README.md) · [学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/) · [开放问题](https://yemaodiaoling-max.github.io/product-coincidence/zh/problems/)
 
-[不可约分支分类](paper/classification.md) · [实矩阵的平方、立方判据](paper/powers.md) · [幂判据中文 PDF](paper/powers-zh.pdf) · [三个问题的区别](https://yemaodiaoling-max.github.io/product-coincidence/zh/#equations)
+## 五篇独立预印本
 
-[分支关联与参数化](paper/strata.md) · [中文全文](paper/strata-zh.pdf) · [四阶算例](https://yemaodiaoling-max.github.io/product-coincidence/zh/strata/)
+初读可从分类开始，再看一组具体的解落在哪些分支上。点击论文名可查证明和复算材料。引用单篇时，请用该行的 DOI。
 
-**[双积重合方程的二次坐标](paper/coordinates-zh.pdf)**  · [英文对照](paper/coordinates-en.pdf) · [复算脚本](paper/check_chart.py)
+| 论文 | 研究问题 | 全文 | 引用 |
+|---|---|---|---|
+| [不可约分支分类](paper/classification.md) | 逐条删去方程，分支如何变化？ | [EN](paper/classification-en.pdf) · [中文](paper/classification-zh.pdf) | [10.5281/zenodo.25817716](https://zenodo.org/records/25817716) · [BibTeX](paper/classification.bib) |
+| [分支关联与参数化](paper/strata.md) | 给定一组解，哪些分支经过它？ | [EN](paper/strata-en.pdf) · [中文](paper/strata-zh.pdf) | [10.5281/zenodo.25819259](https://zenodo.org/records/25819259) · [BibTeX](paper/strata.bib) |
+| [二次坐标](paper/coordinates.md) | 选定哪些格子，开一次平方就能得到两组补全？ | [EN](paper/coordinates-en.pdf) · [中文](paper/coordinates-zh.pdf) | [10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib) |
+| [平方与立方判据](paper/powers.md) | 对实矩阵，为什么只验平方和立方就够了？ | [EN](paper/powers-en.pdf) · [中文](paper/powers-zh.pdf) | [10.5281/zenodo.25817718](https://zenodo.org/records/25817718) · [BibTeX](paper/powers.bib) |
+| [共享对角平移](paper/coupled-shifts/README.md) | 怎样用完美匹配计数使多张矩阵同时奇异的平移？ | [EN](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文](paper/coupled-shifts/coupled-shifts-zh.pdf) | [10.5281/zenodo.25680364](https://zenodo.org/records/25680364) · [BibTeX](paper/coupled-shifts/CITATION.bib) |
 
-[论文导读](https://yemaodiaoling-max.github.io/product-coincidence/zh/coordinates/) · [独立论文 DOI 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)
+[三个方程的区别](https://yemaodiaoling-max.github.io/product-coincidence/zh/#equations) · [四阶分支算例](https://yemaodiaoling-max.github.io/product-coincidence/zh/strata/) · [二次坐标导读](https://yemaodiaoling-max.github.io/product-coincidence/zh/coordinates/) · [精确复算](paper/check_chart.py)
 
-从四阶起，按定理 1 选取两张矩阵中的 $n^2$ 个格子，只需开一次平方就能得到两组一般解。换根后，两张矩阵的差各为秩二。第 2 节给出四阶算例，第 7 节说明两种换根操作的乘积可以具有无限阶。
+## 研究合集
+
+合集与单篇论文分别更新。v1.4.0 在 v1.3.0 的基础上加入二次坐标论文。引用整套研究可用[系列 DOI](https://doi.org/10.5281/zenodo.25673501)，引用固定版本请用下方的版本 DOI。
 
 [Zenodo · 10.5281/zenodo.25780381](https://doi.org/10.5281/zenodo.25780381) · [GitHub v1.4.0](https://github.com/yemaodiaoling-max/product-coincidence/releases/tag/v1.4.0)
 
-这份工作稿研究复矩阵方程 $AB=A\circ B$，即普通矩阵乘法与逐项乘法（Hadamard 积或 Schur 积）何时相等。英文题名为 *Ordinary–Hadamard product coincidence*。
-
 从一张矩阵求搭档，读[按列解方程](docs-zh/algebra/partners.md)。让两张矩阵一起变化，读[不可约分支分类](docs-zh/core/classification.md)和[删格定理](docs-zh/core/deletions.md)。想从自己的问题找到方法，读[六个专题推导](docs-zh/dual/landscape.md)。
 
-**新版重点**　四十一阶有一张全非零矩阵，核的维数为 81，行列式到 162 次才出现非零项。由此进入[两页简介](paper/dual/dual-zh.pdf)、[四篇证明](docs-zh/dual/index.md)、[二次映射判据](docs-zh/dual/quadrics.md)和[文献比对](docs-zh/dual/prior-art.md)。
+**对偶行列式**　四十一阶有一张全非零矩阵，核的维数为 81，行列式到 162 次才出现非零项。由此进入[两页简介](paper/dual/dual-zh.pdf)、[四篇证明](docs-zh/dual/index.md)、[二次映射判据](docs-zh/dual/quadrics.md)和[文献比对](docs-zh/dual/prior-art.md)。
 
 [下载中英双语离线检索页](https://github.com/yemaodiaoling-max/product-coincidence/releases/download/v1.3.0/find-1.3.0.html)，用浏览器打开即可搜索。也可在仓库根目录执行 `python tools/find.py "余秩"`。结果直接指向正文。研究稿由 AI 协助推导和撰写，未经独立同行评议。
 
 **[先读六页精编](paper/guide/digest.zh.md)** · [English](paper/guide/digest.md) · [双语 PDF](paper/guide/coincidence.pdf) · [按问题选读](paper/guide/README.md)
 
 第一至三节讲搭档、分支和截面。第四节对照两种补全计数。第五、六节讲留空位置怎样影响求解难度。[证明与范围](paper/guide/sources.md)标明哪些已有公开证明，哪些只列摘要。
-
-**Ordinary–Hadamard product coincidence**
-
-[独立预印本 · 共享对角平移的完美匹配与单值群](paper/coupled-shifts/README.md) · [英文论文](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文论文](paper/coupled-shifts/coupled-shifts-zh.pdf) · [论文DOI 10.5281/zenodo.25680364](https://zenodo.org/records/25680364)
 
 [中文全文](docs-zh/README.md) · [中文 PDF](paper/classification-zh.pdf) · [英文全文](docs/README.md) · [英文 PDF](paper/classification-en.pdf) · [本版勘误](REVIEW.md)
 

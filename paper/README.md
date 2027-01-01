@@ -2,7 +2,7 @@
 
 [English paper](classification-en.pdf) · [中文对照](classification-zh.pdf) · [Results and prior work](../docs/core/deletions.md) · [中文提要与文献边界](../docs-zh/core/deletions.md) · [Citation](../CITING.md)
 
-[Standalone classification and BibTeX](classification.md) · [Squares and cubes](powers.md) · [Quadratic coordinates](coordinates.md) · [Coupled shifts](coupled-shifts/README.md)
+[Standalone classification and BibTeX](classification.md) · [Component strata](strata.md) · [Squares and cubes](powers.md) · [Quadratic coordinates](coordinates.md) · [Coupled shifts](coupled-shifts/README.md)
 
 The linked classification PDFs use the independent preprint DOI. The source instructions below reproduce the original collection edition. The standalone source archive is linked from the article guide.
 
