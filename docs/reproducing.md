@@ -95,3 +95,11 @@ for i in range(n):
 ## Scope of Verification
 
 The initial local verification environment used Python 3.14.7, SymPy 1.14.0, NumPy 2.5.4, and mpmath 1.3.0. Retaining the module names and reference inputs allows each check to be repeated individually. CI is also configured for Linux / Python 3.13. Proofs of independence, arguments establishing exhaustiveness, and determinations of geometric genericity still depend on the manuscript. Passing every assertion over a finite range does not mean that the general theorem has been formalized.
+
+### Local geometry and Fourier bounds
+
+```sh
+python -B -m checks terminal_blocks fourier_bounds
+```
+
+[Terminal blocks](notes/terminal.md) checks 28 ordered splits in orders 4–10 by exact arithmetic and samples scalar identities in higher orders. [Fourier bounds](notes/precision.md) checks finite couplings and numerical distances. Neither test replaces the general proof.

@@ -2,6 +2,10 @@
 
 ## Working notes · Unreleased
 
+Added a [family of terminal singularities](docs/notes/terminal.md), an interactive example, [sharp Fourier noise bounds](docs/notes/precision.md), resource tradeoffs and a parity theorem for coherent matching. Added two reproducible checks.
+
+新增[终端奇点族](docs-zh/notes/terminal.md)、交互示例、[傅里叶误差边界](docs-zh/notes/precision.md)、资源权衡、相干匹配奇偶定理和两项复算。
+
 Three [external problems and three proof notes](docs/notes/index.md) with reproducible checks, bilingual guides and independent web pages for the applications. Existing paper releases and identifiers are unchanged.
 
 新增[三项外部问题和三份证明札记](docs-zh/notes/index.md)、复算程序与双语导航，外部问题另设独立网页。已归档的论文和标识符保持不变。

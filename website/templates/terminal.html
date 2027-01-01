@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper">
+<a class="back" href="{{ home }}#papers">← {{ t("Core results","主干成果") }}</a>
+<div class="label">{{ t("Local geometry · Working note","局部几何 · 研究工作稿") }}</div>
+<h1>{{ title }}</h1>
+<p>{{ summary }}</p>
+<h2>{{ t("Count the directions at one solution","数一数一个解处的方向") }}</h2>
+<p>{{ t("The construction splits the labels into two groups of sizes k and ℓ. Linearization misses (k − 1)(ℓ − 1) independent conditions. Balance the two groups to maximize this number within the construction.","把指标分成大小为 k 和 ℓ 的两组。线性化少看到了 (k − 1)(ℓ − 1) 个独立条件。在这族构造中，两组越接近等大，少看到的条件越多。") }}</p>
+<aside class="note-demo">
+<label for="knob">{{ t("Matrix order","矩阵阶数") }} · n = <span id="order-value">6</span></label>
+<input type="range" id="knob" min="4" max="100" step="1" value="6">
+<label for="split">{{ t("First group size","第一组大小") }} · k = <span id="group-value">3</span></label>
+<input type="range" id="split" min="2" max="4" step="1" value="3">
+<output id="result" for="knob split" aria-live="polite">3 + 3 = 6 · c = 4</output>
+<table><tbody>
+<tr><th scope="row">{{ t("Local dimension","局部维数") }}</th><td>n²</td><td id="dim">36</td></tr>
+<tr><th scope="row">{{ t("Tangent dimension","切空间维数") }}</th><td>n² + c</td><td id="tangent">40</td></tr>
+<tr><th scope="row">{{ t("Multiplicity","重数") }}</th><td>2<sup>c</sup></td><td id="multiplicity">16</td></tr>
+</tbody></table>
+</aside>
+<h2>{{ t("Why the extra directions matter","多出的方向意味着什么") }}</h2>
+<p>{{ t("For two groups of three the linear equations leave 40 directions. Four independent quadratic equations cut the tangent cone down to dimension 36. Their degrees multiply to 16. This is the multiplicity of one local branch.","三加三分块时，线性方程留下 40 个方向。四个独立的二次方程把切锥的维数降到 36。四个次数相乘得 16，表示同一个局部分支的重数。") }}</p>
+<p>{{ t("A weighted limit turns the local equations into a pair of rectangular matrices whose product vanishes. Resolving that limit proves terminality by deformation. The construction gives examples in every order from four on. The greatest possible tangent dimension among all invertible pairs remains unknown.","取加权极限后，局部方程变成两个矩形矩阵乘积为零。先解消这个极限，再用形变定理证明原奇点是终端奇点。从四阶起每阶都有例子。所有可逆解中切空间维数的最大值仍然未知。") }}</p>
+<div class="actions"><a class="btn" href="{{ current }}notes/terminal.md">{{ t("Read the construction and proof","构造与完整证明") }} ↗</a>
+<a href="{{ repo }}/blob/main/checks/terminal_blocks.py">{{ t("Exact checks","精确复算") }} ↗</a>
+<a href="{{ home }}components/">{{ t("Count global components","全局分支计数") }} →</a></div>
+</article>
+<script defer src="{{ root }}{{ assets['notes.js'] }}"></script>
+{% endblock %}

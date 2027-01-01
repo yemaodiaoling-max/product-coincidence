@@ -95,3 +95,11 @@ for i in range(n):
 ## 复核范围
 
 首轮本地核验环境为 Python 3.14.7、SymPy 1.14.0、NumPy 2.5.4、mpmath 1.3.0。保留模块名和标准输入可以逐项复验。CI 另设 Linux / Python 3.13。独立性的证明、无遗漏的论证和几何一般点的判断仍依赖文稿。有限范围断言全部通过也不等于一般定理已经形式化。
+
+### 局部几何与傅里叶界
+
+```sh
+python -B -m checks terminal_blocks fourier_bounds
+```
+
+[终端奇点分块](notes/terminal.md)用精确算术复算四至十阶的 28 种有序分块，在更高阶抽查标量恒等式。[傅里叶界](notes/precision.md)复算有限配对和数值距离。一般结论仍需阅读证明。

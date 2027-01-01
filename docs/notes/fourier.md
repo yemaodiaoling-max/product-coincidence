@@ -2,6 +2,8 @@
 
 [Research notes](index.md) · [Checks](../reproducing.md) · [中文对照](../../docs-zh/notes/fourier.md)
 
+**Fourier extensions** · [Sharp error radius](precision.md) · [Input and detector budgets](resources.md) · [Coherent matching in arbitrary dimension](matching.md)
+
 A 25-port device implements either the Fourier transform on a cycle of length 25 or the tensor product of two length-five transforms. A single input always spreads power uniformly. The labels and phases of inputs and outputs may be unknown. How many two-port interference measurements identify the device?
 
 ## An exact query count

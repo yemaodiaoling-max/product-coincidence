@@ -10,6 +10,8 @@ The equation $AB=A\circ B$ gives a linear kernel for each column once the other 
 2. [Strata](../../paper/strata.md) locates a given solution among those components.
 3. [Coordinates](../../paper/coordinates.md) constructs a chart and identifies the two completions interchanged by a square root.
 
+[Local geometry](terminal.md) · In every order from four on, one branch can have a large tangent space even at an invertible pair with no zero entries.
+
 ## 2. External problems
 
 The following working notes can be read independently. Each uses a different part of the project.
@@ -19,6 +21,8 @@ The following working notes can be read independently. Each uses a different par
 | [Passive network diagnostics](ports.md) | Sharp error threshold and all critical pairs | The same intermediate index constrains both experiments. |
 | [Fourier device identification](fourier.md) | Exactly five settings for the two 25-port models | A scaled coincidence condition separates the models. A query graph proves optimality. |
 | [Reversible dynamics](rectangles.md) | Two consecutive observations detect all distinctions visible over time | Matrix completion supplies a four-dimensional pencil. The observation rule works for any two such exchanges. |
+
+**Fourier extensions** · [Sharp error radius](precision.md) · [Input and detector budgets](resources.md) · [Coherent matching in arbitrary dimension](matching.md)
 
 ## 3. Steps inside the proofs
 

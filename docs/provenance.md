@@ -43,3 +43,5 @@ If you find an earlier occurrence of the same result, a misattribution, or a gap
 ## Editorial work on v1.1.0
 
 AI tools assisted with the English translation and a second reading of the proofs. The two texts were revised together. Chapter identifiers and numbered formulas refer to the same results in both languages. See the [review notes](../REVIEW.md) for substantive corrections and the limits of the checks.
+
+Six additional AI review sessions examined the local geometry and Fourier extensions. The revised proofs cover unequal block sizes, distinguish the weighted limit from the original germ and allow the final input offset to vary. These are working notes without external peer review.

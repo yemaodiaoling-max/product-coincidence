@@ -138,3 +138,9 @@ The right column links each source to the chapters that cite it. Preprints are d
 | M. Štefaňák, T. Kiss, I. Jex and B. Mohring (2007). [The meeting problem in the quantum random walk](https://arxiv.org/abs/0705.1985) | [ports](notes/ports.md) |
 | M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner (2025). [Triplets of Mutually Unbiased Bases](https://arxiv.org/abs/2503.14752), §3 | [fourier](notes/fourier.md) |
 | B. Hutz (2010). [Dynatomic cycles for morphisms of projective varieties](https://nyjm.albany.edu/j/2010/16-8p.pdf), §4.4 | [rectangles](notes/rectangles.md) |
+| C. De Concini and E. Strickland (1981). [On the variety of complexes](https://iris.uniroma1.it/handle/11573/454036) | [terminal](notes/terminal.md) |
+| O. Fujino. [On deformations of terminal and canonical singularities](https://www.math.kyoto-u.ac.jp/~fujino/deformations5.pdf), Theorem 1.1 | [terminal](notes/terminal.md) |
+| Z. Holmes et al. [On nonlinear transformations in quantum computation](https://arxiv.org/pdf/2112.12307) | [matching](notes/matching.md) |
+| S. Rahimi-Keshari et al. [Direct characterization of linear-optical networks](https://arxiv.org/pdf/1210.6463) | [matching](notes/matching.md) |
+| J. Carolan et al. [Universal linear optics](https://arxiv.org/pdf/1505.01182), Fig. 3 | [matching](notes/matching.md) |
+| W. Hoeffding (1963). [Probability inequalities for sums of bounded random variables](https://doi.org/10.1080/01621459.1963.10500830) | [matching](notes/matching.md) |

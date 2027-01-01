@@ -12,6 +12,8 @@
 2. **外部问题**　[端口失效的临界误差](docs-zh/notes/ports.md) · [五组输入辨认傅里叶器件](docs-zh/notes/fourier.md) · [两次观测与整条轨道](docs-zh/notes/rectangles.md)。
 3. **证明进展**　[七阶的四个例外](docs-zh/notes/seven.md) · [循环行列式消元](docs-zh/notes/circulant.md) · [归纳表的覆盖范围与前提](docs-zh/notes/coverage.md)。
 
+**新增工作稿** · [任意阶终端奇点](docs-zh/notes/terminal.md) · [误差边界](docs-zh/notes/precision.md) · [输入与探测器预算](docs-zh/notes/resources.md) · [相干匹配](docs-zh/notes/matching.md)
+
 [研究地图](docs-zh/notes/index.md)区分了独立论文、工作稿与有条件的进展。后两类尚未收入归档版本。
 
 ## 五篇独立预印本

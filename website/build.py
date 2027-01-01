@@ -164,7 +164,7 @@ def render(output, local):
         assets[name] = f"{src.stem}-{digest}{src.suffix}"
         shutil.copyfile(src, output / assets[name])
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "problems", *slugs, *(p["slug"] for p in entries)]
+    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "terminal", "problems", *slugs, *(p["slug"] for p in entries)]
     urls = set()
     for lang, locale in [("en", "en"), ("zh", "zh-Hans")]:
         en = lang == "en"
@@ -197,6 +197,10 @@ def render(output, local):
                      t("Two full-support matrices of order 41 illustrate the difference between kernel dimension and determinant multiplicity.",
                        "两个四十一阶全非零矩阵揭示了核维数与行列式重数的关系。"))
         }
+        info["terminal"] = (
+            t("Terminal singularities at invertible solutions", "可逆解处的终端奇点"),
+            t("Even when both complex matrices are invertible and every entry is nonzero, one local branch of AB = A ∘ B can have a large tangent space. Explore how it grows with the block sizes.",
+              "即使两张复矩阵都可逆、每一格都非零，AB = A ∘ B 的单个局部分支也能有很大的切空间。改变分块大小，观察它怎样增长。"))
         for note in notes:
             info[note["slug"]] = (note[lang]["title"], note[lang]["summary"])
         for slug in pages:

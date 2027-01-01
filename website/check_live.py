@@ -24,7 +24,7 @@ def compare(file):
                 if mime and response.headers.get_content_type() != mime:
                     raise ValueError(f"Unexpected content type at {url}")
                 got = response.read()
-                if file.suffix in (".css", ".js", ".svg", ".bib", ".xml", ".html"):
+                if file.suffix in (".css", ".js", ".svg", ".bib", ".xml", ".html", ".txt"):
                     got = got.replace(b"\r\n", b"\n")
                     want = want.replace(b"\r\n", b"\n")
                 if got != want:
