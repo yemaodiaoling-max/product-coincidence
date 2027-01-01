@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper lesson">
+<a class="back" href="{{ home }}">← {{ t("Product coincidence","小代数 · 双积重合方程") }}</a>
+<div class="label">{{ t("Worked example · Matrix products","例题 · 两种矩阵乘法") }}</div>
+<h1>{{ t("Matrix multiplication vs element-wise multiplication","矩阵乘法和逐元素相乘有什么区别？") }}</h1>
+<p>{{ t("For matrix multiplication, take a row of A and a column of B, multiply corresponding numbers and add. For element-wise multiplication (the Hadamard or Schur product), multiply only the two numbers in the same position.", "普通矩阵乘法用 A 的一行和 B 的一列，把对应的数相乘再相加。逐元素相乘又叫哈达玛积（Hadamard 积、舒尔积），只乘同一位置上的两个数。") }}</p>
+<h2>{{ t("How do you calculate the top left entry?", "左上角的数怎么算？") }}</h2>
+<p>{{ t("Take A with rows (1, 2) and (3, 4), and B with rows (5, 6) and (7, 8). The first row of A meets the first column of B.", "取 A 的两行为 (1, 2)、(3, 4)，B 的两行为 (5, 6)、(7, 8)。先看 A 的第一行和 B 的第一列。") }}</p>
+<ul><li><strong>AB</strong>　1 × 5 + 2 × 7 = <strong>19</strong></li>
+<li><strong>A ∘ B</strong>　1 × 5 = <strong>5</strong></li></ul>
+<p>{{ t("Change the 7 to a 0. The two top left entries now agree. Do all four agree?", "把 7 改成 0，两个左上角就相等了。其他三个位置呢？") }}</p>
+<div class="product-demo">
+<form id="products" hidden>
+<div class="pairs">
+{% for letter, values in [('A',[1,2,3,4]),('B',[5,6,7,8])] %}
+<fieldset><legend>{{ letter }}</legend><div class="cells">
+{% for value in values %}<input type="number" required min="-99" max="99" step="1" aria-label="{{ letter }} {{ t('row','行') }} {{ loop.index0 // 2 + 1 }} {{ t('column','列') }} {{ loop.index0 % 2 + 1 }}" value="{{ value }}">{% endfor %}
+</div></fieldset>
+{% endfor %}
+</div>
+<p class="fine">{{ t("Use integers from −99 to 99.", "可输入 −99 到 99 的整数。") }}</p>
+<button type="reset">{{ t("Reset","还原例题") }}</button>
+<button type="button" id="same">{{ t("Try equal products","试试两种乘法相等的例子") }}</button>
+</form>
+<div aria-live="polite" aria-atomic="true">
+<div class="pairs">
+{% for label, values in [('AB',[19,22,43,50]),('A ∘ B',[5,12,21,32])] %}
+<div><strong>{{ label }}</strong><div class="cells">{% for value in values %}<span>{{ value }}</span>{% endfor %}</div></div>
+{% endfor %}
+</div>
+<p id="comparison" data-equal="{{ t('All four entries agree.', '四个位置全部相等。') }}" data-invalid="{{ t('Fill each cell with an integer from −99 to 99.', '每格请填入 −99 到 99 之间的整数。') }}" data-different="{{ t('Different entries', '结果不同的位置数') }}">{{ t('Different entries', '结果不同的位置数') }} · 4</p>
+</div></div>
+<h2>{{ t("Which matrix sizes work?", "两个矩阵的行列数有什么要求？") }}</h2>
+<p>{{ t("An m × n matrix times an n × p matrix gives an m × p matrix. For example, (2 × 3) times (3 × 4) gives 2 × 4. The Hadamard product requires identical shapes and keeps that shape. Two 2 × 3 matrices can be multiplied entry by entry, but the ordinary product is undefined.", "普通乘法要求左边的列数等于右边的行数。例如 2 × 3 乘 3 × 4 得到 2 × 4。哈达玛积要求两张矩阵形状相同，结果保持原形状。两张 2 × 3 矩阵可以逐元素相乘，却不能直接做普通矩阵乘法。") }}</p>
+<h2>{{ t("NumPy arrays: @ vs *", "NumPy 数组中 @ 和 * 的区别") }}</h2>
+<pre><code>import numpy as np
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(A @ B)  # [[19, 22], [43, 50]]
+print(A * B)  # [[ 5, 12], [21, 32]]
+print(np.array_equal(A @ B, A * B))  # False</code></pre>
+<p>{{ t("For two-dimensional NumPy arrays, @ calls", "对 NumPy 二维数组，@ 对应") }} <a href="https://numpy.org/doc/stable/reference/generated/numpy.matmul.html">np.matmul</a>{{ t(" and * calls", "，* 对应") }} <a href="https://numpy.org/doc/stable/reference/generated/numpy.multiply.html">np.multiply</a>{{ t(". The latter also allows broadcasting. Check that the shapes match when you intend the Hadamard product.", "。后者还支持广播。要计算严格意义上的哈达玛积，先确认两个数组形状相同。") }}</p>
+<h2>{{ t("Can AB equal A ∘ B without diagonal matrices?", "两张矩阵都不是对角矩阵，两种乘法也能相等吗？") }}</h2>
+<p>{{ t("Yes. Take A with rows (1, 2), (0, 3) and B with rows (4, 6), (0, 3). In the top right corner, 1 × 6 + 2 × 3 = 2 × 6. The other three entries are 4, 0 and 9 in both products.", "可以。取 A 的两行为 (1, 2)、(0, 3)，B 的两行为 (4, 6)、(0, 3)。右上角满足 1 × 6 + 2 × 3 = 2 × 6，另外三个位置在两种乘法下都依次得到 4、0、9。") }}</p>
+<p><a href="../matrix-square/">{{ t("What if B = A? Compare the squares", "如果 B 就是 A 呢？比较两种平方") }}</a> · <a href="../classification/">{{ t("Classification of all solution families", "双积重合方程的分支分类") }}</a></p>
+</article>
+<script src="{{ root }}{{ assets['products.js'] }}" defer></script>
+{% endblock %}

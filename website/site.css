@@ -1,5 +1,17 @@
 :root{--ink:#122f3b;--green:#075c58;--deep:#103e45;--red:#a94321;--dim:#49616a;--line:#d4ded9;--bg:#fbfbf6;--paper:#fff;--tint:#eaf3ee;--sans:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:light}
 *{box-sizing:border-box}
+.lesson pre{background:var(--tint);padding:1.1em;overflow:auto;font:clamp(14px,2vw,18px)/1.6 Consolas,monospace}
+.lesson h1,.lesson h2{overflow-wrap:anywhere}
+.product-demo{background:var(--tint);text-align:center;padding:20px 10px;border-radius:10px}
+.product-demo .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:16px;max-width:520px;margin:10px auto}
+.product-demo fieldset{min-width:0;border:0;margin:0;padding:0}
+.product-demo legend{margin:auto;font-weight:bold}
+.product-demo .cells{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px auto;padding:4px 8px;border-inline:2px solid var(--green);border-radius:6px;max-width:225px}
+.product-demo input,.product-demo span{width:100%;min-width:0;padding:9px 0;text-align:center;font:18px/1.3 Consolas,monospace;color:var(--ink);background:white;border:1px solid var(--line);border-radius:4px}
+.product-demo .different{color:var(--red);font-weight:bold;border-color:currentColor}
+.product-demo button{border:1px solid var(--green);color:var(--green);background:white;font:inherit;padding:8px 14px;cursor:pointer;margin:4px;border-radius:6px}
+.product-demo button:hover{background:var(--green);color:white}
+.product-demo p{font-size:16px;margin:6px auto}
 html{scroll-padding:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.63 var(--sans);font-variant-numeric:lining-nums}
 .wrap{max-width:1192px;margin:0 auto;padding:0 46px}

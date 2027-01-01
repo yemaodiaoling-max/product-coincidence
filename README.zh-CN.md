@@ -4,6 +4,8 @@
 
 [English](README.md) · [学术主页](https://yemaodiaoling-max.github.io/product-coincidence/zh/) · [分支计数实验](https://yemaodiaoling-max.github.io/product-coincidence/zh/components/) · [开放问题](https://yemaodiaoling-max.github.io/product-coincidence/zh/problems/)
 
+从二阶矩阵算起。[矩阵乘法和逐元素相乘有什么区别？](https://yemaodiaoling-max.github.io/product-coincidence/zh/matrix-vs-elementwise/) · [矩阵平方就是把每个元素平方吗？](https://yemaodiaoling-max.github.io/product-coincidence/zh/matrix-square/)
+
 ## 五篇独立预印本
 
 初读可从分类开始，再看一组具体的解落在哪些分支上。点击论文名可查证明和复算材料。引用单篇时，请用该行的 DOI。

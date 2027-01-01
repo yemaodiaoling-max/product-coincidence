@@ -148,13 +148,13 @@ def render(output, local):
         raise ValueError("Expected only the public Search Console HTML tag content")
     # Fingerprint the actual bytes so cached assets never mask a new layout or formula.
     assets = {}
-    for name in ("logo.svg", "site.css", "count.js"):
+    for name in ("logo.svg", "site.css", "count.js", "products.js"):
         src = HERE / name
         digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
         assets[name] = f"{src.stem}-{digest}{src.suffix}"
         shutil.copyfile(src, output / assets[name])
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    pages = ["", "components", "dual", "problems", *(p["slug"] for p in entries)]
+    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "problems", *(p["slug"] for p in entries)]
     urls = set()
     for lang, locale in [("en", "en"), ("zh", "zh-Hans")]:
         en = lang == "en"
@@ -164,6 +164,16 @@ def render(output, local):
         for p in entries:
             p["kind"] = t("Preprint", "预印本") if p["independent"] else t("Core paper", "核心论文")
         info = {
+            "matrix-vs-elementwise": (
+                t("Matrix multiplication vs element-wise multiplication | NumPy @ vs *",
+                  "矩阵乘法和逐元素相乘有什么区别？用例子看懂 NumPy 的 @ 和 *"),
+                t("Compare a row times a column with the Hadamard product. Edit two 2×2 matrices, see each result and find when A @ B equals A * B.",
+                  "用两张 2×2 矩阵手算普通乘法和哈达玛积，修改数字比较结果。看懂 NumPy 数组的 @ 和 *、矩阵形状要求，以及两种乘法何时相等。")),
+            "matrix-square": (
+                t("Is A² the same as squaring every entry? Matrix vs element-wise square",
+                  "矩阵的平方等于每个元素的平方吗？二阶矩阵例题与判别方法"),
+                t("Compute a matrix square by hand and in NumPy. Find exactly when a 2×2 matrix satisfies A² = A ∘ A and see why the cube can still differ.",
+                  "手算 A² 和逐元素平方，比较 NumPy 的 A @ A 与 A ** 2。推导二阶矩阵两种平方相等的条件，再看一个平方相同、立方不同的反例。")),
             "": (t("When does matrix multiplication equal the Hadamard product? | AB = A ∘ B", "普通矩阵乘法何时等于哈达玛积？ | 双积重合方程"),
                  t("When does matrix multiplication equal the Hadamard product? Read the component classification, quadratic coordinates and the real square and cube test for all Hadamard powers.",
                    "普通矩阵乘法与逐项乘法何时相等？阅读不可约分支分类、二次坐标与实矩阵普通幂和哈达玛幂的平方立方判据。")),

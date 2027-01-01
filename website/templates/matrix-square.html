@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper lesson">
+<a class="back" href="{{ home }}">← {{ t("Product coincidence","小代数 · 双积重合方程") }}</a>
+<div class="label">{{ t("Worked example · Matrix powers","例题 · 矩阵的幂") }}</div>
+<h1>{{ t("Is A² the same as squaring every entry?", "矩阵的平方就是每个元素分别平方吗？") }}</h1>
+<p>{{ t("Usually the answers differ. A² means A times itself using rows and columns. The entrywise square A ∘ A squares each number separately. For a diagonal matrix they agree. Here is how to tell for any real or complex 2 × 2 matrix.", "一般会得到不同的结果。矩阵平方 A² 是把 A 和自身按行乘列的规则相乘。逐元素平方 A ∘ A 才是把每个数单独平方。对角矩阵的两种平方相同。下面给出任意二阶实矩阵或复矩阵的判别方法。") }}</p>
+<h2>{{ t("How do you square a 2 × 2 matrix?", "二阶矩阵的平方怎么算？") }}</h2>
+<pre>A = [ 1  2 ]    A² = [  7  10 ]    A ∘ A = [ 1   4 ]
+    [ 3  4 ]         [ 15  22 ]            [ 9  16 ]</pre>
+<p>{{ t("In the first row, 1 × 1 + 2 × 3 = 7 and 1 × 2 + 2 × 4 = 10. Squaring the entries gives 1 and 4.", "第一行按普通乘法算，1 × 1 + 2 × 3 = 7，1 × 2 + 2 × 4 = 10。逐元素平方则得到 1 和 4。") }} <a href="../matrix-vs-elementwise/">{{ t("Try both multiplication rules", "动手比较两种乘法") }}</a></p>
+<h2>{{ t("Exactly when do the squares agree?", "什么时候两种平方相同？") }}</h2>
+<pre>A = [ a  b ]    A² = [ a² + bc   b(a + d) ]
+    [ c  d ]         [ c(a + d)  d² + bc  ]</pre>
+<p>{{ t("Compare the diagonal entries with a² and d², then compare the other entries with b² and c². This gives three conditions.", "对角线上的两个数分别要等于 a² 和 d²，另外两个数分别要等于 b² 和 c²。逐格比较，得到三个条件。") }}</p>
+<ul><li>bc = 0</li><li>b(a + d − b) = 0</li><li>c(a + d − c) = 0</li></ul>
+<p>{{ t("So at least one off-diagonal entry must be zero. If the other is nonzero, it must equal the sum of the diagonal entries. These conditions also suffice, by substitution.", "因此，两个非对角元素中至少有一个是零。如果另一个非零，就必须等于两个对角元素之和。反过来，把这些条件代回去，三式也都成立。") }}</p>
+<h2>{{ t("If the squares agree, must the cubes agree?", "平方相同，立方也一定相同吗？") }}</h2>
+<pre>A = [ 1  2 ]    A² = [ 1  4 ]    A³ = [ 1  6 ]
+    [ 0  1 ]         [ 0  1 ]         [ 0  1 ]</pre>
+<p>{{ t("The top right entry is 2 = 1 + 1, so the squares agree. Multiplying A² by A gives 1 × 2 + 4 × 1 = 6 in that position. Cubing the entry gives 2³ = 8.", "右上角满足 2 = 1 + 1，所以两种平方相同。再把 A² 乘以 A，右上角得到 1 × 2 + 4 × 1 = 6。单独把这个元素立方却得到 2³ = 8。") }}</p>
+<h2>{{ t("Check with NumPy: A @ A vs A ** 2", "用 NumPy 验算 A @ A 和 A ** 2") }}</h2>
+<pre><code>import numpy as np
+A = np.array([[1, 2], [0, 1]])
+print(np.array_equal(A @ A, A ** 2))      # True
+print(np.array_equal(A @ A @ A, A ** 3))  # False</code></pre>
+<p>{{ t("For real square matrices of any size, the project's preprint proves that agreement at both the square and cube implies agreement at every positive integer power. The real hypothesis matters.", "对于任意阶实方阵，本项目的预印本证明了只要平方和立方两项都相同，所有正整数次幂就都相同。这里的实数条件很重要。") }}</p>
+<p><a href="../powers/">{{ t("Read the proof and the complex counterexamples", "阅读证明与复矩阵反例") }}</a> · <a href="../#equations">{{ t("Compare three matrix equations", "比较三个矩阵方程") }}</a></p>
+</article>
+{% endblock %}

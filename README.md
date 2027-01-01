@@ -4,6 +4,8 @@ When does ordinary matrix multiplication equal the Hadamard product (also called
 
 [中文首页](README.zh-CN.md) · [Research homepage](https://yemaodiaoling-max.github.io/product-coincidence/) · [Explore component counts](https://yemaodiaoling-max.github.io/product-coincidence/components/) · [Open problems](https://yemaodiaoling-max.github.io/product-coincidence/problems/)
 
+Try a 2 × 2 example first. [Compare matrix multiplication and element-wise multiplication](https://yemaodiaoling-max.github.io/product-coincidence/matrix-vs-elementwise/) or [see when squaring each entry gives the matrix square](https://yemaodiaoling-max.github.io/product-coincidence/matrix-square/).
+
 ## Five independent preprints
 
 Start with the classification, then use the strata paper to locate a particular solution. Each title opens a guide to the proofs and checks. Cite the DOI in the same row as the paper.

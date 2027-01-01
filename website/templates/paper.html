@@ -6,6 +6,11 @@
 <h1>{{ item.title }}</h1>
 <div class="byline">{{ authors|join(', ') }} &nbsp; · &nbsp; <time datetime="{{ date }}">{{ date }}</time></div>
 <section><h2>{{ t("Abstract","摘要") }}</h2><p>{{ item.abstract }}</p></section>
+{% if slug == "powers" %}
+<p><a href="{{ home }}matrix-square/">{{ t("Worked example: equal squares and unequal cubes","算例：为什么平方相同，立方却不同？") }}</a></p>
+{% elif slug == "classification" %}
+<p><a href="{{ home }}matrix-vs-elementwise/">{{ t("Compare the two products on 2 × 2 matrices","用二阶矩阵比较两种乘法") }}</a></p>
+{% endif %}
 <div class="actions"><a class="btn" href="{{ pdf }}">{{ t("Read full text","阅读论文全文") }} · PDF <span aria-hidden="true">↗</span></a>
 <a class="link" href="{{ materials }}">{{ t("Proofs and examples","证明与算例") }} ↗</a></div>
 <aside><h2>{{ t("A concrete case","一个具体的例子") }}</h2><p>{{ item.example }}</p>
