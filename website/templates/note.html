@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper">
+<a class="back" href="{{ home }}#applications">← {{ t("External problems","外部问题") }}</a>
+<div class="label">{{ note[lang].area }} · {{ t("Working note","研究工作稿") }}</div>
+<h1>{{ title }}</h1>
+<p>{{ summary }}</p>
+{% if slug == "ports" %}
+<h2>{{ t("The two experiments","两次实验") }}</h2>
+<p>{{ t("First send a signal through B and then A. Next send two distinguishable particles separately through the devices from the same label. Count equal-output events without renormalizing. The respective amplitudes are AB and A ∘ B. Assume passive devices with no return from lost modes.","先让信号通过 B 再通过 A。再让两个可区分的粒子从同一编号分别进入两台器件，统计相同出口的相遇事件，保留未相遇的试次作分母。两次的振幅分别为 AB 和 A ∘ B。假设器件被动，流失的模式不会重新耦入。") }}</p>
+<p>{{ t("Add serial loss to the sum of absolute intensity differences. If this error is below 8/25, each device retains at least one minus the error at the input label. A large meeting peak elsewhere would force the largest row coefficient to multiply a small intermediate entry.","把串联损耗与各出口强度差的绝对值相加。误差小于 8/25 时，每台器件在原编号的保留率都至少为一减误差。原因在于相遇峰一旦移位，串联时那一行的大系数就只能乘到中间的小项。") }}</p>
+<aside class="note-demo">
+<h2>{{ t("Move the second port away from equality","让第二个端口离开临界值") }}</h2>
+<p>A = R, B = R diag(1, √u), R = [(1, −2), (2, 1)] / √5</p>
+<label for="knob">{{ t("Second input power transmission u","第二个输入的功率透射率 u") }}</label>
+<input id="knob" type="range" min="0" max="100" value="100">
+<table><thead><tr><th>{{ t("Input","输入") }}</th><th>{{ t("Error","误差") }}</th><th>{{ t("Smaller retention","较小保留率") }}</th></tr></thead>
+<tbody><tr><td>1</td><td>0.3200</td><td>0.2000</td></tr><tr><td>2</td><td id="error">0.3200</td><td id="retained">0.2000</td></tr></tbody></table>
+<output id="result" for="knob">u = 1.00</output>
+</aside>
+<p>{{ t("The first port always violates the retention estimate at equality. The second error is 1 − 17u/25. Only at u = 1 do both meet the threshold. The proof classifies all failures under the global bound into disjoint lossless pairs of this form up to phases.","第一端口始终处于临界值且违反保留率估计。第二端的误差是 1 − 17u/25，只有 u = 1 时两端才都不超过临界值。证明给出了所有端口均受约束时的完整分类，失效端口必组成这样的无损对，只允许相位差异。") }}</p>
+{% elif slug == "fourier" %}
+<h2>{{ t("A promise about the hardware","器件的已知范围") }}</h2>
+<p>{{ t("The transform is either a 25-point Fourier cycle or the tensor product of two five-point transforms. Port labels and fixed phases are unknown. One setting excites at most two ports coherently and reads all 25 probabilities. Single-port inputs look identical.","器件只可能是 25 点循环傅里叶变换，或两个五点变换的张量积。端口标签和固定相位未知。每组至多相干激发两个端口，读取全部 25 个概率。单端口输入看不出差别。") }}</p>
+<aside class="note-demo">
+<h2>{{ t("The fifth comparison","第五次比较") }}</h2>
+<p>{{ t("Hold one reference port fixed. In this cycle the first four partners share its residue modulo five. The fifth cannot. Each bar is an output probability, sorted high to low. The vertical scale runs from 0 to 8%.","固定一个参照端口。在这个循环算例里，前四个搭档都与它模五同余。第五个必然不同。各柱为由大到小排列的输出概率，纵向范围为 0 到 8%。") }}</p>
+<label for="knob">{{ t("Comparison number","比较序号") }}</label>
+<input id="knob" type="range" min="1" max="5" value="5">
+<div class="bars" id="bars" aria-hidden="true"></div>
+<output id="result" for="knob">{{ t("Setting 5 · full orbit","第 5 组 · 全部单位根") }}</output>
+</aside>
+<p>{{ t("In the tensor model every intensity repeats a multiple of five times. In the cycle, at least one comparison gives multiplicities at most two. With fewer settings one can label both devices to agree on every queried pair. The proof also handles imperfect balanced readings with total absolute error below 0.0483 per distribution.","张量模型中，每个强度的重数都是五的倍数。循环模型至少有一组的每种强度至多出现两次。少于五组时总能给两种设备安排标签，使测过的每一对都给出相同回答。等权输入时，每组分布的总绝对误差小于 0.0483 仍能区分。") }}</p>
+<p>{{ t("The scaled equation UV = c(U ∘ V) selects these two models. Only the tensor model admits the required matching in dimension 25. The statistic R sums absolute deviations from each block median in five consecutive groups of five. The measurement bound itself follows from characters and a graph of the queried pairs.","带标量的方程 UV = c(U ∘ V) 给出了比较这两个模型的理由。25 维时只有张量模型允许所需的匹配。把排序后的读数每五个分一组，R 是每项与本组中位数的绝对差之和。测量次数界本身来自特征标和查询图。") }}</p>
+{% else %}
+<h2>{{ t("The hidden coordinate","看不见的坐标") }}</h2>
+<p>{{ t("A state is a pair. Each coordinate allows one or two values of the other. First exchange the right choice, then the left. A unique choice stays fixed. Observe only the left coordinate after each complete step.","一个状态是一对坐标。给定任一坐标，另一坐标只有一到两种可能。先换右边，再换左边，只有一种选择时保持不动。每走完一步只观察左坐标。") }}</p>
+<aside class="note-demo">
+<h2>{{ t("Two different starts on one rectangle","同一矩形上的两种初态") }}</h2>
+<label for="knob">{{ t("Number of complete steps","完整步数") }}</label>
+<input id="knob" type="range" min="0" max="10" value="0">
+<table><thead><tr><th>{{ t("Start","初态") }}</th><th>{{ t("State now","当前状态") }}</th><th>{{ t("Seen","可见") }}</th></tr></thead>
+<tbody><tr><td>(1, 1)</td><td id="first">(1, 1)</td><td id="seen1">1</td></tr><tr><td>(1, 2)</td><td id="second">(1, 2)</td><td id="seen2">1</td></tr></tbody></table>
+<output id="result" for="knob">t = 0</output>
+</aside>
+<p>{{ t("The first exchange reverses time. If two distinct starts still look identical after one step, the original state returns after two. No later observation can separate them. With irregular sampling that includes time zero, twice the greatest common divisor of the other observation times replaces two.","第一次交换能反转时间。两种不同初态若在一步以后仍不可区分，原状态在两步以后就会回来。后续再看多久也无法分开。若从零时刻起不规则采样，判据中的二换成其余观测时刻最大公约数的两倍。") }}</p>
+<p>{{ t("Order-four completion supplies two bilinear forms on quadrics. Under finite projections there are at most six rectangles. The two arithmetic examples verify the secant tests separately from finiteness. A finite Wehler model has no rectangles by a dimension count.","四阶矩阵补全给出了二次曲面上的两个双线性式。投影有限时至多有六个矩形。两组算例验证割线条件，投影有限性须另证。有限投影的 Wehler 模型由维数即可排除矩形。") }}</p>
+{% endif %}
+<p class="fine">{{ t("Illustrative calculation. No experimental data were used. This note has no separate DOI.","本页为计算示例，未使用实测数据。本札记没有单独的 DOI。") }}</p>
+<div class="actions">
+<a class="btn" href="{{ current }}notes/{{ slug }}.md">{{ t("Read the proof","阅读证明") }} ↗</a>
+<a href="{{ repo }}/blob/main/checks/{{ note.check }}.py">{{ t("Verification code","复算代码") }} ↗</a>
+<a href="{{ current }}notes/index.md">{{ t("Research map","研究地图") }} ↗</a></div>
+</article>
+<script defer src="{{ root }}{{ assets['notes.js'] }}"></script>
+{% endblock %}

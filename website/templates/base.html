@@ -35,7 +35,7 @@
   <nav aria-label="{{ t('Main','主导航') }}">
     <a href="{{ home }}#papers"{% if item %} aria-current="page"{% endif %}>{{ t("Papers","论文") }}</a>
     <a href="{{ home }}components/"{% if slug=='components' %} aria-current="page"{% endif %}>{{ t("Explorer","分支实验") }}</a>
-    <a href="{{ home }}dual/"{% if slug=='dual' %} aria-current="page"{% endif %}>{{ t("Research note","研究札记") }}</a>
+    <a href="{{ home }}#applications"{% if note %} aria-current="page"{% endif %}>{{ t("Applications","外部问题") }}</a>
 {% if questions is defined %}
     <a href="{{ home }}problems/"{% if slug=='problems' %} aria-current="page"{% endif %}>{{ t("Open problems","开放问题") }}</a>
 {% endif %}

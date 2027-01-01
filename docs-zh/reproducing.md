@@ -1,5 +1,15 @@
 # 复现与证书
 
+## 研究札记
+
+[研究地图](notes/index.md)中的端口和矩阵束算例、四模态、循环消元与归纳表使用精确运算。另两项循环程序保留早期分频推导的交叉检验。最后一行只模拟读数。
+
+```sh
+python -B -m checks port_threshold rectangle_pencil four_modes cyclic_scalar transition_table
+python -B -m checks cyclic_modes cyclic_zero
+python -B -m checks five_settings phase_ports
+```
+
 ## 对偶行列式与检索
 
 复算[这组证明](dual/index.md)的例子时，沿用仓库依赖，在根目录执行下列命令。请保留断言。第一组的最后一条指令单独核算四十一阶实例，可能需要几分钟。

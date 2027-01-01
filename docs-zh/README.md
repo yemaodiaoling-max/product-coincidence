@@ -1,5 +1,7 @@
 # 研究目录
 
+[研究地图 · 主干论文、外部问题与证明进展](notes/index.md)
+
 [按问题读](dual/landscape.md) · [对偶行列式](dual/index.md) · [文献与归属](dual/prior-art.md) · [两页简介](../paper/dual/dual-zh.pdf) · [English PDF](../paper/dual/dual-en.pdf)
 
 [首页](../README.zh-CN.md) · [入门](tour.md) · [核验](reproducing.md) · [文献与边界](references.md) · [引用书目](bibliography.md) · [成果来源](provenance.md) · [引用版本](../CITING.md) · [演示](../demos/README.md) · [English](../docs/README.md)

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "ports",
+    "check": "port_threshold",
+    "en": {
+      "area": "Passive networks",
+      "title": "The sharp 8/25 threshold for port retention",
+      "summary": "Compare power after a cascade with the probability of two particles meeting. At the threshold, failing ports must pair up if every port meets the bound."
+    },
+    "zh": {
+      "area": "被动网络",
+      "title": "端口保留率的 8/25 临界值",
+      "summary": "比较串联功率与两个粒子相遇的概率。若所有端口都不超过临界误差，失效端口一定成对出现。"
+    }
+  },
+  {
+    "slug": "fourier",
+    "check": "five_settings",
+    "en": {
+      "area": "Fourier measurements",
+      "title": "Five inputs distinguish two 25-port Fourier devices",
+      "summary": "For an unknown cycle or a pair of five-point transforms, five two-port settings suffice. Even adaptive strategies need five in the worst case."
+    },
+    "zh": {
+      "area": "傅里叶测量",
+      "title": "五组输入辨认两种 25 端口傅里叶器件",
+      "summary": "辨认一个循环变换或两个五点变换的张量积，五组双端口输入就够。即使根据前次读数调整，最坏时仍需五组。"
+    }
+  },
+  {
+    "slug": "rectangles",
+    "check": "rectangle_pencil",
+    "en": {
+      "area": "Reversible dynamics",
+      "title": "Two observations and the full orbit",
+      "summary": "Two successive exchanges give a reversible system. A four-dimensional matrix pencil detects persistent ambiguities in a completion model."
+    },
+    "zh": {
+      "area": "可逆动力系统",
+      "title": "两次观测与整条轨道",
+      "summary": "两次换根形成可逆系统。一个四维矩阵束能找出补全模型中长期无法辨认的初态。"
+    }
+  }
+]

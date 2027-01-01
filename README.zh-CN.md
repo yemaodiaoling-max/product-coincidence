@@ -6,6 +6,14 @@
 
 从二阶矩阵算起。[矩阵乘法和逐元素相乘有什么区别？](https://yemaodiaoling-max.github.io/product-coincidence/zh/matrix-vs-elementwise/) · [矩阵平方就是把每个元素平方吗？](https://yemaodiaoling-max.github.io/product-coincidence/zh/matrix-square/)
 
+## 阅读路线
+
+1. **主干论文**　[不可约分支](paper/classification.md) → [解的分层](paper/strata.md) → [二次坐标](paper/coordinates.md)。依次看全体解、给定解的位置和参数表示。
+2. **外部问题**　[端口失效的临界误差](docs-zh/notes/ports.md) · [五组输入辨认傅里叶器件](docs-zh/notes/fourier.md) · [两次观测与整条轨道](docs-zh/notes/rectangles.md)。
+3. **证明进展**　[七阶的四个例外](docs-zh/notes/seven.md) · [循环行列式消元](docs-zh/notes/circulant.md) · [归纳表的覆盖范围与前提](docs-zh/notes/coverage.md)。
+
+[研究地图](docs-zh/notes/index.md)区分了独立论文、工作稿与有条件的进展。后两类尚未收入归档版本。
+
 ## 五篇独立预印本
 
 初读可从分类开始，再看一组具体的解落在哪些分支上。点击论文名可查证明和复算材料。引用单篇时，请用该行的 DOI。

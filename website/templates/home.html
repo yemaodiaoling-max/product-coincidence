@@ -15,14 +15,20 @@
 <p>{{ t("In two 3 × 3 matrices set A₁₂ = x, A₁₃ = −z, B₂₁ = y and B₃₁ = 1. Set every other entry to zero. Only one equation remains, z = xy. Fixing either x or y traces a straight line on the saddle.", "取两张三阶矩阵，令 A₁₂ = x，A₁₃ = −z，B₂₁ = y，B₃₁ = 1，其余元素全为零。方程只剩 z = xy。固定 x 或 y，都能在马鞍面上画出一条直线。") }}</p>
 </details></figcaption>
 </figure></section>
-<section class="ruled">
-<h2>{{ t("Start with a 2 × 2 example", "从一个二阶矩阵算起") }}</h2>
+<div role="navigation" class="reading" aria-label="{{ t('Reading routes','阅读路线') }}">
+<a href="#papers">{{ t("01 · Core results","01 · 主干成果") }}</a>
+<a href="#applications">{{ t("02 · External problems","02 · 外部问题") }}</a>
+<a href="#proofs">{{ t("03 · Proof advances","03 · 证明进展") }}</a>
+</div>
+<details class="starter">
+<summary>{{ t("Start with a 2 × 2 example", "从一个二阶矩阵算起") }}</summary>
 <p><a href="matrix-vs-elementwise/">{{ t("Matrix multiplication vs element-wise multiplication", "矩阵乘法和逐元素相乘有什么区别？") }}</a> · {{ t("Change the entries and compare NumPy @ and *.", "改动格子里的数，比较 NumPy 的 @ 和 *。") }}</p>
 <p><a href="matrix-square/">{{ t("Is A² the same as squaring every entry?", "矩阵平方就是把每个元素平方吗？") }}</a> · {{ t("Find a matrix whose squares agree but whose cubes differ.", "找一张平方相同、立方不同的矩阵。") }}</p>
-</section>
+</details>
 <section id="papers" class="ruled">
-<div class="between"><h2>{{ t("Papers","论文") }}</h2>
+<div class="between"><h2>{{ t("Core results and papers","主干成果与论文") }}</h2>
 <a class="fine" href="{{ source }}paper/guide/{{ t('digest.md','digest.zh.md') }}">{{ t('Six-page introduction','六页导读') }} ↗</a></div>
+<p class="routelead">{{ t("Start with components, then locate a solution in the strata and construct its quadratic coordinates. The last two papers pursue separate questions about powers and diagonal shifts.","先数不可约分支，再用分层定位给定解，最后用二次坐标构造它。后两篇分别研究矩阵幂和对角平移。") }}</p>
 {% for paper in papers %}
 <article class="entry">
  <div class="number">{{ '%02d'|format(loop.index) }}</div>
@@ -32,6 +38,29 @@
  <div class="entrylinks"><a href="{{ paper.slug }}/">{{ t("Abstract","摘要") }} →</a><a href="{{ paper.slug }}/{{ paper.slug }}-{{ lang }}.pdf">{{ t("Full text","全文") }} · PDF</a></div>
 </article>
 {% endfor %}
+</section>
+<section class="ruled" id="applications">
+<h2>{{ t("External problems","外部问题") }}</h2>
+<p class="routelead">{{ t("Three self-contained working notes. The device examples use synthetic data. Each page separates the model assumptions from the conclusions.","三份可独立阅读的工作稿。器件示例使用模拟数据，每页分别列明前提和结论。") }}</p>
+{% for n in notes %}
+<article class="entry"><div class="number">{{ "ABC"[loop.index0] }}</div>
+<div><div class="label">{{ n[lang].area }}</div>
+<h3><a href="{{ n.slug }}/">{{ n[lang].title }}</a></h3>
+<p>{{ n[lang].summary }}</p></div>
+<div class="entrylinks"><a href="{{ n.slug }}/">{{ t("Try the example","试算示例") }} →</a>
+<a href="{{ current }}notes/{{ n.slug }}.md">{{ t("Proof","证明") }} ↗</a></div></article>
+{% endfor %}
+</section>
+<section class="ruled" id="proofs">
+<h2>{{ t("Advances inside the proofs","证明中的进展") }}</h2>
+<p class="routelead">{{ t("The all-orders lower bound remains open. These notes isolate two calculations and show precisely where a proposed induction stops.","任意阶开方下界仍未解决。这里拆出两项关键计算，并标明现有归纳在哪一步中断。") }}</p>
+<ul class="proof-list">
+<li><a href="{{ current }}notes/seven.md">{{ t("Four exceptional circulants of order seven","七阶的四个例外循环矩阵") }}</a> · {{ t("Rank loss in characteristic eleven","特征十一下的降秩分类") }}</li>
+<li><a href="{{ current }}notes/circulant.md">{{ t("Cyclic determinants","循环行列式") }}</a> · {{ t("Two fewer summation variables","先消去两个求和变量") }}</li>
+<li><a href="{{ current }}notes/coverage.md">{{ t("Conditional induction table","有条件的归纳表") }}</a> · {{ t("The step at 62 and the gap at 86","六十二阶的推进与八十六阶的空缺") }}</li>
+<li><a href="{{ home }}dual/">{{ t("Dual determinants","对偶行列式") }}</a> · {{ t("Multiplicity in order 41","四十一阶的重数") }}</li>
+</ul>
+<a href="{{ current }}notes/index.md">{{ t("Research map and verification guide","研究地图与复算说明") }} ↗</a>
 </section>
 <section class="ruled" id="equations">
 <h2>{{ t("Matrix products, squares and higher powers","矩阵乘积、平方与高次幂") }}</h2>

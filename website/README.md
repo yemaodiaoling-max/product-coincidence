@@ -49,3 +49,7 @@ The [Pages workflow](../.github/workflows/pages.yml) builds selected changes on 
 Keep the URL-prefix property matching the [root](https://yemaodiaoling-max.github.io/product-coincidence/) in [Search Console](https://search.google.com/search-console/). For HTML-tag verification store only the public verification meta tag's content in `website/google-verification.txt` and leave it in place. Never store account credentials. Submit the [sitemap](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml) and inspect all article URLs. Preserve the full visible abstracts, one article per URL, citation tags and direct local PDF links described in the [Scholar inclusion guidelines](https://scholar.google.com/intl/en/scholar/inclusion.html). Site checks cannot establish indexing.
 
 For the strata paper run python -B paper/check_strata.py. Keep both Python files, TeX and BibTeX synchronized in the source ZIP. The build checks these files and the PDF and ZIP digests.
+
+## Working notes
+
+The homepage groups core papers, external problems and proof advances. Maintain both languages of the application titles, summaries and check names in [notes.json](notes.json). When a result changes, review the [page](templates/note.html), [interactive calculation](notes.js), both same-name manuscripts and the corresponding check together. The builder checks file presence. Working links follow main while archived references remain pinned. Text-only changes on GitHub require no site rebuild. Update the metadata whenever a web summary changes.

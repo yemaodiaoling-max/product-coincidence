@@ -6,6 +6,14 @@ When does ordinary matrix multiplication equal the Hadamard product (also called
 
 Try a 2 × 2 example first. [Compare matrix multiplication and element-wise multiplication](https://yemaodiaoling-max.github.io/product-coincidence/matrix-vs-elementwise/) or [see when squaring each entry gives the matrix square](https://yemaodiaoling-max.github.io/product-coincidence/matrix-square/).
 
+## Reading routes
+
+1. **Core papers** · [Components](paper/classification.md) → [Strata](paper/strata.md) → [Quadratic coordinates](paper/coordinates.md). Count the pieces, locate a solution, then parametrize it.
+2. **External problems** · [Sharp port threshold](docs/notes/ports.md) · [Five inputs for Fourier identification](docs/notes/fourier.md) · [Two observations and the full orbit](docs/notes/rectangles.md).
+3. **Proof advances** · [Four exceptional circulants](docs/notes/seven.md) · [Cyclic elimination](docs/notes/circulant.md) · [Conditional induction table](docs/notes/coverage.md).
+
+The [research map](docs/notes/index.md) separates published preprints from working notes and conditional steps. The notes are outside the archived editions.
+
 ## Five independent preprints
 
 Start with the classification, then use the strata paper to locate a particular solution. Each title opens a guide to the proofs and checks. Cite the DOI in the same row as the paper.

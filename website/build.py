@@ -139,7 +139,17 @@ def check_reading_links(collection, entries):
 
 def render(output, local):
     entries = papers()
+    notes = json.loads((HERE / "notes.json").read_text("utf8"))
+    slugs = [n["slug"] for n in notes]
+    assert len(slugs) == len(set(slugs))
+    for note in notes:
+        assert (ROOT / "checks" / (note["check"] + ".py")).is_file()
+        for folder in ("docs", "docs-zh"):
+            assert (ROOT / folder / "notes" / (note["slug"] + ".md")).is_file()
     collection, questions = catalog()
+    # Keep the geometric route together even when a new preprint is appended.
+    route = ["classification", "strata", "coordinates"]
+    entries.sort(key=lambda p: route.index(p["slug"]) if p["slug"] in route else len(route))
     check_reading_links(collection, entries)
     full = {name: read_asset(name, local) for name in ED["sha256"] if name.startswith("dual-")}
     google_path = HERE / "google-verification.txt"
@@ -148,13 +158,13 @@ def render(output, local):
         raise ValueError("Expected only the public Search Console HTML tag content")
     # Fingerprint the actual bytes so cached assets never mask a new layout or formula.
     assets = {}
-    for name in ("logo.svg", "site.css", "count.js", "products.js"):
+    for name in ("logo.svg", "site.css", "count.js", "products.js", "notes.js"):
         src = HERE / name
         digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
         assets[name] = f"{src.stem}-{digest}{src.suffix}"
         shutil.copyfile(src, output / assets[name])
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "problems", *(p["slug"] for p in entries)]
+    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "problems", *slugs, *(p["slug"] for p in entries)]
     urls = set()
     for lang, locale in [("en", "en"), ("zh", "zh-Hans")]:
         en = lang == "en"
@@ -187,6 +197,8 @@ def render(output, local):
                      t("Two full-support matrices of order 41 illustrate the difference between kernel dimension and determinant multiplicity.",
                        "两个四十一阶全非零矩阵揭示了核维数与行列式重数的关系。"))
         }
+        for note in notes:
+            info[note["slug"]] = (note[lang]["title"], note[lang]["summary"])
         for slug in pages:
             path = (slug + "/") if slug else ""
             dest = t("", "zh/") + path
@@ -205,7 +217,8 @@ def render(output, local):
             title, summary = (obj["title"], obj["teaser"]) if obj else info[slug]
             schema = {"@context": "https://schema.org", "@type": "ScholarlyArticle" if pub else "WebPage",
                       "name": title, "url": url, "inLanguage": locale, "description": summary}
-            args = {}
+            note = next((n for n in notes if n["slug"] == slug), None)
+            args = dict(notes=notes, note=note, current=REPO + "/blob/main/" + t("docs/", "docs-zh/"))
             if pub:
                 independent = pub["independent"]
                 fname = f"{slug}-{lang}.pdf"
@@ -218,7 +231,7 @@ def render(output, local):
                     materials = docs + "core/deletions.md"
                 (page / fname).write_bytes(data)
                 (page / "citation.bib").write_text(pub["bib"], encoding="utf-8")
-                args = dict(pub, materials=materials, pdf=fname)
+                args.update(pub, materials=materials, pdf=fname)
                 schema.update(headline=title, abstract=obj["abstract"], datePublished=pub["date"],
                               author=[{"@type":"Person","name":name} for name in pub["authors"]],
                               encoding={"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":url+fname})
@@ -235,7 +248,7 @@ def render(output, local):
                         t=t, en=en, root=root, slug=slug, home=home, url=url, other=other, alternates=alt,
                         source=SOURCE, docs=docs, repo=REPO, series=SERIES, papers=entries, item=obj,
                         google=google if not dest else "", figure=draw(t("The saddle z = xy with two straight lines through one point", "马鞍面上的两条直线交于一点")) if not slug else "")
-            name = "paper" if pub else (slug or "home")
+            name = "paper" if pub else "note" if note else (slug or "home")
             html = ENV.get_template(name+".html").render(**args)
             (page / "index.html").write_text(html, encoding="utf-8")
     ET.indent(sitemap)

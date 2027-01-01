@@ -130,3 +130,11 @@ The right column links each source to the chapters that cite it. Preprints are d
 | Martin Helsø (2017). *Rational quartic symmetroids*, Lemma 2.4 · [Source](https://arxiv.org/abs/1708.04101) | [prior-art](dual/prior-art.md) |
 | Graham Denham, Mathias Schulze and Uli Walther (2019). *Matroid connectivity and singularities of configuration hypersurfaces* · [Source](https://arxiv.org/abs/1902.06507) | [prior-art](dual/prior-art.md) |
 | Kenji Kajiwara, Masatoshi Noumi and Yasuhiko Yamada (2000). *A study on the fourth q-Painlevé equation*, Eq. (1) · [Source](https://arxiv.org/abs/nlin/0012063) | [landscape](dual/landscape.md) |
+
+## Background for working notes
+
+| Source | Used in |
+|---|---|
+| M. Štefaňák, T. Kiss, I. Jex and B. Mohring (2007). [The meeting problem in the quantum random walk](https://arxiv.org/abs/0705.1985) | [ports](notes/ports.md) |
+| M. Matolcsi, Á. K. Matszangosz, D. Varga and M. Weiner (2025). [Triplets of Mutually Unbiased Bases](https://arxiv.org/abs/2503.14752), §3 | [fourier](notes/fourier.md) |
+| B. Hutz (2010). [Dynatomic cycles for morphisms of projective varieties](https://nyjm.albany.edu/j/2010/16-8p.pdf), §4.4 | [rectangles](notes/rectangles.md) |

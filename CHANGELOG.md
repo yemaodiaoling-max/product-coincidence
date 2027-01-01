@@ -1,5 +1,11 @@
 # Change log · 更新记录
 
+## Working notes · Unreleased
+
+Three [external problems and three proof notes](docs/notes/index.md) with reproducible checks, bilingual guides and independent web pages for the applications. Existing paper releases and identifiers are unchanged.
+
+新增[三项外部问题和三份证明札记](docs-zh/notes/index.md)、复算程序与双语导航，外部问题另设独立网页。已归档的论文和标识符保持不变。
+
 ## Independent preprint · 2026-12-31
 
 [Parametrizing the component strata](paper/strata.md) v1.0.0 adds an incidence atlas and exact examples. The collection release and its DOI are unchanged.

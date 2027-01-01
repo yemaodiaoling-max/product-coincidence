@@ -1,5 +1,15 @@
 # Reproducing the computations
 
+## Working notes
+
+The [research map](notes/index.md) links the exact port examples, pencil, four modes, cyclic elimination and arithmetic coverage. Two supplemental cyclic checks retain cross-checks from the earlier frequency split. The last line simulates intensities only.
+
+```sh
+python -B -m checks port_threshold rectangle_pencil four_modes cyclic_scalar transition_table
+python -B -m checks cyclic_modes cyclic_zero
+python -B -m checks five_settings phase_ports
+```
+
 ## Dual determinants and search
 
 For [these proofs](dual/index.md), use the following commands from the repository root with the normal requirements installed. Run without disabling assertions. The last command in the first block checks the larger order-41 example separately and may take several minutes.

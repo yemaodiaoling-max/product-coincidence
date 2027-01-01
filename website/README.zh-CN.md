@@ -49,3 +49,7 @@ python -B website/build.py --pdf-dir 正式发布附件目录
 在 [Search Console](https://search.google.com/search-console/) 选择与英文主页完全相同的网址前缀。用 HTML 标记验证时，只把公开验证标签的 content 值保存在 `website/google-verification.txt`，验证完成后保留。不要放账号凭据。提交[站点地图](https://yemaodiaoling-max.github.io/product-coincidence/sitemap.xml)，再检查英文首页和各篇论文的网址。按 [Google 学术收录规范](https://scholar.google.com/intl/en/scholar/inclusion.html)保留独立网页、完整摘要、引文标签和同目录 PDF。上线检查无法证明已被收录。
 
 更新分支关联论文时，运行 python -B paper/check_strata.py。同步更新 ZIP 内的两个 Python 文件、TeX 和 BibTeX。构建会校对这些文件、两个 PDF 与存档清单。
+
+## 研究札记的维护
+
+主页按主干论文、外部问题和证明进展排序。外部问题的双语标题、摘要和复算入口集中在 [notes.json](notes.json)。更新结论时同步检查 [页面与示例](templates/note.html)、[交互计算](notes.js)、同名中英文正文及对应检查。构建程序核对两种正文和复算文件是否存在。工作稿链接指向主分支，归档论文保持固定版本。单独修改正文无需重新生成网站，修改网页摘要时必须同步更新元数据。
