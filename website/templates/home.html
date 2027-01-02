@@ -28,7 +28,7 @@
 <section id="papers" class="ruled">
 <div class="between"><h2>{{ t("Core results and papers","主干成果与论文") }}</h2>
 <a class="fine" href="{{ source }}paper/guide/{{ t('digest.md','digest.zh.md') }}">{{ t('Six-page introduction','六页导读') }} ↗</a></div>
-<p class="routelead">{{ t("Start with components, then locate a solution in the strata and construct its quadratic coordinates. The last two papers pursue separate questions about powers and diagonal shifts.","先数不可约分支，再用分层定位给定解，最后用二次坐标构造它。后两篇分别研究矩阵幂和对角平移。") }}</p>
+<p class="routelead">{{ t("Count the components, locate a solution, then construct its coordinates. Tensor embeddings follow that solution into larger matrix orders. The last two papers pursue separate questions about powers and diagonal shifts.","先数不可约分支，再定位给定解、构造它的二次坐标，接着用张量积跟踪它在高阶的位置。后两篇分别研究矩阵幂和对角平移。") }}</p>
 {% for paper in papers %}
 <article class="entry">
  <div class="number">{{ '%02d'|format(loop.index) }}</div>

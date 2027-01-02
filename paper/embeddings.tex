@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usepackage{xcolor,fancyhdr,booktabs,graphicx}
+\usepackage[unicode]{hyperref}
+\newif\ifzh
+\ifdefined\Chinese\zhtrue\fi
+\newcommand{\bi}[2]{\ifzh#2\else#1\fi}
+\definecolor{ink}{HTML}{122F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{grayblue}{HTML}{475C71}
+\definecolor{rust}{HTML}{A14123}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={yemaodiaoling-max},
+pdftitle={\bi{Linear sections, tensor embeddings and return times for ordinary–Hadamard product coincidence}{双积重合方程的线性截面、张量积嵌入与返回时刻}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\ifzh\linespread{1.27}\else\linespread{1.09}\fi
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{sea}\bi{ORDINARY–HADAMARD PRODUCT COINCIDENCE}{双积重合方程}}
+\fancyhead[R]{\footnotesize\sffamily\color{grayblue}\bi{TENSOR EMBEDDINGS}{张量积嵌入}}
+\fancyfoot[L]{\footnotesize\sffamily\color{grayblue}\href{https://doi.org/10.5281/zenodo.25888538}{10.5281/zenodo.25888538}\quad / \quad v1.0.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[3]{\pdfbookmark[1]{#1\space\bi{#2}{#3}}{sec#1}{\sffamily\bfseries\fontsize{16}{19}\selectfont\raggedright\color{ink}\textcolor{rust}{#1}\quad\bi{#2}{#3}\par}\nobreak}
+\newcommand{\lead}[2]{\par\noindent{\bfseries\color{sea}\bi{#1}{#2}}\hspace{.55em}\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\ensuremath{\square}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\nr}{\operatorname{null}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{diag}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\raggedright\sffamily\bfseries\fontsize{20}{24}\selectfont\color{ink}
+\bi{Linear sections, tensor embeddings and return times for ordinary–Hadamard product coincidence}{双积重合方程的线性截面、张量积嵌入与返回时刻}\par}
+{\sffamily\small\color{grayblue}yemaodiaoling-max \quad · \quad 2027-01-02 \quad · \quad v1.0.0 \quad · \quad \href{https://doi.org/10.5281/zenodo.25888538}{doi:10.5281/zenodo.25888538}\par}
+\medskip
+\lead{Abstract.}{摘要}
+\bi{We compare two linear sections of the solution set of $AB=A\circ B$ in larger matrix orders. For nonzero common product, we characterize the subspaces of $Q-P$ on which a fixed tensor embedding extends to $PX=Q\circ X$. In orders $n\ge3$, a direction with two distinct off-diagonal entries in one row forces full extendibility. Order two has a weaker criterion. We give a pencil test for the image of a whole irreducible component. Under iteration, the return times of the principal component realize every additive submonoid of the nonnegative integers. Identical component incidences at every step can conceal different extension behavior. For factors preserving full support, returns are automatic, yet a single order-three factor realizes every positive first entry time on inputs of order four.}{我们比较将 $AB=A\circ B$ 嵌入高阶解集的两种线性截面。当共同乘积非零时，我们刻画固定张量积嵌入能够延拓到 $PX=Q\circ X$ 的全部扰动子空间。当 $n\ge3$，若某个可延拓方向在同一行有两个不同的非对角元，就能沿所有方向延拓。二阶的条件更弱。我们用矩阵束判定整个不可约分支的像落在哪里。反复嵌入时，主分支的返回时刻集合可以是非负整数的任意加法子幺半群。所有步数上的分支归属完全相同，可延拓性却仍可不同。保持满支撑的因子每步都使主分支返回，但一个固定的三阶因子仍能在四阶输入上实现任意正整数首次进入时刻。}
+
+\sect{1}{Two sections of the same equation}{同一方程的两种截面}
+\bi{Write $M_n=M_n(\C)$ and $[n]=\{1,\ldots,n\}$. The circle denotes entrywise multiplication [1]. All components are global and irreducible, and closures are Zariski closures. Put}{记 $M_n=M_n(\C)$，$[n]=\{1,\ldots,n\}$。圆圈表示逐项乘法 [1]。全文讨论全局不可约分支，闭包均取 Zariski 闭包。记}
+\[
+ \Phi_n(A,B)=AB-A\circ B,\qquad \Psi_n(P,Q,X)=PX-Q\circ X,
+ \qquad\Gamma_n=\Phi_n^{-1}(0),\quad E_n=\Psi_n^{-1}(0).
+\]
+\bi{First separate the two occurrences of $A$, then encode the two products in one block.}{先拆开两处出现的 $A$，再把两种乘法写入同一个分块。}
+\[
+ (A,B)\longmapsto(A,A,B),\qquad
+ (P,Q,X)\longmapsto\left(\begin{pmatrix}P&Q\\0&0\end{pmatrix},
+                       \begin{pmatrix}0&X\\0&0\end{pmatrix}\right).
+\]
+\bi{The composite is already a tensor embedding. With $E_{ij}$ denoting matrix units, its factor is $H_0=(E_{11}+E_{12},E_{12})$. In general take $H=(C,D)\in\Gamma_k$ with both matrices nonzero. For $G=(A,B)$ set}{复合后恰是张量积嵌入。记矩阵单位为 $E_{ij}$，这里的因子为 $H_0=(E_{11}+E_{12},E_{12})$。一般地，取 $H=(C,D)\in\Gamma_k$，两张矩阵都非零。对 $G=(A,B)$ 记}
+\[
+ L_H(G)=G\boxtimes H=(A\otimes C,B\otimes D),\qquad
+ \Phi_{nk}(L_H(G))=\Phi_n(G)\otimes CD .
+\]
+\bi{We freely interchange tensor factors by simultaneous permutation of indices. The formula shows why $CD\ne0$ matters. When $CD=0$ even nonsolutions map to solutions.}{下文允许同时置换指标以交换张量因子的顺序。上式说明了 $CD\ne0$ 的作用。若 $CD=0$，连非解也会映为解。}
+
+\lead{Reading order.}{阅读顺序}
+\bi{Sections 2–4 compare the sections. Sections 5–8 follow entire components. Sections 9–16 follow points. For a concrete contrast, compare the order-three examples in §§8 and 14.}{第 2 至 4 节比较截面，第 5 至 8 节追踪整个分支，第 9 至 16 节追踪单点。两种时间的差别可直接对照第 8、14 节的三阶例子。}
+
+
+\newpage
+\sect{2}{The induced map on equations}{方程之间的诱导映射}
+\bi{Let $n\ge2$. For either source $\Gamma_n$ or $E_n$ let $f$ denote its displayed residual $\Phi_n$ or $\Psi_n$. An affine map $F$ acts on the full space of matrix variables and may mix variables.}{设 $n\ge2$。以 $\Gamma_n$ 或 $E_n$ 为源，分别用 $f$ 表示残差 $\Phi_n$ 或 $\Psi_n$。仿射映射 $F$ 定义在矩阵变量的整个环境空间上，允许混合变量。}
+
+\lead{Residual criterion.}{残差判据}
+\bi{For an affine map to $M_m^2$,}{对取值于 $M_m^2$ 的仿射映射，有}
+\[
+ F(f^{-1}(0))\subseteq\Gamma_m
+ \quad\Longleftrightarrow\quad
+ \exists!\ T:M_n\to M_m\ \bi{\text{linear}}{\text{线性}},\qquad \Phi_m\circ F=T\circ f .
+\]
+\bi{In that event $F^{-1}(\Gamma_m)=f^{-1}(0)$ exactly when $T$ is injective. If $F$ is also injective, intersecting $\Gamma_m$ with the affine image recovers precisely the source. The induced maps $T$ compose in the same order as the variable maps.}{此时 $F^{-1}(\Gamma_m)=f^{-1}(0)$ 当且仅当 $T$ 单射。若 $F$ 也单射，用仿射像去截 $\Gamma_m$ 就精确得到源解集。方程映射 $T$ 与变量映射按同一顺序复合。}
+
+\lead{Proof.}{证明}
+\bi{Each coordinate $h$ of $\Phi_m\circ F$ has degree at most two. Group the source variables as $A$ and $B$, or $(P,Q)$ and $X$. Both coordinate axes consist entirely of solutions. Vanishing on the axes leaves only mixed bilinear terms in $h$. Group these terms by the first row index $i$ and second column index $j$, writing $h=\sum h_{ij}(u_i,v_j)$ with $u_i$ a row (or pair of rows) and $v_j$ a column.}{$\Phi_m\circ F$ 的每个坐标 $h$ 次数至多为二。把源变量分为 $A$ 与 $B$ 两组，或 $(P,Q)$ 与 $X$ 两组。两条坐标轴全是解。令 $h$ 在两轴消失后只剩混合双线性项。按第一组的行号 $i$ 和第二组的列号 $j$ 分组，写成 $h=\sum h_{ij}(u_i,v_j)$，其中 $u_i$ 为一行或一对行，$v_j$ 为一列。}
+
+\bi{Keep just one row and one column. The sole remaining scalar equation is $b_{ij}(u,v)=0$, where}{只保留一行一列，唯一剩下的标量方程为 $b_{ij}(u,v)=0$，其中}
+\[
+ b_{ij}(u,v)=uv-u_jv_i\quad\bi{\text{or}}{\text{或}}\quad
+ b_{ij}((p,q),v)=pv-q_jv_i.
+\]
+\bi{Thus $h_{ij}$ vanishes wherever $b_{ij}$ does. For fixed $u$, the functional $h_{ij}(u,-)$ is a multiple of $b_{ij}(u,-)$, and vanishes if the latter vanishes. Hence $b_{ij}(u,-)\mapsto h_{ij}(u,-)$ defines a linear endomorphism of the image of the first map. Every vector is sent into its own span. Comparing the images of two independent vectors and their sum gives a scalar endomorphism, also clear in dimension one. This proves the required linear combination.}{于是 $b_{ij}$ 消失处 $h_{ij}$ 也消失。固定 $u$，泛函 $h_{ij}(u,-)$ 必为 $b_{ij}(u,-)$ 的倍数，后者为零时前者也为零。故 $b_{ij}(u,-)\mapsto h_{ij}(u,-)$ 在前者的像上定义一个线性自映射。每个向量都映到自身张成的直线上。比较两个独立向量及其和的像可知该映射是数乘，一维时亦然。由此得到所需线性组合。}
+
+\bi{Both residuals are onto. For the all-ones matrix $J$, the matrix $J-I$ is invertible and}{两个残差映射均满射。令 $J$ 为全一矩阵，则 $J-I$ 可逆，且}
+\[
+ \Phi_n(J,B)=(J-I)B,\qquad \Psi_n(I,0,X)=X .
+\]
+\bi{This proves uniqueness and the assertion about injectivity. The converse and composition follow by substitution.\done}{故 $T$ 唯一，关于单射的断言也随之成立。反向及复合规律直接代入即得。\done}
+
+\bi{The argument uses just the independent row and column slots and a single nonzero pairing in each slot. The next criterion uses the specific entries of both products.}{上述证明只用到独立的行列变量及每个位置的一个非零配对。下一节的判据将用到两种乘法的具体形式。}
+
+
+\newpage
+\sect{3}{A linear criterion for extension}{可延拓方向的判据}
+\bi{Let $n,k\ge2$, $H=(C,D)\in\Gamma_k$, $K=CD=C\circ D\ne0$. Fix a subspace $W\subseteq M_n$ (possibly $M_n$ itself). Write $Z=Q-P$ and $E_n(W)=E_n\cap\{Z\in W\}$. Define}{设 $n,k\ge2$，$H=(C,D)\in\Gamma_k$，$K=CD=C\circ D\ne0$。固定子空间 $W\subseteq M_n$。记 $Z=Q-P$，$E_n(W)=E_n\cap\{Z\in W\}$。定义}
+\[
+ a(Y)=YD,\quad b(Y)=Y\circ D,\quad N=b(\ker a),\quad M=N+a(\ker b).
+\]
+\lead{Extension theorem.}{延拓定理}
+\bi{A linear map carrying $E_n(W)$ into $\Gamma_{nk}$ and agreeing with $L_H$ on the diagonal solutions exists precisely when, for every $Z\in W$,}{存在线性映射将 $E_n(W)$ 送入 $\Gamma_{nk}$ 且在对角解上等于 $L_H$，当且仅当对每个 $Z\in W$ 有}
+\[
+ \boxed{(Z_{ij}-Z_{ih})K\in N\quad(j,h\ne i),\qquad Z_{ii}K\in M\quad(i\in[n]).}
+\]
+\bi{One can then arrange residual $\Psi_n\otimes K$. Injectivity on variables is a separate condition.}{此时可使残差等于 $\Psi_n\otimes K$。变量上的单射性须另行判断。}
+
+\lead{Proof.}{证明}
+\bi{The two axes span the diagonal ambient space. For fixed $Z$ the map therefore has form $(P\otimes C+R,X\otimes D+S)$ with $R,S$ depending only on $Z$. On solutions replace $X$ by $tX$. Comparing terms linear in $t$ gives $\Phi_{nk}(R,X\otimes D)=-(Z\circ X)\otimes K$. This holds for all $X$ because $P\mapsto\Phi_n(P,X)$ is invertible at $X=J$, hence generically, so we can solve for $P$ on a dense open set.}{两条坐标轴张成对角环境空间。固定 $Z$ 后，像必为 $(P\otimes C+R,X\otimes D+S)$，其中 $R,S$ 只依赖 $Z$。对解把 $X$ 换为 $tX$，比较一次项得 $\Phi_{nk}(R,X\otimes D)=-(Z\circ X)\otimes K$。此式对所有 $X$ 成立，因为 $P\mapsto\Phi_n(P,X)$ 在 $X=J$ 时可逆，从而在稠密开集上可解出 $P$。}
+\[
+ \sum_h X_{hj}a(R_{ih})-X_{ij}b(R_{ij})=-X_{ij}Z_{ij}K .
+\]
+\bi{Comparing coefficients in these $k$-square blocks yields}{在这些 $k$ 阶分块中比较系数得}
+\[
+ a(R_{ih})=0\ (h\ne i),\qquad b(R_{ij})=a(R_{ii})+Z_{ij}K .\tag{*}
+\]
+\bi{Subtract two off-diagonal equations. For fixed $j\ne i$, put $\lambda_i=Z_{ij}$ and $Y_i=R_{ii}-R_{ij}+\lambda_i C$. Then $b(Y_i)=Z_{ii}K$ and $a(Y_i)=b(R_{ij})\in N$. Since $Y_i-Z_{ii}C\in\ker b$, this gives the second condition as well.}{两条非对角式相减即得第一条件。固定 $j\ne i$，记 $\lambda_i=Z_{ij}$，$Y_i=R_{ii}-R_{ij}+\lambda_i C$。则 $b(Y_i)=Z_{ii}K$，$a(Y_i)=b(R_{ij})\in N$。因 $Y_i-Z_{ii}C\in\ker b$，第二条件也成立。}
+
+\bi{Conversely decompose $Z_{ii}K=b(T_i)+a(B_i)$ with $T_i\in\ker a$, $B_i\in\ker b$. Set $Y_i=Z_{ii}C-B_i$ and choose $V_{ih}\in\ker a$ with $b(V_{ih})=(Z_{ih}-\lambda_i)K$ for $h\ne i$. Take}{反之，分解 $Z_{ii}K=b(T_i)+a(B_i)$，其中 $T_i\in\ker a$，$B_i\in\ker b$。置 $Y_i=Z_{ii}C-B_i$，并对 $h\ne i$ 取 $V_{ih}\in\ker a$ 使 $b(V_{ih})=(Z_{ih}-\lambda_i)K$。令}
+\[
+ R_{ii}=Y_i+T_i-\lambda_i C,\qquad R_{ih}=T_i+V_{ih}\ (h\ne i),\qquad S=0.
+\]
+\bi{These satisfy (*). Make the choices on a basis of $W$ and extend linearly. Substitution gives the asserted residual.\done}{它们满足式 (*)。在 $W$ 的基上选取并线性延拓，代入即得所述残差。\done}
+
+\newpage
+\sect{3a}{Full extensions and the order-two exception}{完全延拓与二阶例外}
+\bi{For $n\ge3$ the full extension exists exactly when $K\in N$. Indeed a single row with two different off-diagonal entries forces this, and $N\subseteq M$. Choose $V$ with $VD=0$, $V\circ D=K$. With $U=C-V$ one obtains an injective extension, written in factor-first order,}{当 $n\ge3$，完全延拓等价于 $K\in N$。只要同一行有两个不同的非对角元就迫使此条件成立，且 $N\subseteq M$。取 $V$ 满足 $VD=0$，$V\circ D=K$，令 $U=C-V$。将因子写在前面，有单射延拓}
+\[
+ \widetilde L(P,Q,X)=(U\otimes P+V\otimes Q,D\otimes X).
+\]
+\bi{Indeed $UD=K$, $U\circ D=0$. Applying $a,b$ proves independence of $U,V$, and the two products are $K\otimes PX$ and $K\otimes(Q\circ X)$.}{事实上 $UD=K$，$U\circ D=0$。施加 $a,b$ 可知 $U,V$ 线性无关，两种乘积分别为 $K\otimes PX$ 与 $K\otimes(Q\circ X)$。}
+
+\lead{One direction can be exceptional.}{单个方向的例外}
+\bi{For any $n\ge2$ take}{对任意 $n\ge2$，取}
+\[
+ C=\begin{pmatrix}1&0\\1&0\end{pmatrix},\quad D=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad Z=t(J-I).
+\]
+\bi{Here $N=0$ and $K=C\notin M$ since $a$ is invertible and $b(C)\ne0$. Nevertheless an exact embedding for this line is}{此时 $N=0$ 且 $K=C\notin M$，因为 $a$ 可逆且 $b(C)\ne0$。但沿此直线仍有精确嵌入}
+\[
+ ((P-tI)\otimes C,\ X\otimes D+tI\otimes E_{22}).
+\]
+\bi{Indeed $CE_{22}=C\circ E_{22}=0$ and $\Phi_n(I,X)=(J-I)\circ X$. The second matrix recovers $X,t$ by independence, then the first recovers $P$.}{因为 $CE_{22}=C\circ E_{22}=0$ 且 $\Phi_n(I,X)=(J-I)\circ X$。由线性无关可从第二张矩阵恢复 $X,t$，再从第一张恢复 $P$。}
+
+\lead{Order two.}{二阶输入}
+\bi{When $n=2$ there is only one off-diagonal position per row. Full linear extension requires exactly $K\in M$. To see strictness take}{当 $n=2$，每行仅有一个非对角位置。完全线性延拓恰好只要求 $K\in M$。为说明差别，取}
+\[
+ C=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&1&0\\0&0&1&0\end{pmatrix},\qquad
+ D=\begin{pmatrix}0&1&1&0\\0&1&0&0\\0&0&0&0\\1&0&0&1\end{pmatrix}.
+\]
+\bi{Here $K=E_{12}$ and $N=\C E_{13}$ since the left kernel is spanned by $e_3^\tr$. Put $Y=E_{12}-E_{11}$, $T=-E_{13}$, $U=E_{33}$. Then $a(Y)=b(T)=T$, $b(Y)=K$, $a(T)=a(U)=b(U)=0$. Thus (*) holds with $S=0$ and}{这里 $K=E_{12}$，左核由 $e_3^\tr$ 张成，故 $N=\C E_{13}$。置 $Y=E_{12}-E_{11}$，$T=-E_{13}$，$U=E_{33}$。则 $a(Y)=b(T)=T$，$b(Y)=K$，$a(T)=a(U)=b(U)=0$。取 $S=0$ 以及}
+\[
+ R_{ii}=Z_{ii}(Y+T)-Z_{ij}C,\qquad R_{ij}=Z_{ii}T+Z_{ij}U\quad(j\ne i).
+\]
+\bi{Even injectivity holds. The off-diagonal blocks recover $Z$ since $C,T,U$ are independent.}{即满足式 (*)。因 $C,T,U$ 线性无关，由非对角块即可恢复 $Z$，故此例甚至为单射。}
+
+
+\newpage
+{\normalsize\setlength{\parskip}{6pt}
+\sect{4}{Separating the images of components}{区分不同分支的像}
+\bi{Call a pair active when the first matrix has no zero row and the second no zero column. In order $N\ge4$, write $X_S$ for the closure of solutions with all rows present and column support $S$ in the second matrix. Write $X_S^\vee$ for its transpose exchange. By [2, Theorem A] these are all components. The sole duplicate is $\pr_N=X_{[N]}=X_{[N]}^\vee$.}{若第一张矩阵无零行、第二张无零列，称这对矩阵有效。阶数 $N\ge4$ 时，记第一张矩阵各行非零、第二张矩阵列支撑为 $S$ 的解的闭包为 $X_S$，其交换转置为 $X_S^\vee$。由 [2，定理 A]，这给出全部分支，唯一的重复为 $\pr_N=X_{[N]}=X_{[N]}^\vee$。}
+
+\lead{Inside the section.}{截面内部}
+\bi{For $n\ge2$ the components of $E_n$ are the $2^n$ closures $\mathcal C_S$ indexed by the column support of $X$. Indeed, keep $s=|S|$ nonzero columns and set the rest to zero. When all retained entries are nonzero, choose $P$, those columns and the remaining columns of $Q$ freely. Division determines the rest of $Q$. This gives an irreducible open set of dimension $2n^2$.}{当 $n\ge2$ 时，$E_n$ 的分支为按 $X$ 的列支撑标号的 $2^n$ 个闭包 $\mathcal C_S$。保留 $s=|S|$ 个非零列，其余列置零。若保留列逐项非零，可自由选取 $P$、保留列和 $Q$ 的其余列，逐项相除确定剩余的 $Q$。所得不可约开集维数为 $2n^2$。}
+
+\bi{If $h>0$ retained entries vanish, $h$ free entries in $Q$ offset the lost coordinates, but at least one nonzero linear constraint on $P$ remains since the corresponding column is nonzero. Each such pattern has smaller dimension. The $ns$ equations in $2n^2+ns$ variables give dimension at least $2n^2$ for every component of this support locus. Thus the open set is dense. The closures are distinct by generic support and have equal dimension.}{若保留列有 $h>0$ 个零元，$Q$ 多出的 $h$ 个自由坐标抵消损失，但对应列非零，故 $P$ 至少多受一个非平凡线性约束。每种此类图案的维数都更小。另一方面，$2n^2+ns$ 个变量上的 $ns$ 条方程保证该支撑层的每个分支维数至少 $2n^2$。因此上述开集稠密，各闭包一般支撑不同且等维。}
+
+\lead{Outside the section.}{截面外部}
+\bi{The block map of §1 has at least $n$ missing rows and $n$ missing columns. The rectangle argument in §5 puts its entire image in $2^{n+1}-1$ components, exactly those allowing the top rows or the right columns, counting $\pr_{2n}$ once. Taking $P=Q=X=I$ excludes all others.}{第 1 节分块映射至少缺 $n$ 行与 $n$ 列。第 5 节的矩形论证给出恰有 $2^{n+1}-1$ 个环境分支包含整个像，即允许上半行或右半列的所有标签，主分支只计一次。取 $P=Q=X=I$ 可排除其余标签。}
+
+\bi{Instead take $U=I_3$, $V=J_3$, $C=U+V$, $D=E_{12}+E_{23}+E_{31}-E_{21}-E_{32}-E_{13}$. Then §3a applies with $K=D$. Each $\widetilde L(\mathcal C_S)$ lies in just one component, $X_{[3]\times S}$. Indeed the support gives inclusion on a dense set, as witnessed by $P=I$, $X$ the diagonal projection onto $S$, $Q=2I-X$. Here every row is present. In a missing column $(a,i)$ the test of §5 splits into invertible blocks $I_3+qJ_3$, $q=1,2$, except at $i$, where the block $2J_3-I_3-E_{aa}$ has determinant $8$. Hence no larger support occurs at this witness.}{改取 $U=I_3$，$V=J_3$，$C=U+V$，$D=E_{12}+E_{23}+E_{31}-E_{21}-E_{32}-E_{13}$。第 3a 节适用且 $K=D$。每个 $\widetilde L(\mathcal C_S)$ 仅整体落入 $X_{[3]\times S}$。支撑给出稠密集上的包含。取 $P=I$，$X$ 为到 $S$ 的对角投影，$Q=2I-X$，此时每行均在。对缺失列 $(a,i)$，第 5 节的检验除第 $i$ 块外均为可逆块 $I_3+qJ_3$，$q=1,2$。第 $i$ 块为 $2J_3-I_3-E_{aa}$，行列式为 $8$。故此点不属更大支撑。}
+
+\bi{Three is minimal for an active factor extending the full system. In order two $D$ must be singular by $K\in M$, hence of rank one. On any nonzero row $i$ of $D$ every entry is nonzero. Hence $a(\ker b)$ vanishes on row $i$. Writing $K=b(T)+a(B)$ as in §3 gives $C_{i,:}=T_{i,:}$, so row $i$ of $CD$ is zero. All remaining rows vanish by $CD=C\circ D$, a contradiction.}{完全延拓的有效因子最小为三阶。二阶时由 $K\in M$ 知 $D$ 必奇异，故秩一且无零列。其非零行 $i$ 逐项非零，故 $a(\ker b)$ 在此行消失。按第 3 节写 $K=b(T)+a(B)$，则 $C_{i,:}=T_{i,:}$，故 $CD$ 此行全零。其余行由 $CD=C\circ D$ 也全零，矛盾。}
+
+\par}
+
+
+\newpage
+\sect{5}{What tensoring does to a missing column}{复合后缺失的列如何恢复}
+\bi{For $X$ of order $N$, write $D_j(X)=\diag(Xe_j)$ and define the homogeneous polynomial}{对 $N$ 阶矩阵 $X$，记 $D_j(X)=\diag(Xe_j)$，定义齐次多项式}
+\[
+ p_{X,j}(s,t)=\det(sX-tD_j(X)).
+\]
+\bi{Column $j$ of $Y$ in a solution $(X,Y)$ belongs to $\ker(X-D_j(X))$. A missing column can be filled with $X$ fixed exactly when $p_{X,j}(1,1)=0$. For a missing row use $Y^\tr$ in place of $X$. The transpose exchange $(X,Y)\mapsto(Y^\tr,X^\tr)$ preserves the equation.}{解 $(X,Y)$ 中 $Y$ 的第 $j$ 列属于 $\ker(X-D_j(X))$。保持 $X$ 不动时，缺失的第 $j$ 列可补成非零向量当且仅当 $p_{X,j}(1,1)=0$。对缺失行则使用 $Y^\tr$，因为交换转置 $(X,Y)\mapsto(Y^\tr,X^\tr)$ 保持方程。}
+
+\lead{Lemma 1.}{引理 1}
+\bi{For a product of two solutions of orders at least two, membership in the principal component is equivalent to the vanishing of every column and row test at $(1,1)$. If $X$ has no zero row and exactly $q$ missing columns of $Y$ pass their tests, the number of incident components is $2^q$.}{两个阶数均至少为二的解复合后，所得点属于主分支，当且仅当所有列与行的检验多项式在 $(1,1)$ 处为零。若 $X$ 无零行，且 $Y$ 恰有 $q$ 个缺失列通过检验，则经过该点的分支数为 $2^q$。}
+
+\lead{Proof.}{证明}
+\bi{Necessity follows by closure from the locus of full row and column support. With only columns missing, choose a kernel vector for each missing column and scale it to zero. For the count, the component list in [2, Theorem A] consists of the principal component and the closures indexed by proper column supports or proper row supports. A proper column support occurs here precisely when it contains the actual support and adds only passing labels, by the same scaling argument. The full set, if attainable, contributes the principal component. No proper row support occurs.}{必要性由全行列支撑轨迹取闭包得到。若只缺列，逐列选核向量再分别缩至零即可。按文献 [2，定理 A]，主分支以外只有真列支撑与真行支撑标记的闭包。同一缩放论证说明，真列支撑出现的充要条件为包含实际支撑并且只添加通过检验的标签。若全集可达，它贡献主分支。此处没有真行支撑分支。}
+
+\bi{If both sides have gaps, the product rule for supports leaves at least two missing rows and two missing columns. We recall the rectangle argument of [3, Algorithm 2]. Keep two missing rows and two missing columns aside. Fill all other missing rows first, then the other missing columns. Each new vector faces at most $N-2$ homogeneous linear conditions. At each of the four remaining positions choose a two-dimensional subspace satisfying the known constraints.}{若两侧都有缺失，支撑取笛卡尔积使每侧至少缺两条。这里重述文献 [3，算法 2] 的矩形论证。各留两条缺失行列，先补其他行，再补其他列。每个新向量至多受 $N-2$ 条齐次线性条件约束。对剩下的四个位置，各取满足已有条件的二维子空间。}
+
+\bi{Four bilinear equations remain on a cycle of projective lines. An invertible edge matrix transfers one direction to the next by a projectivity. If all four are invertible, their composite has a fixed point over $\C$. Otherwise orient the cycle and select at the head of every singular edge a direction annihilating that edge for every tail. Propagate along each following invertible path. Scaling the filled vectors gives the required limit.\done}{余下四个双线性方程构成射影直线的四环。可逆边矩阵以射影变换把一个方向传到下一点。若四边可逆，复合变换在 $\C$ 上有不动点。否则给环定向，对每条奇异边，在终点选取对所有起点都满足该边的方向，随后沿可逆边逐段传递。把所补向量缩到零即得所需极限。\done}
+
+\lead{The product test.}{复合检验}
+\bi{For a column label $(i,j)$ of $X\otimes C$ the kernel matrix is}{对 $X\otimes C$ 的列标签 $(i,j)$，核矩阵为}
+\begin{equation}
+ X\otimes C-D_i(X)\otimes D_j(C). \tag{1}
+\end{equation}
+\bi{This is the classical two-pencil setting [4,5,6]. If $D_j(C)$ is invertible, put $N_j(C)=D_j(C)^{-1}C$. Triangularizing this one matrix gives singularity of (1) exactly when $p_{X,i}(\lambda,1)=0$ for some $\lambda\in\spec N_j(C)$. With a diagonalizable matrix, the nullities of the blocks add, with eigenvalue multiplicity.}{这属于经典的两矩阵束问题 [4,5,6]。若 $D_j(C)$ 可逆，令 $N_j(C)=D_j(C)^{-1}C$。只需把这个矩阵三角化，即知式 (1) 奇异恰当某个 $\lambda\in\spec N_j(C)$ 满足 $p_{X,i}(\lambda,1)=0$。若可对角化，各块核维数按特征值重数相加。}
+
+\lead{Counting with gaps on both sides.}{两侧均有缺失时的计数}
+\bi{If the product has $a>0$ missing rows and $b>0$ missing columns, it lies on $2^a+2^b-1$ components. Once the rectangle argument has chosen compatible directions, scale any subset of the new vectors to zero independently. This realizes every larger proper support on either side. The full supports give just one principal component. Thus a product can lie on many components even when it has already entered.}{若复合解缺 $a>0$ 行与 $b>0$ 列，则经过它的分支有 $2^a+2^b-1$ 个。矩形论证给出相容方向后，可任选一部分新向量独立缩至零。因此任一侧包含已有支撑的所有真支撑都能实现。两边全满只贡献同一个主分支。可见进入主分支之后，解仍可同时落在许多分支上。}
+
+
+\newpage
+{\normalsize\setlength{\parskip}{6pt}
+\sect{6}{The image of a whole component}{整个分支的像}
+\bi{Let $n\ge4$, $k\ge2$. Define $Z(C)=\{j:p_{C,j}\equiv0\}$. Use input-first indices.}{设 $n\ge4$，$k\ge2$。定义 $Z(C)=\{j:p_{C,j}\equiv0\}$。本节输入指标在前。}
+
+\lead{Transfer theorem.}{分支对应定理}
+\bi{For an active $H$, all target components containing $L_H(X_S)$ are precisely $X_U$ with}{若 $H$ 有效，包含 $L_H(X_S)$ 的所有目标分支恰为满足下式的 $X_U$。}
+\[
+ S\times[k]\ \subseteq U\ \subseteq\
+ (S\times[k])\cup([n]\times Z(C)).
+\]
+\bi{Transpose exchange gives the other side with $D^\tr$. For arbitrary $H$ with both matrices nonzero we also have}{交换转置后由 $D^\tr$ 得另一侧。对两矩阵均非零的任意 $H$ 还有}
+\[
+ L_H(\pr_n)\subseteq\pr_{nk}\quad\Longleftrightarrow\quad
+ p_{C,j}(1,1)=p_{D^\tr,j}(1,1)=0\quad(j\in[k]).
+\]
+\lead{Proof.}{证明}
+\bi{On $X_S$ the common projective roots of $p_{A,i}$ are exactly $\{[1:1]\}$ for $i\in S$ and empty otherwise. Indeed $A=I$, $B$ the diagonal projection onto $S$, leaves only $[0:1],[1:1]$. Take $A=I+J$ and columns $e_{j+1}-e_{j+2}$ for $j\in S$ (indices cyclic), zero elsewhere. This solves the equation and excludes $[0:1]$. For $i\notin S$ take}{在 $X_S$ 上，$p_{A,i}$ 的公共射影根在 $i\in S$ 时恰为 $[1:1]$，其余情形为空。取 $A=I$，$B$ 为到 $S$ 的对角投影，只剩 $[0:1],[1:1]$ 两种可能。取 $A=I+J$，对 $j\in S$ 令第 $j$ 列为 $e_{j+1}-e_{j+2}$（循环指标），其余列置零，即得排除 $[0:1]$ 的解。对 $i\notin S$ 取}
+\[
+ A=J+\diag(d),\qquad d_i=1+\frac1{2(n-2)},\qquad d_h=\tfrac12\quad(h\ne i).
+\]
+\bi{The diagonal correction to $J$ in $A-D_j(A)$ is $-1$ at $j$ and $d_h-1$ elsewhere. The rank-one determinant formula gives singularity exactly when $\sum_{h\ne j}(d_h-1)^{-1}=0$, hence exactly for $j\ne i$. Choose nonzero kernel vectors in the retained columns.}{$A-D_j(A)$ 中 $J$ 的对角修正第 $j$ 项为 $-1$，其余为 $d_h-1$。秩一行列式公式给出奇异条件 $\sum_{h\ne j}(d_h-1)^{-1}=0$，恰在 $j\ne i$ 时成立。保留列取相应的非零核向量。}
+
+\bi{For a regular pencil $(C,D_j(C))$ reduce an invertible combination to $I$ by left multiplication, then triangularize a second independent combination by similarity. Each resulting diagonal pair $(a,b)\ne(0,0)$ contributes $p_{A,i}(a,b)$ to the determinant in (1), up to a nonzero constant. Irreducibility forces one factor to vanish identically if the product does. A singular pencil always passes (1). Indeed for generic $A$ invertible, triangularize $A^{-1}D_i(A)$ and each diagonal block is singular. Extend by polynomial identity.}{对正则矩阵束 $(C,D_j(C))$，左乘将一个可逆组合化为 $I$，再相似三角化另一独立组合。每个对角对 $(a,b)\ne(0,0)$ 在式 (1) 行列式中贡献因子 $p_{A,i}(a,b)$，相差非零常数。由不可约性，若乘积恒零，必有一个因子恒零。奇异束总通过式 (1)。事实上对一般可逆 $A$，三角化 $A^{-1}D_i(A)$ 后每个对角块都奇异，再用多项式恒等式延拓。}
+
+\bi{For active $H$ a general image has all rows present, so only the passing missing labels may be added independently by §5. For $\pr_n$ the common root on either side is $[1:1]$. A diagonal pair $a=b$ occurs precisely when the regular pencil passes at $(1,1)$. Apply Lemma 1 on both sides, including singular pencils, and take closures.\done}{当 $H$ 有效时，一般像点行全在，故按第 5 节仅可独立加入通过检验的缺失标签。对 $\pr_n$，两侧公共根均为 $[1:1]$。正则束在 $(1,1)$ 通过检验恰好对应某个 $a=b$。两侧应用引理 1，连同奇异束情形取闭包即得。\done}
+
+\par}
+
+
+\newpage
+{\normalsize\setlength{\parskip}{6pt}
+\sect{7}{Return sets and the limits of incidence data}{返回集合与分支信息的局限}
+\bi{For $n\ge4$ write $\mathcal R_n(H)=\{m\ge0:L_H^m(\pr_n)\subseteq\pr_{nk^m}\}$. This definition compares components across orders. A return does not require the original point to recur.}{对 $n\ge4$ 记 $\mathcal R_n(H)=\{m\ge0:L_H^m(\pr_n)\subseteq\pr_{nk^m}\}$。这里跨阶比较主分支。返回时无须原来的点重现。}
+
+\lead{Return theorem.}{返回定理}
+\bi{These sets are independent of $n$ and are exactly the additive submonoids of $\mathbb N_0$. Each occurs for two integer factors of equal order and common product $E_{22}$. For every input solution of order at least four, their images belong to exactly the same components at every iterate. Exactly one factor extends to the full system of §3.}{这些集合与 $n$ 无关，恰为 $\mathbb N_0$ 的所有加法子幺半群。每个集合都能用两个同阶、共同乘积同为 $E_{22}$ 的整数因子实现。对任意至少四阶的输入解，两者在每一步的像所属分支完全一致，却恰有一个因子允许第 3 节的完全延拓。}
+
+\lead{Proof.}{证明}
+\bi{Apply §6 to the tensor powers of $H$ for independence. Composing successful embeddings gives addition, and zero always belongs. Every nonzero monoid has a finite generating set. Use its least positive element and the least representatives of the residue classes it meets modulo that element. Given positive generators $d_1,\ldots,d_s$, set $k=s+2$, $q_j=2^{d_j-1}$, and take}{对 $H$ 的张量幂应用第 6 节即得与阶数无关。复合成功的嵌入给出加法封闭，零总在其中。非零幺半群可取最小正数和模此数各已出现剩余类的最小代表，故有限生成。给定正生成元 $d_1,\ldots,d_s$，置 $k=s+2$，$q_j=2^{d_j-1}$，取}
+\[
+ C=\begin{pmatrix}1&0&1\\q&I_s&q\\1&0&1\end{pmatrix},\qquad
+ D_0=E_{22},\qquad D_1=(e_1+e_2-e_k)e_2^\tr .
+\]
+\bi{The first and last columns coincide. Thus $CD_\nu=C\circ D_\nu=E_{22}$. For $D_0$, every matrix in $M$ has entry $(2,2)$ zero, excluding $K$. For $D_1$ use $V=e_2(e_2-e_1)^\tr$.}{首末列相等，故 $CD_\nu=C\circ D_\nu=E_{22}$。对 $D_0$，$M$ 中每个矩阵的 $(2,2)$ 元均为零，排除了 $K$。对 $D_1$，取 $V=e_2(e_2-e_1)^\tr$ 即可。}
+
+\bi{At every positive step both products have the same first matrix, the same support labels and missing columns. If rows are missing too, §5 gives all allowed supersets on each side. Otherwise the column tests alone decide incidence and coincide.}{每个正步数后，两组解的第一张矩阵及支撑标签相同，且必缺列。若也缺行，第 5 节给出两侧所有允许的超集。若不缺行，只需列检验，两者相同。}
+
+\bi{All row tests pass since $D_\nu^\tr$ has a zero row. In a tensor column using any interior label, $e_1-e_k$ at that position kills both $C$ and the column diagonal. The two outer columns have the same normalization with spectrum $0,2,1/q_1,\ldots,1/q_s$ by grouping the outer coordinates. Thus an outer word of length $m>0$ passes precisely when}{$D_\nu^\tr$ 有零行，故行检验全通过。若张量列用到内部标签，该位置的 $e_1-e_k$ 同时被 $C$ 和列对角阵消去。首末列的归一化相同，把两个外侧指标排在一起可见其谱为 $0,2,1/q_1,\ldots,1/q_s$。故仅用首末标签的长度 $m>0$ 的列通过检验恰当}
+\[
+ 2^a=\prod_j q_j^{u_j},\quad m=a+\sum_j u_j
+ \quad\Longleftrightarrow\quad m=\sum_j d_j u_j,\qquad a=m-\sum_j u_j,\quad a,u_j\in\mathbb N_0 .
+\]
+\bi{For $\{0\}$ use $s=1,q_1=3$, so no positive length passes.\done}{对 $\{0\}$ 取 $s=1,q_1=3$，此时无正长度通过。\done}
+
+\par}
+
+
+\newpage
+{\normalsize\setlength{\parskip}{6pt}
+\sect{8}{Minimal orders and a single input}{最小阶数与一个固定输入}
+\lead{A pair one can check by hand.}{一对可手算的因子}
+\bi{Take $s=1$ in §7. Holding $q$ fixed and changing $D_0$ to $D_1$ changes extendibility alone among the two properties studied there. Holding $D_0$ fixed and changing $q=4$ to $5$ preserves the support pattern, ranks and common product but removes all positive returns. Indeed the test becomes $2^a=q^u$, $a+u=m$. Thus for $q=4$ the set is $3\mathbb N_0$. For $q=5$ it is $\{0\}$.}{取第 7 节的 $s=1$。固定 $q$，将 $D_0$ 换为 $D_1$，该节讨论的两种性质中只有可延拓性改变。固定 $D_0$，将 $q=4$ 换为 $5$ 则保留支撑、秩和共同乘积，却消去所有正时刻的返回。检验化为 $2^a=q^u$，$a+u=m$。故 $q=4$ 时得到 $3\mathbb N_0$，$q=5$ 时得到 $\{0\}$。}
+\[
+ C=\begin{pmatrix}1&0&1\\q&1&q\\1&0&1\end{pmatrix},\qquad
+ D_0=\begin{pmatrix}0&0&0\\0&1&0\\0&0&0\end{pmatrix},\qquad
+ D_1=\begin{pmatrix}0&1&0\\0&1&0\\0&-1&0\end{pmatrix}.
+\]
+\lead{Sharpness.}{最小性}
+\bi{Every $d\mathbb N_0$ for $d\ge2$ is realized in order three by $q=2^{d-1}$. In order two both column determinants at $(1,1)$ equal $-c_{12}c_{21}$. One vanishes since $D\ne0$, hence both do. Transpose exchange gives both row tests. Thus every step returns. A nonzero scalar pair also preserves the principal component.}{取 $q=2^{d-1}$ 即以三阶实现每个 $d\mathbb N_0$，$d\ge2$。二阶两个列行列式在 $(1,1)$ 都等于 $-c_{12}c_{21}$。因 $D\ne0$，其中之一为零，故均为零。交换转置可得两个行检验也通过。所以每步都返回。两个非零标量也保持主分支。}
+
+\lead{A single witness.}{固定见证}
+\bi{For the factors in §7 use the active input $A=I_n+J_n$, $B_{:i}=e_{i+1}-e_{i+2}$ of §6. The normalization $D_i(A)^{-1}A$ acts as the identity on the sum-zero subspace with coordinate $i$ zero. On vectors constant off $i$ it has the matrix}{对第 7 节的因子，取第 6 节的有效输入 $A=I_n+J_n$，$B_{:i}=e_{i+1}-e_{i+2}$。归一化矩阵 $D_i(A)^{-1}A$ 在第 $i$ 坐标为零且坐标和为零的子空间上为恒等。在其余坐标相等的向量空间上，其矩阵及特征值为}
+\[
+ \begin{pmatrix}1&(n-1)/2\\1&n\end{pmatrix},\qquad
+ \lambda_\pm=(n+1\pm\sqrt{n^2-1})/2.
+\]
+\bi{Neither irrational eigenvalue can pair to one with a rational tensor eigenvalue. Hence the outer columns pass exactly at the lengths in §7, and the other tests always pass. This one point in order four sees every schedule in this family.}{两个无理特征值均无法与有理的张量特征值相乘得到一。因此外侧列恰在第 7 节给出的长度通过，其余检验恒通过。取四阶时，这一个点即可观察该族的全部返回集合。}
+
+\lead{Comparison with matrix powers.}{与矩阵幂的比较}
+\bi{For $a\ge2$ the monoid generated by $a,a+1$ needs order $a$ to be represented as $\{m:M^m\text{ has integer entries}\}$ for rational $M$ [9, Corollary 4.2]. Here order four suffices with integer entries. This compares representation sizes only. Entries grow with $a$, and the ambient order grows exponentially with the number of iterations.}{对 $a\ge2$，若将 $a,a+1$ 生成的幺半群表示成有理矩阵 $M$ 的幂取整矩阵的时刻集合，最小阶为 $a$ [9，推论 4.2]。本节只需四阶整数因子。这里仅比较表示的阶数。矩阵元素随 $a$ 增大，环境阶数则随迭代次数指数增长。}
+
+\lead{Two coprime generators.}{互素双生成元}
+\bi{Over $\C$ even order three suffices for coprime $a,b\ge2$. In the displayed $C$ take $q=\zeta_b^{-1}$ and replace both ones in its last column by $\zeta_a-1$, using primitive roots of unity. Keep $D_0$. The first normalized spectrum becomes $0,\zeta_a,\zeta_b$. A word of length at least two using another column passes by placing a kernel vector of that column diagonal there and a kernel vector of $C$ elsewhere. Length one fails at the first column. Thus the successful lengths are $u+v$ with $\zeta_a^u\zeta_b^v=1$, equivalently $a\mid u,b\mid v$.}{对互素 $a,b\ge2$，复数域上三阶就够。上式 $C$ 中取 $q=\zeta_b^{-1}$，末列两个一改为 $\zeta_a-1$，其中取本原单位根。保留 $D_0$。首列归一化谱变成 $0,\zeta_a,\zeta_b$。长度至少二且用到其他列时，该处放列对角阵的核向量，另一处放 $C$ 的核向量即可通过。长度一在首列失败。故成功长度为满足 $\zeta_a^u\zeta_b^v=1$ 的 $u+v$，即 $a\mid u,b\mid v$。}
+\par}
+
+
+\newpage
+\sect{9}{First entry of individual points}{单点的首次进入}
+\bi{We now restrict to active factors. A point has entered when it belongs to $\pr_n$ in its current order, even if it also lies on other components.}{以下限定因子有效。进入指属于当前阶数的主分支，允许同时落在其他分支上。}
+\bi{Both products respect $G\boxtimes H=(A\otimes C,B\otimes D)$ for $G=(A,B)$ and $H=(C,D)$. Fix an active $H$ of order $k\ge2$. Put $G_0=G$ and $G_{m+1}=G_m\boxtimes H$. For $n\ge4$ set}{对 $G=(A,B)$ 与 $H=(C,D)$，两种乘法都与 $G\boxtimes H=(A\otimes C,B\otimes D)$ 相容。固定 $k\ge2$ 阶有效因子 $H$，取 $G_0=G$ 及 $G_{m+1}=G_m\boxtimes H$。当 $n\ge4$ 时定义}
+\[
+ \tau_H(G)=\min\{m\ge0:G_m\in\pr_{nk^m}\},\qquad
+ T(H)=\sup_{n\ge4,\ G\in\Gamma_n}\tau_H(G),
+\]
+\bi{with $\min\varnothing=\infty$. Entry is permanent. The map $G\mapsto G\boxtimes H$ is linear and preserves activity, hence sends the closure into the next closure.}{约定 $\min\varnothing=\infty$。进入之后不再离开，因为线性映射 $G\mapsto G\boxtimes H$ 保持有效性，从而把闭包送入下一阶的闭包。}
+
+\lead{Theorem A.}{定理 A}
+\bi{$T(H)\in\{1,2,\infty\}$. It is finite precisely when $C,D$ are singular, each column of $C$ contains a zero and each row of $D$ contains a zero. All three values occur at order four. Four is the smallest order with $T(H)=1$.}{$T(H)\in\{1,2,\infty\}$。它有限当且仅当 $C,D$ 都奇异，$C$ 每列含零且 $D$ 每行含零。三种值在四阶都能出现。使 $T(H)=1$ 的最小阶数为四。}
+
+\lead{Theorem B.}{定理 B}
+\bi{Suppose $C,D$ are nonsingular without zero entries. On each side $X=C,D^\tr$, form the multiplicative monoids generated separately by the spectra of $\diag(Xe_j)^{-1}X$. Finite entry times are unbounded if and only if, on at least one side, an inclusion-minimal monoid on that side is infinite. Then every positive time occurs in one fixed input order. In general the attainable finite times form an initial interval of integers (§13).}{设 $C,D$ 非奇异且逐项非零。对 $X=C,D^\tr$ 两侧，分别按列取 $\diag(Xe_j)^{-1}X$ 的谱所生成的乘法幺半群。有限进入时刻无界，当且仅当至少有一侧存在按包含关系极小的无限幺半群（在该侧所有列中比较）。此时在同一固定输入阶数就能实现每个正整数时刻。一般地，所有可能的有限时刻构成从零开始的整数区间（第 13 节）。}
+
+\lead{Theorem C.}{定理 C}
+\bi{There is a fixed active factor $H$ of order three, given by nonsingular integer matrices without zero entries, such that for every $d\ge1$ there is a real $G\in\Gamma_4$ with $\tau_H(G)=d$. The inputs have fixed support and nonzero common product, with the first matrix uniformly positive definite. The number of global components through $G_m$ is}{存在固定的三阶有效因子 $H$，两矩阵都是非奇异、逐项非零的整数矩阵。对每个 $d\ge1$ 都有实点 $G\in\Gamma_4$ 满足 $\tau_H(G)=d$。输入的支撑固定，共同乘积非零，第一张矩阵一致正定。经过 $G_m$ 的全局分支数为}
+\[
+ \boxed{\quad b_m=1\quad(m<d),\qquad b_m=2^{\,3^m}\quad(m\ge d).\quad}
+\]
+\bi{The order three in Theorem C is minimal under the entrywise nonzero requirement. In order two the first diagonal equation forces $c_{12}d_{21}=0$.}{定理 C 中的三阶在逐项非零条件下最小。二阶时第一条对角方程就迫使 $c_{12}d_{21}=0$。}
+
+
+\newpage
+\sect{10}{Uniform entry and a finite test}{全体进入与有限检验}
+\bi{Call a factor $(C,D)\in\Gamma_k$ active if $C$ has no zero row and $D$ has no zero column. It then reproduces each present input label $k$ times. Call it universal if it sends every input solution of every order $n\ge4$ into $\pr_{nk}$ in one step.}{称因子 $(C,D)\in\Gamma_k$ 有效，若 $C$ 无零行且 $D$ 无零列。此时输入的每个已有标签都复制为 $k$ 个。若它一步就把每个 $n\ge4$ 的所有输入解送入 $\pr_{nk}$，则称其为普适因子。}
+
+\lead{Proposition 2.}{命题 2}
+\bi{An active factor is universal if and only if}{有效因子普适的充要条件为}
+\begin{equation}
+ p_{X,j}\equiv0\qquad (X=C,D^\tr,\quad 1\le j\le k). \tag{2}
+\end{equation}
+\bi{Two fixed inputs of order $r=\max(4,k)$ suffice.}{固定两个 $r=\max(4,k)$ 阶输入就足够。}
+\lead{Proof.}{证明}
+\bi{Suppose a column pencil in (2) is identically singular. For any $n$-square matrices $U,V$,}{若式 (2) 中某列束恒奇异，则对任意两个 $n$ 阶矩阵 $U,V$ 都有}
+\[
+ \dim\ker(U\otimes X-V\otimes D_j(X))\ge n .
+\]
+\bi{Indeed, for invertible $U$ with $U^{-1}V$ of simple spectrum the pencil splits into $n$ singular blocks. The rank bound extends by vanishing of minors. Applying this on both sides proves sufficiency by Lemma 1. Condition (2) is impossible for an active factor of order one.}{若 $U$ 可逆且 $U^{-1}V$ 有单谱，左乘逆后可分解为 $n$ 个奇异块。由子式消失，秩界处处成立。两侧分别应用，再由引理 1 即得充分性。一阶有效因子不可能满足式 (2)。}
+
+\bi{Conversely let $W=aI_r+\one w^\tr$, where $a,w_1,\ldots,w_r$ are algebraically independent. Write $b=a+\sum w_i$. The matrix $D_i(W)^{-1}W$ has eigenvalue $a/w_i$ with multiplicity $r-2$ and two further eigenvalues given by}{反之，令 $W=aI_r+\one w^\tr$，使 $a,w_1,\ldots,w_r$ 代数独立。记 $b=a+\sum w_i$。矩阵 $D_i(W)^{-1}W$ 有 $r-2$ 重特征值 $a/w_i$，另两根满足}
+\[
+ w_i(a+w_i)z^2-b(a+w_i)z+ab=0 .
+\]
+\bi{Indeed the repeated eigenvalue acts on $\{v:v_i=w^\tr v=0\}$, and restriction to $\langle e_i,\one\rangle$ gives the quadratic. Its discriminant has a simple factor $b$, so it is irreducible over $\mathbb Q(a,w)$. The quadratics are pairwise nonproportional. Hence the $r$ spectra are disjoint and avoid one.}{重根来自 $\{v:v_i=w^\tr v=0\}$，限制在 $\langle e_i,\one\rangle$ 上给出二次式。其判别式含一次因子 $b$，故二次式在 $\mathbb Q(a,w)$ 上不可约。各二次式两两不成比例，故这 $r$ 个谱彼此不交且避开一。}
+
+\bi{Test $(W,0)$ and $(0,W^\tr)$. By (1) the first test requires $p_{C,j}(z,1)$ to vanish somewhere in each spectrum. Activity already gives the root $1$. Thus $r+1>k$ roots force identical vanishing. The other test handles $D^\tr$.\done}{检验 $(W,0)$ 与 $(0,W^\tr)$。由式 (1)，前者迫使 $p_{C,j}(z,1)$ 在每个谱中至少有一根。有效性还给出根 $1$。故有 $r+1>k$ 个根，只能恒为零。另一输入处理 $D^\tr$。\done}
+
+\lead{Corollary 3.}{推论 3}
+\bi{Some positive tensor power of an active factor is universal exactly when both matrices are singular, every column of $C$ contains a zero and every row of $D$ contains a zero. In that case its square is universal.}{有效因子的某个正张量幂普适，当且仅当两矩阵都奇异、$C$ 每列含零且 $D$ 每行含零。此时二次幂一定普适。}
+
+\lead{Proof.}{证明}
+\bi{Test (2) at $(1,0)$ and $(0,1)$. Invertibility and the existence of a column without zeros both persist under powers. Conversely, for $X=C,D^\tr$ take $0\ne v\in\ker X$ and $0\ne w_j\in\ker D_j(X)$. For every $i,j$, the vector $v\otimes w_j$ belongs to both kernels}{在 $(1,0)$ 与 $(0,1)$ 检验式 (2)。可逆性和存在全非零列这两条性质都能传到张量幂。反之，对 $X=C,D^\tr$，取 $0\ne v\in\ker X$ 与 $0\ne w_j\in\ker D_j(X)$。对每个 $i,j$，向量 $v\otimes w_j$ 同时属于以下两个核}
+\[
+ \ker(X\otimes X),\qquad\ker(D_i(X)\otimes D_j(X)).
+\]
+\bi{Thus (2) holds for the square and for all higher powers.\done}{故二次幂和所有更高次幂都满足式 (2)。\done}
+
+\lead{An exact linear section.}{精确的线性截面}
+\bi{For a universal factor with $CD\ne0$ put $L(A,B)=(A\otimes C,B\otimes D)$ and $\Phi(A,B)=AB-A\circ B$. Then}{设普适因子满足 $CD\ne0$。令 $L(A,B)=(A\otimes C,B\otimes D)$，$\Phi(A,B)=AB-A\circ B$。则}
+\[
+ \pr_{nk}\cap L(\C^{n\times n}\times\C^{n\times n})=L(\Gamma_n).
+\]
+\bi{Universality gives inclusion from the right. The converse follows from $\Phi(L(A,B))=\Phi(A,B)\otimes CD$. Thus the single irreducible component in order $4n$ obtained using (3) at $t=0$ has a linear section with exactly $2^{n+1}-1$ components [2].}{从右到左由普适性得到，反向由 $\Phi(L(A,B))=\Phi(A,B)\otimes CD$ 得到。因此用下页式 (3) 中 $t=0$ 的因子，可在 $4n$ 阶的一个不可约分支内切出恰有 $2^{n+1}-1$ 个不可约分支的线性截面 [2]。}
+
+
+\newpage
+\sect{11}{The least universal order}{普适因子的最小阶数}
+\bi{Both finite waiting times occur in a single family. Put}{两种有限等待时间可由同一个矩阵族实现。令}
+\begin{equation}
+ U=\begin{pmatrix}0&0&0&1\\0&0&0&1\\0&0&1&0\\0&0&1&0\end{pmatrix},
+ \qquad V_t=\begin{pmatrix}t&0&1&1\\1-t&1&0&1\\0&0&0&0\\0&0&0&1\end{pmatrix}. \tag{3}
+\end{equation}
+\bi{These form an active solution with $UV_t=U\circ V_t=(e_1+e_2)e_4^\tr$. Each column correction of $U$ preserves two equal rows. For $V_t^\tr$ the last three corrections leave the third column zero. Expansion gives}{这是一对有效解，且 $UV_t=U\circ V_t=(e_1+e_2)e_4^\tr$。$U$ 的每次列修正都保留两条相同行。对 $V_t^\tr$，后三次修正都保留零的第三列。展开得}
+\[
+  p_{V_t^\tr,1}(s,z)=-t\,s z(s-z)^2.
+\]
+\bi{Thus $t=0$ gives one step. For $t\ne0$ Corollary 3 gives exactly two. The identity pair never works uniformly.}{因此 $t=0$ 时只需一步，$t\ne0$ 时由推论 3 恰需两步。单位矩阵对永远不能使全体输入进入。}
+
+\lead{Proposition 4.}{命题 4}
+\bi{No active factor of order less than four is universal.}{小于四阶的有效因子不可能普适。}
+
+\lead{Proof.}{证明}
+\bi{Let $X=C$ satisfy (2). It is singular and each column contains a zero. A rank-one matrix without zero rows has a column without zeros, so only rank two in order three needs consideration. Take nonzero $u,v$ with $u^\tr X=Xv=0$. Since the adjugate is proportional to $vu^\tr$, the linear term in $\det(X-zD_j(X))$ gives}{设 $X=C$ 满足式 (2)。它奇异且每列含零。无零行的秩一矩阵必有一列全非零，故只需考虑三阶秩二。取非零 $u,v$ 使 $u^\tr X=Xv=0$。伴随矩阵正比于 $vu^\tr$，由 $\det(X-zD_j(X))$ 的一次项得}
+\[
+ (u\circ v)^\tr X=0,\qquad u\circ v\in\C u.
+\]
+\bi{Thus $v$ is constant on the support of $u$. If column $j$ has a unique zero, in row $h$, the quadratic coefficient forces $X_{hh}=0$. Row scaling and simultaneous relabeling preserve the conditions.}{故 $v$ 在 $u$ 的支撑上恒定。若第 $j$ 列恰在第 $h$ 行为零，二次项迫使 $X_{hh}=0$。行缩放和同步重标号保持这些条件。}
+
+\bi{If $u$ has full support, $X\one=0$. Each row has at least two nonzero entries and each column at most two. Equality holds throughout, so the quadratic coefficients kill the diagonal. Otherwise $u$ has support two. After scaling, the rows are $p,p,q$ with disjoint supports for $p,q$. The quadratic term gives $q_3=0$, and $v_1=v_2$. If $q$ uses both positions then $p=e_3^\tr$ and $q$ is proportional to $(1,-1,0)$. If $q=e_1^\tr$ after relabeling, then $v_1=v_2=0$ and $p$ is proportional to $e_2^\tr$.}{若 $u$ 全支撑，则 $X\one=0$。每行至少两个非零元，每列至多两个，故行列均取等，二次项使对角全零。否则 $u$ 支撑两项。缩放后各行为 $p,p,q$，其中 $p,q$ 支撑不交。二次项给出 $q_3=0$，且 $v_1=v_2$。若 $q$ 用到两项，则 $p=e_3^\tr$，$q$ 正比于 $(1,-1,0)$。若重标号后 $q=e_1^\tr$，则 $v_1=v_2=0$，$p$ 正比于 $e_2^\tr$。}
+
+\bi{The table gives all possibilities up to scaling. In each row, direct substitution gives the three kernel lines of $X-D_j(X)$. Each matrix has rank two by inspection.}{下表列出缩放后的全部情形。直接代入可得 $X-D_j(X)$ 的三个核方向，各核矩阵都可看出秩为二。}
+\[
+\begin{array}{c|ccc}
+\bi{\text{Rows of }X}{X\text{ 的各行}}& j=1& j=2& j=3\\\hline
+(0,1,-1), (1,0,-1), (1,-1,0)&(2,1,1)^\tr&(1,2,1)^\tr&(1,1,2)^\tr\\
+ e_3^\tr,e_3^\tr,e_1^\tr-e_2^\tr&(1,1,0)^\tr&(1,1,0)^\tr&(1,1,1)^\tr\\
+ e_2^\tr,e_2^\tr,e_1^\tr&(1,0,1)^\tr&(0,0,1)^\tr&(0,0,1)^\tr
+\end{array}
+\]
+\bi{As $D$ has no zero column, a whole row of $D$ is nonzero entrywise in each case. This violates (2) for $D^\tr$.\done}{由于 $D$ 无零列，每种情形都迫使 $D$ 至少有一行处处非零，与 $D^\tr$ 满足式 (2) 矛盾。\done}
+
+\lead{Sharpness of the two tests.}{两次检验的最优性}
+\bi{One input cannot decide universality even at order four. If it has gaps on both sides, every active factor passes. With only columns missing, $(U,V_1)$ passes by its $U$ pencils alone, yet is not universal. With only rows missing use its transpose exchange. Active inputs always pass. In §10 one can take $a=5$ and $w=(1,2,3,4)^\tr$ at this order. The four discriminants $6300,6825,7200,7425$ are nonsquares.}{即使四阶也无法用一个输入判定普适性。两侧有缺时所有有效因子都通过。只缺列时，$(U,V_1)$ 单靠 $U$ 侧的矩阵束就能通过，却不普适。只缺行时交换转置。有效输入则总能通过。四阶时第 10 节可直接取 $a=5$ 与 $w=(1,2,3,4)^\tr$，四个判别式 $6300,6825,7200,7425$ 均非平方。}
+
+
+\newpage
+\sect{12}{When finite waiting times are unbounded}{有限等待时间何时无界}
+\bi{In Theorem B, neither side has a singular pencil. A missing column now has to pass a test for \emph{every} descendant label. In the notation below we treat $X=C$. The other side uses $X=D^\tr$ and the transpose exchange.}{在定理 B 中，两侧都没有恒奇异的矩阵束。一个缺失列必须在\emph{每一个}后代标签上通过检验。以下取 $X=C$，另一侧用 $X=D^\tr$ 并交换转置。}
+\[
+ S_j=\spec N_j(X),\quad M_j=\bigcup_{\ell\ge0}S_j^\ell,\qquad
+ S_{j_1\cdots j_m}=S_{j_1}\cdots S_{j_m}.
+\]
+\bi{Products here are setwise, with empty product $\{1\}$. Each $S_j$ contains $1$ by activity. Assume $A$ has no zero row. For each missing column $i$ of $B$, define}{这里逐项取集合的乘积，空积为 $\{1\}$。有效性保证各 $S_j$ 含 $1$。设 $A$ 无零行，对 $B$ 的每个缺失列 $i$ 定义}
+\[
+ Z_i=\{z\in\C^\times:\det(zA-D_i(A))=0\}.
+\]
+\bi{By (1) and triangularization, entry by time $m$ means $S_w\cap Z_i\ne\varnothing$ for every such $i$ and every length-$m$ word $w$. If both sides have gaps, entry takes at most one step by Lemma 1.}{由式 (1) 和三角化，至迟在第 $m$ 步进入的条件为，对每个这样的 $i$ 和每个长度为 $m$ 的词 $w$，都有 $S_w\cap Z_i\ne\varnothing$。若两侧均有缺失，由引理 1 至多一步就能进入。}
+
+\lead{Bounded case.}{有界情形}
+\bi{Suppose every minimal $M_j$ is finite. For each $j$ choose a minimal $M_{h(j)}\subseteq M_j$. Eventual entry forces every $Z_i$ to meet $M_{h(j)}$ by testing a constant word. Choose $\ell\ge1$ so that $S_j^\ell$ contains $M_{h(j)}$ for all $j$. Every word of length $k(\ell-1)+1$ contains $\ell$ copies of some letter. Since other positions may contribute $1$, this bounds all finite times on this side.}{若所有极小 $M_j$ 都有限，对每个 $j$ 取极小的 $M_{h(j)}\subseteq M_j$。由常值词检验，只要最终能进入，每个 $Z_i$ 就与 $M_{h(j)}$ 相交。取 $\ell\ge1$ 使每个 $S_j^\ell$ 包含 $M_{h(j)}$。长度为 $k(\ell-1)+1$ 的词必含某字母至少 $\ell$ 次。其他位置可取 $1$，故此长度控制该侧全部有限时刻。}
+
+\lead{Unbounded case.}{无界情形}
+\bi{Let $M$ be an infinite minimal monoid and $J=\{j:M_j=M\}$. The monoid $M$ contains $g$ of infinite order since finitely many roots of unity generate a finite group. Let $l(t)$ be the least length at which every word over $J$ realizes $g^t$. This is finite by the same repetition argument, and unbounded since bounded lengths give finitely many values. Splitting words gives}{设 $M$ 为无限的极小幺半群，$J=\{j:M_j=M\}$。有限个单位根只生成有限群，故 $M$ 含无限阶元 $g$。令 $l(t)$ 为 $J$ 上每个词都能取到 $g^t$ 的最小词长。由同样的重复字母论证，它有限。有限词长只能产生有限个值，故 $l(t)$ 无界。分段得}
+\[
+ l(0)=0,\qquad l(t+1)\le l(t)+l(1).
+\]
+\bi{Given $d\ge1$, take the first $t$ with $l(t)\ge d$. Write a failing word of length $l(t)-1$ as $uv$, with $|v|=d-1$. For $j\notin J$ choose $s_j\in S_j\setminus M$, possible by minimality. Set}{给定 $d\ge1$，取第一个满足 $l(t)\ge d$ 的 $t$。把一个长度 $l(t)-1$ 的失败词写成 $uv$，其中 $|v|=d-1$。由极小性，对 $j\notin J$ 可选 $s_j\in S_j\setminus M$。令}
+\[
+ Z=\{g^t/s:s\in S_u\}\ \cup\ \{s_j:j\notin J\}.
+\]
+\bi{Every length-$d$ word hits $Z$. For a word over $J$, prepend $u$ to see this. Yet $S_v$ misses $Z$, so $1\notin Z$. Crucially $|u|<l(1)$, hence $|Z|\le k^{l(1)-1}+k$ independently of $d$. For real factors we may adjoin complex conjugates since $S_v$ is conjugation invariant.}{每个长度 $d$ 的词都命中 $Z$。对只含 $J$ 中字母的词，在前面接上 $u$ 即知。但 $S_v$ 避开 $Z$，故 $1\notin Z$。关键是 $|u|<l(1)$，所以 $|Z|\le k^{l(1)-1}+k$ 与 $d$ 无关。实因子时，因 $S_v$ 共轭不变，可给 $Z$ 补入全部共轭元。}
+
+\lead{A sharper bound.}{精确上界}
+\bi{Let $q$ be the first length for which every word $w$ has $S_w\supseteq M_j$ for some $j$, with $q=\infty$ if there is no such length. Constant words and the bounded-case proof show $q<\infty$ exactly when all minimal monoids are finite. On this side every finite entry time is at most $q$. In fact all positive integers $d\le q$ occur.}{令 $q$ 为使每个词 $w$ 都满足“存在 $j$ 使 $S_w\supseteq M_j$”的最小长度。若不存在则取 $q=\infty$。由常值词和有界情形的证明，$q$ 有限恰当所有极小幺半群都有限。在这一侧，所有有限进入时刻均不超过 $q$。事实上，每个正整数 $d\le q$ 都能达到。}
+
+\bi{Choose $v$ of length $d-1$ minimizing $|S_v|$ among words containing no whole monoid in their spectra. For $w=w'j$ of length $d$, $S_w\subseteq S_v$ would force $S_{w'}=S_w=S_v$ by minimality. Then $S_v S_j=S_v$, so $M_j\subseteq S_v$, a contradiction. Choose one target in $S_w\setminus S_v$ for each $w$. The next lemma realizes this finite set. The earlier construction additionally keeps its size bounded when $q=\infty$.}{在长度为 $d-1$ 且 $S_v$ 不包含任何一个完整幺半群的词中，选 $|S_v|$ 最小的 $v$。若长度为 $d$ 的词 $w=w'j$ 满足 $S_w\subseteq S_v$，极小性迫使 $S_{w'}=S_w=S_v$。于是 $S_v S_j=S_v$，故 $M_j\subseteq S_v$，矛盾。对每个 $w$ 在 $S_w\setminus S_v$ 中取一个目标。下页引理实现这个有限集。前一构造还保证 $q=\infty$ 时所需目标数一致有界。}
+
+
+\newpage
+\sect{13}{Realizing the prescribed spectrum}{把指定的谱实现为重合解}
+\bi{An arbitrary finite target set need not look like the column test of a solution. We construct the other columns at the same time as the spectrum, leaving just two extraneous eigenvalues.}{给定有限目标集，还须把它实现为重合解中的列检验。下面同时构造其余列与指定的谱，只留下两个待排除的特征值。}
+
+\lead{Lemma 5.}{引理 5}
+\bi{Let $G\subset\C^\times$ be a countable group and $\varnothing\ne Z\subset G\setminus\{1\}$ finite. For each odd $r\ge2|Z|+1$ there is a solution of order $r+1$ with $A$ nonsingular and entrywise nonzero, $B$ zero precisely in column one, and $Z_1\cap G=Z$. The solution can be real when $Z$ is closed under conjugation.}{设 $G\subset\C^\times$ 为可数群，$\varnothing\ne Z\subset G\setminus\{1\}$ 有限。对每个奇数 $r\ge2|Z|+1$，都有 $r+1$ 阶解，使 $A$ 非奇异且逐项非零，$B$ 仅第一列为零而其余各项非零，且 $Z_1\cap G=Z$。若 $Z$ 对共轭封闭，还可取实解。}
+
+\lead{Proof.}{证明}
+\bi{Let $J_r=\one\one^\tr$. Choose a circulant $F=tJ_r+F_0$ with constant-mode eigenvalue $rt$ and all nonconstant Fourier eigenvalues drawn from $Z^{-1}$, covering the set. This just prescribes the diagonal in the Fourier basis. For real data assign conjugate values to opposite frequencies. Set}{令 $J_r=\one\one^\tr$。取循环矩阵 $F=tJ_r+F_0$，常数方向特征值为 $rt$，其余傅里叶方向的特征值取遍 $Z^{-1}$，允许重复。这只需指定傅里叶基中的对角元。实情形给相反频率分配共轭值。令}
+\[
+ v_j=(F-D_j(F))^{-1}\one,\qquad s=(1+\one^\tr v_j)^{-1}.
+\]
+\bi{Cyclic symmetry makes $s$ independent of $j$. Since $F-D_j(F)=t(J_r-I_r)+O(1)$, for large real $t$ we have $v_j=\one/((r-1)t)+O(t^{-2})$ and $s\to1$. Put}{循环对称性保证 $s$ 与 $j$ 无关。由 $F-D_j(F)=t(J_r-I_r)+O(1)$，当实数 $t$ 足够大时有 $v_j=\one/((r-1)t)+O(t^{-2})$ 且 $s\to1$。取}
+\[
+ A=\begin{pmatrix}1&s\one^\tr\\ \one&F\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&-1&\cdots&-1\\0&v_1&\cdots&v_r\end{pmatrix}.
+\]
+\bi{The indicated entries are nonzero for large $t$. Column $j+1$ satisfies the bottom equations by definition of $v_j$, and the top equation reads $-1+s\one^\tr v_j=-s$. Since $D_1(A)=I$, all nonconstant modes give the requested targets. The remaining block is}{所需的非零项在 $t$ 足够大时都非零。第 $j+1$ 列的下部方程由 $v_j$ 的定义保证，首行方程为 $-1+s\one^\tr v_j=-s$。因 $D_1(A)=I$，非常数方向恰给出指定目标。剩余的块为}
+\[
+ \begin{pmatrix}1&rs\\1&rt\end{pmatrix},\qquad
+ f_t(z)=(z-1)(z-rt)-rs .
+\]
+\bi{For fixed $z$, this rational function of $t$ does not vanish identically. For $z\ne1$ it grows linearly, and for $z=1$ it tends to $-r$. Excluding countably many $t$ therefore avoids all $z\in G^{-1}\cup\{0\}$.\done}{对固定的 $z$，这个关于 $t$ 的有理函数不恒为零。若 $z\ne1$，它按一次增长。若 $z=1$，它趋于 $-r$。故排除可数多个 $t$ 即可避开所有 $z\in G^{-1}\cup\{0\}$。\done}
+
+\lead{Conclusion of Theorem B.}{完成定理 B 的证明}
+\bi{Apply the lemma with the group generated by all the spectra on the chosen side, using the bound in §12 to fix $r$ once for all $d$. The failing suffix and the successful words give first entry at exactly $d$. For missing rows use transpose exchange. This proves both implications.\done}{取选定一侧所有谱生成的群，用第 12 节的界为全部 $d$ 固定同一个 $r$。失败后缀和成功词保证首次进入恰在第 $d$ 步。缺行时交换转置。两方向均得证。\done}
+
+\lead{The full set of finite times.}{全部有限时刻}
+\bi{Writing $q_C,q_{D^\tr}$ for the two bounds of §12, the finite times for arbitrary inputs are exactly}{以 $q_C,q_{D^\tr}$ 表示第 12 节两侧的界。任意输入能实现的有限时刻恰为}
+\[
+ \{d\in\Z_{\ge0}:d\le\max(1,q_C,q_{D^\tr})\}.
+\]
+\bi{An active input gives zero. To see that one always occurs, take $A$ with its first three rows all ones and last row zero. Let $B$ have its first three columns equal to $(-1,-1,-1,2)^\tr$ and last column zero. This is a solution. If it lay in $\pr_4$, the missing row and column would have compatible projective directions. Indeed the incidence conditions on the two directions are closed, and projection from a product of projective spaces is closed.}{有效输入给出零时刻。为说明一步总能实现，令 $A$ 前三行全一、末行全零，$B$ 前三列均为 $(-1,-1,-1,2)^\tr$、末列全零。这是一组解。若在 $\pr_4$ 内，缺失行列必有相容的射影方向，因为这两个方向满足闭条件，而从射影空间乘积作投影是闭映射。}
+
+\bi{Normalizing the last coordinates to one gives the unique row and column directions}{把末项归一，得到唯一的行方向和列方向}
+\[
+ u=(2/5,2/5,2/5,1),\qquad v=(-1/2,-1/2,-1/2,1)^\tr.
+\]
+\bi{But $uv-u_4v_4=-3/5$. The point is outside $\pr_4$ and enters after one step by Lemma 1.}{然而 $uv-u_4v_4=-3/5$。故这组解不在 $\pr_4$ 内，复合一步则由引理 1 进入。}
+
+
+\newpage
+\sect{14}{A fixed factor with two independent eigenvalues}{两个独立特征值给出的固定因子}
+\bi{We now fix a different factor for the rest of the proof of Theorem C. Shirokov [7, Corollary 1] obtains long delays for a different property of quantum channels, varying the channel. Here each column has the same spectrum and two of its eigenvalues lie on opposite sides of one. Put}{定理 C 的证明从这里开始，另取一对固定因子。Shirokov [7，推论 1] 在量子信道的另一种性质上通过改变信道实现长延迟。这里因子固定，关键是各列谱相同，且有两个特征值分处一的两侧。令}
+\begin{equation}
+ C=\begin{pmatrix}65&36&24\\24&65&36\\36&24&65\end{pmatrix},
+ \qquad D=\begin{pmatrix}-13&36&-24\\-24&-13&36\\36&-24&-13\end{pmatrix}. \tag{4}
+\end{equation}
+\bi{To find $C$, start from a circulant with first row $(1,u,v)$. The first test at $(1,1)$ reduces to $(u+v)(u^2+v^2)=2uv$. Setting $v=2u/3$ gives $u=36/65$ for the nonzero solution. Clear denominators and take cyclic shifts of a kernel vector for $D$.}{寻找 $C$ 时，从首行为 $(1,u,v)$ 的循环矩阵出发。第一列在 $(1,1)$ 处的检验化为 $(u+v)(u^2+v^2)=2uv$。取 $v=2u/3$ 得非零解 $u=36/65$。清除分母，把核向量循环移位便得到 $D$。}
+
+\bi{Multiplication gives $CD=C\circ D$, with determinants $166625$ and $-3061$ for $C,D$. Cyclic symmetry reduces the column calculation to $j=1$. With $N_j(C)=D_j(C)^{-1}C$,}{直接相乘得 $CD=C\circ D$，$C,D$ 的行列式分别为 $166625$ 和 $-3061$。由循环对称性只需算 $j=1$。记 $N_j(C)=D_j(C)^{-1}C$，则}
+\[
+ \det(zI-N_j(C))=(z-1)(11232z^2-50700z+33325)/11232.
+\]
+\bi{The quadratic has nonsquare discriminant $60^2\cdot13\cdot17\cdot19\cdot71$. Sign tests isolate its roots $\lambda,\mu$ in}{二次因子的判别式 $60^2\cdot13\cdot17\cdot19\cdot71$ 非平方。检验端点符号确定两根 $\lambda,\mu$ 满足}
+\[
+ 3.7<\lambda<3.8,\qquad .79<\mu<.81,\qquad \lambda\mu=33325/11232>2.96 .
+\]
+\bi{They are multiplicatively independent. A relation $\lambda^i\mu^j=1$ gives $i+j=0$ by the quadratic norm, then $i=j=0$ because $\lambda/\mu>1$. In a column of the $m$th power, by spectral convolution [8], each eigenvalue $\lambda^i\mu^j$ with $i,j\ge0$, $i+j\le m$, has multiplicity $\binom m{i+j}\binom{i+j}i$.}{它们乘法独立。若 $\lambda^i\mu^j=1$，取二次域范数得 $i+j=0$，再由 $\lambda/\mu>1$ 得 $i=j=0$。由谱卷积 [8]，在第 $m$ 次幂的任一列束中，$i,j\ge0$ 且 $i+j\le m$ 时，特征值 $\lambda^i\mu^j$ 的重数为 $\binom m{i+j}\binom{i+j}i$。}
+
+\lead{A four-dimensional input.}{四阶输入}
+\bi{Let $J$ be the all-ones matrix. Set $y=(3-x)/2$ and $G(x)=(A(x),B(x))$ for $x\in I=[1/25,3/5]$, where}{以 $J$ 表示全一矩阵。令 $y=(3-x)/2$，对 $x\in I=[1/25,3/5]$ 取 $G(x)=(A(x),B(x))$，其中}
+\begin{equation}
+ A(x)=J+\diag(y,x,x,x),\qquad
+ B(x)=\begin{pmatrix}0&-2&-2&-2\\0&1-x&1&1\\0&1&1-x&1\\0&1&1&1-x\end{pmatrix}. \tag{5}
+\end{equation}
+\bi{For $j>1$, column $j$ of $B$ sums to $1-x$. The diagonal part of $A-D_j(A)-J$ sends that column to $-(1-x)\one$. Thus $AB=A\circ B\ne0$. Also $I_4/25\le A\le(11/2)I_4$ in the positive definite order. The three nonzero singular values of $B$ are $x,x,\sqrt{21-6x+x^2}$, by its Gram matrix.}{对 $j>1$，$B$ 的第 $j$ 列之和为 $1-x$。对角矩阵 $A-D_j(A)-J$ 将该列送到 $-(1-x)\one$。故 $AB=A\circ B\ne0$。按正定序还有 $I_4/25\le A\le(11/2)I_4$。由 Gram 矩阵得 $B$ 的三个非零奇异值为 $x,x,\sqrt{21-6x+x^2}$。}
+
+\bi{Only the first column is missing. On vectors with first entry and coordinate sum zero, $N_1(A)$ acts by $x$. On the complementary plane $(a,b,b,b)^\tr$ its matrix is}{缺失的只有第一列。在首项与坐标和均为零的二维子空间上，$N_1(A)$ 按 $x$ 倍伸缩。在互补平面 $(a,b,b,b)^\tr$ 上它的矩阵为}
+\[
+ R(x)=\begin{pmatrix}1&6/(5-x)\\ 1&3+x\end{pmatrix}.
+\]
+\bi{By (1), at step $m$ any missing column can be filled precisely when $x$ or a root of $R(x)$ belongs to}{由式 (1)，在第 $m$ 步，任一缺失列可补当且仅当 $x$ 或 $R(x)$ 的某个特征值属于}
+\[
+ \mathcal M_m=\{\lambda^{-i}\mu^{-j}:i,j\ge0,\ i+j\le m\}.
+\]
+
+
+\newpage
+\sect{15}{Prescribing the first hit}{指定首次命中时刻}
+\bi{An eigenvalue of $R(x)$ could give entry too early. The conjugate of $x$ provides a uniform way to exclude this possibility. Write $\mathcal M=\bigcup_m\mathcal M_m$, and denote conjugation in $\mathbb Q(\lambda)$ by a prime.}{$R(x)$ 的另一个特征值可能使进入时刻提前。借助 $x$ 的共轭可以统一排除这种可能。记 $\mathcal M=\bigcup_m\mathcal M_m$，以撇号表示 $\mathbb Q(\lambda)$ 上的共轭。}
+
+\lead{Lemma 6.}{引理 6}
+\bi{For each $x\in I$, at most one of $x$ and the two eigenvalues $r_-(x),r_+(x)$ of $R(x)$ can belong to $\mathcal M$, counting these as three separate tests.}{对每个 $x\in I$，在 $x$ 和 $R(x)$ 的两个特征值 $r_-(x),r_+(x)$ 这三项检验中，至多一项落入 $\mathcal M$。}
+
+\lead{Proof.}{证明}
+\bi{For $0\le u\le2$ the characteristic polynomial $F(u,z)=(z-1)(z-3-u)-6/(5-u)$ is negative at $1$ and $3$ and positive at $2/5$. For the last sign, $(3/5)(13/5+u)-6/(5-u)$ is concave and positive at both endpoints. Thus the two roots lie in $(2/5,1)$ and $(3,\infty)$.}{对 $0\le u\le2$，特征多项式 $F(u,z)=(z-1)(z-3-u)-6/(5-u)$ 在 $1$ 和 $3$ 处为负，在 $2/5$ 处为正。后一符号可由 $(3/5)(13/5+u)-6/(5-u)$ 的凹性及两端点为正得到。故两根分别在 $(2/5,1)$ 与 $(3,\infty)$ 内。}
+
+\bi{Put $\rho=\lambda\mu$. If $x=\lambda^{-i}\mu^{-j}$ then $0<x'<2$. Indeed for $i+j\le2$ we have $x'\le\mu^{-2}$, and otherwise $x'=\rho^{-i-j}/x\le25/\rho^3<1$. A residual root $z\in\mathcal M$ would give $F(x',z')=0$. Hence $zz'>(2/5)^2$. But $zz'$ is a nonpositive power of $\rho$, so $z$ is one of $1,\lambda^{-1},\mu^{-1}$. All three lie outside the allowed intervals.}{记 $\rho=\lambda\mu$。若 $x=\lambda^{-i}\mu^{-j}$，则 $0<x'<2$。当 $i+j\le2$ 时 $x'\le\mu^{-2}$，否则 $x'=\rho^{-i-j}/x\le25/\rho^3<1$。若另有根 $z\in\mathcal M$，则 $F(x',z')=0$，故 $zz'>(2/5)^2$。但 $zz'$ 是 $\rho$ 的非正整数次幂，故 $z$ 只能是 $1,\lambda^{-1},\mu^{-1}$ 之一，均在允许区间外。}
+
+\bi{If both residual roots belong to $\mathcal M$, then $x=r_-+r_+-4$ is in the field. Both conjugate roots are below $5/(2\rho)<1$, so $x'<0$. This contradicts $(1-r_-')(1-r_+')=F(x',1)=-6/(5-x')<0$.\done}{若两根都属于 $\mathcal M$，则 $x=r_-+r_+-4$ 在该域中。两共轭根都小于 $5/(2\rho)<1$，于是 $x'<0$。这与 $(1-r_-')(1-r_+')=F(x',1)=-6/(5-x')<0$ 矛盾。\done}
+
+\lead{Proof of Theorem C.}{定理 C 的证明}
+\bi{Given $d\ge1$, put $L=\log(\lambda/\mu)$ and $\theta=-\log\mu/L\in(0,1/2)$. Choose}{给定 $d\ge1$，令 $L=\log(\lambda/\mu)$、$\theta=-\log\mu/L\in(0,1/2)$。取}
+\begin{equation}
+ a=\left\lfloor\theta d+\frac{\log(5/3)}L\right\rfloor+1,\quad b=d-a,\qquad
+ x=\lambda^{-a}\mu^{-b}=\exp[L(\theta d-a)].\tag{6}
+\end{equation}
+\bi{Then $1\le a\le d$ since $\log(5/3)<\log\lambda$. Also $3\mu/(5\lambda)\le x<3/5$, so $x\in I$. By Lemma 6 and independence only $(i,j)=(a,b)$ contributes. Each missing column has nullity}{因 $\log(5/3)<\log\lambda$，有 $1\le a\le d$。又 $3\mu/(5\lambda)\le x<3/5$，故 $x\in I$。由引理 6 及乘法独立性，只有 $(i,j)=(a,b)$ 有贡献。每个缺失列对应的核维数为}
+\[
+ \boxed{\displaystyle 2\binom md\binom da}\qquad
+ \left(\binom md=0\ \bi{\text{ for }}{\text{ 当 }}m<d\right).
+\]
+\bi{Indeed $x$ contributes two directions, and its complementary plane contributes none. All $3^m$ missing columns become available together. Lemma 1 gives the count for $m\ge1$. At $m=0$ the same one-sided argument applies. This proves Theorem C.\done}{特征值 $x$ 贡献两个方向，互补平面没有贡献。全部 $3^m$ 个缺失列同时变得可补。对 $m\ge1$ 应用引理 1 即得分支数。$m=0$ 时沿用同一单侧论证。定理 C 得证。\done}
+
+\lead{Example.}{例}
+\bi{For $d=3$, the nullities through step four are $0,0,0,6,24$. At the third step the order is $108$ and the number of components through the point rises from one to $2^{27}$.}{取 $d=3$，从起点到第四步的核维数依次为 $0,0,0,6,24$。第三步的矩阵阶数为 $108$，经过该点的分支数从一增至 $2^{27}$。}
+
+\lead{Arithmetic and conditioning.}{有理参数与条件数}
+\bi{The only rational parameters giving finite entry are $\rho^{-1},\rho^{-2}$. For rational $x$, a nonrational residual hit would give its conjugate as a second hit, excluded by Lemma 6. Rational members of $\mathcal M$ have $i=j$ by independence. These values miss both residual intervals, and only the two displayed powers lie in $I$.}{有限步进入的有理参数只有 $\rho^{-1},\rho^{-2}$。若 $x$ 有理而命中的剩余根无理，则共轭根也会命中，与引理 6 矛盾。由乘法独立性，$\mathcal M$ 中有理元必须满足 $i=j$。这些值都避开剩余根的两个区间，其中只有上述两项在 $I$ 内。}
+
+\bi{In (6) we have $x>1/8$. Also $A<5I_4$ since $1/(5-y)+3/(5-x)<1$ by the bounds in §14 and the rank-one update criterion. Thus $\kappa_2(A)<40$ and $\|B\|_2\|B^\dagger\|_2<40$, using the Moore–Penrose inverse for the singular $B$.}{式 (6) 给出 $x>1/8$。由第 14 节的界有 $1/(5-y)+3/(5-x)<1$，故秩一修正判据给出 $A<5I_4$。因此 $\kappa_2(A)<40$，且 $\|B\|_2\|B^\dagger\|_2<40$。这里对奇异的 $B$ 使用 Moore–Penrose 逆。}
+
+
+\newpage
+\sect{16}{Counting entry parameters and incident components}{进入参数与经过点的分支计数}
+\lead{Corollary 7.}{推论 7}
+\bi{Let $H_M(u,v)$ count distinct $x\in(u,v)\subset I$ entering by step $M$ in (5). Then}{对式 (5) 的输入族，记 $H_M(u,v)$ 为 $(u,v)\subset I$ 内至迟在第 $M$ 步进入的不同参数个数。则}
+\[
+ H_M(u,v)=\frac M L\log\frac{v\det R(v)}{u\det R(u)}+o(M).
+\]
+\bi{Finite entry is countable and dense, with unbounded times in each interval. Almost every input parameter never enters.}{有限步进入的参数可数且稠密，在每一段中的等待时间都无界。几乎所有参数永不进入。}
+
+\lead{Proof.}{证明}
+\bi{Each $g=x,r_-,r_+$ is strictly increasing. At $F(x,z)=0$, $F_x=(1-z)(2-2x+z)/(5-x)$, so $-F_x/F_z>0$. A hit of degree $m$ means $\log g(x)/L=m\theta-i$ for $0\le i\le m$. Eventually all integer shifts landing in the specified log interval satisfy this bound. Independence makes $\theta$ irrational. The fractional parts of $m\theta$ are equidistributed, since each nonconstant Fourier mode averages to zero by a geometric sum, and interval indicators admit upper and lower trigonometric approximations in integral. Thus the mean count per degree is the log interval length divided by $L$. Lemma 6 permits addition without repetitions, giving the formula.\done}{三函数 $g=x,r_-,r_+$ 均严格递增。在 $F(x,z)=0$ 上有 $F_x=(1-z)(2-2x+z)/(5-x)$，故 $-F_x/F_z>0$。次数 $m$ 的命中等价于 $\log g(x)/L=m\theta-i$ 且 $0\le i\le m$。当 $m$ 充分大时，落入指定对数区间的整数平移均满足此界。由乘法独立性，$\theta$ 无理。几何求和表明各非常数傅里叶模式的平均趋零，区间指示函数又有积分任意接近的上下三角多项式逼近，故 $m\theta$ 的小数部分均匀分布。每个次数的平均计数为对数区间长度除以 $L$。由引理 6，三项相加无重复，即得公式。\done}
+
+\lead{Corollary 8.}{推论 8}
+\bi{Fix $m<d$ in Theorem C. There is an affine line of solutions of order $16\cdot3^m$ with a constant nonzero common product. Its component count is $2^{3\cdot3^m}$ off the origin of the line parameter and $2^{4\cdot3^m}$ at the origin.}{在定理 C 中固定 $m<d$。存在一条 $16\cdot3^m$ 阶解直线，其非零共同乘积恒定。参数非零时经过的分支数为 $2^{3\cdot3^m}$，参数为零时为 $2^{4\cdot3^m}$。}
+
+\lead{Proof.}{证明}
+\bi{Write $G_m=(X,Y)$ and form $G_m\boxtimes(V_t^\tr,U^\tr)$ using (3). The product is constant by (3). Each missing column has four descendants. Three always pass (1). For the fourth, triangularizing $D_i(X)^{-1}X$ and using the first pencil in §11 gives the determinant}{写 $G_m=(X,Y)$，用式 (3) 构造 $G_m\boxtimes(V_t^\tr,U^\tr)$。由式 (3) 知共同乘积恒定。每个缺失列产生四个新标签，其中三个总能通过式 (1) 的检验。对第四个，把 $D_i(X)^{-1}X$ 三角化并用第 11 节的第一列束，行列式为}
+\[
+ (-t)^{4\cdot3^m}\det X\,\det D_i(X)\,\det(X-D_i(X))^2.
+\]
+\bi{All three determinants are nonzero by (4), (5) and $m<d$. Apply Lemma 1.\done}{由式 (4)、(5) 及 $m<d$，三个行列式都非零。应用引理 1 即得。\done}
+
+\lead{Scope.}{适用范围}
+\bi{The tensor-product pencil rules are classical [4,5]. The component classification [2,3] is the geometric input. The entry times concern global incidence. They do not count local analytic branches or give a noise-tolerant membership test.}{张量积矩阵束规则已有文献 [4,5]。几何前提是分支分类 [2,3]。进入时刻描述全局分支归属，不能据此计算局部解析分支数，也不能保证含噪数据下的精确判定。}
+
+\newpage\sect{17}{Sources and reproducibility}{文献与复算}
+{\small\setlength{\parskip}{4pt}
+
+\newcommand{\bitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\bitem{1}{K. Copenhaver, J. Hiller and C. Sciortino. \href{https://doi.org/10.5642/jhummath.LUKM2785}{A Schur-fire Way to Make Matrix Products Coincide}. \textit{J. Humanistic Math.} 16 (2026), 29–40.}
+\bitem{2}{yemaodiaoling-max. \href{https://doi.org/10.5281/zenodo.25817716}{Irreducible components of ordinary–Hadamard product coincidence under deletion of equations}. Preprint v1.0.0 (2026).}
+\bitem{3}{yemaodiaoling-max. \href{https://doi.org/10.5281/zenodo.25819259}{Parametrizing the component strata of ordinary–Hadamard product coincidence}. Preprint v1.0.0 (2026).}
+\bitem{4}{J.-M. Gracia, L. Ortiz de Elguea and M.-J. Sodupe. \href{https://doi.org/10.1016/0024-3795(95)00364-9}{Matrix pencil generated by a tensor product from two matrix pencils}. \textit{Linear Algebra Appl.} 249 (1996), 289–310.}
+\bitem{5}{T. Košir. \href{https://doi.org/10.1016/0024-3795(95)00361-4}{Kronecker bases for linear matrix equations, with application to two-parameter eigenvalue problems}. \textit{Linear Algebra Appl.} 249 (1996), 259–288.}
+\bitem{6}{K.-w. E. Chu. \href{https://doi.org/10.1016/S0024-3795(87)90314-4}{The solution of the matrix equations $AXB-CXD=E$ and $(YA-DZ,YC-BZ)=(E,F)$}. \textit{Linear Algebra Appl.} 93 (1987), 93–105.}
+\bitem{7}{M. E. Shirokov. \href{https://arxiv.org/abs/1407.8524}{On channels with positive quantum zero-error capacity having vanishing $n$-shot capacity}. arXiv:1407.8524v5 (2015).}
+\bitem{8}{K. Mallahi-Karai and M. Mohammadi Yekta. \href{https://arxiv.org/abs/2112.10111}{Optimal linear sofic approximations of countable groups}. arXiv:2112.10111, Proposition 2.6(3).}
+\bitem{9}{A. Chhabra, S. R. Garcia and C. O'Neill. \href{https://arxiv.org/abs/2407.15571}{Numerical semigroups from rational matrices II: matricial dimension does not exceed multiplicity}. arXiv:2407.15571 (2024), Corollary 4.2.}
+}
+\lead{Proof dependencies.}{证明依赖}
+\bi{The classification [2] labels the components. The rectangle argument from [3] is recalled in §5. Classical pencil facts [4--6] explain the determinant calculation. Sections 2--4 establish the extension criterion and compare two sections. Sections 6--8 apply the pencil test to whole components and construct factors with identical incidence data. Sections 9--16 study individual first entry.}{分类 [2] 给出分支标签。第 5 节重述文献 [3] 的矩形论证。经典矩阵束结果 [4--6] 解释行列式计算。第 2 至 4 节建立延拓判据并比较两种截面，第 6 至 8 节将矩阵束检验用于整个分支，构造分支归属相同的因子。第 9 至 16 节讨论单点首次进入。}
+
+\lead{Reproduction.}{复算}
+\bi{The \href{https://yemaodiaoling-max.github.io/product-coincidence/embeddings/}{article page} links to the versioned source archive, both editions and exact checks. Run \texttt{python -B check\_embeddings.py} with SymPy. The checks cover identities and finite examples. All general claims rest on the proofs.}{\href{https://yemaodiaoling-max.github.io/product-coincidence/zh/embeddings/}{论文主页}提供版本化源码、双语正文与精确核验程序。安装 SymPy 后运行 \texttt{python -B check\_embeddings.py}。程序检查恒等式与有限算例，一般结论由正文证明。}
+
+{\footnotesize\color{grayblue}\bi{AI systems contributed to the mathematics, writing and checks. This manuscript has not undergone independent peer review.}{数学研究、写作与核验均有 AI 系统参与。本稿尚未经过独立同行评审。}\par}
+
+\end{document}

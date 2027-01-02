@@ -1,5 +1,11 @@
 # Change log · 更新记录
 
+## Tensor embeddings · Independent preprint v1.0.0 · 2027-01-02
+
+[Linear sections, tensor embeddings and return times](paper/embeddings.md) · [Zenodo 10.5281/zenodo.25888538](https://zenodo.org/records/25888538). Bilingual article, exact checks and a versioned source archive. The collection remains at v1.4.0.
+
+[张量积嵌入论文](paper/embeddings-zh.pdf)单独归档，区分方程延拓、整个分支的返回与单点首次进入。合集仍为 v1.4.0。
+
 ## Working notes · Unreleased
 
 Added a [family of terminal singularities](docs/notes/terminal.md), an interactive example, [sharp Fourier noise bounds](docs/notes/precision.md), resource tradeoffs and a parity theorem for coherent matching. Added two reproducible checks.

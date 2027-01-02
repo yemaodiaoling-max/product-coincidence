@@ -85,15 +85,15 @@ def papers():
             for suffix in ("md",) if key == "classification" else ("tex", "md"):
                 assert fields["doi"] in (base / f"{key}.{suffix}").read_text("utf-8")
             expected = {f"{key}-{lang}.pdf" for lang in ("en","zh")}
-            if key in {"powers", "classification", "strata"}:
+            if key in {"powers", "classification", "strata", "embeddings"}:
                 expected.add(f"{key}-source-{fields['version']}.zip")
             assert set(rec["sha256"]) == expected, key
             for name, digest in rec["sha256"].items():
                 assert hashlib.sha256((base / name).read_bytes()).hexdigest() == digest, name
-            if key in {"powers", "strata"}:
+            if key in {"powers", "strata", "embeddings"}:
                 from zipfile import ZipFile
                 with ZipFile(base / f"{key}-source-{fields['version']}.zip") as archive:
-                    for name in (f"{key}.bib", f"{key}.tex", f"check_{key}.py", *(["profile_atlas.py"] if key=="strata" else [])):
+                    for name in (f"{key}.bib", f"{key}.tex", f"check_{key}.py", *(["profile_atlas.py"] if key=="strata" else ["build_embeddings.py"] if key=="embeddings" else [])):
                         assert archive.read(name).decode().splitlines() == (base / name).read_text('utf8').splitlines(), name
             if key == "classification":
                 from zipfile import ZipFile
@@ -124,7 +124,7 @@ def check_reading_links(collection, entries):
             raise ValueError(f"{name} needs the current preprint DOI in the link label")
 
         for pub in entries:
-            if pub["slug"] not in {"classification", "powers", "strata"}:
+            if pub["slug"] not in {"classification", "powers", "strata", "embeddings"}:
                 continue
             key = pub["article"]
             if f"](paper/{key}.md)" not in text:
@@ -148,7 +148,7 @@ def render(output, local):
             assert (ROOT / folder / "notes" / (note["slug"] + ".md")).is_file()
     collection, questions = catalog()
     # Keep the geometric route together even when a new preprint is appended.
-    route = ["classification", "strata", "coordinates"]
+    route = ["classification", "strata", "coordinates", "embeddings"]
     entries.sort(key=lambda p: route.index(p["slug"]) if p["slug"] in route else len(route))
     check_reading_links(collection, entries)
     full = {name: read_asset(name, local) for name in ED["sha256"] if name.startswith("dual-")}
@@ -229,7 +229,8 @@ def render(output, local):
                 if independent:
                     key = pub["article"]
                     data = (ROOT / "paper" / ("" if pub.get("flat") else key) / f"{key}-{lang}.pdf").read_bytes()
-                    materials = docs + pub["guide"]
+                    materials = (REPO + "/blob/main/paper/embeddings.md" if key == "embeddings"
+                                 else docs + pub["guide"])
                 else:
                     data = full[f"product-coincidence-{ED['version']}-{lang}.pdf"]
                     materials = docs + "core/deletions.md"

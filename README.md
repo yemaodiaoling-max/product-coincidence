@@ -8,7 +8,7 @@ Try a 2 × 2 example first. [Compare matrix multiplication and element-wise mult
 
 ## Reading routes
 
-1. **Core papers** · [Components](paper/classification.md) → [Strata](paper/strata.md) → [Quadratic coordinates](paper/coordinates.md). Count the pieces, locate a solution, then parametrize it.
+1. **Core papers** · [Components](paper/classification.md) → [Strata](paper/strata.md) → [Quadratic coordinates](paper/coordinates.md). Count the pieces, locate a solution and parametrize it. [Tensor embeddings](paper/embeddings.md) follow it into higher orders.
 2. **External problems** · [Sharp port threshold](docs/notes/ports.md) · [Five settings for Fourier identification](docs/notes/fourier.md) · [Two observations and the full orbit](docs/notes/rectangles.md).
 3. **Proof advances** · [Four exceptional circulants](docs/notes/seven.md) · [Cyclic elimination](docs/notes/circulant.md) · [Conditional induction table](docs/notes/coverage.md).
 
@@ -16,7 +16,7 @@ Try a 2 × 2 example first. [Compare matrix multiplication and element-wise mult
 
 The [research map](docs/notes/index.md) separates published preprints from working notes and conditional steps. The notes are outside the archived editions.
 
-## Five independent preprints
+## Six independent preprints
 
 Start with the classification, then use the strata paper to locate a particular solution. Each title opens a guide to the proofs and checks. Cite the DOI in the same row as the paper.
 
@@ -25,6 +25,7 @@ Start with the classification, then use the strata paper to locate a particular 
 | [Irreducible components](paper/classification.md) | How do components change as equations are removed? | [EN](paper/classification-en.pdf) · [中文](paper/classification-zh.pdf) | [10.5281/zenodo.25817716](https://zenodo.org/records/25817716) · [BibTeX](paper/classification.bib) |
 | [Component strata](paper/strata.md) | Which components pass through a given solution? | [EN](paper/strata-en.pdf) · [中文](paper/strata-zh.pdf) | [10.5281/zenodo.25819259](https://zenodo.org/records/25819259) · [BibTeX](paper/strata.bib) |
 | [Quadratic coordinates](paper/coordinates.md) | Which entries determine two completions with one square root? | [EN](paper/coordinates-en.pdf) · [中文](paper/coordinates-zh.pdf) | [10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib) |
+| [Tensor embeddings](paper/embeddings.md) | When does a component return, and when does a point first enter? | [EN](paper/embeddings-en.pdf) · [中文](paper/embeddings-zh.pdf) | [10.5281/zenodo.25888538](https://zenodo.org/records/25888538) · [BibTeX](paper/embeddings.bib) |
 | [Squares and cubes](paper/powers.md) | Why do two tests suffice for all positive powers over the reals? | [EN](paper/powers-en.pdf) · [中文](paper/powers-zh.pdf) | [10.5281/zenodo.25817718](https://zenodo.org/records/25817718) · [BibTeX](paper/powers.bib) |
 | [Coupled diagonal shifts](paper/coupled-shifts/README.md) | How do perfect matchings count simultaneous singular shifts? | [EN](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文](paper/coupled-shifts/coupled-shifts-zh.pdf) | [10.5281/zenodo.25680364](https://zenodo.org/records/25680364) · [BibTeX](paper/coupled-shifts/CITATION.bib) |
 

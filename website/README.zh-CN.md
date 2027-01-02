@@ -6,10 +6,10 @@
 
 ## 保持三处一致
 
-分类、二次坐标、分支关联和幂判据各有独立 DOI。合集版本只读根目录 CITATION.cff。旧版对偶札记和文献背景仍由 edition.json 锁定。不要因为独立预印本升级就更改合集 DOI。
+papers.json 中各独立论文使用各自的 DOI。合集版本只读根目录 CITATION.cff。旧版对偶札记和文献背景仍由 edition.json 锁定。不要因为独立预印本升级就更改合集 DOI。
 
 1. 在 Zenodo 对既有预印本创建新版本，先预留版本 DOI。核对日期、标题、作者、双语文件和来源关系。保留单篇版本记录与项目合集的区别。
-2. 同步修改 paper/ 下对应的 .bib、导读和排版源稿，生成两份 PDF 和相应源码包。论文摘要和译名在 papers.json 中。分类、分支关联与幂判据的源码包命名为文章简称加 -source-版本号.zip，保留旧版存档。
+2. 同步修改 paper/ 下对应的 .bib、导读和排版源稿，生成两份 PDF 和相应源码包。论文摘要和译名在 papers.json 中。分类、张量积嵌入、分支关联与幂判据的源码包命名为文章简称加 -source-版本号.zip，保留旧版存档。
 3. 核对 Zenodo 原件后，更新 archive.json 内的版本、日期、DOI 和 SHA-256。更新根目录 CITING.md。三份根目录 README 指向固定导读，若其中显示版本信息也要更新。将关联改动作为一次发布核对。
 4. 构建会检查所有独立论文元数据、入口、PDF、各独立论文的源码包及对应引文。构建只比较已确认的存档清单，不自动登录 Zenodo。发布后用 DOI 解析器和网站的中英文下载逐项复核。
 5. 导读与开放问题保持原有网址。检查 Google Search Console 中的站点地图。定期按 DOI 和题名检查 OpenAlex、Semantic Scholar 与 Google Scholar，把合集和每篇文章分开记录。
@@ -53,3 +53,5 @@ python -B website/build.py --pdf-dir 正式发布附件目录
 ## 研究札记的维护
 
 主页按主干论文、外部问题和证明进展排序。外部问题的双语标题、摘要和复算入口集中在 [notes.json](notes.json)。更新结论时同步检查 [页面与示例](templates/note.html)、[交互计算](notes.js)、同名中英文正文及对应检查。构建程序核对两种正文和复算文件是否存在。工作稿链接指向主分支，归档论文保持固定版本。单独修改正文无需重新生成网站，修改网页摘要时必须同步更新元数据。
+
+更新张量积嵌入论文时，先运行 python -B paper/check_embeddings.py 和 python paper/build_embeddings.py，再将两份脚本、TeX、BibTeX 和许可证收入源码包。核对导读页码与三个文件的 SHA-256。

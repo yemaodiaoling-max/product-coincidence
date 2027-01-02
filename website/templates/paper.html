@@ -15,7 +15,15 @@
 <a class="link" href="{{ materials }}">{{ t("Proofs and examples","证明与算例") }} ↗</a></div>
 <aside><h2>{{ t("A concrete case","一个具体的例子") }}</h2><p>{{ item.example }}</p>
 {% if slug == 'classification' %}<a href="{{ home }}components/#d3-2">{{ t("Try deleting an equation","试着删去一条等式") }} →</a>{% endif %}</aside>
-{% if slug == 'strata' %}
+{% if slug == 'embeddings' %}
+<section id="route"><h2>{{ t("Reading guide","阅读路线") }}</h2>
+<p><a href="{{ home }}classification/">{{ t("Component classification","不可约分支分类") }}</a> → <a href="{{ home }}strata/">{{ t("Component strata","分支分层") }}</a> → {{ t("Tensor embeddings","张量积嵌入") }}</p>
+<ol class="route">
+{% for page,span,topic in [(2,'2–4',t('Extend a linear section and check the order-two exception','延拓线性截面与二阶例外')),(5,'5–7',t('Track a whole component','追踪整个分支')),(8,'8–9',t('Construct a prescribed return set','构造指定的返回集合')),(10,'10–17',t('Compute the first entry time of a point','计算单点首次进入时刻'))] %}
+<li><a href="{{ pdf }}#page={{ page }}"><span>{{ span }}</span>{{ topic }}</a></li>
+{% endfor %}</ol>
+<div class="links"><a href="{{ repo }}/blob/main/paper/check_embeddings.py">{{ t("Exact checks","精确复算") }} ↗</a><a href="{{ repo }}/raw/main/paper/embeddings-source-{{ version }}.zip">{{ t("Source archive","源码包") }} ↓</a></div></section>
+{% elif slug == 'strata' %}
 <section><h2>{{ t("Reading guide","阅读路线") }}</h2>
 <p>{{ t("The count concerns global components through the point. Local analytic branches can give a different number.", "文中的计数针对经过一点的全局不可约分支，局部解析分支数可能不同。") }}</p>
 <div class="links"><a href="{{ pdf }}#page=2">{{ t("All strata","分层总表") }} →</a><a href="{{ pdf }}#page=8">{{ t("Two examples","两组算例") }} →</a><a href="{{ pdf }}#page=10">{{ t("General bilinear systems","一般双线性方程") }} →</a></div>
@@ -39,6 +47,7 @@
 <div class="links"><a href="{{ home }}problems/">{{ t("Open problems","开放问题") }} →</a><a href="{{ repo }}/blob/main/paper/coordinates.md">{{ t("Source and exact tests","源码与精确检验") }} ↗</a></div></section>
 {% endif %}
 {% if slug in ['classification', 'coordinates'] %}<p><a href="{{ home }}strata/">{{ t("Read about component strata","延伸阅读 · 分支关联与参数化") }} →</a></p>{% endif %}
+{% if slug in ['strata','coordinates'] %}<p><a href="{{ home }}embeddings/">{{ t("Follow a solution into higher orders","追踪解在高阶的位置") }} →</a></p>{% endif %}
 <section class="ref"><h2>{{ t("Citation","引用") }}</h2>
 {% if independent %}<p>{{ t("Cite this preprint using its own DOI.", "引用这篇预印本时请使用其独立 DOI。") }}</p>
 {% else %}<p>{{ t("This paper appears in Ordinary–Hadamard product coincidence. Cite the collection DOI and specify Theorem A for the classification or Theorem B for the component maps.", "本文收录于《小代数 · 双积重合方程》。请引用所属工作稿的 DOI，分类注明定理 A，分支映射注明定理 B。") }}</p>{% endif %}

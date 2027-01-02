@@ -28,6 +28,14 @@ Cite Theorem 1 for the real test and Theorem 2 for the complex family. The older
 
 Cite Theorem B for the exact profiles, Theorems A and C for cardinality, and Proposition D for transfer. 精确关联型见定理 B，计数与几何见定理 A、C，推广见命题 D。
 
+## Linear sections and tensor embeddings
+
+> yemaodiaoling-max (2027). *Linear sections, tensor embeddings and return times for ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25888538](https://zenodo.org/records/25888538)
+
+[Article and checks](paper/embeddings.md) · [English PDF](paper/embeddings-en.pdf) · [中文 PDF](paper/embeddings-zh.pdf) · [BibTeX](paper/embeddings.bib)
+
+Use §§3–3a for extension, §6 for transfer, §§7–8 for return sets and §§9–16 for first entry. 延拓判据见第 3、3a 节，整分支对应见第 6 节，返回集合见第 7 至 8 节，首次进入见第 9 至 16 节。
+
 ## Quadratic coordinates
 
 > yemaodiaoling-max (2026). *Quadratic coordinates for ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib)

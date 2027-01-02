@@ -107,5 +107,27 @@
       "teaser": "一般情形下，数完美匹配就能得到解数，沿有向路径则能判断哪些坐标足以区分各解。",
       "example": "在一组四阶例子中，增加一个非零系数后，解数仍为 4，单值群的阶却从 4 增至 8。"
     }
+  },
+  {
+    "article": "embeddings",
+    "slug": "embeddings",
+    "flat": true,
+    "guide": "global/membership.md",
+    "label": {
+      "en": "Tensor embeddings",
+      "zh": "张量积嵌入"
+    },
+    "en": {
+      "title": "Linear sections, tensor embeddings and return times for ordinary–Hadamard product coincidence",
+      "teaser": "Two embeddings can give identical component memberships at every step, yet only one extends to independent coefficients.",
+      "abstract": "We study linear sections of AB = A ∘ B under Kronecker products. For nonzero common product we characterize the subspaces of Q − P on which a fixed embedding extends to PX = Q ∘ X, including an exceptional criterion in order two. Matrix pencils determine which components contain an entire image under an active factor. The return sets of the principal component realize all additive submonoids of the nonnegative integers. For each set we construct two integer factors with identical component memberships at every iterate and different extension behavior. A fixed active order-three factor realizes every positive first entry time on inputs of order four.",
+      "example": "With q = 4 the principal component returns every third step. With q = 5 it never returns at positive time. The two matrices keep the same ranks, zero pattern and common product. See page 9."
+    },
+    "zh": {
+      "title": "双积重合方程的线性截面、张量积嵌入与返回时刻",
+      "teaser": "两种嵌入可以让每个点在每一步都落入相同的分支，却只有一种允许拆开系数。",
+      "abstract": "我们研究张量积给出的双积重合方程线性截面，在共同乘积非零时刻画允许延拓到 PX = Q ∘ X 的扰动子空间，并给出二阶例外。矩阵束决定有效因子下整个分支的像落在哪里。主分支返回集合恰为非负整数的所有加法子幺半群。每个集合都能用两个整数因子实现，二者每步的分支归属一致，可延拓性却不同。固定一个三阶有效因子即可在四阶输入上实现任意正整数首次进入时刻。",
+      "example": "第 9 页的例子中，q = 4 时主分支每三步返回，q = 5 时再也不返回。两张矩阵的秩、零元位置和共同乘积都没有变化。"
+    }
   }
 ]
