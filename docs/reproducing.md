@@ -1,5 +1,7 @@
 # Reproducing the computations
 
+**Geometry across orders.** Run `python -B -m checks chord_geometry` from the repository root. [Source](../checks/chord_geometry.py) · [Lift formulas](../checks/lifts/chord_lifts.py) · [Scale witnesses](../checks/lifts/verify_scale_cover.py). Tests cover both order-four lines, the chart at orders 4 through 9, every defect rank at orders 2 through 7, primitive borders and two limiting cubics modulo 17. They do not certify the complex deformation, irreducibility after smoothing or pure-component adjacency.
+
 ## Working notes
 
 The [research map](notes/index.md) links the exact port examples, pencil, four modes, cyclic elimination and arithmetic coverage. Two supplemental cyclic checks retain cross-checks from the earlier frequency split. The last line simulates intensities only.

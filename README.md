@@ -9,6 +9,9 @@ Try a 2 × 2 example first. [Compare matrix multiplication and element-wise mult
 ## Reading routes
 
 1. **Core papers** · [Components](paper/classification.md) → [Strata](paper/strata.md) → [Quadratic coordinates](paper/coordinates.md). Count the pieces, locate a solution and parametrize it. [Tensor embeddings](paper/embeddings.md) follow it into higher orders.
+
+   **Geometry across orders · Working notes** · [Lift a chord](docs/notes/lifting.md) → [Compare two order-four examples](docs/notes/chord-chart.md) → [Classify attainable ranks](docs/notes/border-ranks.md). [Try the rank interval](https://yemaodiaoling-max.github.io/product-coincidence/lifting/) · [Proof drafts and research map](docs/notes/index.md)
+
 2. **External problems** · [Sharp port threshold](docs/notes/ports.md) · [Five settings for Fourier identification](docs/notes/fourier.md) · [Two observations and the full orbit](docs/notes/rectangles.md).
 3. **Proof advances** · [Four exceptional circulants](docs/notes/seven.md) · [Cyclic elimination](docs/notes/circulant.md) · [Conditional induction table](docs/notes/coverage.md).
 

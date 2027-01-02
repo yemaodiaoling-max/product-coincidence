@@ -55,3 +55,5 @@ For the strata paper run python -B paper/check_strata.py. Keep both Python files
 The homepage groups core papers, external problems and proof advances. Maintain both languages of the application titles, summaries and check names in [notes.json](notes.json). When a result changes, review the [page](templates/note.html), [interactive calculation](notes.js), both same-name manuscripts and the corresponding check together. The builder checks file presence. Working links follow main while archived references remain pinned. Text-only changes on GitHub require no site rebuild. Update the metadata whenever a web summary changes.
 
 For tensor embeddings, run python -B paper/check_embeddings.py and python paper/build_embeddings.py. Package both scripts, TeX, BibTeX and licenses. Verify guide page numbers and the three SHA-256 values.
+
+The geometry-across-orders page uses templates/lifting.html and lifting.js. Update both language texts in the same template. Keep the five working notes paired under docs/notes and docs-zh/notes. Test with python -B -m checks chord_geometry. Cite a commit until an edition is archived.

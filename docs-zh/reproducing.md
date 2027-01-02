@@ -1,5 +1,7 @@
 # 复现与证书
 
+**跨阶几何。** 在仓库根目录运行 `python -B -m checks chord_geometry`。[入口](../checks/chord_geometry.py) · [提升公式](../checks/lifts/chord_lifts.py) · [尺度见证](../checks/lifts/verify_scale_cover.py)。检验两条四阶直线、四至九阶坐标、二至七阶各误差秩、本原边框及模 17 的两组极限三次式。它们不验证复数域变形、平滑后的不可约性或纯点邻接证明。
+
 ## 研究札记
 
 [研究地图](notes/index.md)中的端口和矩阵束算例、四模态、循环消元与归纳表使用精确运算。另两项循环程序保留早期分频推导的交叉检验。最后一行只模拟读数。

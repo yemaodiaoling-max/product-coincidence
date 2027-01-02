@@ -1,5 +1,7 @@
 # Guide to the manuscript
 
+[Geometry across orders](notes/lifting.md) · [Range of defect ranks](notes/border-ranks.md) · [Two worked examples](notes/chord-chart.md)
+
 [Research map · Core papers, external problems and proof advances](notes/index.md)
 
 [Read by problem](dual/landscape.md) · [Dual determinants](dual/index.md) · [Priority and scope](dual/prior-art.md) · [Two-page PDF](../paper/dual/dual-en.pdf) · [Chinese PDF](../paper/dual/dual-zh.pdf)

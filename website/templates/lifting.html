@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="paper">
+<a class="back" href="{{ home }}#papers">← {{ t("Core results","主干成果") }}</a>
+<div class="label">{{ t("Geometry across orders · Working notes","跨阶几何 · 研究工作稿") }}</div>
+<h1>{{ title }}</h1>
+<p>{{ summary }}</p>
+<p>{{ t("Let F(A,B) = AB − A ∘ B. If P and Q solve the equation, the defect along their line is t(t − 1) F(Q − P). Every point except the endpoints therefore has the same defect rank r.","记 F(A,B) = AB − A ∘ B。若 P、Q 都是解，连线上的误差就等于 t(t − 1) F(Q − P)。所以除两个端点外，整条线上的误差秩 r 都相同。") }}</p>
+<h2>{{ t("Adding one index can remove one rank or add three","加一阶可以降一秩，也能升三秩") }}</h2>
+<p>{{ t("Choose a pair of order n with defect rank r. Keep both matrices in the upper left corner. The highlighted interval shows every possible rank after adding k rows and columns to each matrix. Here the new entries are unrestricted.","选定一对 n 阶矩阵，误差秩为 r。将它们完整保留在左上角，两侧各增加 k 行列。高亮区间包含所有能达到的误差秩。这里允许自由填写边框。") }}</p>
+<aside class="note-demo">
+<label for="n">{{ t("Original order","原阶数") }} · n = <span id="nv">4</span></label>
+<input id="n" type="range" min="2" max="24" value="4">
+<label for="r">{{ t("Original defect rank","原误差秩") }} · r = <span id="rv">1</span></label>
+<input id="r" type="range" min="0" max="4" value="1">
+<label for="k">{{ t("Added indices","增加阶数") }} · k = <span id="kv">1</span></label>
+<input id="k" type="range" min="0" max="24" value="1">
+<output id="interval" for="n r k" aria-live="polite">0 ≤ s ≤ 4</output>
+<svg viewBox="0 0 320 55" aria-hidden="true" style="width:100%;display:block">
+<path d="M15 18H305" stroke="currentColor" opacity=".14" stroke-width="10" stroke-linecap="round"/>
+<path id="span-rank" d="M15 18H247" stroke="var(--green)" stroke-width="10" stroke-linecap="round"/>
+<text x="15" y="48" text-anchor="middle" font-size="13" fill="currentColor">0</text>
+<text id="limit" x="305" y="48" text-anchor="middle" font-size="13" fill="currentColor">5</text>
+</svg>
+<div class="fine">max(0, r − k) ≤ s ≤ min(n + k, r + 3k)</div>
+</aside>
+<p>{{ t("Try n = 4 and r = 0. One step reaches ranks 0 through 3. Two steps reach all seven ranks at order six. The lower edge counts how many indices are needed to remove the defect.","试取 n = 4、r = 0。一步可以达到 0 至 3 秩。两步后，六阶的七种秩全部可达。区间下界则告诉我们至少还要加几阶才能消除误差。") }}</p>
+<h2>{{ t("Two lines of order four","两条四阶直线") }}</h2>
+<p>{{ t("A lift is active when the first matrix has no zero row and the second has no zero column. If the only possible residual is in entry (4,4), delete that row and column from the ordinary product and take the determinant H.","第一张矩阵无零行且第二张无零列时，称提升有效。若只有第 (4,4) 格可能有误差，就从普通乘积中删去这一行一列，计算剩余行列式 H。") }}</p>
+<p><strong>{{ t("First line.","第一条线。") }}</strong> 18H = 6400w² − 10560w + 4329. {{ t("Neither root lies between the two exact endpoints. Every interior point needs order six for an active lift.","两根都在精确端点所夹区间之外。每个内部点的有效提升都需要六阶。") }}</p>
+<p><strong>{{ t("Second line.","第二条线。") }}</strong> H ≡ 0. {{ t("The same coordinate construction now gives an entire active straight line of solutions of order five.","同一套参数化换一组输入，整条线就能提升成五阶有效解直线。") }}</p>
+<h2>{{ t("Proofs and verification","证明与复算") }}</h2>
+<ol>
+<li><a href="{{ current }}notes/lifting.md">{{ t("Main result · Lift the entire chord","主干 · 整条弦的提升") }}</a></li>
+<li><a href="{{ current }}notes/chord-chart.md">{{ t("Construction · Both order-four examples","构造 · 两组四阶参数") }}</a></li>
+<li><a href="{{ current }}notes/border-ranks.md">{{ t("Rank interval and higher ranks","秩区间与高秩提升") }}</a></li>
+</ol>
+<p>{{ t("Two proof drafts await independent review.","另有两份证明草稿待独立复核。") }} <a href="{{ current }}notes/chord-graph.md">{{ t("Component adjacency","分支邻接") }}</a> · <a href="{{ current }}notes/scale-cover.md">{{ t("Six choices of border scale","六重覆盖") }}</a></p>
+<div class="actions"><a class="btn" href="{{ repo }}/blob/main/checks/chord_geometry.py">{{ t("Exact checks","精确复算") }} ↗</a><a href="{{ home }}coordinates/">{{ t("Quadratic coordinates","二次坐标") }} →</a></div>
+<p class="fine">{{ t("These notes track the current repository. Cite a commit for this material. Archived preprints retain their original DOIs.","工作稿随仓库更新，引用时请标注提交版本。已归档论文沿用原 DOI。") }}</p>
+</article>
+<script defer src="{{ root }}{{ assets['lifting.js'] }}"></script>
+{% endblock %}

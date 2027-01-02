@@ -9,6 +9,9 @@
 ## 阅读路线
 
 1. **主干论文**　[不可约分支](paper/classification.md) → [解的分层](paper/strata.md) → [二次坐标](paper/coordinates.md)。依次看全体解、给定解的位置和参数表示。再用[张量积嵌入](paper/embeddings.md)跟踪解在高阶的位置。
+
+   **跨阶几何 · 工作稿**　[整条弦的提升](docs-zh/notes/lifting.md) → [两组四阶算例](docs-zh/notes/chord-chart.md) → [完整秩区间](docs-zh/notes/border-ranks.md)。[交互试算](https://yemaodiaoling-max.github.io/product-coincidence/zh/lifting/) · [待复核的邻接与覆盖证明](docs-zh/notes/index.md)
+
 2. **外部问题**　[端口失效的临界误差](docs-zh/notes/ports.md) · [五组输入辨认傅里叶器件](docs-zh/notes/fourier.md) · [两次观测与整条轨道](docs-zh/notes/rectangles.md)。
 3. **证明进展**　[七阶的四个例外](docs-zh/notes/seven.md) · [循环行列式消元](docs-zh/notes/circulant.md) · [归纳表的覆盖范围与前提](docs-zh/notes/coverage.md)。
 

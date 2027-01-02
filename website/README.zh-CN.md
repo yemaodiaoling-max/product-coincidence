@@ -55,3 +55,5 @@ python -B website/build.py --pdf-dir 正式发布附件目录
 主页按主干论文、外部问题和证明进展排序。外部问题的双语标题、摘要和复算入口集中在 [notes.json](notes.json)。更新结论时同步检查 [页面与示例](templates/note.html)、[交互计算](notes.js)、同名中英文正文及对应检查。构建程序核对两种正文和复算文件是否存在。工作稿链接指向主分支，归档论文保持固定版本。单独修改正文无需重新生成网站，修改网页摘要时必须同步更新元数据。
 
 更新张量积嵌入论文时，先运行 python -B paper/check_embeddings.py 和 python paper/build_embeddings.py，再将两份脚本、TeX、BibTeX 和许可证收入源码包。核对导读页码与三个文件的 SHA-256。
+
+跨阶几何页由 templates/lifting.html 与 lifting.js 生成。两种语言在同一模板中维护。五份工作稿在 docs/notes 与 docs-zh/notes 下成对更新，运行 python -B -m checks chord_geometry 复算。正式归档前以提交版本引用。

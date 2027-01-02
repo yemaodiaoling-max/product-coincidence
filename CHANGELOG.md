@@ -1,5 +1,11 @@
 # Change log · 更新记录
 
+## Geometry across orders · Working notes · Unreleased
+
+[Chord lifts](docs/notes/lifting.md), [rank intervals](docs/notes/border-ranks.md), two quadratic examples and exact checks. The adjacency and six-sheeted cover arguments are marked for review. These notes do not change any archived paper or collection DOI.
+
+[整弦提升](docs-zh/notes/lifting.md)、[秩区间](docs-zh/notes/border-ranks.md)、两组坐标算例与精确复算。分支邻接、六重覆盖单列为待复核证明。原有论文及合集 DOI 保持不变。
+
 ## Tensor embeddings · Independent preprint v1.0.0 · 2027-01-02
 
 [Linear sections, tensor embeddings and return times](paper/embeddings.md) · [Zenodo 10.5281/zenodo.25888538](https://zenodo.org/records/25888538). Bilingual article, exact checks and a versioned source archive. The collection remains at v1.4.0.

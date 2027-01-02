@@ -158,13 +158,13 @@ def render(output, local):
         raise ValueError("Expected only the public Search Console HTML tag content")
     # Fingerprint the actual bytes so cached assets never mask a new layout or formula.
     assets = {}
-    for name in ("logo.svg", "site.css", "count.js", "products.js", "notes.js"):
+    for name in ("logo.svg", "site.css", "count.js", "products.js", "notes.js", "lifting.js"):
         src = HERE / name
         digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
         assets[name] = f"{src.stem}-{digest}{src.suffix}"
         shutil.copyfile(src, output / assets[name])
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "terminal", "problems", *slugs, *(p["slug"] for p in entries)]
+    pages = ["", "matrix-vs-elementwise", "matrix-square", "components", "dual", "terminal", "lifting", "problems", *slugs, *(p["slug"] for p in entries)]
     urls = set()
     for lang, locale in [("en", "en"), ("zh", "zh-Hans")]:
         en = lang == "en"
@@ -197,6 +197,13 @@ def render(output, local):
                      t("Two full-support matrices of order 41 illustrate the difference between kernel dimension and determinant multiplicity.",
                        "两个四十一阶全非零矩阵揭示了核维数与行列式重数的关系。"))
         }
+        info["lifting"] = (
+            t("Lifting a line of matrix pairs to higher order", "把矩阵对的整条直线提升到高阶"),
+            t("Keep the original matrices as corners. How many rows and columns make every point between two solutions of AB = A ∘ B an exact solution?",
+              "保留原矩阵作为左上角块。加多少行列，才能让 AB = A ∘ B 的两个解之间的每一点也都成为精确解？"))
+        for name in ("lifting", "border-ranks", "chord-chart", "scale-cover", "chord-graph"):
+            if not (ROOT / t("docs", "docs-zh") / "notes" / (name + ".md")).is_file():
+                raise FileNotFoundError(name)
         info["terminal"] = (
             t("Terminal singularities at invertible solutions", "可逆解处的终端奇点"),
             t("Even when both complex matrices are invertible and every entry is nonzero, one local branch of AB = A ∘ B can have a large tangent space. Explore how it grows with the block sizes.",

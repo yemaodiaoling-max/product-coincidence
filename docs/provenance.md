@@ -1,5 +1,7 @@
 # Provenance and authorship
 
+The [chord project](notes/lifting.md) combines AI-assisted derivations, independent model sessions and editorial review. Bilinearity gives the chord identity. The single-entry test, active border formulas and [full-support deformation](notes/scale-cover.md) use the specific product equation. The [adjacency argument](notes/chord-graph.md) and degree-six argument are drafts. No priority claim or external peer review is implied. Cite the repository commit for these notes.
+
 ## Working notes
 
 The [research map](notes/index.md) includes AI-assisted derivations and editorial synthesis. Separate AI sessions checked the port, Fourier, involution and order-seven arguments. Reproduction includes exact algebra and synthetic readings. The notes have no independent peer review. The references provide context and do not establish priority.

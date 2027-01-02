@@ -1,5 +1,7 @@
 # 研究目录
 
+[跨阶几何](notes/lifting.md) · [误差秩区间](notes/border-ranks.md) · [两组算例](notes/chord-chart.md)
+
 [研究地图 · 主干论文、外部问题与证明进展](notes/index.md)
 
 [按问题读](dual/landscape.md) · [对偶行列式](dual/index.md) · [文献与归属](dual/prior-art.md) · [两页简介](../paper/dual/dual-zh.pdf) · [English PDF](../paper/dual/dual-en.pdf)
