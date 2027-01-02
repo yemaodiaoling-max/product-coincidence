@@ -47,5 +47,15 @@
       "embeddings-zh.pdf": "6261601eb204fef637b81dc630d5f7ebbd64df31a554699848030bfb802f8b4d",
       "embeddings-source-1.0.0.zip": "b79719e0c6f9f61b33864a95607253fb59169d6f992adbdd5e3d7cc9bedba986"
     }
+  },
+  "lifts": {
+    "doi": "10.5281/zenodo.25894796",
+    "version": "1.0.0",
+    "date": "2027-01-02",
+    "sha256": {
+      "lifts-en.pdf": "c3c5b51c06e79dcb7ba9a5a1da7de494b795b531bdff0081c811267a56a0911e",
+      "lifts-zh.pdf": "1ca5a75da7528909c1eaf24fccd276fd5477d2fe05fe542714b322e1de8eadea",
+      "lifts-source-1.0.0.zip": "d9a6160f7f515f606791d5afff60d3c2758f0d301ab674b9cee076db7383c95c"
+    }
   }
 }

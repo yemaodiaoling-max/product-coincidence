@@ -1,6 +1,6 @@
 # Adjacency of components by rank-one chords
 
-**Proof draft · Independent review pending** · [Research map](index.md) · [Membership test](../global/membership.md) · [Chord rank](lifting.md) · [中文对照](../../docs-zh/notes/chord-graph.md)
+[Preprint](../../paper/lifts.md) · [Research map](index.md) · [Membership test](../global/membership.md) · [Chord rank](lifting.md) · [中文对照](../../docs-zh/notes/chord-graph.md)
 
 Work over the complex numbers in order $n\ge4$. Join two exact pairs when $\delta=1$ exactly. The zero pair is isolated. An edge records the ordinary cost. Active liftability is a separate question.
 
@@ -22,7 +22,7 @@ All these neighbors lack at least two rows and two columns, so belong to the pri
 
 Call a point pure if it belongs to just one component. Use $X_S$ for the column family and $Y_T$ for its row counterpart. A pure point of $X_S$ has no zero first-matrix row and second-matrix column support exactly $S$. All missing columns have invertible shifts. These conditions also suffice by the membership test. Thus two pure points on different components have positive chord rank, by any missing column active on the other side or its row analogue.
 
-**Draft claim.** The minimum is always one. Here are the details to review. At a general active pair all shifts have corank one. The row and column relation matrices $L,K$ of the [fourth-order witness](scale-cover.md) can be taken entrywise nonzero and diagonally inequivalent. Indeed the witness has
+**Theorem B.** The minimum is always one. At a general active pair all shifts have corank one. The row and column relation matrices $L,K$ of the [fourth-order witness](scale-cover.md) can be taken entrywise nonzero and diagonally inequivalent. Indeed the witness has
 
 $$
 L_{11}L_{22}K_{12}K_{21}\ne L_{12}L_{21}K_{11}K_{22}.

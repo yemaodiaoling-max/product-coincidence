@@ -129,5 +129,27 @@
       "abstract": "我们研究张量积给出的双积重合方程线性截面，在共同乘积非零时刻画允许延拓到 PX = Q ∘ X 的扰动子空间，并给出二阶例外。矩阵束决定有效因子下整个分支的像落在哪里。主分支返回集合恰为非负整数的所有加法子幺半群。每个集合都能用两个整数因子实现，二者每步的分支归属一致，可延拓性却不同。固定一个三阶有效因子即可在四阶输入上实现任意正整数首次进入时刻。",
       "example": "第 9 页的例子中，q = 4 时主分支每三步返回，q = 5 时再也不返回。两张矩阵的秩、零元位置和共同乘积都没有变化。"
     }
+  },
+  {
+    "slug": "lifts",
+    "article": "lifts",
+    "flat": true,
+    "guide": "notes/scale-cover.md",
+    "label": {
+      "en": "Active lifts",
+      "zh": "有效整弦提升"
+    },
+    "en": {
+      "title": "Active lifts of chords for ordinary–Hadamard product coincidence",
+      "teaser": "Every point on a line can lift by one index. Choosing the lift algebraically along the line may require degree 2n − 2.",
+      "abstract": "We study the lines joining exact solutions of AB = A ∘ B. A lift preserves both old blocks and requires every row of the first matrix and every column of the second to be nonzero. For every n ≥ 4 we construct an irreducible family of rank-one defect chords dominating the first endpoint. For a general member each finite complex point lifts by one index. A one-index lift over the rational function field requires an extension of least degree 2n − 2, and the scale has full symmetric Galois group. A polynomial lift needs exactly two indices. The minimum ordinary chord cost between pure points of any two distinct components is one.",
+      "example": "In order four the generic scale has six choices. Continuation around loops realizes every permutation. Adding a second index allows a polynomial formula instead. See pages 10–11 and 14–15."
+    },
+    "zh": {
+      "title": "双积重合方程的有效整弦提升",
+      "teaser": "沿一条直线，每一点都能有效增一阶。要用代数公式统一选取提升，最低扩域次数却能达到 2n − 2。",
+      "abstract": "我们研究连接双积重合方程两个精确解的直线。有效提升保留两个原主块，并要求第一矩阵每行、第二矩阵每列都非零。对任意 n ≥ 4，构造一个向第一端点投影稠密的不可约秩一误差弦族。对该族的一般成员，每个有限复参数点都能有效增一阶。增一阶的最小扩域次数为 2n − 2，尺度的伽罗瓦群为全对称群。整条线的有效多项式提升恰需增两阶。另证不同不可约分支的纯点之间，普通提升最低代价为一。",
+      "example": "四阶时，一般尺度有六个选择。沿闭路延拓，可以实现六个根的任意置换。多加一个指标后，就能写出统一的多项式公式。见第 10–11、14–15 页。"
+    }
   }
 ]

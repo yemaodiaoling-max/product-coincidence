@@ -1,6 +1,6 @@
 # 成果来源与研究说明
 
-[跨阶弦研究](notes/lifting.md)由 AI 辅助推导、分组研究并汇总审读。弦恒等式来自双线性，单格判据、有效边框与[满支撑变形](notes/scale-cover.md)依赖具体乘积方程。[邻接证明](notes/chord-graph.md)与六次覆盖证明仍为草稿。未作优先权认定，未经外部同行评议。请用仓库提交版本引用。
+[有效整弦提升](../paper/lifts.md)由人工智能辅助推导并经多轮独立模型复核。普通代价使用秩分解。加权核关系、升阶消去和纯点构造依赖双积重合方程。程序核验有限见证，解析证明仍需同行审阅。
 
 ## 新增研究札记
 
@@ -47,3 +47,9 @@
 英文翻译和第二轮证明审读使用了 AI 辅助。中英文稿同步修订，篇号和编号公式两版对应。主要勘误与核验边界见[复核说明](../REVIEW.md)。
 
 另有六次独立 AI 复核，涉及局部几何和傅里叶推广。修订稿覆盖不等分块，区分加权极限与原局部空间，并允许末次输入偏移变化。这些工作稿尚未经过外部同行评审。
+
+相关方法见[F. Sottile and T. Yahl, Galois Groups in Enumerative Geometry and Applications, Thm. 1](https://arxiv.org/abs/2108.07905).
+
+相关方法见[I. Degani, J. Schiff and D. Tannor, Commuting Extensions and Cubature Formulae, Thm. 2](https://arxiv.org/abs/math/0408076).
+
+相关方法见[M. Aldi, S. Gharibian and D. Rudolph, An unholy trinity, Thm. 1](https://arxiv.org/abs/2412.19623).

@@ -28,6 +28,14 @@ Cite Theorem 1 for the real test and Theorem 2 for the complex family. The older
 
 Cite Theorem B for the exact profiles, Theorems A and C for cardinality, and Proposition D for transfer. 精确关联型见定理 B，计数与几何见定理 A、C，推广见命题 D。
 
+## Active lifts of chords
+
+> yemaodiaoling-max (2027). *Active lifts of chords for ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25894796](https://zenodo.org/records/25894796)
+
+[Article and checks](paper/lifts.md) · [English PDF](paper/lifts-en.pdf) · [中文 PDF](paper/lifts-zh.pdf) · [BibTeX](paper/lifts.bib)
+
+See §§4–10 for the sharp degree on a dominant family, §11 for pure endpoints and §12 for monodromy.
+
 ## Linear sections and tensor embeddings
 
 > yemaodiaoling-max (2027). *Linear sections, tensor embeddings and return times for ordinary–Hadamard product coincidence*. Preprint v1.0.0. [Zenodo · 10.5281/zenodo.25888538](https://zenodo.org/records/25888538)

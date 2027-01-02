@@ -1,0 +1,440 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,newpxmath}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=0.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\usepackage{xcolor,fancyhdr,booktabs,graphicx}
+\usepackage[unicode]{hyperref}
+\newif\ifzh
+\ifdefined\Chinese\zhtrue\fi
+\newcommand{\bi}[2]{\ifzh#2\else#1\fi}
+\definecolor{ink}{HTML}{122F42}
+\definecolor{sea}{HTML}{006963}
+\definecolor{grayblue}{HTML}{475C71}
+\definecolor{rust}{HTML}{A14123}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={yemaodiaoling-max},
+pdftitle={\bi{Active lifts of chords for ordinary--Hadamard product coincidence}{双积重合方程的有效整弦提升}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\ifzh\linespread{1.30}\else\linespread{1.09}\fi
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{sea}\bi{ORDINARY–HADAMARD PRODUCT COINCIDENCE}{双积重合方程}}
+\fancyhead[R]{\footnotesize\sffamily\color{grayblue}\bi{ACTIVE CHORD LIFTS}{整弦提升}}
+\fancyfoot[L]{\footnotesize\sffamily\color{grayblue}\href{https://doi.org/10.5281/zenodo.25894796}{10.5281/zenodo.25894796}\quad / \quad v1.0.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[3]{\pdfbookmark[1]{#1\space\bi{#2}{#3}}{sec#1}{\sffamily\bfseries\fontsize{16}{19}\selectfont\raggedright\color{ink}\textcolor{rust}{#1}\quad\bi{#2}{#3}\par}\nobreak}
+\newcommand{\lead}[2]{\par\noindent{\bfseries\color{sea}\bi{#1}{#2}}\hspace{.55em}\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\ensuremath{\square}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\nr}{\operatorname{null}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{diag}}
+\newcommand{\Z}{\mathbb Z}
+\setCJKmonofont{FandolFang-Regular.otf}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tx}{\mathsf T}
+\newcommand{\diagv}[1]{D_{#1}}
+\newcommand{\Sec}[3]{\clearpage\sect{#1}{#2}{#3}}
+\newcommand{\bitem}[2]{\par\hangindent=1.9em\makebox[1.9em][l]{[#1]}#2\par}
+\newcommand{\theo}[2]{\par\medskip{\sffamily\bfseries\color{sea}\bi{#1}{#2}}\par}
+\newcommand{\subtitle}[2]{{\sffamily\bfseries\large\color{ink}\bi{#1}{#2}}\par}
+\newcommand{\repo}{https://github.com/yemaodiaoling-max/product-coincidence}
+\sloppy
+{\raggedright\sffamily\bfseries\fontsize{20}{24}\selectfont\color{ink}
+\bi{Active lifts of chords for ordinary--Hadamard product coincidence}{双积重合方程的有效整弦提升}\par}
+\medskip
+\subtitle{A sharp degree bound in every order from four on}{从四阶起每一阶都可达到的扩域次数界}
+\medskip
+{\sffamily yemaodiaoling-max \quad / \quad \bi{Preprint}{预印本} \quad / \quad v1.0.0 \quad / \quad 2027-01-02\par}
+\bigskip
+\sect{1}{How much does a moving lift cost?}{沿直线选取提升的代价}
+\bi{Over $\C$, write $F(X,Y)=XY-X\circ Y$ and $E=-F$. A pair is exact if $F=0$, and active if every row of $X$ and every column of $Y$ is nonzero. A lift preserves both leading principal blocks and makes the pair exact. An active lift also requires the enlarged pair to be active.}{在 $\C$ 上记 $F(X,Y)=XY-X\circ Y$，$E=-F$。称 $F=0$ 的矩阵对为精确解。若 $X$ 每行、$Y$ 每列均非零，称其有效。提升要求保留两个左上主块，并使大矩阵对成为精确解。有效提升还要求大矩阵对有效。}\par
+\bi{For ordered exact endpoints $P,Q$ of order $n$, put}{给定两个有序的 $n$ 阶精确端点 $P,Q$，记}\par
+\[
+ (X,Y)=P+z(Q-P),\qquad \delta(P,Q)=\rk F(Q-P).
+\]
+\bi{Ordinary affine lifts cost exactly $\delta$ new indices. Even when the active cost is one at every nonendpoint, choosing one lift algebraically over the entire base can require a field extension of large degree.}{普通仿射提升恰需增加 $\delta$ 阶。即使每个复参数处都只需至多增一阶就能有效提升，沿整条直线作代数选择仍可能需要很大的扩域次数。}\par
+\theo{Theorem A. Sharp generic degree on a dominant family}{定理 A　覆盖一般起点的一族弦上的精确次数}
+\bi{Let $n\ge4$. In the incidence of ordered active exact endpoints with both differences invertible and $F(Q-P)$ of rank one with no zero entry, there exists an irreducible component of dimension $n^2+2n-1$ dominating the first endpoint. For its general member the following hold.}{设 $n\ge4$。考虑两个矩阵差都可逆、$F(Q-P)$ 秩一且逐项非零的有序有效精确端点对。此关联空间中存在一个维数为 $n^2+2n-1$ 的不可约分支，投到第一端点稠密。在该分支的一般点有以下结论。}\par
+\begin{enumerate}
+\item
+\bi{The entire affine line is active. Every finite point admits an active lift by one index.}{整条仿射直线有效。每个有限参数处都有增一阶的有效提升。}\par
+\item
+\bi{Over $\C(z)$ the least degree of a finite extension supporting such a lift is $2n-2$. Every admissible finite degree is divisible by this number. The scale has full symmetric group (\S12).}{在 $\C(z)$ 上，使这种提升存在的最小有限扩域次数为 $2n-2$，并且任何可行有限次数均为它的倍数。尺度的伽罗瓦群是全对称群（第 12 节）。}\par
+\item
+\bi{An active polynomial lift requires exactly two new indices.}{沿整条直线作有效多项式提升恰需增两阶。}\par
+\end{enumerate}
+\lead{Theorem B.}{定理 B}
+\bi{Between any two distinct irreducible components of the exact locus in these orders, the minimum of $\delta$ over pure endpoints is one. A pure point lies on just one component.}{在上述阶数，精确解空间任意两个不同不可约分支之间，纯端点的 $\delta$ 最小值为一。纯点指只属于一个分支的点。}\par
+
+\Sec{2}{The border equations}{新增行列必须满足的方程}
+\bi{Bilinearity and the two endpoints give $F(X,Y)=z(z-1)F(Q-P)$. A width-$k$ lift must cancel this by a product through $k$ coordinates. Conversely, factor $F(Q-P)=UV$ through $\delta$ coordinates. Then}{双线性和两个端点给出 $F(X,Y)=z(z-1)F(Q-P)$。增 $k$ 阶时，必须用经过 $k$ 维空间的乘积抵消误差。反过来取内维数为 $\delta$ 的分解 $F(Q-P)=UV$，则}\par
+\[
+ \begin{pmatrix}X&zU\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}Y&0\\(1-z)V&0\end{pmatrix}
+\]
+\bi{are exact. This proves the ordinary minimum. For positive cost, requiring both cross blocks to vanish at one endpoint precludes a differentiable lift by the product rule.}{构成精确解，普通最低代价得证。代价为正时，若要求两个交叉块在同一端点都为零，乘积求导法则立即排除可微提升。}\par
+\lead{One active index.}{有效增一阶}
+\bi{Suppose $E=h uv^T$ with constant nonzero vectors and a quadratic $h$ with two distinct roots. Off its zeros any width-one lift has the form}{设 $E=h uv^T$，两向量为非零常向量，二次式 $h$ 有两个不同的根。在非根处，增一阶的提升必为}\par
+\[
+ \begin{pmatrix}X&xu\\a&c\end{pmatrix},\qquad
+ \begin{pmatrix}Y&b\\yv^T&d\end{pmatrix},\qquad xy=h.
+\]
+\bi{With $D_w=\diag(w)$, the remaining equations are}{记 $D_w=\diag(w)$，剩余方程为}\par
+\[
+ a(Y-yD_v)+cyv^T=0,\quad (X-xD_u)b+xud=0,\quad ab=0 .
+\]
+\bi{Each of the first two kernels has dimension at least one, counting the corner coordinate. If either has higher dimension, orthogonality is automatic for a suitable nonzero choice and all its maximal minors vanish. Otherwise the signed maximal minors generate the two lines. Their pairing on the old coordinates is, up to sign, $xyH$, where}{计入右下角坐标，前两个核的维数都至少为一。如有一个维数更高，则能选择非零向量满足正交，且对应的极大子式全为零。否则，带符号的极大子式生成两条核线。取旧坐标配对，除符号外得到 $xyH$，其中}\par
+\[
+ \boxed{H(z,x,y)=v^T\adj(Y-yD_v)\adj(X-xD_u)u.}
+\]
+\bi{Thus at an active old point with $h\ne0$, lifting is equivalent to $H=0$ for some scale $x\ne0$, over any field in question. At a zero of $h$ simply append a scalar unit to each matrix.}{因此在 $h\ne0$ 的有效旧点上，提升等价于某个尺度 $x\ne0$ 满足 $H=0$。这一结论在所用的各个域上均成立。在 $h$ 的零点，两矩阵各直和一个单位标量即可。}\par
+\bi{If the line is active throughout, a polynomial choice requires $x$ to be a nonzero constant times a monic divisor of $h$. This condition together with the identity $H=0$ suffices. Solve over the function field, clear denominators and remove the polynomial gcd separately from each kernel vector. The equations are separately homogeneous. Neither primitive vector can vanish at a finite point.}{若全线有效，多项式选择要求 $x$ 为 $h$ 的首一因式乘非零常数。此条件加上恒等式 $H=0$ 即充分。在函数域求解，把两个核向量分别清分母、约去多项式公因子。方程对二者分别齐次，所得本原向量在有限点均不会整体消失。}\par
+
+\Sec{3}{The extra index and a single residual entry}{多加一阶与单格误差}
+\lead{A uniform polynomial lift.}{统一的多项式提升}
+\bi{Write $E=uw^T$ with $w=hv$. Take a primitive polynomial column $(b^T,a)^T$ satisfying $(X-D_u)b+ua=0$, possible by the excess of one unknown. Multiplication gives an active exact pair whenever the old line is active.}{写成 $E=uw^T$，其中 $w=hv$。取满足 $(X-D_u)b+ua=0$ 的本原多项式列 $(b^T,a)^T$，这由未知数比方程多一个保证。直接相乘可知，只要原直线有效，下式就是有效精确解。}\par
+\[
+ \widehat X=\begin{pmatrix}X&u&-u\\0&0&1\\0&0&1\end{pmatrix},
+ \qquad
+ \widehat Y=\begin{pmatrix}Y&b&0\\w^T&a&1\\0&0&1\end{pmatrix}.
+\]
+\lead{One cell.}{单格}
+\bi{If $u=e_i,v=e_j$, the adjugates in $H$ delete the changed row and column. By the adjugate product identity the test becomes}{若 $u=e_i,v=e_j$，$H$ 中的伴随矩阵删去了发生变化的行和列。由乘积的伴随恒等式，判据化为}\par
+\[
+ H=(-1)^{i+j}\det (XY)_{\widehat i,\widehat j}.
+\]
+\bi{Hence there is no scale choice left to make. A single nonzero value of this minor rules out a lift at that point if $h\ne0$, and a nonzero polynomial rules out a generic lift even after field extension.}{尺度从判据中消失。在 $h\ne0$ 处，只要该子式不为零就无法提升。若它不是零多项式，则即使扩域也无法在一般点提升。}\par
+\lead{An example used again in \S11.}{第 11 节还会用到的例子}
+\bi{Use the affine coordinate $w$ here in place of the normalized chord coordinate. Take}{此处用仿射坐标 $w$ 代替归一化弦参数。取}\par
+{\small\[
+ X=\begin{pmatrix}1&1&0&1\\-1&-1&-1&2\\w+7&2w+10&8&6w+14\\-w-3&-3w-5&w-1&-8w-8\end{pmatrix},
+\quad
+ Y=\begin{pmatrix}1&0&4w+4&4w\\1&1&-5w-7&-w-1\\-3&-2&2-2w&w+5\\-1&-1&w+3&w+1\end{pmatrix}.
+\]}
+\bi{Direct expansion gives}{直接展开得到}\par
+\[
+ \begin{aligned}
+ F(X,Y)&=2(w^2-13)e_3e_4^T,\\
+ \det (XY)_{\widehat3,\widehat4}&=-16(w+1)(w+2),\\
+ \det(X-D_{X_{*4}})&=-4(w^2-13).
+ \end{aligned}
+\]
+\bi{Both endpoints $w=\pm\sqrt{13}$ are active. The minor obstructs width one at the generic point. A second example with a vanishing minor and an affine active lift is included in the check script.}{两个端点 $w=\pm\sqrt{13}$ 均有效。该子式阻止一般点增一阶。配套脚本另含一个子式恒为零且有有效仿射提升的例子。}\par
+\lead{What changes with full support?}{全支撑的作用}
+\bi{When no entry of either vector is zero, both scales can occur with degree $n-1$. The next sections construct actual chords for which all resulting sheets belong to one irreducible curve.}{两个向量逐项非零时，两个尺度都可能达到 $n-1$ 次。下面构造实际的弦，使由此产生的所有根都属于同一条不可约曲线。}\par
+
+
+\Sec{4}{Constructing chords through a prescribed point}{从指定起点构造弦}
+\bi{Let $P=(A,B)$ be active and exact, with both matrices invertible and $dF$ onto. Assume the following shifts have corank one. Use rows of $L$ and columns of $K$ for their respective relations.}{设 $P=(A,B)$ 为有效精确解，两矩阵可逆，且 $dF$ 满射。假设下列移位矩阵余秩均为一。用 $L$ 的行和 $K$ 的列分别记录对应关系。}\par
+\[
+ R_i=B-D_{B_{i*}},\quad S_j=A-D_{A_{*j}},\quad
+ R_i L_{i*}^T=0,\quad K_{*j}^T S_j=0.
+\]
+\bi{Choose nonzero generators by local minor charts. Seek pairwise distinct scalars $s_i,t_j$ avoiding $0,-1$. Put $Z_{ij}=1/(s_i-t_j)$. Require}{用局部子式坐标选取非零生成元。取两两不同且避开 $0,-1$ 的标量 $s_i,t_j$。置 $Z_{ij}=1/(s_i-t_j)$。要求}\par
+\[
+ (L\circ Z)v=0,\qquad u^T(K\circ Z)=0,\qquad u_1=v_1=1 .
+\]
+\bi{Both weighted matrices must have corank one, both vectors must have full support, and the two determinants must have invertible Jacobian in $s_1,s_2$. We call these data transverse.}{两个加权矩阵都应余秩一，两个向量都逐项非零，且两个行列式关于 $s_1,s_2$ 的雅可比矩阵可逆。下文称这样的资料为横截资料。}\par
+\lead{Deformation.}{变形}
+\bi{Restrict each row of $U$ to a fixed complement of the corresponding row of $A$ and each column of $V$ similarly for $B$. Write $G=F(U,B),J=F(A,V)$. Solve}{令 $U$ 每行落在 $A$ 对应行所张直线的固定补空间中，$V$ 每列对 $B$ 做同样处理。写 $G=F(U,B),J=F(A,V)$。求解}\par
+\[
+ G+J+\epsilon F(U,V)=0,\qquad D_{1+s}G+JD_{1+t}=uv^T .
+\]
+\bi{At zero, $G=-J=(uv^T)\circ Z$. Each restricted row map onto $L_{i*}^{\perp}$ and column map onto $K_{*j}^{\perp}$ is an isomorphism. Thus the weighted equations are exactly the compatibility conditions.}{零参数时 $G=-J=(uv^T)\circ Z$。限制后的行映射到 $L_{i*}^{\perp}$、列映射到 $K_{*j}^{\perp}$ 均为同构。故加权方程恰为相容条件。}\par
+\bi{The square derivative in $U,V,u_{2:n},v_{2:n},s_1,s_2$ is invertible. Indeed, eliminate the variations of $G,J$ entrywise. This leaves the linearized weighted kernel equations after dividing out the nonzero row and column factors. Projecting to their cokernels gives the two determinant differentials up to units, by the rank-one adjugate formula. These kill the shift variations, normalization kills the kernel variations and the complements give uniqueness.}{关于 $U,V,u_{2:n},v_{2:n},s_1,s_2$ 的方阵导数可逆。逐项消去 $G,J$ 的变化，再除以非零的行列因子，得到加权核方程的线性化。投影到余核，由秩一伴随公式得到两个行列式微分，只差非零倍数。故移位变化为零，归一化使核向量变化为零，补空间保证其余变化唯一。}\par
+\bi{The implicit function theorem now gives a second exact endpoint}{由隐函数定理得到第二个精确端点}\par
+\[
+ Q=\big(D_{1+s}(A+\epsilon U),(B+\epsilon V)D_{1+t}\big),
+ \qquad -F(Q-P)=\epsilon uv^T .
+\]
+\bi{Indeed row and column scaling preserve exactness, and the cross terms give the last equality. Both differences are invertible near zero. For small nonzero $\epsilon$ the line stays active because every row of $G$ and column of $J$ stays nonzero, excluding proportional endpoint directions.}{行列缩放保持精确性，交叉项给出末式。零附近两个差均可逆。充分小的非零 $\epsilon$ 下，$G$ 每行和 $J$ 每列均非零，排除了对应端点向量共线，故全线有效。}\par
+
+\Sec{5}{Three coefficients and two limiting polynomials}{三个系数与两个极限多项式}
+\bi{For the chord of \S4 put $m=n-1$ and $h=\epsilon z(z-1)$. Use the scale equation from \S2, retaining its dependence on the deformation. Set}{对第 4 节的弦，令 $m=n-1$，$h=\epsilon z(z-1)$。沿用第 2 节的尺度方程，保留它对变形参数的依赖。记}\par
+\[
+ \begin{aligned}
+ T(z,x)&=x^m H(z,x,h/x),\\
+ a&=v^T\adj(Y)\one,\quad b=\one^T\adj(X)u,\quad k=[x^m]T.
+ \end{aligned}
+\]
+\bi{The extreme coefficients are}{两端系数为}\par
+\[
+ [x^{2m}]T=(-1)^m\Big(\prod_i u_i\Big)a,\qquad
+ [x^0]T=(-1)^m h^m\Big(\prod_j v_j\Big)b .
+\]
+\bi{The degree bounds in $z$ for $a,b,k$ are $m,m,2m$. Indeed in the middle coefficient matching powers of the two scales cost two degrees in the old matrices per power of $h$. Homogenize each test to its bound.}{关于 $z$，$a,b,k$ 的次数上界依次为 $m,m,2m$。中间系数中，两尺度的幂次必须相等；每出现一次 $h$，旧矩阵的总次数就少二。各式按上界齐次化。}\par
+\lead{Pointwise existence.}{逐点存在}
+\bi{Whenever $T$ is nonzero and has a nonzero algebraic root, some admissible degree is at most $2m$. If it vanishes identically, scale one suffices.}{只要 $T$ 不是零多项式且有非零代数根，就有不超过 $2m$ 的可行次数。若恒为零，尺度取一即可。}\par
+\bi{If the three tests have pairwise disjoint zero sets in $\PP^1$, at least two distinct terms survive at every nonendpoint. After removing a power of the scale we have a nonconstant polynomial with nonzero constant, hence a nonzero complex root. This open condition can be checked at zero deformation before taking small nonzero values.}{若三个检验式在 $\PP^1$ 上两两无公共零点，则在每个非端点至少保留两个不同幂次。约去尺度的幂，得到常数项非零的非常数多项式，故有非零复根。此开条件可先在零变形处检验，再取充分小的非零参数。}\par
+\lead{Two limits.}{两个极限}
+\bi{Denote zero deformation by a subscript zero. Here}{下标零表示零变形。此时}\par
+\[
+ X_0=(I+zD_s)A,\quad Y_0=B(I+zD_t),\quad
+ H_x=H_0(z,q,0),\quad H_y=H_0(z,0,q).
+\]
+\bi{The two polynomials share constant coefficient $k_0$. We will require a simple finite zero of this coefficient off the endpoints and nonvanishing at both endpoints. At fixed nonzero first scale the limit of $T$ is $x^mH_x(z,x)$. In the reciprocal scale the analogous limit is $y^mH_y(z,y)$.}{两多项式的常数项均为 $k_0$。要求它在两个端点均非零，在端点外有有限单根。固定非零第一尺度时，$T$ 的极限为 $x^mH_x(z,x)$。换到倒数尺度，相应极限为 $y^mH_y(z,y)$。}\par
+\bi{For the induction also retain the constant and leading row coefficients of}{为便于归纳，还保留下式的常数行和最高次行}\par
+\[
+ v^T\adj(Y_0)\adj(X_0-qD_u)
+\]
+\bi{before multiplying by $u$. Require their independence over $\C(z)$, and the same after transpose and exchange. Sections 6--9 construct these data. Section 10 joins the two limits.}{即在乘上 $u$ 之前，要求这两行在 $\C(z)$ 上线性无关。转置交换后也作同样要求。第 6 至 9 节构造这些资料，第 10 节连接两个极限。}\par
+
+\Sec{6}{A reproducible start in order four}{可复算的四阶起点}
+\bi{All numbers on this page until lifting are taken modulo $17$. Use}{本页在提升到特征零之前均按模 $17$ 计算。取}\par
+\[
+ A=\begin{pmatrix}0&1&0&1\\15&0&1&3\\9&14&1&13\\2&0&2&15\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&4&8&13\\16&1&13&0\\1&16&0&4\\1&3&4&13\end{pmatrix}.
+\]
+\bi{Here $F=0$, the determinants are $4,12$, and the derivative has rank $16$. Normalize every relation by its first coordinate. All shifts have corank one. The following data give weighted coranks one and the displayed determinant derivative.}{此时 $F=0$，两个行列式为 $4,12$，导数秩为 $16$。所有关系向量均按第一坐标归一化。各移位矩阵均余秩一。下列资料给出两个余秩一的加权矩阵和所示的行列式导数。}\par
+\[
+ \begin{array}{ll}
+ s=(4,1,14,13),&t=(15,2,10,12),\\
+ u^T=(1,10,16,5),&v^T=(1,14,5,1)
+ \end{array}
+ \qquad
+ \frac{\partial(\det(L\circ Z),\det(K\circ Z))}{\partial(s_1,s_2)}
+ =\begin{pmatrix}8&12\\3&14\end{pmatrix}.
+\]
+\bi{The first two coordinates of the row tests of \S5 give determinants $6,8$ at $z=0$ using unsigned leading rows. The three tests are}{用不带符号的最高次行，在 $z=0$ 取第 5 节行检验的前两坐标，行列式为 $6,8$。三个检验式为}\par
+\[
+ \begin{aligned}
+ a_0&=-6z^3-2z^2-8z+4,\qquad b_0=-3z^3-4z^2+3z-1,\\
+ k_0&=-z^4+2z^3-5z^2+5z+7 .
+ \end{aligned}
+\]
+\bi{They are pairwise coprime also at infinity. The last polynomial is squarefree at finite points and nonzero at both endpoints. The two cubics specialize as follows.}{齐次化后仍两两互素。末式的有限根均为单根，且两端均非零。两个三次式的特化如下。}\par
+\[
+\begin{array}{c|cc}
+ &z=0&z=1\\\hline
+ H_x&-4q^3-8q^2-8q+7&-5q^3-7q^2+2q+8\\
+ H_y&2q^3+4q^2+5q+7&-7q^3+7q^2-3q+8
+\end{array}
+\]
+\bi{At zero neither cubic has a rational root, so both are irreducible over $\mathbb F_{17}(z)$ by specialization without degree loss. A geometric split would be three linear factors permuted transitively by Frobenius. At one there are simple rational roots $5,4$ respectively. A unique linear factor contains each such point, forcing a fixed factor. This is impossible.}{在零处两式都无有理根，特化没有降次，故在 $\mathbb F_{17}(z)$ 上均不可约。若几何分裂，只能分成被 Frobenius 传递置换的三个一次因子。在一处分别有简单有理根 $5,4$。每个这样的点只落在一个一次因子上，迫使它被固定，矛盾。}\par
+\lead{Lifting the data.}{提升资料}
+\bi{Fix free coordinates at integer representatives. For the equations $F=0$ and the two determinants, minor charts give a block triangular nonsingular Jacobian in the remaining coordinates. The shifts stay singular by activity. The two shift variables are solved together with the pivot coordinates of the original equations. Hensel lifting yields a characteristic-zero point. Its finitely generated field embeds in $\C$. Nonvanishings persist, and a simple root lifts over a finite unramified extension. A geometric factorization would descend to a finite extension of the coefficient field. Extend the valuation, clear base denominators, normalize each factor to minimum valuation zero and reduce. The product survives and the degree in $q$ does not drop, contradicting geometric irreducibility in the residue field.}{自由坐标固定为整数代表。对 $F=0$ 和两个行列式，子式坐标给出关于其余坐标的可逆块三角雅可比矩阵。有效性保证移位矩阵仍奇异。将两个移位变量与原方程的主元坐标联立求解。用 Hensel 提升得到特征零点，其坐标生成的有限生成域可嵌入 $\C$。非零条件保留，单根在有限非分歧扩张中提升。若几何可约，分解可下降到系数域的有限扩张。延拓赋值，清去底变量分母，把各因子的最小赋值归零再约化。乘积不消失且关于 $q$ 不降次，与剩余域上几何不可约矛盾。}\par
+
+
+\Sec{7}{Increasing the order without losing a sheet}{升一阶时保住新的一根}
+\lead{Inductive data.}{归纳资料}
+\bi{Use the witness of \S6. We maintain all of the following at order $n$, with $m=n-1$.}{从第 6 节的见证出发。设 $m=n-1$。在 $n$ 阶保留下列条件。}\par
+\begin{enumerate}
+\item
+\bi{The transverse starting data of \S4, including invertibility, surjectivity of $dF$, distinct nonzero shifts avoiding $-1$, and full kernel support.}{第 4 节的横截初始资料，包括可逆性、$dF$ 满射、移位互异非零且避开 $-1$、两核满支撑。}\par
+\item
+\bi{Both limiting polynomials are irreducible of degree $m$ in the scale over the base function field. The three tests in \S5 have pairwise disjoint projective zero sets. The central test has a simple root away from both endpoints and is nonzero at the endpoints.}{两个极限多项式在底参数函数域上均不可约，尺度次数为 $m$。第 5 节三个检验式的射影零点集两两不交。中间检验式在两个端点均非零，并在两端之外有单根。}\par
+\item
+\bi{For each limiting polynomial the row coefficients at the constant and highest powers, before contraction with the last vector, are generically independent.}{对每个极限多项式，在与末向量收缩之前，常数项与最高次项的系数行一般线性无关。}\par
+\end{enumerate}
+
+\lead{Coordinates for the step.}{升阶坐标}
+\bi{Invert the base variable, $r=1/z$, and divide the scale by $z$. This is an invertible change over the function field. Work with}{置 $r=1/z$，并将尺度除以 $z$。这是函数域上的可逆变换。记}\par
+\[
+ X=D_{r+s}A,\quad Y=BD_{r+t},\quad M=X-qD_u,\quad
+ \ell=v^TY^{-1},\qquad P(r,q)=\ell\adj(M)u .
+\]
+\bi{Here $P$ is the first limiting polynomial up to a nonzero base factor. Swapping $(A,B,s,t,u,v)$ with $(B^T,A^T,t,s,v,u)$ gives the other one. The new shifts will be $\sigma,\theta$. Put $r_0=-\sigma$. For general $r_0$ choose a simple root $q_0$ of $P(r_0,q)$ such that}{这里 $P$ 与第一极限多项式只差一个非零底因子。把 $(A,B,s,t,u,v)$ 换成 $(B^T,A^T,t,s,v,u)$ 得另一式。新移位记为 $\sigma,\theta$，置 $r_0=-\sigma$。对一般的 $r_0$ 可取 $P(r_0,q)$ 的单根 $q_0$，使}\par
+\[
+ \ell(r_0)\adj M(r_0,q_0)\ne0 .
+\]
+\bi{Indeed, if the row vanished at all $m$ distinct roots then each entry, of degree at most $m$, would be a constant multiple of the scalar polynomial, contradicting condition 3. Make the dual choice at $-\theta$. Avoid all old test zeros and poles at both new positions.}{否则该行在 $m$ 个不同根处全零，每个分量次数至多 $m$，均为标量多项式的常数倍，与条件 3 矛盾。在 $-\theta$ 作对偶选择。两个新位置均避开旧检验式的零点和极点。}\par
+
+\lead{An exact perturbation.}{精确扰动}
+\bi{Choose general columns $c,d$ with $c^Td=0$. For a small complex parameter $\tau$, construct an exact pair}{取一般列向量 $c,d$ 满足 $c^Td=0$。对小复参数 $\tau$ 构造精确对}\par
+\[
+ A'=\begin{pmatrix}A+O(\tau^2)&-\tau Ad+O(\tau^2)\\ \tau c^T&1\end{pmatrix},
+ \qquad B'=\begin{pmatrix}B+O(\tau^2)&\tau d\\-\tau c^TB+O(\tau^2)&1\end{pmatrix}.
+\]
+\bi{The last equation is exactly $\tau^2c^Td=0$. The other equations have a block triangular derivative with blocks $dF,I,I$ in the old variables and the two unspecified borders. Fix a nonsingular minor and use the implicit function theorem. The linear terms are those displayed. Releasing the fixed borders restores full surjectivity for $\tau\ne0$, since the missing equation depends only on those borders and now has nonzero derivative.}{末式恰为 $\tau^2c^Td=0$。其余方程对旧变量和两条待定边框的微分分块三角，对角块为 $dF,I,I$。固定一个可逆子式，用隐函数定理得到上式的一阶项。对 $\tau\ne0$ 放开固定边框后，末式只依赖这些变量且微分非零，故恢复满射。}\par
+
+\Sec{8}{A cancellation at the added index}{新增指标处的消去}
+\bi{At $\tau=0$ the old shifts of the matrices have gained a unit block. The two new shifted matrices are $B\oplus0,A\oplus0$. Thus their kernel relations extend analytically, with $L'=L\oplus1,K'=K\oplus1$ at zero. The weighted determinants acquire a factor $1/(\sigma-\theta)$ each. Adjust only $s_1,s_2$ analytically to keep them zero. The required coranks and transverse derivative persist. The prime denotes the enlarged system, not differentiation.}{在 $\tau=0$ 处，旧平移矩阵多一个单位块，新增的两张平移矩阵是 $B\oplus0,A\oplus0$。因此核关系可解析延拓，在零处有 $L'=L\oplus1,K'=K\oplus1$。加权行列式各多因子 $1/(\sigma-\theta)$。只需解析调整 $s_1,s_2$ 便能保持两式为零，余秩和横截性保持。撇号表示升阶。}\par
+
+\bi{Write $o$ for the old indices and $*$ for the new one. Normalize the last kernel relations by their last entries. The unweighted equations give}{旧指标记为 $o$，新指标记为 $*$。以末格归一化新核关系。未加权方程给出}\par
+\[
+ (L'_{*o})^T=-\tau B^{-1}d+O(\tau^2),\qquad
+ (K'_{o*})^T=-\tau c^TA^{-1}+O(\tau^2).
+\]
+\bi{The weighted kernel equations then give, with $\eta=\sigma-\theta$,}{再用加权核方程，记 $\eta=\sigma-\theta$，得到}\par
+\[
+ v'_*=-\tau\eta\,\ell(r_0)d+O(\tau^2),\qquad
+ u'_*=\tau\eta\, c^TA^{-1}D_{s-\theta}^{-1}u+O(\tau^2).
+\]
+\bi{Both leading coefficients are nonzero for general choices. Put $\rho=u'_*$, of exact order one in $\tau$. The last component of the enlarged rational row satisfies}{一般选择下两首项均非零。记 $\rho=u'_*$，它关于 $\tau$ 恰为一阶。分块求逆得到扩展有理行的末分量}\par
+\[
+ \ell'_*(r)=\frac{v'_*}{r+\theta}-\tau\ell(r)d+O(\tau^2),
+ \qquad \boxed{\ell'_*(r_0+\rho\zeta)=O(\tau^2)} .
+\]
+\bi{The estimate is uniform for bounded $\zeta$. The two terms of order one cancel because $r_0+\theta=-\eta$. This is where the weighted kernel equations affect the scale cover.}{估计对有界 $\zeta$ 一致。由 $r_0+\theta=-\eta$，两个一阶项相消。加权核方程正是在这里影响尺度覆盖。}\par
+
+\lead{Other open conditions.}{其余开条件}
+\bi{Put $p=\adj(X)u$ and $l=v^T\adj(Y)$, so $a=l\one,b=\one^Tp,k=lp$ at zero chord deformation. In the direct sum limit the three tests become}{令 $p=\adj(X)u$，$l=v^T\adj(Y)$，弦变形为零时 $a=l\one,b=\one^Tp,k=lp$。直和极限下三个检验式依次变为}\par
+\[
+ (r+\theta)a,\qquad (r+\sigma)b,\qquad (r+\theta)(r+\sigma)k .
+\]
+\bi{The only new common zeros are at the two added positions. At $r_0$ the last row of $X'$ vanishes. Hence $p'_o=O(\tau^2)$ and $p'_*=\rho\det X(r_0)+O(\tau^2)$, by the cofactor formula. Also $l'_*=O(\tau)$. Thus the simple zeros of $b'$ and $k'$ move respectively to first order and at most by $O(\tau^2)$. They separate. The other position is dual. The old simple root persists.}{新公共零点只可能在新增两处。在 $r_0$，$X'$ 末行消失。由余子式公式，$p'_o=O(\tau^2)$，$p'_*=\rho\det X(r_0)+O(\tau^2)$，且 $l'_*=O(\tau)$。于是 $b'$ 的单根有非零一阶位移，$k'$ 的单根只移动 $O(\tau^2)$，两者分开。另一位置对偶，旧单根也保持。}\par
+
+\bi{For condition 3, at an ordinary fixed base value restrict the constant row to the old coordinates. Its limit is a nonzero multiple of the old constant row. Divide the leading row by $\rho$ before restricting. Its limit is the old leading row up to sign, by diagonality of $D_{u'}$. The dual argument applies as well.}{检验条件 3 时，固定一般底点，将常数行限制在旧坐标上，其极限为旧常数行的非零倍。先将最高次行除以 $\rho$ 再限制，由 $D_{u'}$ 对角可知其极限只与旧最高次行差一个符号。对偶情形相同。}\par
+
+\Sec{9}{The escaping root cannot split off}{排除独立逸出的根}
+\bi{Assume along a sequence $\tau\to0$, $\tau\ne0$, that the enlarged polynomial factors over $\C(r)$. Clear pure base denominators and homogenize in $q$ to degree $m+1$ with coordinates $[Q:W]$. Take projective coefficient limits of the factors. Their base degrees are bounded by the total base degree, since degrees in the base add under multiplication. The product of the nonzero limits, up to base factors, is}{假设沿某列 $\tau\to0$，$\tau\ne0$，升阶多项式在 $\C(r)$ 上可约。清除底参数分母，将 $q$ 齐次化到 $m+1$ 次，坐标记为 $[Q:W]$。各因子取射影系数极限。底次数在乘积下相加，故各因子的底次数有统一上界。不计纯底因子，非零极限的积为}\par
+\[
+ (r-r_0)W P^{\rm hom}(r,Q,W).
+\]
+\bi{By old irreducibility the only possible split has degrees $m$ and one. The linear factor tends to $W$ up to base factors. Write its root as $b_\tau(r)$. It escapes to infinity off finitely many exceptional base points.}{由旧不可约性，分解只能为 $m$ 次和一次。一次因子除纯底因子外趋于 $W$。记其根为 $b_\tau(r)$。除有限个特殊底点以外，它趋于无穷远。}\par
+
+\bi{Take a small closed disc about $r_0$ on which the old leading coefficient has no zeros or poles and the rational rows have no poles. Choose its boundary to avoid the limiting exceptional points and old branch values. The new leading coefficient divided by $\rho$ tends uniformly to the negative of the old one. Thus $b_\tau$ is holomorphic there. The sum of roots is $(r-r_0)/\rho+O(1)$ by the next coefficient, since at zero the polynomial is $(r-r_0)P$. The other roots remain bounded on the boundary. The maximum principle gives}{在 $r_0$ 周围取小闭圆盘，使旧首项无零极点，相关有理行无极点。边界避开极限特殊点及旧分歧值。新首项除以 $\rho$ 后一致趋于旧首项的负数。因此 $b_\tau$ 在圆盘上全纯。零处多项式为 $(r-r_0)P$，由次高项知根和为 $(r-r_0)/\rho+O(1)$。边界上其他根一致有界。最大模原理给出}\par
+\[
+ b_\tau(r)=(r-r_0)/\rho+O(1)
+\]
+\bi{throughout the disc. The bounded remainder has bounded derivative on a smaller disc. Passing to a subsequence, $b_\tau(r_0+\rho\zeta)\to\zeta+C$ locally uniformly for a constant $C$.}{在整盘成立。缩小圆盘后，由柯西估计余项导数有界。取子列，$b_\tau(r_0+\rho\zeta)\to\zeta+C$ 在紧集上一致成立，其中 $C$ 为常数。}\par
+
+\lead{The local calculation.}{局部计算}
+\bi{At $r=r_0+\rho\zeta$ write $M'$ in blocks. Its top left block $N$ is $M(r_0,q)+O(\tau)$. Its last column above the corner is $-\tau X(r_0)d+O(\tau^2)$, its bottom left is $O(\tau^2)$, and its corner is $\rho(\zeta-q)$. Expanding cofactors, using the cancellation from \S8, gives}{在 $r=r_0+\rho\zeta$ 对 $M'$ 分块。左上块 $N$ 为 $M(r_0,q)+O(\tau)$。右上列为 $-\tau X(r_0)d+O(\tau^2)$，左下行为 $O(\tau^2)$，末格为 $\rho(\zeta-q)$。展开余子式并使用第 8 节的消去，得到}\par
+\[
+ \frac{\ell'\adj(M')u'}{\rho}
+ =(\zeta-q)\ell'_o\adj(N)u'_o+
+ \tau\,\ell(r_0)\adj M(r_0,q)X(r_0)d+O(\tau^2).
+\]
+\bi{Indeed, the upper left adjugate block differs from the corner times $\adj N$ by terms using both off-diagonal blocks. The upper right block is exactly minus $\adj N$ times the upper right column. No inverse of $N$ is used.}{伴随矩阵左上块与末格乘 $\adj N$ 之差，每项都用到两个非对角块。右上块恰为负的 $\adj N$ 乘原右上列。这里无须假定 $N$ 可逆。}\par
+
+\bi{Substitution gives $C P(r_0,\zeta+C)=0$ identically, so $C=0$. By Rouché's theorem there are $\zeta_\tau\to q_0$ with $b_\tau(r_0+\rho\zeta_\tau)=q_0$. The first term is now $o(\tau)$ because $P(r_0,q_0)=0$. The coefficient of $\tau$ in the second term is nonzero for general $d$ by \S7. This contradicts vanishing.}{代入得 $C P(r_0,\zeta+C)=0$ 恒成立，故 $C=0$。由 Rouché 定理存在 $\zeta_\tau\to q_0$ 使 $b_\tau(r_0+\rho\zeta_\tau)=q_0$。因 $P(r_0,q_0)=0$，第一项变成 $o(\tau)$。由第 7 节，一般的 $d$ 使第二项的 $\tau$ 系数非零，矛盾。}\par
+
+\bi{The dual test imposes the analogous open condition on $c$. The hypersurface $c^Td=0$ is irreducible and projects onto each factor, so the finite list of nonvanishing conditions holds simultaneously. This completes the induction.}{对偶检验给 $c$ 施加类似开条件。超曲面 $c^Td=0$ 不可约且向两因子满射，因此有限项非零要求可以同时满足。归纳完成。}\par
+
+
+\Sec{10}{Joining the two sets of roots}{连接两组根}
+\bi{Fix transverse data from the induction. Suppose that along a sequence of nonzero $\epsilon\to0$ the scale equation factors over $\C(z)$. Take two factors of positive scale degree and clear base denominators, discarding pure base factors when needed. As in \S9, bounded base degrees allow projective limits. Their product up to base factors tends to $x^mH_x(z,x)$, without scale degree loss.}{固定由归纳得到的横截资料。反设沿一列非零 $\epsilon\to0$，尺度方程在 $\C(z)$ 上可约。取两个尺度次数为正的因子，清底变量分母，必要时略去纯底因子。同第 9 节，底次数有界故能取射影极限。略去纯底因子后，乘积趋于 $x^mH_x(z,x)$，尺度次数不降。}\par
+\bi{Each factor of scale degree $d$ has nonzero constant over the function field. Replace it by $y^d$ times its value at $h/y$, again taking primitive representatives and limits. Indeed $y^{2m}T(z,h/y)=h^m y^m H(z,h/y,y)$. The product now limits to $y^mH_y(z,y)$ up to base factors. At an ordinary fixed base value, the $m$ simple nonzero roots in each chart deform to disjoint sets, since $xy=h\to0$. They exhaust the degree. Irreducibility of each limit off zero puts each entire set in one factor. The two factors therefore have degree $m$ each, in opposite charts.}{每个尺度次数为 $d$ 的因子在函数域上常数项非零。把它改为在 $h/y$ 处的值乘 $y^d$，再次取本原代表和极限。事实上 $y^{2m}T(z,h/y)=h^m y^m H(z,h/y,y)$。略去纯底因子后，乘积极限为 $y^mH_y(z,y)$。在一般固定底点，两张坐标图各有 $m$ 个非零单根。因 $xy=h\to0$，变形后这两组互不相交，合计已达总次数。由两侧非零部分的不可约性，每一整组须归入同一因子。故两个因子各为 $m$ 次，分属两侧。}\par
+\lead{The local connection.}{局部连接}
+\bi{Take the simple root $z_0$ of $k_0$ from \S5. Near $(z_0,0,0,0)$ in $(z,x,y,\epsilon)$ solve $H=0$ for $z$ holomorphically. Changing $y$ to $y'=y/(z(z-1))$ on this graph is locally invertible. At fixed small nonzero deformation the remaining equation inside a fixed bidisc is}{取第 5 节的 $k_0$ 单根 $z_0$。在 $(z,x,y,\epsilon)$ 的 $(z_0,0,0,0)$ 附近，由 $H=0$ 全纯解出 $z$。在此图上将 $y$ 换为 $y'=y/(z(z-1))$ 局部可逆。固定充分小的非零变形，固定双圆盘中只剩}\par
+\[
+ xy'=\epsilon .
+\]
+\bi{This annulus is connected. At zero deformation both coordinate axes project nonconstantly to the base, since $a_0b_0$ is nonzero at the chosen root. Fix a small nonzero value of each coordinate in turn to obtain two points of the annulus near opposite axes. Choose them to avoid the finitely many limiting exceptional base values. Then at one point only the first factor vanishes and at the other only the second does. This contradicts the identity theorem for their product on the annulus. Pure base factors cannot affect the argument since the projection is nonconstant.}{此圆环连通。零变形时，两坐标轴向底空间的投影都非常值，因为 $a_0b_0$ 在所选根处非零。依次固定两个坐标的小非零值，取得靠近不同坐标轴的两点，并避开极限中的有限个例外底值。于是第一点只有第一因子为零，第二点只有第二因子为零。这与圆环上的全纯恒等定理矛盾。投影非常值，纯底因子不影响论证。}\par
+\bi{Thus $T$ is irreducible of degree $2m$. Any lift recovers a root from the first cross column, and conversely the kernel calculation works over a root field. The tower law gives the degree and divisibility claims. Sections 2--3 and 5 give the polynomial and pointwise costs.}{故 $T$ 不可约，次数为 $2m$。从任何提升的第一交叉列都能读出一个根。反过来，在根域上即可完成核计算。由域扩张塔公式得到次数与整除性。第 2、3、5 节给出多项式与逐点代价。}\par
+
+\Sec{10.1}{What is general here?}{这里的一般性有多强}
+\bi{We explain the passage from small complex perturbations to a Zariski open set. By the classification [1], the active exact locus is irreducible of dimension $n^2$ for $n\ge4$. Near our starting point this dimension also follows from surjectivity.}{下面说明怎样从小复扰动过渡到 Zariski 开集。由分类 [1]，在 $n\ge4$ 时有效精确解不可约且维数为 $n^2$。在所构造起点附近，满射性也给出这一维数。}\par
+\lead{Local coordinates on the incidence.}{关联空间的局部坐标}
+\bi{Use the implicit function chart of \S4, varying the first endpoint as well as $s_3,\ldots,s_n$, all of $t$ and $\epsilon$. At a small nonzero value these parameters have a regular local inverse on the incidence. Indeed}{采用第 4 节的隐函数坐标，同时变化第一端点、$s_3,\ldots,s_n$、整个 $t$ 及 $\epsilon$。在充分小的非零参数处，这些坐标在关联空间上有局部正则逆。事实上}\par
+\[
+ M=-F(Q-P),\quad \epsilon=M_{11},\qquad
+ u=M_{*1}/\epsilon,\quad v^T=M_{1*}/\epsilon .
+\]
+\bi{Project the rows of the first matrix of $Q$ along the fixed complements onto the corresponding rows of $A$. The coefficients are $1+s_i$. The columns similarly recover $1+t_j$. Subtraction and division now give $U,V$. Conversely exactness and this recovered rank-one matrix imply exactly the two deformation equations after division by $\epsilon$.}{沿固定补空间把 $Q$ 第一矩阵各行投到 $A$ 对应行上，系数为 $1+s_i$。各列同理恢复 $1+t_j$，再相减相除即得 $U,V$。反之，精确性和上述秩一矩阵关系除以 $\epsilon$ 后恰好给出两条变形方程。}\par
+\bi{Thus the displayed family is a neighborhood in the incidence at a smooth point. Its component has dimension $n^2+2n-1$ and dominates the first endpoint.}{故所构造的是关联空间在光滑点处的一个邻域。所在分支维数为 $n^2+2n-1$，向第一端点的投影稠密。}\par
+\lead{Algebraic openness.}{代数开性}
+\bi{Keep the degree $2m$ in the scale and homogenize in the base to a common bound and in the scale to its degree. Factorability over the base field of rational functions into two positive scale degrees is closed. By Gauss's lemma this is the finite union of images of projective multiplication maps for the possible bidegrees. Pure base factors, including padding at infinity, may be assigned to either factor. The three coprimalities and the endpoint independence conditions are open as well.}{固定尺度次数 $2m$，底变量按统一上界齐次化，尺度按实际次数齐次化。在底有理函数域上能分成两个尺度正次因子是闭条件。由 Gauss 引理，它是所有可能双次数对应的射影乘法映射之像的有限并。纯底因子，包括无穷处补上的因子，可分给任一侧。三组互素条件与端点向量独立条件也都是开条件。}\par
+\bi{Consequently these conclusions hold on a nonempty open subset of this component. Its first projection contains a nonempty open set by constructibility. This proves Theorem A. We have not proved uniqueness of a dominant component, or irreducibility of the whole chord incidence.}{因此结论在该分支的非空开集上成立。由可构造性，其第一投影包含非空开集。定理 A 得证。这里未证明支配第一端点的分支唯一，也未证明整个弦关联空间不可约。}\par
+
+
+\lead{Reading the degree.}{次数的含义}
+\bi{For instance, a general order-four chord in this component has six distinct scales over a general base value. Choosing one requires degree six. Adjoining one root suffices even though it need not give the other five. At order five the corresponding numbers are eight scales and degree eight. A single globally polynomial recipe instead uses two additional indices in both orders.}{例如，此分支的一般四阶弦在一般底点给出六个不同尺度。选定其一需要六次扩域。添入一个根已经足够，不必同时得到另外五个。升到五阶后，对应的是八个尺度和八次扩域。若要求一套全局多项式公式，两种阶数都需增加两个指标。}\par
+\Sec{11}{Pure endpoints on different components}{不同分支之间的纯端点}
+\bi{We use the classification [1] and the membership test [2]. For $n\ge4$ there is a principal component, and column and row components $X_S,Y_T$ for proper subsets of $[n]$. Pure principal points are exactly the active points. On $X_S$ purity means that every row of the first matrix is present, the column support of the second is exactly $S$, and $S_j$ is invertible for each missing column. Use the transpose exchange for $Y_T$.}{使用分类 [1] 与归属判据 [2]。当 $n\ge4$，有主分支及由 $[n]$ 真子集标记的列、行分支 $X_S,Y_T$。主分支纯点恰为有效点。$X_S$ 上的纯点要求第一矩阵各行非零，第二矩阵列支撑恰为 $S$，且各缺列对应的 $S_j$ 可逆。对 $Y_T$ 作转置交换。}\par
+\bi{Indeed a missing column with singular shift could be filled by a kernel vector and scaled back to zero, placing the point on a second component. Conversely an invertible shift excludes every label requiring that column, including the principal component. A missing row on a column component also gives a row label.}{缺列的移位矩阵若奇异，可用核向量填入再缩回零，故点同时落在另一个分支上。反之，可逆移位排除要求该列的所有标签，包括主分支。列分支上若另有缺行，就还具有行标签。}\par
+\bi{Distinct pure labels force a missing column or row present at the other point. If $P=(A,B)$ misses column $j$ and $Q=(C,D)$ has it, then}{不同纯标签必有某行或列一方缺失而另一方存在。若 $P=(A,B)$ 缺第 $j$ 列而 $Q=(C,D)$ 有此列，则}\par
+\[
+ F(Q-P)_{*j}=-S_j(A)D_{*j}\ne0 .
+\]
+\bi{The row case is dual. Hence the cost is positive. We give three constructions attaining one.}{行的情形对偶。因此代价为正。下面分三种情形达到一。}\par
+\lead{Available starting points.}{可选起点}
+\bi{We may assume the corank and differential conditions of \S4 and that every entry of $L,K$ is nonzero. Indeed the latter conditions individually hold on nonempty opens. In order four a diagonal and an off-diagonal entry occur in each relation matrix by the normalized first coordinates in \S6. Padding by identity blocks preserves the old relations and gives the required coranks at each new index by invertibility. Simultaneous permutations move these entries to any required positions. Intersect the finitely many opens by irreducibility, using \S\S6--9 for surjectivity.}{可同时要求第 4 节的余秩和微分条件，以及 $L,K$ 逐项非零。后一组条件逐个都是非空开条件。第 6 节首坐标归一化保证四阶时两种关系矩阵各有非零的对角项与非对角项。直和单位块保留旧关系，两矩阵可逆保证各新增指标的余秩正确。同步置换可将上述项移到指定位置。由不可约性可取这些开集的交，满射性由第 6 至 9 节保证。}\par
+\lead{Opposite families.}{异侧分支}
+\bi{By surjectivity perturb so $F(A,B)=\lambda uv^T$ for small nonzero $\lambda$, with general vectors supported precisely on $T^c,S^c$. Take $(A,B D_{\one_S})$ and $(D_{\one_T}A,B)$, with indicators as subscripts. They are exact and the difference defect is $-\lambda uv^T$.}{由满射性可微扰至 $F(A,B)=\lambda uv^T$，其中 $\lambda$ 充分小且非零，两向量分别一般地取在支撑恰为 $T^c,S^c$ 的集合内。用集合示性向量作下标，取 $(A,B D_{\one_S})$ 与 $(D_{\one_T}A,B)$。它们都是精确解，差的误差为 $-\lambda uv^T$。}\par
+
+\Sec{11.1}{Attaining the minimum}{达到最低代价}
+\bi{For each missing column $j$, the original left kernel pairs nontrivially with $u$. Therefore $\adj(S_j)u\ne0$ still holds at the perturbed point. Applying the adjugate to $S_jB_{*j}=\lambda v_j u$ proves invertibility. The same argument gives the missing row conditions. Hence both projected points are pure.}{对每个缺列 $j$，原左核与 $u$ 配对非零。故扰动后仍有 $\adj(S_j)u\ne0$。对 $S_jB_{*j}=\lambda v_j u$ 左乘伴随矩阵即得可逆性。缺行条件同理。故投影后两点均纯。}\par
+\lead{Two column components.}{两个列分支}
+\bi{First perturb with $u=e_i$ and general full $v$. The preceding row argument makes $R_i(B)$ invertible. For every $j$ the rows of $S_j$ other than row $i$ remain independent, since the original unique left relation used that row. They annihilate the still nonzero $B_{*j}$ and their common kernel is its span.}{先取 $u=e_i$ 和一般全支撑 $v$ 作扰动。前面的行论证使 $R_i(B)$ 可逆。对每个 $j$，删去 $S_j$ 第 $i$ 行后余行仍独立，因为原来唯一的左关系用到了这一行。余行消去仍非零的 $B_{*j}$，公共核恰由它生成。}\par
+\bi{For each desired label $S$ choose a row $f$ supported precisely on $S^c$ and replace row $i$ of $A$ by $fR_i(B)^{-1}$. The new error row is $f$. Each nonzero residual kills the sole kernel direction. Discard exactly those columns of $B$ to obtain a pure point. Between the two constructed points only one first row changes, so the cost is at most one. Row components follow by duality.}{对所需的每个标签 $S$，取行向量 $f$ 支撑恰为 $S^c$，以 $fR_i(B)^{-1}$ 替换 $A$ 第 $i$ 行。新误差行为 $f$。每个非零误差都消除了唯一的核方向。删去 $B$ 对应列即得纯点。两个构造点之间只有第一矩阵的一行改变，故代价至多为一。行分支情形对偶。}\par
+\lead{Principal versus column.}{主分支与列分支}
+\bi{If at least two columns are missing, start at the unperturbed active point. Errors obtained by changing row $i$ form the hyperplane orthogonal to $L_{i*}$. It contains arbitrarily small vectors supported exactly on the missing set, since each relevant coefficient is nonzero. Change that row slightly and discard the bad columns. The same independent-row argument proves purity, and the difference has cost one.}{若至少缺两列，从未扰动的有效点出发。只改第 $i$ 行时可得误差行为与 $L_{i*}$ 正交的超平面。相关系数均非零，故其中有支撑恰为缺列集的任意小向量。微调该行后删去坏列，同样由余行独立得纯性，差的代价为一。}\par
+\bi{For one missing column use \S3. Take the endpoint at $\sqrt{13}$ and the pair at zero with its fourth column of the second matrix set to zero. The shift determinant there is $52$, so the second point is pure. The difference error is supported on column four because the other columns satisfy their equations along the entire original line. Pad both endpoints by identity blocks and permute to treat every order and index. This proves Theorem B.}{只缺一列时使用第 3 节。取 $\sqrt{13}$ 处的端点，另取零处矩阵对并将第二矩阵第四列置零。此处移位行列式为 $52$，故第二点纯。其余各列沿原直线恒满足方程，所以差的误差只可能在第四列。两端同时直和单位块，再作置换即可处理任意阶与指标。定理 B 得证。}\par
+
+
+\lead{An integer witness.}{整数见证}
+\bi{One can also avoid the quadratic endpoints. Put}{也可完全避开二次端点。取}\par
+\[
+ A=\begin{pmatrix}1&0&0&0\\-2&1&1&1\\2&0&1&0\\0&0&0&1\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&0&0&0\\0&1&1&1\\2&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+\bi{With $C=A+e_1e_3^T$ and $D=B\diag(0,1,1,1)$ both pairs are exact. The first is active, the second lacks just one column, and}{令 $C=A+e_1e_3^T$，$D=B\diag(0,1,1,1)$。两对均为精确解。第一对有效，第二对仅缺一列，且}\par
+\[
+ \det S_1(C)=-6,\qquad F(C-A,D-B)=-2e_1e_1^T .
+\]
+\bi{This witness shows directly that the lower bound can be attained even when the first matrices differ in just one entry.}{此例表明，即使两张第一矩阵只有一格不同也能达到下界。}\par
+
+\Sec{12}{The full permutation group}{所有根的置换}
+\bi{In fact the scale cover in Theorem A has monodromy $S_{2m}$. We give the additional argument separately so the degree proof does not depend on computing a group. Use the standard identification of complex algebraic function monodromy with the Galois action over $\C(z)$ [4].}{事实上定理 A 中尺度覆盖的单值群为 $S_{2m}$。这里单独给出加强论证，使次数证明独立于群的计算。使用复代数函数单值群与 $\C(z)$ 上伽罗瓦作用的标准对应 [4]。}\par
+\lead{Strengthened starting data.}{加强起点}
+\bi{Retain a simple finite zero of $k_0$ at which both limiting polynomials have full degree and simple spectrum. Such a zero exists in \S6. For the two cubic discriminants $D_x,D_y$ in the scale, direct calculation modulo $17$ gives}{保留一个 $k_0$ 的有限单根，在那里两侧极限多项式都满次且无重根。第 6 节存在这样的零点。对两个三次式关于尺度的判别式 $D_x,D_y$，直接模 $17$ 计算得到}\par
+\[
+ \deg D_i=18,\quad
+ \gcd(D_i,D_i')=\gcd(D_i,k_0)=\gcd(D_x,D_y)=1\qquad(i=x,y).
+\]
+\bi{These tests are reproduced in the script. The coefficient of scale power $j$ has base degree at most $6-j$, so the discriminant degree is at most $18$. Thus simple distinct discriminant zeros lift, and at the chosen lifted zero of $k_0$ the spectra stay simple. In each discriminant choose a simple zero off both leading loci, possible by their degrees. Its loop acts by a transposition on just one side. Irreducibility makes each projection transitive. Conjugating these transpositions yields $S_3\times S_3$.}{脚本可复算以上各项。尺度 $j$ 次项的底次数至多 $6-j$，故判别式次数至多 $18$。互异的判别式单根可提升，选定的 $k_0$ 单根提升后两边仍无重根。根据次数，每一侧可各选一个避开两首项零点的判别式单根。绕行只对这一侧作一次换位。不可约性保证两投影分别传递，共轭这些换位即得 $S_3\times S_3$。}\par
+\lead{Joint induction.}{联合归纳}
+\bi{At the chosen central zero the new limiting binary forms at direct sum have the old roots and a single simple root at infinity. Avoid the new base factors there. All roots stay distinct under small perturbation, and the tests in \S8 ensure full affine degree at the moving central zero.}{直和时，在选定的中心单根处，新齐次尺度式有旧根和额外一个无穷远单根。选择新增底因子使它们在此非零。小扰动保持所有根互异，第 8 节的检验保证在移动的中心单根处仿射次数完整。}\par
+\bi{Choose finitely many based loops generating the old joint action, avoiding poles, leading zeros, branch values and the new base factors on both sides. Removing finitely many additional base points does not lose any permutation. On the compact loops the old roots and infinity are uniformly separated in the projective line. Thus small perturbation preserves $S_m\times S_m$ fixing the two added roots. By \S9 each new projection is transitive. Conjugate $S_m\times1$ by an element moving its added root. Two symmetric groups on overlapping sets of size $m$ whose union has size $m+1$ generate $S_{m+1}$ by transpositions. This enlarges the first group alone. Repeat on the second side.}{选有限条共基点回路生成旧联合作用，避开两侧极点、首项零点、分支值及新增底因子。额外删去有限底点不损失任何置换。沿紧回路，旧根和无穷远点在射影直线上一致分离。因此小扰动保留固定两个新增根的 $S_m\times S_m$。由第 9 节，新投影分别传递。取移动第一侧新增根的元素，共轭 $S_m\times1$。两个大小为 $m$、有重叠且并集大小为 $m+1$ 的集合上的对称群由换位生成 $S_{m+1}$。这样只扩大第一侧。第二侧同理。}\par
+
+\Sec{12.1}{A transposition between the two sides}{两组之间的一次换位}
+\bi{Choose generating loops as above, also avoiding zeros of $k_0$ and the endpoints. For small nonzero $\epsilon$ the two sets of nonzero limiting roots persist along them by the two charts of \S10. They account for all $2m$ roots by \S5. Thus the combined group contains the direct product of the two symmetric groups.}{如前选择生成回路，另避开 $k_0$ 零点和端点。对充分小的非零 $\epsilon$，第 10 节的两张图让两组非零极限根沿回路保持分离。由第 5 节，它们已占全部 $2m$ 个根。故合并后的群含有两对称群的直积。}\par
+\bi{Near the chosen central zero $z_0$ use the annulus of \S10. Write the base projection in the two local coordinates as}{在所选中心零点 $z_0$ 附近使用第 10 节的圆环。底投影在两个局部坐标中写成}\par
+\[
+ z=Z(x,y',\epsilon)=z_0+\alpha x+\beta y'+
+ O\big((|x|+|y'|)^2+|\epsilon|\big),\qquad \alpha\beta\ne0 .
+\]
+\bi{Both derivatives are nonzero because the two zero scale roots and the central root are simple and $z_0$ is off the endpoints. Put $\epsilon=\lambda^2$ and $x=\lambda w$ so $y'=\lambda/w$. On compact subsets of the punctured plane,}{两个导数非零，因为两侧的尺度零根与中心根都简单，且 $z_0$ 避开端点。令 $\epsilon=\lambda^2$，$x=\lambda w$，从而 $y'=\lambda/w$。在穿孔平面的紧子集上，}\par
+\[
+ (Z-z_0)/\lambda=\alpha w+\beta/w+O(\lambda).
+\]
+\bi{The limiting function has two simple critical points with different values. Holomorphic convergence with derivatives therefore gives two nearby simple critical points with distinct critical values for each small nonzero deformation.}{极限函数有两个简单临界点，临界值不同。全纯收敛同时给出导数收敛，因此小非零变形后仍有两个邻近的简单临界点，临界值互异。}\par
+\bi{On a sufficiently small fixed base disc all other $2m-2$ roots extend as distinct unramified graphs by the two implicit function charts. Only two sheets remain, so a loop around either critical value transposes precisely these. On the disc boundary one comes from each group by the two simple zero roots at zero deformation. Transport to the common base point along a fixed path avoiding the limiting exceptional set. The resulting transposition joins the groups and generates $S_{2m}$ together with their product.}{在充分小的固定底圆盘上，其他 $2m-2$ 个根由两张隐函数图延拓成互异的无分歧图像。只剩两张，因此绕任一临界值恰交换这两张。由零变形时两侧的尺度零单根知，圆盘边界上二者分属不同组。沿避开极限例外集的固定路径送回共同基点。所得换位连接两组，与直积共同生成 $S_{2m}$。}\par
+\lead{Generality.}{一般性}
+\bi{At a witness choose constant weights $c_i$ so all sums $\sum_i c_i x_{\pi(i)}$ over orderings of the roots are distinct. This avoids finitely many proper linear subspaces. The monic polynomial with these sums as roots has symmetric coefficients rational in those of $T$. It is irreducible exactly when the group acts transitively on orderings, hence is full. After clearing denominators, distinctness and irreducibility are open as in \S10.1. This proves the strengthening on a nonempty open of the same component.}{在见证点选常权 $c_i$，使全部根排序所得 $\sum_i c_i x_{\pi(i)}$ 两两不同。这只需避开有限个真线性子空间。以这些和为根的首一多项式的系数对称，可用 $T$ 的系数有理表示。其不可约等价于群在全部排序上传递，即群为全对称群。清分母后，互异性与不可约性如第 10.1 节所述均为开条件。这就在同一分支的非空开集上证明了加强结论。}\par
+
+
+\Sec{13}{Scope and references}{范围与文献}
+\lead{Two different minima.}{两种最低代价}
+\bi{Theorem B minimizes over both endpoints and permits inactive borders. It gives no bound of one for active lifts of those chords. Theorem A fixes a general chord in a specified family and varies the base parameter. Its extension degree counts field degree, not successive extractions of square roots. For $n\ge4$ the full symmetric group is nonsolvable, so even a single scale cannot be obtained by radicals over $\C(z)$ on this open set. This obstruction concerns the specified one-index lifting problem only. It gives no lower bound for arbitrary parametrizations of the principal component.}{定理 B 允许两端点一起选，也允许无效边框。它不能推出这些弦有效提升只需一阶。定理 A 在指定族中固定一般弦，让底参数变化。扩域次数指域的次数，和连续开平方的次数是两个问题。在 $n\ge4$ 时全对称群不可解，故在这个开集上，即使只选一个尺度也不能在 $\C(z)$ 上用根式完成。该障碍只针对指定的增一阶提升问题，不能给主分支的任意参数化提供下界。}\par
+\lead{Relation to previous work.}{与前人工作的关系}
+\bi{The original coincidence question appears in [3]. The ordinary cost calculation is elementary rank factorization, with a related block obstruction for commuting extensions in [5]. General projective multilinear existence results [6] address simultaneous nonvanishing at a fixed point. A moving algebraic choice additionally depends on how the roots permute. The order-four cover and the component cost were circulated in our working notes [2]. The all-order deformation and permutation argument are developed here.}{原重合问题见 [3]。普通代价来自初等秩分解，可交换扩张的相似分块障碍见 [5]。一般射影多线性存在定理 [6] 处理固定点上各方向同时非零的问题。随参数作代数选择还取决于根怎样置换。四阶覆盖和分支代价曾载于项目笔记 [2]。本文展开任意阶变形和置换论证。}\par
+\theo{References and computational record}{参考文献与复算记录}
+{\small
+\bitem{1}{yemaodiaoling-max. \href{https://doi.org/10.5281/zenodo.25817716}{Irreducible components of ordinary--Hadamard product coincidence under deletion of equations}. Preprint (2026).}
+\bitem{2}{yemaodiaoling-max. \href{https://github.com/yemaodiaoling-max/product-coincidence/tree/58194a5ad0a56f227d3f646e822fe378f59b77b2/docs/notes}{Working notes on lifting, the scale cover and component adjacency}. See also the \href{https://github.com/yemaodiaoling-max/product-coincidence/blob/58194a5ad0a56f227d3f646e822fe378f59b77b2/docs/global/membership.md}{component membership test}. Revision 58194a5.}
+\bitem{3}{K. Copenhaver, J. Hiller and C. Sciortino. \href{https://doi.org/10.5642/jhummath.LUKM2785}{A Schur-fire Way to Make Matrix Products Coincide}. \textit{J. Humanistic Math.} 16 (2026), 29--40.}
+\bitem{4}{F. Sottile and T. Yahl. \href{https://arxiv.org/abs/2108.07905}{Galois Groups in Enumerative Geometry and Applications}. Theorem 1.}
+\bitem{5}{I. Degani, J. Schiff and D. Tannor. \href{https://arxiv.org/abs/math/0408076}{Commuting extensions and cubature formulae}. Theorem 2.}
+\bitem{6}{M. Aldi, S. Gharibian and D. Rudolph. \href{https://arxiv.org/abs/2412.19623}{An unholy trinity:\ TFNP, polynomial systems, and the quantum satisfiability problem}. Theorem 1.}
+}
+\medskip
+\bi{The companion script \texttt{check\_lifts.py} checks finite calculations. The analytic arguments require separate review. This AI-assisted preprint has not undergone peer review.}{配套脚本 \texttt{check\_lifts.py} 核验有限计算。解析论证仍需独立复核。本预印本由人工智能辅助完成，未经同行评议。}\par
+
+
+\end{document}

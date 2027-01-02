@@ -1,10 +1,16 @@
 # Change log · 更新记录
 
+## Active lifts of chords · Independent preprint v1.0.0 · 2027-01-02
+
+[English and Chinese paper](paper/lifts.md) · [Zenodo 10.5281/zenodo.25894796](https://zenodo.org/records/25894796). For every order from four onward the new paper proves sharp degree on a dominant family, full symmetric monodromy and minimum ordinary cost one between pure component labels. The [check script](paper/check_lifts.py) covers finite calculations. Earlier article and collection identifiers stay fixed.
+
+[整弦提升](paper/lifts-zh.pdf)给出一族覆盖一般起点的弦上的最小扩域次数、全对称群和不同分支纯点的最低普通代价。修正了工作稿中实区间的量词。某个例子中所有内部点都失败，此现象不能推广到一般输入。见[反例](docs-zh/notes/chord-chart.md)。
+
 ## Geometry across orders · Working notes · Unreleased
 
-[Chord lifts](docs/notes/lifting.md), [rank intervals](docs/notes/border-ranks.md), two quadratic examples and exact checks. The adjacency and six-sheeted cover arguments are marked for review. These notes do not change any archived paper or collection DOI.
+[Chord lifts](docs/notes/lifting.md), [rank intervals](docs/notes/border-ranks.md), two quadratic examples and exact checks. The adjacency and six-sheeted cover arguments were first circulated here and are developed in the independent lifts preprint. These notes do not change any archived paper or collection DOI.
 
-[整弦提升](docs-zh/notes/lifting.md)、[秩区间](docs-zh/notes/border-ranks.md)、两组坐标算例与精确复算。分支邻接、六重覆盖单列为待复核证明。原有论文及合集 DOI 保持不变。
+[整弦提升](docs-zh/notes/lifting.md)、[秩区间](docs-zh/notes/border-ranks.md)、两组坐标算例与精确复算。分支邻接、六重覆盖的早期证明已收入整弦提升预印本。原有论文及合集 DOI 保持不变。
 
 ## Tensor embeddings · Independent preprint v1.0.0 · 2027-01-02
 

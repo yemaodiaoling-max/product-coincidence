@@ -1,8 +1,10 @@
 # 四阶弦上的六种边框选择
 
-**证明草稿 · 待独立复核** · [研究地图](index.md) · [尺度判据](lifting.md) · [横截检验](../../checks/lifts/verify_dense_chord.py) · [三次式复算](../../checks/lifts/verify_scale_cover.py) · [English](../../docs/notes/scale-cover.md)
+[预印本](../../paper/lifts.md) · [研究地图](index.md) · [尺度判据](lifting.md) · [横截检验](../../checks/lifts/verify_dense_chord.py) · [三次式复算](../../checks/lifts/verify_scale_cover.py) · [English](../../docs/notes/scale-cover.md)
 
-**待核命题。** 存在四阶有效弦，两张矩阵的差都可逆，非端点的误差秩一且每格非零。每个有限复参数点都可有效补一阶，但一般边框尺度在 $\mathbb C(z)$ 上次数为六。这里只数分解尺度，忽略新增行列各自的非零倍数。该结果不给出主分支一般参数化的开方下界。
+**任意阶。** 对每个 $n\ge4$，存在一个向第一端点投影稠密的不可约弦族。其一般成员的最小扩域次数为 $2n-2$，尺度单值群为全对称群。见[第 4–10、12 节](../../paper/lifts.md)及[复算](../../paper/check_lifts.py)。这里保留四阶起点的原推导。
+
+**预印本结论。** 存在四阶有效弦，两张矩阵的差都可逆，非端点的误差秩一且每格非零。每个有限复参数点都可有效补一阶，但一般边框尺度在 $\mathbb C(z)$ 上次数为六。这里只数分解尺度，忽略新增行列各自的非零倍数。该结果不给出主分支一般参数化的开方下界。
 
 ## 1. 构造端点
 

@@ -23,6 +23,11 @@
 <li><a href="{{ pdf }}#page={{ page }}"><span>{{ span }}</span>{{ topic }}</a></li>
 {% endfor %}</ol>
 <div class="links"><a href="{{ repo }}/blob/main/paper/check_embeddings.py">{{ t("Exact checks","精确复算") }} ↗</a><a href="{{ repo }}/raw/main/paper/embeddings-source-{{ version }}.zip">{{ t("Source archive","源码包") }} ↓</a></div></section>
+{% elif slug == 'lifts' %}
+<section><h2>{{ t("Reading guide","阅读路线") }}</h2>
+<p>{{ t("The degree concerns a single new index on a prescribed chord. It does not measure the cost of parametrizing the principal component.","这里的次数针对给定弦的增一阶提升。主分支参数化的最低代价是另一个问题。") }}</p>
+<div class="links"><a href="{{ pdf }}#page=4">{{ t("Construct the family","构造弦族") }} →</a><a href="{{ pdf }}#page=12">{{ t("Pure endpoints","纯端点") }} →</a><a href="{{ pdf }}#page=14">{{ t("Monodromy","单值群") }} →</a></div>
+<div class="links"><a href="{{ home }}lifting/">{{ t("Explore ranks","试算秩区间") }} →</a><a href="{{ repo }}/blob/main/paper/check_lifts.py">{{ t("Exact checks","精确复算") }} ↗</a><a href="{{ repo }}/raw/main/paper/lifts-source-{{ version }}.zip">{{ t("Source archive","源码包") }} ↓</a></div></section>
 {% elif slug == 'strata' %}
 <section><h2>{{ t("Reading guide","阅读路线") }}</h2>
 <p>{{ t("The count concerns global components through the point. Local analytic branches can give a different number.", "文中的计数针对经过一点的全局不可约分支，局部解析分支数可能不同。") }}</p>

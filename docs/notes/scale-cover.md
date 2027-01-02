@@ -1,8 +1,10 @@
 # Six possible borders along a chord of order four
 
-**Proof draft · Independent review pending** · [Research map](index.md) · [Scale criterion](lifting.md) · [Transversality check](../../checks/lifts/verify_dense_chord.py) · [Cubic checks](../../checks/lifts/verify_scale_cover.py) · [中文对照](../../docs-zh/notes/scale-cover.md)
+[Preprint](../../paper/lifts.md) · [Research map](index.md) · [Scale criterion](lifting.md) · [Transversality check](../../checks/lifts/verify_dense_chord.py) · [Cubic checks](../../checks/lifts/verify_scale_cover.py) · [中文对照](../../docs-zh/notes/scale-cover.md)
 
-**Claim under review.** Some active chords of order four have invertible differences in both matrices and rank-one defect supported on every entry away from the endpoints. Each finite complex point admits an active border of width one. But the generic border scale has degree six over $\mathbb C(z)$. This counts choices of scale, with the two independent scalings of the added row and column ignored. It gives no general lower bound for parametrizing the principal component.
+**All orders.** For every $n\ge4$ one irreducible family dominates the first endpoint. A general member has minimum field degree $2n-2$ and full symmetric scale monodromy. See [§§4–10 and 12](../../paper/lifts.md) and the [checks](../../paper/check_lifts.py). This note retains the original order-four argument.
+
+**Order-four case.** Some active chords of order four have invertible differences in both matrices and rank-one defect supported on every entry away from the endpoints. Each finite complex point admits an active border of width one. But the generic border scale has degree six over $\mathbb C(z)$. This counts choices of scale, with the two independent scalings of the added row and column ignored. It gives no general lower bound for parametrizing the principal component.
 
 ## 1. Constructing the endpoints
 

@@ -3,7 +3,7 @@ from sympy import (Matrix, eye, zeros, ones, diag, symbols, gcd, gcd_list,
                    factor, discriminant, Rational, expand, sqrt)
 from .chord_lifts import (F, iszero, join, chord, ordinary, affine_active,
                          polynomial_two, polynomial_one, scale_polynomial)
-from .block_pencil import full
+from .block_pencil import full, block
 from .verify_block_pencil import SEED
 
 t,s,z=symbols("t s z")
@@ -21,6 +21,17 @@ def check(X,Y,P,active=True):
 
 
 def examples():
+    # The absence of interior one-index lifts depends on the real parameters.
+    R,L,Y0=[[1,4],[-1,1]],[[1,-1],[1,3]],[[0,1],[1,3]]
+    a,x,b,y,d=block((R,L,Y0,Rational(-1,2),1,1,1))
+    X,Y=a+t*x,b+t*y
+    H=expand((X*Y)[:3,:3].det())
+    assert d==Rational(684,4225) and d>Rational(1,9)
+    assert H==46475*t**2/108-1300*t/9+Rational(32,3)
+    assert H.subs(t,0)>0 and H.subs(t,Rational(1,6))<0 and H.subs(t,Rational(1,3))>0
+    assert iszero(F(X,Y)-Rational(169,144)*(t**2-d)*eye(4)[:,3]*eye(4)[3,:])
+    print("PASS: two interior one-index lifts for the perturbed real chart")
+
     a,x,b,y,d=full(SEED)
     X,Y=a+t*x,b+t*y
     E=Rational(2,3)*(t*t-d)

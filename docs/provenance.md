@@ -1,6 +1,6 @@
 # Provenance and authorship
 
-The [chord project](notes/lifting.md) combines AI-assisted derivations, independent model sessions and editorial review. Bilinearity gives the chord identity. The single-entry test, active border formulas and [full-support deformation](notes/scale-cover.md) use the specific product equation. The [adjacency argument](notes/chord-graph.md) and degree-six argument are drafts. No priority claim or external peer review is implied. Cite the repository commit for these notes.
+[Active chord lifts](../paper/lifts.md) grew from AI-assisted derivations and independent model checks. Ordinary cost uses rank factorization. Weighted kernel cancellation, the order increase and pure endpoint constructions use the specific coincidence equation. The finite checks do not replace peer review of the analytic proofs.
 
 ## Working notes
 
@@ -47,3 +47,9 @@ If you find an earlier occurrence of the same result, a misattribution, or a gap
 AI tools assisted with the English translation and a second reading of the proofs. The two texts were revised together. Chapter identifiers and numbered formulas refer to the same results in both languages. See the [review notes](../REVIEW.md) for substantive corrections and the limits of the checks.
 
 Six additional AI review sessions examined the local geometry and Fourier extensions. The revised proofs cover unequal block sizes, distinguish the weighted limit from the original germ and allow the final input offset to vary. These are working notes without external peer review.
+
+Method comparison in the preprint · [F. Sottile and T. Yahl, Galois Groups in Enumerative Geometry and Applications, Thm. 1](https://arxiv.org/abs/2108.07905).
+
+Method comparison in the preprint · [I. Degani, J. Schiff and D. Tannor, Commuting Extensions and Cubature Formulae, Thm. 2](https://arxiv.org/abs/math/0408076).
+
+Method comparison in the preprint · [M. Aldi, S. Gharibian and D. Rudolph, An unholy trinity, Thm. 1](https://arxiv.org/abs/2412.19623).

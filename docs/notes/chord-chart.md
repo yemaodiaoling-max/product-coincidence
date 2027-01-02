@@ -82,3 +82,13 @@ $$
 $$
 
 Direct multiplication gives an active line of order five, including both endpoints. The [symbolic check](../../checks/lifts/verify_scale_cover.py) verifies all entries before specializing the parameter.
+
+## The real segment depends on the parameters
+
+In the first example every interior point fails the active one-index test. Keep its visible blocks and change only $\kappa=-1/2$. Then
+
+$$
+\Delta=684/4225,\qquad H(w)=46475w^2/108-1300w/9+32/3 .
+$$
+
+The signs at $0,1/6,1/3$ are positive, negative, positive. All three lie between the exact endpoints. Two interior points therefore lift actively by one index even though the whole line cannot.

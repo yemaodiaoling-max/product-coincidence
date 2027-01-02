@@ -80,4 +80,4 @@ $$
 
 Every nonendpoint admits a nonzero complex root. At the endpoints append a scalar unit. Yet the discriminant $16t^4-48t^3+16t^2+48t+49$ is coprime to its derivative. A loop around a simple root exchanges the scales. No rational section exists. On the real interval $[0,1]$ the discriminant is at least 40 and the larger root is positive. Real analytic kernel directions extend across isolated zeros by dividing by their common order of vanishing.
 
-The [six-sheeted case](scale-cover.md) studies the same question for a full-support chord of order four. That argument is a draft for review.
+The [six-sheeted case](scale-cover.md) studies the same question for a full-support chord of order four. The [preprint](../../paper/lifts.md) proves the all-order result on a dominant family.

@@ -22,3 +22,6 @@ replay*.json
 Thumbs.db
 .idea/
 .vscode/
+!paper/lifts-source-*.zip
+/paper/lifts-*.aux
+/paper/lifts-*.out

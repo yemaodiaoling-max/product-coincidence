@@ -74,7 +74,7 @@ The right column links each source to the chapters that cite it. Preprints are d
 | Alexander Esterov (2018). *Galois theory for general systems of polynomial equations* · [arXiv:1801.08260](https://arxiv.org/abs/1801.08260) | [D036](completion/monodromy.md), [D094](global/sections.md) |
 | Borys Kadets (2018). *Sectional monodromy groups of projective curves* · [arXiv:1809.07293](https://arxiv.org/abs/1809.07293) | [D094](global/sections.md), [D107](applications/alignment.md) |
 | Gareth A. Jones (2012). *Primitive permutation groups containing a cycle* · [arXiv:1209.5169](https://arxiv.org/abs/1209.5169) | [D013](completion/five-certificate.md) |
-| Frank Sottile, Thomas Yahl (2021). *Galois Groups in Enumerative Geometry and Applications* · [arXiv:2108.07905](https://arxiv.org/abs/2108.07905) | [D108](applications/nine-solutions.md) |
+| Frank Sottile, Thomas Yahl (2021). *Galois Groups in Enumerative Geometry and Applications* · [arXiv:2108.07905](https://arxiv.org/abs/2108.07905) | [D108](applications/nine-solutions.md) · [Lifts](provenance.md) |
 | Liviu I. Nicolaescu (2003). *Residues and Hodge theory*, Theorem 2.8 · [Source](https://academicweb.nd.edu/~lnicolae/residues.pdf) | [D007](completion/partial.md) |
 | Keith Conrad. *Galois groups over ℚ and factorizations mod p* · [Source](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf) | [D008](completion/order-four.md), [D010](completion/four-certificate.md), [D013](completion/five-certificate.md) |
 | OEIS Foundation Inc. *The On-Line Encyclopedia of Integer Sequences*, A047920 (successive differences of factorials and permutations with forbidden positions) · [Source](https://oeis.org/A047920) | [D007](completion/partial.md) |
@@ -144,3 +144,5 @@ The right column links each source to the chapters that cite it. Preprints are d
 | S. Rahimi-Keshari et al. [Direct characterization of linear-optical networks](https://arxiv.org/pdf/1210.6463) | [matching](notes/matching.md) |
 | J. Carolan et al. [Universal linear optics](https://arxiv.org/pdf/1505.01182), Fig. 3 | [matching](notes/matching.md) |
 | W. Hoeffding (1963). [Probability inequalities for sums of bounded random variables](https://doi.org/10.1080/01621459.1963.10500830) | [matching](notes/matching.md) |
+| [I. Degani, J. Schiff and D. Tannor, Commuting Extensions and Cubature Formulae, Thm. 2](https://arxiv.org/abs/math/0408076) | [Lifts](provenance.md) |
+| [M. Aldi, S. Gharibian and D. Rudolph, An unholy trinity, Thm. 1](https://arxiv.org/abs/2412.19623) | [Lifts](provenance.md) |

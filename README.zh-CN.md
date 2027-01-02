@@ -10,7 +10,7 @@
 
 1. **主干论文**　[不可约分支](paper/classification.md) → [解的分层](paper/strata.md) → [二次坐标](paper/coordinates.md)。依次看全体解、给定解的位置和参数表示。再用[张量积嵌入](paper/embeddings.md)跟踪解在高阶的位置。
 
-   **跨阶几何 · 工作稿**　[整条弦的提升](docs-zh/notes/lifting.md) → [两组四阶算例](docs-zh/notes/chord-chart.md) → [完整秩区间](docs-zh/notes/border-ranks.md)。[交互试算](https://yemaodiaoling-max.github.io/product-coincidence/zh/lifting/) · [待复核的邻接与覆盖证明](docs-zh/notes/index.md)
+   **跨阶几何**　[有效整弦提升与全对称群](https://yemaodiaoling-max.github.io/product-coincidence/zh/lifts/) ·　[整条弦的提升](docs-zh/notes/lifting.md) → [两组四阶算例](docs-zh/notes/chord-chart.md) → [完整秩区间](docs-zh/notes/border-ranks.md)。[交互试算](https://yemaodiaoling-max.github.io/product-coincidence/zh/lifting/) · [研究地图与证明](docs-zh/notes/index.md)
 
 2. **外部问题**　[端口失效的临界误差](docs-zh/notes/ports.md) · [五组输入辨认傅里叶器件](docs-zh/notes/fourier.md) · [两次观测与整条轨道](docs-zh/notes/rectangles.md)。
 3. **证明进展**　[七阶的四个例外](docs-zh/notes/seven.md) · [循环行列式消元](docs-zh/notes/circulant.md) · [归纳表的覆盖范围与前提](docs-zh/notes/coverage.md)。
@@ -19,7 +19,7 @@
 
 [研究地图](docs-zh/notes/index.md)区分了独立论文、工作稿与有条件的进展。后两类尚未收入归档版本。
 
-## 六篇独立预印本
+## 七篇独立预印本
 
 初读可从分类开始，再看一组具体的解落在哪些分支上。点击论文名可查证明和复算材料。引用单篇时，请用该行的 DOI。
 
@@ -29,6 +29,7 @@
 | [分支关联与参数化](paper/strata.md) | 给定一组解，哪些分支经过它？ | [EN](paper/strata-en.pdf) · [中文](paper/strata-zh.pdf) | [10.5281/zenodo.25819259](https://zenodo.org/records/25819259) · [BibTeX](paper/strata.bib) |
 | [二次坐标](paper/coordinates.md) | 选定哪些格子，开一次平方就能得到两组补全？ | [EN](paper/coordinates-en.pdf) · [中文](paper/coordinates-zh.pdf) | [10.5281/zenodo.25817068](https://zenodo.org/records/25817068) · [BibTeX](paper/coordinates.bib) |
 | [张量积嵌入](paper/embeddings.md) | 升阶后，整个分支何时返回，单点何时首次进入？ | [EN](paper/embeddings-en.pdf) · [中文](paper/embeddings-zh.pdf) | [10.5281/zenodo.25888538](https://zenodo.org/records/25888538) · [BibTeX](paper/embeddings.bib) |
+| [有效整弦提升](paper/lifts.md) | 逐点增一阶时，统一选取尺度需要多少次扩域？ | [EN](paper/lifts-en.pdf) · [中文](paper/lifts-zh.pdf) | [10.5281/zenodo.25894796](https://zenodo.org/records/25894796) · [BibTeX](paper/lifts.bib) |
 | [平方与立方判据](paper/powers.md) | 对实矩阵，为什么只验平方和立方就够了？ | [EN](paper/powers-en.pdf) · [中文](paper/powers-zh.pdf) | [10.5281/zenodo.25817718](https://zenodo.org/records/25817718) · [BibTeX](paper/powers.bib) |
 | [共享对角平移](paper/coupled-shifts/README.md) | 怎样用完美匹配计数使多张矩阵同时奇异的平移？ | [EN](paper/coupled-shifts/coupled-shifts-en.pdf) · [中文](paper/coupled-shifts/coupled-shifts-zh.pdf) | [10.5281/zenodo.25680364](https://zenodo.org/records/25680364) · [BibTeX](paper/coupled-shifts/CITATION.bib) |
 

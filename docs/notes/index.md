@@ -4,13 +4,14 @@
 
 ## 1. Main results
 
-The equation $AB=A\circ B$ gives a linear kernel for each column once the other factor is fixed. Vary both factors and the kernels change dimension. Four papers lead from fixed-order geometry to embeddings.
+The equation $AB=A\circ B$ gives a linear kernel for each column once the other factor is fixed. Vary both factors and the kernels change dimension. Five papers connect fixed-order geometry with embeddings and chord lifts.
 
 1. [Classification](../../paper/classification.md) counts the irreducible components of the whole solution set.
 2. [Strata](../../paper/strata.md) locates a given solution among those components.
 3. [Coordinates](../../paper/coordinates.md) constructs a chart and identifies the two completions interchanged by a square root.
 
 4. [Tensor embeddings](../../paper/embeddings.md) follow a solution and its component into larger orders.
+5. [Active lifts](../../paper/lifts.md) determine the least extension degree and monodromy on a dominant family of chords.
 
 ### Geometry across orders · Working notes
 
@@ -20,8 +21,8 @@ Start with [lifting a line](lifting.md). Two solutions can fail to coincide anyw
 |---|---|
 | [Two order-four lines](chord-chart.md) | Construct both lines from the same chart. Only one lifts actively to order five. |
 | [The exact rank interval](border-ranks.md) | Classify all ranks reachable from a fixed corner and construct active lifts. |
-| [Adjacency of components](chord-graph.md) | Proof draft. Separates boundary paths from paths of active pairs. |
-| [The six-sheeted cover](scale-cover.md) | Proof draft. Explains why pointwise lifts may resist rational selection. |
+| [Adjacency of components](chord-graph.md) | Separates boundary paths from paths of active pairs. |
+| [The six-sheeted cover](scale-cover.md) | Explains why pointwise lifts may resist rational selection. |
 
 [Verification and scope](../reproducing.md) · [Code](../../checks/chord_geometry.py). These notes belong to the current branch. The archived papers above have their own fixed citations.
 
